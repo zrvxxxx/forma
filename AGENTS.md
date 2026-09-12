@@ -116,43 +116,12 @@ Instead, clearly identify the missing backend requirement and ask the user wheth
 When rules conflict, follow this priority:
 
 1. Explicit user request for the current task;
-2. Project-specific instructions in this `AGENTS.md`;
+2. Project-specific instructions in the applicable `AGENTS.md`;
 3. Applicable technology-specific rules;
 4. Existing project conventions;
 5. General best practices.
 
-Project-specific requirements always override generic technology recommendations.
-
----
-
-## Technology Stack
-
-### Web
-
-* Next.js;
-* TypeScript;
-* React;
-* App Router;
-* SCSS Modules;
-* Feature-Sliced Design;
-* TanStack Query;
-* Zustand;
-* React Hook Form;
-* Zod.
-
-### Mobile
-
-* React Native;
-* Expo;
-* Expo Router;
-* TypeScript;
-* Feature-Sliced Design;
-* TanStack Query;
-* Zustand;
-* React Hook Form;
-* Zod.
-
-Do not introduce alternative libraries when the existing stack already provides an appropriate solution.
+More specific `AGENTS.md` files apply to the directories within their scope.
 
 ---
 
@@ -208,124 +177,6 @@ Avoid:
 * unrelated refactoring.
 
 Reuse existing functionality when appropriate.
-
----
-
-## Web Architecture
-
-The web application uses **Next.js App Router**.
-
-`frontend/src/app` is responsible for:
-
-* Next.js routing;
-* framework infrastructure;
-* functionality specifically related to Next.js.
-
-The main implementation of application pages belongs to the FSD `pages` layer.
-
-Keep application business logic out of `frontend/src/app` unless it is specifically related to Next.js framework concerns.
-
-### Server and Client Components
-
-Use Server Components by default.
-
-Add `'use client'` only when client-side functionality is required, including:
-
-* event handlers;
-* React hooks;
-* browser APIs;
-* React Hook Form;
-* Zustand;
-* TanStack Query client hooks.
-
-Do not convert an entire page into a Client Component when only a small interactive part requires client-side functionality.
-
-Keep Client Component boundaries as small as reasonably possible.
-
----
-
-## Mobile Architecture
-
-The mobile application uses **Expo and Expo Router**.
-
-The Expo Router `app` directory is located at:
-
-```text
-mobile/src/app
-```
-
-The application structure must follow Feature-Sliced Design.
-
-Platform-specific differences are allowed when required by:
-
-* React Native;
-* Expo;
-* mobile UX;
-* platform APIs;
-* platform-specific technical limitations.
-
-Do not create fundamentally different architectures between web and mobile without a platform-specific reason.
-
----
-
-## State Management
-
-Choose state management based on the type of state.
-
-### TanStack Query
-
-Use TanStack Query for:
-
-* server state;
-* API data;
-* caching;
-* queries;
-* mutations;
-* synchronization.
-
-### Zustand
-
-Use Zustand for:
-
-* global client state.
-
-### Local React State
-
-Use local React state for:
-
-* component-local state;
-* temporary UI state that does not need global access.
-
-Do not store server state in Zustand without a clear reason.
-
-Avoid unnecessary duplication of the same state across:
-
-* TanStack Query;
-* Zustand;
-* local state.
-
-Use React Hook Form for forms and Zod for validation.
-
----
-
-## Styling
-
-The web application uses **SCSS Modules**.
-
-Do not introduce:
-
-* Tailwind CSS;
-* CSS-in-JS;
-
-unless explicitly requested.
-
-Use **CSS Custom Properties** for all theme-dependent values.
-
-Do not use SCSS variables for values that must dynamically change when switching themes.
-
-SCSS variables may be used for static compile-time values when appropriate and consistent with existing project conventions.
-
-Follow the existing styling conventions of the mobile application.
 
 ---
 
@@ -417,8 +268,6 @@ Before considering a task complete, verify:
 * only necessary files were modified;
 * the correct application or service was modified;
 * FSD boundaries are respected;
-* Server and Client Components are used appropriately;
-* server state is not unnecessarily duplicated;
 * existing project conventions are preserved;
 * other applications and services were not modified unnecessarily;
 * backend files were not modified unless explicitly requested;
