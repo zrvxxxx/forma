@@ -60,27 +60,9 @@ Do not implement speculative functionality or prepare architecture for future fe
 
 ## Backend Structure
 
-All backend services are located under:
+Backend services live under `services/`. Each service is an independent project.
 
-```text
-services/
-```
-
-The main backend API is currently located at:
-
-```text
-services/api/
-```
-
-`services/` is intended to contain multiple independent backend services as the project grows.
-
-Currently, `services/api/` is the only backend service.
-
-Do not assume that `services/` is itself a single backend application.
-
-When working on a backend-related task, determine which service the task belongs to before making changes.
-
-Do not modify or refactor one backend service because of a task belonging to another service unless explicitly required.
+See `services/AGENTS.md` for backend structure, service boundaries, and backend rules.
 
 ---
 
