@@ -1,5 +1,5 @@
 # Dependencies & Package Managers
-node_modules
+node_modules/
 .pnp
 .pnp.*
 .yarn/*
@@ -7,25 +7,29 @@ node_modules
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-.pnpm-store
+.pnpm-store/
 
 # Testing
-coverage
-test-results
+coverage/
+test-results/
 
 # Build outputs & Production
 .next/
 out/
-build
-dist
-dist-ssr
+build/
+dist/
+dist-ssr/
+web-build/
 
 # Logs & Debug
-logs
+logs/
 *.log
 npm-debug.log*
+npm-debug.*
 yarn-debug.log*
+yarn-debug.*
 yarn-error.log*
+yarn-error.*
 .pnpm-debug.log*
 pnpm-debug.log*
 lerna-debug.log*
@@ -36,26 +40,35 @@ lerna-debug.log*
 *.local
 .env.test
 
-# Hosting & Deployment (Vercel)
-.vercel
-vercel.json
+# Hosting & Deployment
+.vercel/
 
-# Mobile Development (Expo, Android, iOS)
-.expo
+# Mobile Development (Expo)
+.expo/
 expo-env.d.ts
-android
-ios
+.metro-health-check*
+
+# Generated native folders
+android/
+ios/
+
+# Native signing / sensitive files
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
 
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
 
 # Editor directories and files
-.vscode
-.vscode/*
+.vscode/
 !.vscode/extensions.json
-.idea
-.claude
+.idea/
+.claude/
 *.suo
 *.ntvs*
 *.njsproj
