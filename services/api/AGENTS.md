@@ -9,6 +9,7 @@ The `services/api/` service uses:
 * Zod;
 * PostgreSQL;
 * Redis;
+* RxJS;
 * JWT;
 * Argon2id;
 * HTTP-only cookies.
@@ -112,6 +113,26 @@ Do not introduce Redis merely because it is available.
 Define appropriate expiration behavior for temporary data.
 
 Keep Redis-specific implementation details inside the appropriate infrastructure/data-access layer.
+
+---
+
+## RxJS
+
+Use **RxJS** when the functionality benefits from reactive streams or event-driven processing.
+
+Appropriate use cases may include:
+
+* WebSocket communication;
+* microservice communication;
+* event streams;
+* asynchronous data streams;
+* composing, transforming, filtering, or combining multiple asynchronous events.
+
+Prefer `async/await` for ordinary request/response business logic when reactive streams do not provide a clear benefit.
+
+Do not introduce Observables or RxJS operators unnecessarily.
+
+Do not rewrite existing Promise-based code to RxJS without a concrete architectural or functional reason.
 
 ---
 
