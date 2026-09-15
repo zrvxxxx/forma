@@ -1,0 +1,86 @@
+@use 'sass:math';
+
+@function rem($pixels, $context: 16) {
+  @return math.div($pixels, $context) * 1rem;
+}
+
+@mixin fluid-prop($prop, $min-value, $max-value, $min-screen: 320, $max-screen: 1440) {
+  $min-value-rem: rem($min-value);
+  $max-value-rem: rem($max-value);
+  
+  $v: ($max-value - $min-value) / ($max-screen - $min-screen);
+  
+  $rem-offset: rem($min-value - $v * $min-screen);
+  
+  #{$prop}: clamp(#{$min-value-rem}, calc(#{$v * 100}vw + #{$rem-offset}), #{$max-value-rem});
+}
+
+@mixin hover($hasActiveEffectOnMobile: true) {
+  @media (any-hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+
+  @if $hasActiveEffectOnMobile {
+    @media (any-hover: none) {
+      &:active {
+        @content;
+      }
+    }
+  }
+}
+
+@mixin flex-center($direction: row) { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  flex-direction: $direction; 
+} 
+
+@mixin flex-between($align: center, $wrap: nowrap, $gap: 0px) { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: $align; 
+  flex-wrap: $wrap; 
+  gap: $gap; 
+} 
+
+@mixin flex-column($justify: flex-start, $align: stretch, $gap: 0) { 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: $justify; 
+  align-items: $align; 
+  gap: $gap; 
+} 
+
+@mixin absolute-center { 
+  position: absolute; 
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+} 
+
+@mixin pseudo($display: block, $pos: absolute, $content: '') { 
+  content: $content; 
+  display: $display; 
+  position: $pos; 
+} 
+
+@mixin transition($properties...) {
+  $result: ();
+  $duration: 0.2s;
+  $last-arg: nth($properties, length($properties));
+  
+  @if type-of($last-arg) == 'number' {
+    $duration: $last-arg;
+    $properties: set-nth($properties, length($properties), null);
+  }
+
+  @each $property in $properties {
+    @if $property != null {
+      $result: append($result, #{$property} #{$duration} cubic-bezier(0.4, 0, 0.2, 1), comma);
+    }
+  }
+  transition: $result;
+}
