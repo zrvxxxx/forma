@@ -143,6 +143,38 @@ SCSS variables may be used for static compile-time values when appropriate and c
 
 ---
 
+## Responsive Design
+
+The frontend follows a **mobile-first** approach.
+
+All new UI should be designed and implemented for the smallest supported viewport first.
+
+When adding responsive styles:
+
+1. Start with the mobile layout and base styles.
+2. Add larger viewport adjustments using media queries.
+3. Progressively enhance the layout for tablet and desktop screens.
+4. Avoid designing the desktop layout first and overriding it for mobile.
+
+Prefer simple base styles that work well on mobile before introducing breakpoint-specific overrides.
+
+Use existing responsive mixins, breakpoints, and conventions when they are already defined in the project.
+
+Do not introduce new breakpoints without a concrete need.
+
+Ensure that responsive changes preserve:
+
+* usability;
+* readable content;
+* appropriate spacing;
+* touch-friendly interactive elements;
+* layout integrity;
+* accessibility.
+
+Do not use fixed widths or desktop-oriented layouts when they unnecessarily restrict smaller screens.
+
+---
+
 ## Frontend-Specific Code Quality
 
 Follow the repository-wide code quality rules from the root `AGENTS.md`.
@@ -151,7 +183,8 @@ Additionally:
 
 * keep components focused on their responsibilities;
 * avoid introducing abstractions without a concrete frontend use case;
-* do not refactor unrelated frontend code unless required by the current task.
+* do not refactor unrelated frontend code unless required by the current task;
+* consider mobile and desktop behavior when implementing UI changes.
 
 ---
 
