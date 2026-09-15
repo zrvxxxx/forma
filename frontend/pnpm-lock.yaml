@@ -20,9 +20,6 @@ importers:
       react-hook-form:
         specifier: ^7.88.0
         version: 7.88.0(react@19.2.8)
-      sass:
-        specifier: ^1.104.1
-        version: 1.104.1
       zod:
         specifier: ^4.6.2
         version: 4.6.2
@@ -75,6 +72,9 @@ importers:
       prettier:
         specifier: 3.9.6
         version: 3.9.6
+      sass:
+        specifier: ^1.104.1
+        version: 1.104.1
       typescript:
         specifier: ^5
         version: 5.9.3
