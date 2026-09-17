@@ -8,7 +8,7 @@ export default function DashboardLayout({
   return (
     <html lang="en">
       <body>
-        <main>{children}</main>
+        {children}
       </body>
     </html>
   )
