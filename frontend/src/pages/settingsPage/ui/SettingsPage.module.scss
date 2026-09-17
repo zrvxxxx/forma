@@ -1,0 +1,222 @@
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  padding: 28px 20px 64px;
+
+  @include bp.respond-to('md') {
+    padding-top: 48px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.title {
+  font-size: m.rem(20);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  background-color: var(--color-surface);
+
+  color: var(--color-text-muted);
+
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @include m.hover {
+    border-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.section {
+  margin-bottom: 34px;
+}
+
+.sectionHead {
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-size: m.rem(12);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.sectionCaption {
+  margin-top: 4px;
+  font-size: m.rem(13);
+  color: var(--color-text-muted);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  padding: 20px 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+
+  background-color: var(--color-surface);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  align-self: center;
+
+  width: 56px;
+  height: 56px;
+
+  border: 1px solid var(--color-accent-soft);
+  border-radius: 50%;
+
+  background-color: var(--color-accent-spotlight);
+
+  color: var(--color-accent);
+  font-size: m.rem(15);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldLabel {
+  font-size: m.rem(13);
+  color: var(--color-text-muted);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+  font-size: m.rem(15);
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rowLabel {
+  font-size: m.rem(15);
+}
+
+.rowHint {
+  font-size: m.rem(13);
+  color: var(--color-text-muted);
+}
+
+.segmented {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 4px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  background-color: var(--color-background);
+}
+
+.segment {
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  color: var(--color-text-muted);
+  font-size: m.rem(13);
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  @include m.hover {
+    color: var(--color-text);
+  }
+}
+
+.segmentActive {
+  background-color: var(--color-surface-hover);
+  color: var(--color-accent);
+
+  box-shadow: inset 0 0 0 1px var(--color-accent-soft);
+
+  @include m.hover {
+    color: var(--color-accent);
+  }
+}
+
+@include bp.respond-to('sm') {
+  .card {
+    padding: 22px 20px;
+  }
+}
