@@ -1,14 +1,12 @@
-$mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-
 .container {
   position: relative;
   width: 100%;
   max-width: 640px;
   margin-inline: auto;
-  padding: 28px 20px 64px;
+  padding: v.$page-padding;
 
   @include bp.respond-to('md') {
-    padding-top: 48px;
+    padding-top: v.$page-padding-top-md;
   }
 }
 
@@ -20,7 +18,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .title {
-  font-size: m.rem(20);
+  font-size: v.$font-size-2xl;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -34,7 +32,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   height: 40px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-surface);
 
@@ -66,7 +64,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
 .exercise {
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: v.$radius-2xl;
 
   background-color: var(--color-surface);
 }
@@ -78,7 +76,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .exerciseName {
-  font-size: m.rem(15);
+  font-size: v.$font-size-lg;
   font-weight: 500;
 }
 
@@ -91,7 +89,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   height: 34px;
 
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: v.$radius-md;
 
   background-color: var(--color-background);
 
@@ -126,7 +124,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   border-top: 1px solid var(--color-border);
 
   color: var(--color-text-muted);
-  font-size: m.rem(13);
+  font-size: v.$font-size-md;
 
   @include m.transition(color);
 
@@ -147,8 +145,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   margin-left: auto;
 
   color: var(--color-text);
-  font-family: $mono;
-  font-size: m.rem(13);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-md;
   letter-spacing: 0.04em;
 }
 
@@ -169,7 +167,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 3px 8px;
 
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: v.$radius-pill;
 
   background-color: var(--color-background);
 
@@ -202,7 +200,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 10px 14px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-background);
 
@@ -214,11 +212,11 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   align-items: baseline;
   gap: 5px;
 
-  font-size: m.rem(14);
+  font-size: v.$font-size-base;
 }
 
 .setNum {
-  font-family: $mono;
+  font-family: v.$font-mono;
   font-weight: 500;
   color: var(--color-text);
 }
@@ -239,7 +237,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   width: 28px;
   height: 28px;
 
-  border-radius: 8px;
+  border-radius: v.$radius-sm;
 
   color: var(--color-text-muted);
 
@@ -271,13 +269,13 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 3px 10px;
 
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: v.$radius-pill;
 
   background-color: var(--color-surface);
 
   color: var(--color-text-muted);
-  font-family: $mono;
-  font-size: m.rem(12);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
   letter-spacing: 0.04em;
 
   svg {
@@ -288,8 +286,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 .setInput {
   min-height: 48px;
 
-  font-family: $mono;
-  font-size: m.rem(14);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-base;
   letter-spacing: 0.02em;
 
   cursor: text;
@@ -303,7 +301,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
     outline: none;
 
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    box-shadow: v.$focus-ring;
   }
 }
 
@@ -326,8 +324,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   flex: 1;
   min-width: 0;
 
-  font-family: $mono;
-  font-size: m.rem(14);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-base;
   letter-spacing: 0.02em;
 
   color: var(--color-text);
@@ -355,12 +353,12 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 14px;
 
   border: 1px dashed var(--color-border-strong);
-  border-radius: 14px;
+  border-radius: v.$radius-xl;
 
   background-color: transparent;
 
   color: var(--color-text-muted);
-  font-size: m.rem(14);
+  font-size: v.$font-size-base;
   font-weight: 500;
 
   @include m.transition(transform, border-color, color, background-color);
@@ -391,8 +389,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   padding: 20px;
 
-  background-color: rgba(5, 5, 5, 0.72);
-  backdrop-filter: blur(6px);
+  background-color: v.$overlay-background;
+  backdrop-filter: blur(v.$overlay-blur);
 }
 
 .modal {
@@ -402,11 +400,11 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 20px;
 
   border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border-radius: v.$radius-3xl;
 
   background-color: var(--color-surface);
 
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  box-shadow: v.$modal-shadow;
 }
 
 .modalHeader {
@@ -425,7 +423,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .fieldLabel {
-  font-size: m.rem(13);
+  font-size: v.$font-size-md;
   color: var(--color-text-muted);
 }
 
@@ -434,12 +432,12 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 12px 14px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-background);
 
   color: var(--color-text);
-  font-size: m.rem(15);
+  font-size: v.$font-size-lg;
 
   @include m.transition(border-color, box-shadow);
 
@@ -452,7 +450,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
     outline: none;
 
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    box-shadow: v.$focus-ring;
   }
 }
 
@@ -466,7 +464,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .toggleLabel {
-  font-size: m.rem(14);
+  font-size: v.$font-size-base;
 }
 
 .switch {
@@ -480,7 +478,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
     height: 24px;
 
     border: 1px solid var(--color-border);
-    border-radius: 999px;
+    border-radius: v.$radius-pill;
 
     background-color: var(--color-surface-hover);
 
@@ -528,12 +526,12 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 10px 16px;
 
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: v.$radius-md;
 
   background-color: var(--color-background);
 
   color: var(--color-text);
-  font-size: m.rem(14);
+  font-size: v.$font-size-base;
 
   @include m.transition(border-color, background-color);
 
@@ -547,12 +545,12 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 10px 16px;
 
   border: 1px solid var(--color-accent);
-  border-radius: 10px;
+  border-radius: v.$radius-md;
 
   background-color: var(--color-accent);
 
   color: #ffffff;
-  font-size: m.rem(14);
+  font-size: v.$font-size-base;
   font-weight: 500;
 
   box-shadow: 0 0 20px -8px var(--color-accent-glow);
@@ -588,14 +586,14 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   overflow: hidden;
 
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: v.$radius-xl;
 
   background-color: var(--color-background);
 }
 
 .pickerValue {
-  font-family: $mono;
-  font-size: m.rem(20);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-2xl;
 
   color: var(--color-text-muted);
 
@@ -610,8 +608,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .pickerColon {
-  font-family: $mono;
-  font-size: m.rem(20);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-2xl;
 
   color: var(--color-text-muted);
 }
@@ -621,7 +619,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   gap: 104px;
 
-  font-size: m.rem(12);
+  font-size: v.$font-size-sm;
   color: var(--color-text-muted);
 }
 

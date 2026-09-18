@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   sassOptions: {
     additionalData: `
       @use "@/shared/styles/_mixins.scss" as m;
+      @use "@/shared/styles/_variables.scss" as v;
       @use "@/shared/styles/_breakpoints.scss" as bp;
     `,
   },

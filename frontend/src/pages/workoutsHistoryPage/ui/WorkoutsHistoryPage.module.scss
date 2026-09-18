@@ -1,14 +1,12 @@
-$mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-
 .container {
   position: relative;
   width: 100%;
   max-width: 620px;
   margin-inline: auto;
-  padding: 28px 20px 64px;
+  padding: v.$page-padding;
 
   @include bp.respond-to('md') {
-    padding-top: 48px;
+    padding-top: v.$page-padding-top-md;
   }
 }
 
@@ -20,7 +18,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .title {
-  font-size: m.rem(20);
+  font-size: v.$font-size-2xl;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -34,7 +32,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   height: 40px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-surface);
 
@@ -65,7 +63,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 .monthTitle {
   margin-bottom: 10px;
 
-  font-size: m.rem(12);
+  font-size: v.$font-size-sm;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -95,15 +93,15 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .workoutDate {
-  font-family: $mono;
-  font-size: m.rem(12);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
   letter-spacing: 0.03em;
 
   color: var(--color-text-muted);
 }
 
 .workoutName {
-  font-size: m.rem(15);
+  font-size: v.$font-size-lg;
   font-weight: 500;
 }
 
@@ -112,8 +110,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   align-items: baseline;
   gap: 7px;
 
-  font-family: $mono;
-  font-size: m.rem(12);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
 
   color: var(--color-text-muted);
 }
@@ -150,8 +148,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   padding: 20px;
 
-  background-color: rgba(5, 5, 5, 0.72);
-  backdrop-filter: blur(6px);
+  background-color: v.$overlay-background;
+  backdrop-filter: blur(v.$overlay-blur);
 }
 
 .modal {
@@ -159,11 +157,11 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   max-width: 480px;
 
   border: 1px solid var(--color-border);
-  border-radius: 18px;
+  border-radius: v.$radius-3xl;
 
   background-color: var(--color-surface);
 
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  box-shadow: v.$modal-shadow;
 
   overflow: hidden;
 }
@@ -185,8 +183,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   display: block;
   margin-top: 3px;
 
-  font-family: $mono;
-  font-size: m.rem(12);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
 
   color: var(--color-text-muted);
 }
@@ -203,7 +201,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 .detailSectionTitle {
   margin-bottom: 10px;
 
-  font-size: m.rem(12);
+  font-size: v.$font-size-sm;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -219,7 +217,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 12px 14px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-background);
 }
@@ -231,13 +229,13 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .exerciseName {
-  font-size: m.rem(14);
+  font-size: v.$font-size-base;
   font-weight: 500;
 }
 
 .exerciseSummary {
-  font-family: $mono;
-  font-size: m.rem(12);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
 
   color: var(--color-text-muted);
 }
@@ -253,8 +251,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   border-top: 1px dashed var(--color-border);
 
-  font-family: $mono;
-  font-size: m.rem(13);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-md;
 }
 
 .setItem:first-child {
@@ -277,11 +275,11 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   padding: 12px 14px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-background);
 
-  font-size: m.rem(14);
+  font-size: v.$font-size-base;
   line-height: 1.6;
 }
 

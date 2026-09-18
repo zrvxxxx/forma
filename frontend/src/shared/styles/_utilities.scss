@@ -1,5 +1,6 @@
 @use './mixins' as m;
 @use './breakpoints' as bp;
+@use './variables' as v;
 
 .app-viewport {
   position: relative;
@@ -69,7 +70,7 @@
   overflow: hidden;
 
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: v.$radius-xl;
 
   background-color: var(--color-surface);
 
@@ -169,15 +170,9 @@
 
   color: var(--color-text-muted);
 
-  font-family:
-    ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    Monaco,
-    Consolas,
-    monospace;
+  font-family: v.$font-mono;
 
-  font-size: 0.75rem;
+  font-size: v.$font-size-sm;
   font-weight: 500;
   line-height: 1;
 

@@ -3,10 +3,10 @@
   width: 100%;
   max-width: 620px;
   margin-inline: auto;
-  padding: 28px 20px 64px;
+  padding: v.$page-padding;
 
   @include bp.respond-to('md') {
-    padding-top: 48px;
+    padding-top: v.$page-padding-top-md;
   }
 }
 
@@ -18,7 +18,7 @@
 }
 
 .title {
-  font-size: m.rem(20);
+  font-size: v.$font-size-2xl;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -32,7 +32,7 @@
   height: 40px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-surface);
 
@@ -65,7 +65,7 @@
 }
 
 .sectionTitle {
-  font-size: m.rem(12);
+  font-size: v.$font-size-sm;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -74,7 +74,7 @@
 
 .sectionCaption {
   margin-top: 4px;
-  font-size: m.rem(13);
+  font-size: v.$font-size-md;
   color: var(--color-text-muted);
 }
 
@@ -84,7 +84,7 @@
   padding: 20px 18px;
 
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: v.$radius-2xl;
 
   background-color: var(--color-surface);
 }
@@ -103,7 +103,7 @@
   background-color: var(--color-accent-spotlight);
 
   color: var(--color-accent);
-  font-size: m.rem(15);
+  font-size: v.$font-size-lg;
   font-weight: 500;
   letter-spacing: 0.08em;
 }
@@ -113,7 +113,7 @@
 }
 
 .fieldLabel {
-  font-size: m.rem(13);
+  font-size: v.$font-size-md;
   color: var(--color-text-muted);
 }
 
@@ -122,12 +122,12 @@
   padding: 12px 14px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-background);
 
   color: var(--color-text);
-  font-size: m.rem(15);
+  font-size: v.$font-size-lg;
 
   @include m.transition(border-color, box-shadow);
 
@@ -140,7 +140,7 @@
     outline: none;
 
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    box-shadow: v.$focus-ring;
   }
 }
 
@@ -153,11 +153,11 @@
 }
 
 .rowLabel {
-  font-size: m.rem(15);
+  font-size: v.$font-size-lg;
 }
 
 .rowHint {
-  font-size: m.rem(13);
+  font-size: v.$font-size-md;
   color: var(--color-text-muted);
 }
 
@@ -168,7 +168,7 @@
   padding: 4px;
 
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: v.$radius-lg;
 
   background-color: var(--color-background);
 }
@@ -176,10 +176,10 @@
 .segment {
   padding: 8px 14px;
 
-  border-radius: 8px;
+  border-radius: v.$radius-sm;
 
   color: var(--color-text-muted);
-  font-size: m.rem(13);
+  font-size: v.$font-size-md;
 
   @include m.transition(color, background-color, box-shadow);
 

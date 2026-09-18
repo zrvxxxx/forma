@@ -1,0 +1,26 @@
+@use "@/shared/styles/_mixins.scss" as m;
+
+$font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+$font-size-sm: m.rem(12);
+$font-size-md: m.rem(13);
+$font-size-base: m.rem(14);
+$font-size-lg: m.rem(15);
+$font-size-2xl: m.rem(20);
+
+$radius-sm: 8px;
+$radius-md: 10px;
+$radius-lg: 12px;
+$radius-xl: 14px;
+$radius-2xl: 16px;
+$radius-3xl: 18px;
+$radius-pill: 999px;
+
+$page-padding: 28px 20px 64px;
+$page-padding-top-md: 48px;
+
+$overlay-background: rgba(5, 5, 5, 0.72);
+$overlay-blur: 6px;
+$modal-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+
+$focus-ring: 0 0 0 3px var(--color-accent-soft);
