@@ -1,3 +1,5 @@
+.playwright-mcp/
+
 # Dependencies & Package Managers
 node_modules/
 .pnpm-store/
