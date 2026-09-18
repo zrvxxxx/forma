@@ -1,18 +1,15 @@
 $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
 .shell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include m.flex-center;
 
   min-height: 100svh;
   padding: 24px;
 }
 
 .menu {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  @include m.flex-column(flex-start, stretch, 12px);
+
   width: 100%;
   max-width: 420px;
 }
@@ -54,7 +51,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   color: var(--color-text-muted);
 
-  transition: color 0.2s ease, border-color 0.2s ease;
+  @include m.transition(color, border-color);
 }
 
 .label {

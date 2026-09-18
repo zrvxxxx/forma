@@ -40,11 +40,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   color: var(--color-text-muted);
 
-  transition:
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
+  @include m.transition(transform, border-color, color, background-color);
 
   svg {
     width: 18px;
@@ -63,9 +59,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .exercises {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  @include m.flex-column(flex-start, stretch, 18px);
+
   margin-bottom: 22px;
 }
 
@@ -77,10 +72,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .exerciseHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  @include m.flex-between(center, nowrap, 12px);
+
   padding: 14px 16px;
 }
 
@@ -104,11 +97,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   color: var(--color-text-muted);
 
-  transition:
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
+  @include m.transition(transform, border-color, color, background-color);
 
   svg {
     width: 16px;
@@ -130,6 +119,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   display: flex;
   align-items: center;
   gap: 8px;
+
   width: 100%;
   padding: 10px 16px;
 
@@ -138,7 +128,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   color: var(--color-text-muted);
   font-size: m.rem(13);
 
-  transition: color 0.2s ease;
+  @include m.transition(color);
 
   svg {
     flex: none;
@@ -195,23 +185,17 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .sets {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  @include m.flex-column(flex-start, stretch, 12px);
+
   padding: 4px 16px 16px;
 }
 
 .setWrap {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  @include m.flex-column(flex-start, stretch, 6px);
 }
 
 .set {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  @include m.flex-between(center, nowrap, 12px);
 
   min-height: 42px;
   width: 100%;
@@ -222,10 +206,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   background-color: var(--color-background);
 
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+  @include m.transition(border-color, background-color, box-shadow);
 }
 
 .setText {
@@ -262,7 +243,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   color: var(--color-text-muted);
 
-  transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  @include m.transition(opacity, color, background-color);
 
   @include m.hover {
     color: var(--color-accent);
@@ -366,9 +347,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .addExercise {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include m.flex-center;
+
   gap: 8px;
 
   width: 100%;
@@ -383,11 +363,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   font-size: m.rem(14);
   font-weight: 500;
 
-  transition:
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
+  @include m.transition(transform, border-color, color, background-color);
 
   svg {
     flex: none;
@@ -434,10 +410,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .modalHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  @include m.flex-between(center, nowrap, 12px);
+
   margin-bottom: 18px;
 }
 
@@ -447,9 +421,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  @include m.flex-column(flex-start, stretch, 8px);
 }
 
 .fieldLabel {
@@ -469,7 +441,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   color: var(--color-text);
   font-size: m.rem(15);
 
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  @include m.transition(border-color, box-shadow);
 
   &::placeholder {
     color: var(--color-text-muted);
@@ -485,10 +457,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .toggleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  @include m.flex-between(center, nowrap, 16px);
 
   margin-top: 16px;
   padding: 14px 0;
@@ -515,9 +484,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
     background-color: var(--color-surface-hover);
 
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease;
+    @include m.transition(background-color, border-color);
 
     .switchThumb {
       position: absolute;
@@ -531,9 +498,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
       background-color: var(--color-text-muted);
 
-      transition:
-        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.2s ease;
+      @include m.transition(transform, background-color);
     }
   }
 }
@@ -570,9 +535,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
   color: var(--color-text);
   font-size: m.rem(14);
 
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+  @include m.transition(border-color, background-color);
 
   @include m.hover {
     border-color: var(--color-border-strong);
@@ -594,9 +557,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   box-shadow: 0 0 20px -8px var(--color-accent-glow);
 
-  transition:
-    filter 0.2s ease,
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  @include m.transition(filter, transform);
 
   @include m.hover {
     filter: brightness(1.08);
@@ -608,18 +569,16 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .picker {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include m.flex-center;
+
   gap: 8px;
 
   padding: 22px 0 12px;
 }
 
 .pickerCol {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  @include m.flex-center(column);
+
   gap: 10px;
 
   width: 84px;
@@ -640,7 +599,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   color: var(--color-text-muted);
 
-  transition: color 0.2s ease, transform 0.2s ease;
+  @include m.transition(color, transform);
 }
 
 .pickerSelected {
@@ -658,8 +617,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .pickerUnits {
-  display: flex;
-  justify-content: center;
+  @include m.flex-center;
+
   gap: 104px;
 
   font-size: m.rem(12);

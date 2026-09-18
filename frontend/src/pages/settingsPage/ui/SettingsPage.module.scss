@@ -38,11 +38,7 @@
 
   color: var(--color-text-muted);
 
-  transition:
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
+  @include m.transition(transform, border-color, color, background-color);
 
   svg {
     width: 18px;
@@ -83,9 +79,7 @@
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  @include m.flex-column(flex-start, stretch, 18px);
 
   padding: 20px 18px;
 
@@ -115,9 +109,7 @@
 }
 
 .field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  @include m.flex-column(flex-start, stretch, 8px);
 }
 
 .fieldLabel {
@@ -137,7 +129,7 @@
   color: var(--color-text);
   font-size: m.rem(15);
 
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  @include m.transition(border-color, box-shadow);
 
   &::placeholder {
     color: var(--color-text-muted);
@@ -153,16 +145,11 @@
 }
 
 .row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  @include m.flex-between(center, nowrap, 16px);
 }
 
 .rowText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  @include m.flex-column(flex-start, stretch, 2px);
 }
 
 .rowLabel {
@@ -194,10 +181,7 @@
   color: var(--color-text-muted);
   font-size: m.rem(13);
 
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+  @include m.transition(color, background-color, box-shadow);
 
   @include m.hover {
     color: var(--color-text);

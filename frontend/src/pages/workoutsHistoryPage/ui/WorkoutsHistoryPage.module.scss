@@ -40,11 +40,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   color: var(--color-text-muted);
 
-  transition:
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background-color 0.2s ease;
+  @include m.transition(transform, border-color, color, background-color);
 
   svg {
     width: 18px;
@@ -78,9 +74,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  @include m.flex-column(flex-start, stretch, 10px);
 }
 
 .workout {
@@ -95,9 +89,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .workoutText {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  @include m.flex-column(flex-start, stretch, 3px);
+
   min-width: 0;
 }
 
@@ -131,9 +124,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 
   color: var(--color-text-muted);
 
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
+  @include m.transition(color, transform);
 
   @include m.hover {
     transform: translateX(1px);
@@ -178,10 +169,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .detailHeader {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
+  @include m.flex-between(flex-start, nowrap, 12px);
 
   padding: 18px 20px;
 
@@ -204,9 +192,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .detailBody {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+  @include m.flex-column(flex-start, stretch, 24px);
 
   max-height: 68vh;
   overflow-y: auto;
@@ -226,9 +212,7 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .exerciseList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  @include m.flex-column(flex-start, stretch, 10px);
 }
 
 .exerciseItem {
@@ -241,10 +225,8 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .exerciseHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  @include m.flex-between(center, nowrap, 12px);
+
   margin-bottom: 6px;
 }
 
@@ -261,15 +243,11 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
 }
 
 .setList {
-  display: flex;
-  flex-direction: column;
+  @include m.flex-column(flex-start, stretch, 0);
 }
 
 .setItem {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  @include m.flex-between(center, nowrap, 12px);
 
   padding: 7px 0;
 
