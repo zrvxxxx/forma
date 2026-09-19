@@ -7,13 +7,10 @@ const WorkoutHistory = () => {
         <h2 id="month-september" className={styles.monthTitle}>
           September 2026
         </h2>
-      
+
         <ul className={styles.list}>
           <li>
-            <button
-              type="button"
-              className={`spotlight-card ${styles.workout}`}
-            >
+            <button type="button" className={`spotlight-card ${styles.workout}`}>
               <span className={styles.workoutText}>
                 <span className={styles.workoutDate}>Fri, Sep 12</span>
                 <span className={styles.workoutName}>Push Day</span>
@@ -38,12 +35,9 @@ const WorkoutHistory = () => {
               </svg>
             </button>
           </li>
-      
+
           <li>
-            <button
-              type="button"
-              className={`spotlight-card ${styles.workout}`}
-            >
+            <button type="button" className={`spotlight-card ${styles.workout}`}>
               <span className={styles.workoutText}>
                 <span className={styles.workoutDate}>Wed, Sep 10</span>
                 <span className={styles.workoutName}>Pull Day</span>
@@ -68,12 +62,9 @@ const WorkoutHistory = () => {
               </svg>
             </button>
           </li>
-      
+
           <li>
-            <button
-              type="button"
-              className={`spotlight-card ${styles.workout}`}
-            >
+            <button type="button" className={`spotlight-card ${styles.workout}`}>
               <span className={styles.workoutText}>
                 <span className={styles.workoutDate}>Mon, Sep 8</span>
                 <span className={styles.workoutName}>Legs</span>
@@ -100,18 +91,15 @@ const WorkoutHistory = () => {
           </li>
         </ul>
       </section>
-      
+
       <section className={styles.month} aria-labelledby="month-august">
         <h2 id="month-august" className={styles.monthTitle}>
           August 2026
         </h2>
-      
+
         <ul className={styles.list}>
           <li>
-            <button
-              type="button"
-              className={`spotlight-card ${styles.workout}`}
-            >
+            <button type="button" className={`spotlight-card ${styles.workout}`}>
               <span className={styles.workoutText}>
                 <span className={styles.workoutDate}>Sat, Aug 30</span>
                 <span className={styles.workoutName}>Full Body</span>
@@ -136,12 +124,9 @@ const WorkoutHistory = () => {
               </svg>
             </button>
           </li>
-      
+
           <li>
-            <button
-              type="button"
-              className={`spotlight-card ${styles.workout}`}
-            >
+            <button type="button" className={`spotlight-card ${styles.workout}`}>
               <span className={styles.workoutText}>
                 <span className={styles.workoutDate}>Thu, Aug 28</span>
                 <span className={styles.workoutName}>Push Day</span>

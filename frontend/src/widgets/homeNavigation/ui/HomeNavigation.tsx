@@ -3,10 +3,7 @@ import styles from './HomeNavigation.module.scss'
 const HomeNavigation = () => {
   return (
     <nav className={styles.menu} aria-label="Main navigation">
-      <button
-        type="button"
-        className={`spotlight-card spotlight-card--primary ${styles.item}`}
-      >
+      <button type="button" className={`spotlight-card spotlight-card--primary ${styles.item}`}>
         <span className={styles.icon} aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
@@ -25,10 +22,7 @@ const HomeNavigation = () => {
         <span className={`kbd-badge ${styles.kbd}`}>N</span>
       </button>
 
-      <button
-        type="button"
-        className={`spotlight-card ${styles.item}`}
-      >
+      <button type="button" className={`spotlight-card ${styles.item}`}>
         <span className={styles.icon} aria-hidden="true">
           <svg
             viewBox="0 0 24 24"

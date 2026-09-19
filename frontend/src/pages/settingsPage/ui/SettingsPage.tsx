@@ -57,9 +57,7 @@ const SettingsPage = () => {
             <h2 id="theme-section" className={styles.sectionTitle}>
               Theme
             </h2>
-            <p className={styles.sectionCaption}>
-              Switch between light and dark appearance.
-            </p>
+            <p className={styles.sectionCaption}>Switch between light and dark appearance.</p>
           </div>
 
           <div className={styles.card}>
@@ -76,11 +74,7 @@ const SettingsPage = () => {
                 >
                   Dark
                 </button>
-                <button
-                  type="button"
-                  className={styles.segment}
-                  aria-pressed="false"
-                >
+                <button type="button" className={styles.segment} aria-pressed="false">
                   Light
                 </button>
               </div>

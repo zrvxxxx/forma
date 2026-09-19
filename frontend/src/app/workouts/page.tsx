@@ -1,7 +1,5 @@
-import WorkoutsHistoryPage from "@/pages/workoutsHistoryPage";
+import WorkoutsHistoryPage from '@/pages/workoutsHistoryPage'
 
 export default function () {
-  return (
-    <WorkoutsHistoryPage />
-  )
+  return <WorkoutsHistoryPage />
 }

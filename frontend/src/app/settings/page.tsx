@@ -1,8 +1,5 @@
-import SettingsPage from "@/pages/settingsPage";
+import SettingsPage from '@/pages/settingsPage'
 
 export default function () {
-  return (
-    <SettingsPage />
-  )
+  return <SettingsPage />
 }
-  

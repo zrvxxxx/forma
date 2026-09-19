@@ -3,19 +3,13 @@ import { Roboto } from 'next/font/google'
 import '@/shared/styles/globals.scss'
 
 const roboto = Roboto({
-  weight: ["400"]
+  weight: ['400'],
 })
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={ roboto.className }>
-        {children}
-      </body>
+      <body className={roboto.className}>{children}</body>
     </html>
   )
 }

@@ -1,7 +1,5 @@
-import WorkoutCreatePage from "@/pages/workoutCreatePage";
+import WorkoutCreatePage from '@/pages/workoutCreatePage'
 
 export default function () {
-  return (
-    <WorkoutCreatePage />
-  )
+  return <WorkoutCreatePage />
 }

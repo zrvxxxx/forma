@@ -128,8 +128,8 @@ const WorkoutInfoModal = () => {
               Review
             </h4>
             <p className={styles.note}>
-              Felt strong today. The last two sets of bench press were the
-              heaviest, everything else stayed comfortable.
+              Felt strong today. The last two sets of bench press were the heaviest, everything else
+              stayed comfortable.
             </p>
           </section>
         </div>

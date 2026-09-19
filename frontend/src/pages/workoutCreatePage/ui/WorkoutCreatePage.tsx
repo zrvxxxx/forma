@@ -95,11 +95,7 @@ const WorkoutCreatePage = () => {
                   <span className={styles.setNum}>20</span>
                   <span className={styles.setLabel}>kg</span>
                 </span>
-                <button
-                  type="button"
-                  className={styles.setEdit}
-                  aria-label="Edit set"
-                >
+                <button type="button" className={styles.setEdit} aria-label="Edit set">
                   <svg
                     viewBox="0 0 24 24"
                     width={14}
@@ -126,11 +122,7 @@ const WorkoutCreatePage = () => {
                   <span className={styles.setNum}>20</span>
                   <span className={styles.setLabel}>kg</span>
                 </span>
-                <button
-                  type="button"
-                  className={styles.setEdit}
-                  aria-label="Edit set"
-                >
+                <button type="button" className={styles.setEdit} aria-label="Edit set">
                   <svg
                     viewBox="0 0 24 24"
                     width={14}
@@ -152,11 +144,7 @@ const WorkoutCreatePage = () => {
                   <span className={styles.setNum}>10</span>
                   <span className={styles.setLabel}>repetitions</span>
                 </span>
-                <button
-                  type="button"
-                  className={styles.setEdit}
-                  aria-label="Edit set"
-                >
+                <button type="button" className={styles.setEdit} aria-label="Edit set">
                   <svg
                     viewBox="0 0 24 24"
                     width={14}
@@ -223,10 +211,7 @@ const WorkoutCreatePage = () => {
                 <path d="M12 6v6l4 2" />
               </svg>
               <span className={styles.restLabel}>Rest per set</span>
-              <span
-                className={`${styles.badge} ${styles.badgeActive}`}
-                aria-hidden="true"
-              >
+              <span className={`${styles.badge} ${styles.badgeActive}`} aria-hidden="true">
                 Custom
               </span>
               <span className={styles.restCaret} aria-hidden="true">
@@ -257,11 +242,7 @@ const WorkoutCreatePage = () => {
                     <span className={styles.setNum}>80</span>
                     <span className={styles.setLabel}>kg</span>
                   </span>
-                  <button
-                    type="button"
-                    className={styles.setEdit}
-                    aria-label="Edit set"
-                  >
+                  <button type="button" className={styles.setEdit} aria-label="Edit set">
                     <svg
                       viewBox="0 0 24 24"
                       width={14}
@@ -330,11 +311,7 @@ const WorkoutCreatePage = () => {
                     <span className={styles.setNum}>8</span>
                     <span className={styles.setLabel}>repetitions</span>
                   </span>
-                  <button
-                    type="button"
-                    className={styles.setEdit}
-                    aria-label="Edit set"
-                  >
+                  <button type="button" className={styles.setEdit} aria-label="Edit set">
                     <svg
                       viewBox="0 0 24 24"
                       width={14}
@@ -494,9 +471,7 @@ const WorkoutCreatePage = () => {
           <div className={styles.picker}>
             <div className={styles.pickerCol} aria-hidden="true">
               <span className={styles.pickerValue}>02</span>
-              <span className={`${styles.pickerValue} ${styles.pickerSelected}`}>
-                03
-              </span>
+              <span className={`${styles.pickerValue} ${styles.pickerSelected}`}>03</span>
               <span className={styles.pickerValue}>04</span>
             </div>
             <span className={styles.pickerColon} aria-hidden="true">
@@ -504,9 +479,7 @@ const WorkoutCreatePage = () => {
             </span>
             <div className={styles.pickerCol} aria-hidden="true">
               <span className={styles.pickerValue}>59</span>
-              <span className={`${styles.pickerValue} ${styles.pickerSelected}`}>
-                00
-              </span>
+              <span className={`${styles.pickerValue} ${styles.pickerSelected}`}>00</span>
               <span className={styles.pickerValue}>01</span>
             </div>
           </div>

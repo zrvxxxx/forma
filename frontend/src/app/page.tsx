@@ -1,9 +1,7 @@
-import HomePage from "@/pages/homePage"
+import HomePage from '@/pages/homePage'
 
 const main = () => {
-  return (
-    <HomePage />
-  )
+  return <HomePage />
 }
 
 export default main
