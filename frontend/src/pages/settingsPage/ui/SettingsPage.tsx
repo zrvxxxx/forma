@@ -1,3 +1,5 @@
+import ProfileSettings from '@/widgets/profileSettings/ui/ProfileSettings'
+
 import styles from './SettingsPage.module.scss'
 
 const SettingsPage = () => {
@@ -25,32 +27,7 @@ const SettingsPage = () => {
           <h1 className={styles.title}>Settings</h1>
         </header>
 
-        <section className={styles.section} aria-labelledby="profile-section">
-          <div className={styles.sectionHead}>
-            <h2 id="profile-section" className={styles.sectionTitle}>
-              Profile
-            </h2>
-            <p className={styles.sectionCaption}>Your personal information.</p>
-          </div>
-
-          <div className={styles.card}>
-            <span className={styles.avatar} aria-hidden="true">
-              AV
-            </span>
-            <div className={styles.field}>
-              <label className={styles.fieldLabel} htmlFor="profile-name">
-                Name
-              </label>
-              <input
-                id="profile-name"
-                className={styles.input}
-                type="text"
-                defaultValue="Alex"
-                placeholder="Your name"
-              />
-            </div>
-          </div>
-        </section>
+        <ProfileSettings />
 
         <section className={styles.section} aria-labelledby="theme-section">
           <div className={styles.sectionHead}>
