@@ -9,7 +9,7 @@ const SettingsPage = () => {
     <main className="app-viewport">
       <div className="ambient-glow" aria-hidden="true" />
       <div className={styles.container}>
-        <Header title='Settings' />
+        <Header title="Settings" />
 
         <ProfileSettings />
 
