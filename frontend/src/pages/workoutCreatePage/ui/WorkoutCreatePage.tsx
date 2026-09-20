@@ -1,3 +1,4 @@
+import Container from '@/shared/ui/container'
 import Header from '@/shared/ui/header'
 
 import styles from './WorkoutCreatePage.module.scss'
@@ -6,7 +7,7 @@ const WorkoutCreatePage = () => {
   return (
     <main className="app-viewport">
       <div className="ambient-glow" aria-hidden="true" />
-      <div className={styles.container}>
+      <Container width="640px">
         <Header title="New Workout" />
 
         <div className={styles.exercises}>
@@ -356,7 +357,7 @@ const WorkoutCreatePage = () => {
           </svg>
           <span>Add Exercise</span>
         </button>
-      </div>
+      </Container>
 
       <div className={styles.modalOverlay} role="presentation">
         <div

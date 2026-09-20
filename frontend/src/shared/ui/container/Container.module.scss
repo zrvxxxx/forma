@@ -1,7 +1,7 @@
 .container {
   position: relative;
   width: 100%;
-  max-width: 620px;
+  max-width: var(--container-width, 620px);
   margin-inline: auto;
   padding: v.$page-padding;
 

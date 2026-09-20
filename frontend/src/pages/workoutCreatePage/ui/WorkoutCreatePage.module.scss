@@ -1,15 +1,3 @@
-.container {
-  position: relative;
-  width: 100%;
-  max-width: 640px;
-  margin-inline: auto;
-  padding: v.$page-padding;
-
-  @include bp.respond-to('md') {
-    padding-top: v.$page-padding-top-md;
-  }
-}
-
 .iconButton {
   display: grid;
   place-items: center;
