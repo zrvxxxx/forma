@@ -1,5 +1,4 @@
 import ExerciseAddModal from '@/features/addExerciseModal'
-import RestTimeAddModal from '@/features/addRestTimeModal'
 import CreateExerciseBlock from '@/features/createExerciseBlock'
 import Container from '@/shared/ui/container'
 import Header from '@/shared/ui/header'
@@ -221,8 +220,6 @@ const WorkoutCreatePage = () => {
       </Container>
 
       <ExerciseAddModal />
-
-      <RestTimeAddModal />
     </main>
   )
 }
