@@ -1,4 +1,4 @@
-import ExerciseAddModal from '@/features/exerciseAddModal'
+import ExerciseAddModal from '@/features/addExerciseModal'
 import Container from '@/shared/ui/container'
 import Header from '@/shared/ui/header'
 
