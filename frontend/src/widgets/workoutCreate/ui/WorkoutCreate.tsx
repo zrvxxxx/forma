@@ -1,6 +1,7 @@
 import CreateExerciseBlock from '@/features/createExerciseBlock'
 import EditButton from '@/shared/ui/editButton'
 import ErrorIcon from '@/shared/ui/errorIcon'
+import PlusSvg from '@/shared/ui/plusSvg/PlusSvg'
 
 import styles from './WorkoutCreate.module.scss'
 
@@ -156,19 +157,8 @@ const WorkoutCreate = () => {
       </div>
 
       <button type="button" className={styles.addExercise}>
-        <svg
-          viewBox="0 0 24 24"
-          width={16}
-          height={16}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 5v14M5 12h14" />
-        </svg>
+        <PlusSvg width={16} height={16} />
+        
         <span>Add Exercise</span>
       </button>
     </>
