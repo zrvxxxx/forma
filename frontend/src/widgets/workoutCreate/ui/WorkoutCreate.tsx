@@ -1,7 +1,7 @@
 import CreateExerciseBlock from '@/features/createExerciseBlock'
 import EditButton from '@/shared/ui/editButton'
 import ErrorIcon from '@/shared/ui/errorIcon'
-import PlusSvg from '@/shared/ui/plusSvg/PlusSvg'
+import PlusSvg from '@/shared/ui/plusSvg'
 
 import styles from './WorkoutCreate.module.scss'
 

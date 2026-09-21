@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import PlusSvg from '@/shared/ui/plusSvg/PlusSvg'
+import PlusSvg from '@/shared/ui/plusSvg'
 
 import styles from './HomeNavigation.module.scss'
 
