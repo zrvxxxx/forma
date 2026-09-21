@@ -1,3 +1,5 @@
+import ThemeSwitch from '@/features/themeSwitch'
+
 import styles from './ThemeSettings.module.scss'
 
 const ThemeSettings = () => {
@@ -16,18 +18,8 @@ const ThemeSettings = () => {
             <span className={styles.rowLabel}>Appearance</span>
             <span className={styles.rowHint}>Dark is the default theme.</span>
           </div>
-          <div className={styles.segmented} role="group" aria-label="Theme">
-            <button
-              type="button"
-              className={`${styles.segment} ${styles.segmentActive}`}
-              aria-pressed="true"
-            >
-              Dark
-            </button>
-            <button type="button" className={styles.segment} aria-pressed="false">
-              Light
-            </button>
-          </div>
+          
+          <ThemeSwitch />
         </div>
       </div>
     </section>
