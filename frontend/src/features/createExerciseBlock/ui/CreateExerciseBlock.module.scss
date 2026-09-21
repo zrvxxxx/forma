@@ -1,0 +1,191 @@
+.exercise {
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background-color: var(--color-surface);
+}
+
+.exerciseHeader {
+  @include m.flex-between(center, nowrap, 12px);
+
+  padding: 14px 16px;
+}
+
+.exerciseName {
+  font-size: v.$font-size-lg;
+  font-weight: 500;
+}
+
+.completeButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-md;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text-muted);
+
+  @include m.transition(transform, border-color, color, background-color);
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @include m.hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.restRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  padding: 10px 16px;
+
+  border-top: 1px solid var(--color-border);
+
+  color: var(--color-text-muted);
+  font-size: v.$font-size-md;
+
+  @include m.transition(color);
+
+  svg {
+    flex: none;
+  }
+
+  @include m.hover {
+    color: var(--color-accent);
+  }
+}
+
+.restLabel {
+  padding-left: 4px;
+}
+
+.restValue {
+  margin-left: auto;
+
+  color: var(--color-text);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-md;
+  letter-spacing: 0.04em;
+}
+
+.restCaret {
+  display: grid;
+  place-items: center;
+  margin-left: 2px;
+
+  color: inherit;
+}
+
+.sets {
+  @include m.flex-column(flex-start, stretch, 12px);
+
+  padding: 4px 16px 16px;
+}
+
+.set {
+  @include m.flex-between(center, nowrap, 12px);
+
+  min-height: 42px;
+  width: 100%;
+  padding: 10px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  @include m.transition(border-color, background-color, box-shadow);
+}
+
+.setText {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+
+  font-size: v.$font-size-base;
+}
+
+.setNum {
+  font-family: v.$font-mono;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.setLabel {
+  color: var(--color-text-muted);
+}
+
+.setDot {
+  color: var(--color-border-strong);
+}
+
+.setEdit {
+  display: grid;
+  place-items: center;
+  flex: none;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: v.$radius-sm;
+
+  color: var(--color-text-muted);
+
+  @include m.transition(opacity, color, background-color);
+
+  @include m.hover {
+    color: var(--color-accent);
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.set {
+  @include m.hover {
+    border-color: var(--color-accent-soft);
+    background-color: var(--color-surface-hover);
+
+    .setEdit {
+      opacity: 1;
+    }
+  }
+}
+
+.setInput {
+  min-height: 48px;
+
+  font-family: v.$font-mono;
+  font-size: v.$font-size-base;
+  letter-spacing: 0.02em;
+
+  cursor: text;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.65;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
+}
