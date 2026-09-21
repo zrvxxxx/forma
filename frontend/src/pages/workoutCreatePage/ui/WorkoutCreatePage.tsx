@@ -1,6 +1,6 @@
 import Container from '@/shared/ui/container'
 import Header from '@/shared/ui/header'
-import WorkoutCreate from '@/widgets/workoutCreate/ui/WorkoutCreate'
+import WorkoutCreate from '@/widgets/workoutCreate'
 
 const WorkoutCreatePage = () => {
   return (
