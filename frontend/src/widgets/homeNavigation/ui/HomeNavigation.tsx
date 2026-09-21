@@ -1,9 +1,11 @@
+import Link from 'next/link'
+
 import styles from './HomeNavigation.module.scss'
 
 const HomeNavigation = () => {
   return (
     <nav className={styles.menu} aria-label="Main navigation">
-      <button type="button" className={`spotlight-card spotlight-card--primary ${styles.item}`}>
+      <Link href={'/workouts/new'} type="button" className={`spotlight-card spotlight-card--primary ${styles.item}`}>
         <span className={styles.icon} aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
@@ -20,9 +22,9 @@ const HomeNavigation = () => {
         </span>
         <span className={styles.label}>NEW WORKOUT</span>
         <span className={`kbd-badge ${styles.kbd}`}>N</span>
-      </button>
+      </Link>
 
-      <button type="button" className={`spotlight-card ${styles.item}`}>
+      <Link href={'/workouts'} type="button" className={`spotlight-card ${styles.item}`}>
         <span className={styles.icon} aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
@@ -41,9 +43,9 @@ const HomeNavigation = () => {
         </span>
         <span className={styles.label}>HISTORY</span>
         <span className={`kbd-badge ${styles.kbd}`}>H</span>
-      </button>
+      </Link>
 
-      <button type="button" className={`spotlight-card ${styles.item}`}>
+      <Link href={'/settings'} type="button" className={`spotlight-card ${styles.item}`}>
         <span className={styles.icon} aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
@@ -61,7 +63,7 @@ const HomeNavigation = () => {
         </span>
         <span className={styles.label}>SETTINGS</span>
         <span className={`kbd-badge ${styles.kbd}`}>S</span>
-      </button>
+      </Link>
     </nav>
   )
 }
