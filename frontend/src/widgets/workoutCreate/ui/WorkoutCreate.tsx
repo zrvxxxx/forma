@@ -1,4 +1,6 @@
 import CreateExerciseBlock from '@/features/createExerciseBlock'
+import EditButton from '@/shared/ui/editButton'
+import ErrorIcon from '@/shared/ui/errorIcon'
 
 import styles from './WorkoutCreate.module.scss'
 
@@ -80,21 +82,8 @@ const WorkoutCreate = () => {
                   <span className={styles.setNum}>80</span>
                   <span className={styles.setLabel}>kg</span>
                 </span>
-                <button type="button" className={styles.setEdit} aria-label="Edit set">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width={14}
-                    height={14}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-                  </svg>
-                </button>
+
+                <EditButton />
               </div>
               <span className={styles.setRest}>
                 <svg
@@ -124,22 +113,8 @@ const WorkoutCreate = () => {
                   aria-invalid="true"
                   aria-label="Invalid set value"
                 />
-                <span className={styles.setWarn} aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width={16}
-                    height={16}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                    <path d="M12 9v4" />
-                    <path d="M12 17h.01" />
-                  </svg>
-                </span>
+                
+                <ErrorIcon />
               </div>
             </div>
 
@@ -149,21 +124,7 @@ const WorkoutCreate = () => {
                   <span className={styles.setNum}>8</span>
                   <span className={styles.setLabel}>repetitions</span>
                 </span>
-                <button type="button" className={styles.setEdit} aria-label="Edit set">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width={14}
-                    height={14}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-                  </svg>
-                </button>
+                <EditButton />
               </div>
               <span className={styles.setRest}>
                 <svg
