@@ -2,12 +2,12 @@ import EditButton from '@/shared/ui/editButton'
 
 import styles from './CreateExerciseBlock.module.scss'
 
-const CreateExerciseBlock = () => {
+const CreateExerciseBlock = ({ title }: { title: string }) => {
   return (
     <>
-      <section className={styles.exercise} aria-label="Pull Ups">
+      <section className={styles.exercise} aria-label={title}>
         <div className={styles.exerciseHeader}>
-          <h2 className={styles.exerciseName}>Pull Ups</h2>
+          <h2 className={styles.exerciseName}>{title}</h2>
           <button type="button" className={styles.completeButton} aria-label="Complete exercise">
             <svg
               viewBox="0 0 24 24"

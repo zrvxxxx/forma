@@ -1,3 +1,7 @@
+'use client'
+
+import { useState } from 'react'
+
 import CreateExerciseBlock from '@/features/createExerciseBlock'
 import EditButton from '@/shared/ui/editButton'
 import ErrorIcon from '@/shared/ui/errorIcon'
@@ -6,10 +10,16 @@ import PlusSvg from '@/shared/ui/plusSvg'
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
+  const [exercise, setExercise] = useState<[] | string[]>([])
+  
+  const renderExercises = () => {
+    return exercise.map(title => <CreateExerciseBlock title={title} />)
+  }
+  
   return (
     <>
       <div className={styles.exercises}>
-        <CreateExerciseBlock />
+        {renderExercises()}
 
         <section className={styles.exercise} aria-label="Bench Press">
           <div className={styles.exerciseHeader}>
@@ -156,7 +166,11 @@ const WorkoutCreate = () => {
         </section>
       </div>
 
-      <button type="button" className={styles.addExercise}>
+      <button
+        type="button"
+        className={styles.addExercise}
+        onClick={() => setExercise([...exercise, 'Press'])}
+      >
         <PlusSvg width={16} height={16} />
         
         <span>Add Exercise</span>
