@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import PlusSvg from '@/shared/ui/plusSvg/PlusSvg'
+
 import styles from './HomeNavigation.module.scss'
 
 const HomeNavigation = () => {
@@ -7,18 +9,7 @@ const HomeNavigation = () => {
     <nav className={styles.menu} aria-label="Main navigation">
       <Link href={'/workouts/new'} type="button" className={`spotlight-card spotlight-card--primary ${styles.item}`}>
         <span className={styles.icon} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width={18}
-            height={18}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
+          <PlusSvg />
         </span>
         <span className={styles.label}>NEW WORKOUT</span>
         <span className={`kbd-badge ${styles.kbd}`}>N</span>
