@@ -1,3 +1,5 @@
+import EditButton from '@/shared/ui/editButton'
+
 import styles from './CreateExerciseBlock.module.scss'
 
 const CreateExerciseBlock = () => {
@@ -68,21 +70,7 @@ const CreateExerciseBlock = () => {
               <span className={styles.setNum}>20</span>
               <span className={styles.setLabel}>kg</span>
             </span>
-            <button type="button" className={styles.setEdit} aria-label="Edit set">
-              <svg
-                viewBox="0 0 24 24"
-                width={14}
-                height={14}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-              </svg>
-            </button>
+            <EditButton />
           </div>
   
           <div className={styles.set}>
@@ -95,21 +83,7 @@ const CreateExerciseBlock = () => {
               <span className={styles.setNum}>20</span>
               <span className={styles.setLabel}>kg</span>
             </span>
-            <button type="button" className={styles.setEdit} aria-label="Edit set">
-              <svg
-                viewBox="0 0 24 24"
-                width={14}
-                height={14}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-              </svg>
-            </button>
+            <EditButton />
           </div>
   
           <div className={styles.set}>
@@ -117,21 +91,7 @@ const CreateExerciseBlock = () => {
               <span className={styles.setNum}>10</span>
               <span className={styles.setLabel}>repetitions</span>
             </span>
-            <button type="button" className={styles.setEdit} aria-label="Edit set">
-              <svg
-                viewBox="0 0 24 24"
-                width={14}
-                height={14}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-              </svg>
-            </button>
+            <EditButton />
           </div>
   
           <input

@@ -137,34 +137,10 @@
   color: var(--color-border-strong);
 }
 
-.setEdit {
-  display: grid;
-  place-items: center;
-  flex: none;
-
-  width: 28px;
-  height: 28px;
-
-  border-radius: v.$radius-sm;
-
-  color: var(--color-text-muted);
-
-  @include m.transition(opacity, color, background-color);
-
-  @include m.hover {
-    color: var(--color-accent);
-    background-color: var(--color-surface-hover);
-  }
-}
-
 .set {
   @include m.hover {
     border-color: var(--color-accent-soft);
     background-color: var(--color-surface-hover);
-
-    .setEdit {
-      opacity: 1;
-    }
   }
 }
 
