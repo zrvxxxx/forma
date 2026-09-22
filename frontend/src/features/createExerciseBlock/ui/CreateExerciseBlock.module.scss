@@ -12,6 +12,13 @@
 }
 
 .exerciseName {
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
   font-size: v.$font-size-lg;
   font-weight: 500;
 }
