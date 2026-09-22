@@ -1,5 +1,6 @@
 'use client'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -8,20 +9,36 @@ import EditButton from '@/shared/ui/editButton'
 import ErrorIcon from '@/shared/ui/errorIcon'
 import PlusSvg from '@/shared/ui/plusSvg'
 
+import { ExerciseAddModalSchema, type ExerciseAddModal } from '../model/ExerciseAddModalSchema'
+
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
-  const { register, resetField, getValues } = useForm({
-    defaultValues: {
-      exercise: ''
-    }
-  })
-  
   const [exercise, setExercise] = useState<[] | string[]>([])
 
   const [isModalActive, setIsModalActive] = useState(false)
 
   const overlayRef = useRef(null)
+
+  const {
+    register,
+    resetField,
+    getValues,
+    formState: { isValid }
+  } = useForm<ExerciseAddModal>({
+    resolver: zodResolver(ExerciseAddModalSchema),
+    defaultValues: {
+      exercise: ''
+    }
+  })
+
+  const addExercise = () => {
+    if (isValid) {
+      setExercise([...exercise, getValues().exercise])
+      setIsModalActive(false)
+      resetField('exercise')
+    }
+  }
   
   const renderExercises = () => {
     return exercise.map(title => <CreateExerciseBlock title={title} />)
@@ -105,11 +122,7 @@ const WorkoutCreate = () => {
           <button
             type="button"
             className={styles.buttonPrimary}
-            onClick={() => {
-              setExercise([...exercise, getValues().exercise])
-              setIsModalActive(false)
-              resetField('exercise')
-            }}
+            onClick={addExercise}
           >
             Add exercise
           </button>
