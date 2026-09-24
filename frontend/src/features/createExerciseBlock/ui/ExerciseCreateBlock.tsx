@@ -57,7 +57,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'custom' }: ExerciseCreateBlock
           <path d="M12 6v6l4 2" />
         </svg>
         <span className={styles.restLabel}>Rest per set</span>
-        <span className={`${styles.badge} ${styles.badgeActive}`} aria-hidden="true">
+        <span className={`${styles.restBadge} ${styles.restBadgeActive}`} aria-hidden="true">
           Custom
         </span>
         <span className={styles.restCaret} aria-hidden="true">
