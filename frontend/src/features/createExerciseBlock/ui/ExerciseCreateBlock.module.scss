@@ -175,6 +175,33 @@
   }
 }
 
+.setBlock {
+  @include m.flex-column(flex-start, stretch, 6px);
+}
+
+.setRestTimer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-end;
+
+  padding: 3px 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-pill;
+
+  background-color: var(--color-surface);
+
+  color: var(--color-text-muted);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
+  letter-spacing: 0.04em;
+
+  svg {
+    flex: none;
+  }
+}
+
 .setInput {
   min-height: 48px;
 
