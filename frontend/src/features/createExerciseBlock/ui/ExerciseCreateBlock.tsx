@@ -4,7 +4,7 @@ import type { ExerciseCreateBlockProps } from '../model/types'
 
 import styles from './ExerciseCreateBlock.module.scss'
 
-const ExerciseCreateBlock = ({ title, timeMode = 'custom' }: ExerciseCreateBlockProps) => {
+const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) => {
   const restRow = timeMode === 'base' 
     ? (
       <button type="button" className={styles.restRow}>

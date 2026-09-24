@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 
 import CreateExerciseBlock from '@/features/createExerciseBlock'
 import EditButton from '@/shared/ui/editButton'
@@ -14,7 +14,7 @@ import { ExerciseAddModalSchema, type ExerciseAddModal } from '../model/Exercise
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
-  const [exercise, setExercise] = useState<[] | string[]>([])
+  const [exercise, setExercise] = useState<[] | ExerciseAddModal[]>([])
 
   const [isModalActive, setIsModalActive] = useState(false)
 
@@ -24,24 +24,31 @@ const WorkoutCreate = () => {
     register,
     resetField,
     getValues,
+    control,
     formState: { isValid }
   } = useForm<ExerciseAddModal>({
     resolver: zodResolver(ExerciseAddModalSchema),
     defaultValues: {
-      exercise: ''
+      exercise: '',
+      timeMode: 'base'
     }
   })
 
   const addExercise = () => {
     if (isValid) {
-      setExercise([...exercise, getValues().exercise])
+      setExercise([...exercise, {
+        exercise: getValues().exercise,
+        timeMode: getValues().timeMode,
+      }])
       setIsModalActive(false)
       resetField('exercise')
     }
   }
   
   const renderExercises = () => {
-    return exercise.map(title => <CreateExerciseBlock title={title} />)
+    return exercise.map(({ exercise, timeMode }) => (
+      <CreateExerciseBlock title={exercise} timeMode={timeMode} />
+    ))
   }
 
   const addExerciseModal = (
@@ -102,17 +109,24 @@ const WorkoutCreate = () => {
 
         <div className={styles.toggleRow}>
           <span className={styles.toggleLabel}>Custom rest after each set</span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked="true"
-            className={`${styles.switch} ${styles.switchOn}`}
-            aria-label="Custom rest after each set"
-          >
-            <span className={styles.switchTrack}>
-              <span className={styles.switchThumb} />
-            </span>
-          </button>
+          <Controller
+            name='timeMode'
+            control={control}
+            render={({ field: { onChange, ref }}) => (
+              <button
+                type="button"
+                role="switch"
+                ref={ref}
+                className={`${styles.switch} ${getValues().timeMode === 'custom' ? styles.switchOn : ''}`}
+                aria-label="Custom rest after each set"
+                onClick={() => onChange(getValues().timeMode === 'base' ? 'custom' : 'base')}
+              >
+                <span className={styles.switchTrack}>
+                  <span className={styles.switchThumb} />
+                </span>
+              </button>
+            )}
+          />
         </div>
 
         <div className={styles.modalActions}>
