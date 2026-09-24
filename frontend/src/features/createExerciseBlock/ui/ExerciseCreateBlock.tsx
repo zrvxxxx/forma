@@ -7,7 +7,7 @@ import styles from './ExerciseCreateBlock.module.scss'
 const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) => {
   const restRow = timeMode === 'base' 
     ? (
-      <button type="button" className={styles.restRow}>
+      <button type="button" className={`${styles.restRow} ${styles.restRowInteractive}`}>
         <svg
           viewBox="0 0 24 24"
           width={15}
@@ -41,7 +41,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
       </button>
     )
     : (
-      <button type="button" className={styles.restRow}>
+      <div className={styles.restRow}>
         <svg
           viewBox="0 0 24 24"
           width={15}
@@ -60,23 +60,47 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
         <span className={`${styles.restBadge} ${styles.restBadgeActive}`} aria-hidden="true">
           Custom
         </span>
-        <span className={styles.restCaret} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width={15}
-            height={15}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </span>
-      </button>
+      </div>
     )
   
+  const restTimer = timeMode === 'custom' ? (
+    <button type="button" className={styles.setRestTimer}>
+      <svg
+        viewBox="0 0 24 24"
+        width={12}
+        height={12}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </svg>
+      01:00
+    </button>
+  ) : (
+    <span className={styles.setRestTimer}>
+      <svg
+        viewBox="0 0 24 24"
+        width={12}
+        height={12}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </svg>
+      01:00
+    </span>
+  )
+
   return (
     <>
       <section className={styles.exercise} aria-label={title}>
@@ -116,23 +140,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
               </span>
               <EditButton />
             </div>
-            <span className={styles.setRestTimer}>
-              <svg
-                viewBox="0 0 24 24"
-                width={12}
-                height={12}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 6v6l4 2" />
-              </svg>
-              01:00
-            </span>
+            {restTimer}
           </div>
           
           <div className={styles.setBlock}>
@@ -148,23 +156,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
               </span>
               <EditButton />
             </div>
-            <span className={styles.setRestTimer}>
-              <svg
-                viewBox="0 0 24 24"
-                width={12}
-                height={12}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 6v6l4 2" />
-              </svg>
-              01:00
-            </span>
+            {restTimer}
           </div>
   
           <div className={styles.setBlock}>
@@ -175,23 +167,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
               </span>
               <EditButton />
             </div>
-            <span className={styles.setRestTimer}>
-              <svg
-                viewBox="0 0 24 24"
-                width={12}
-                height={12}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 6v6l4 2" />
-              </svg>
-              01:00
-            </span>
+            {restTimer}
           </div>
   
           <input

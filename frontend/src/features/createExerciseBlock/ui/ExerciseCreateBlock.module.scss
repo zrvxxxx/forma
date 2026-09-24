@@ -69,11 +69,13 @@
   color: var(--color-text-muted);
   font-size: v.$font-size-md;
 
-  @include m.transition(color);
-
   svg {
     flex: none;
   }
+}
+
+.restRowInteractive {
+  @include m.transition(color);
 
   @include m.hover {
     color: var(--color-accent);
@@ -199,6 +201,16 @@
 
   svg {
     flex: none;
+  }
+}
+
+button.setRestTimer {
+  @include m.transition(border-color, color, background-color);
+
+  @include m.hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background-color: var(--color-surface-hover);
   }
 }
 
