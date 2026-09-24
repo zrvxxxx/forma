@@ -1,1 +1,1 @@
-export { default } from './ui/CreateExerciseBlock'
+export { default } from './ui/ExerciseCreateBlock'

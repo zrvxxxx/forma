@@ -1,8 +1,82 @@
 import EditButton from '@/shared/ui/editButton'
 
-import styles from './CreateExerciseBlock.module.scss'
+import type { ExerciseCreateBlockProps } from '../model/types'
 
-const CreateExerciseBlock = ({ title }: { title: string }) => {
+import styles from './ExerciseCreateBlock.module.scss'
+
+const ExerciseCreateBlock = ({ title, timeMode = 'custom' }: ExerciseCreateBlockProps) => {
+  const restRow = timeMode === 'base' 
+    ? (
+      <button type="button" className={styles.restRow}>
+        <svg
+          viewBox="0 0 24 24"
+          width={15}
+          height={15}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </svg>
+        <span className={styles.restLabel}>Rest</span>
+        <span className={styles.restValue}>03:00</span>
+        <span className={styles.restCaret} aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width={15}
+            height={15}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      </button>
+    )
+    : (
+      <button type="button" className={styles.restRow}>
+        <svg
+          viewBox="0 0 24 24"
+          width={15}
+          height={15}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </svg>
+        <span className={styles.restLabel}>Rest per set</span>
+        <span className={`${styles.badge} ${styles.badgeActive}`} aria-hidden="true">
+          Custom
+        </span>
+        <span className={styles.restCaret} aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width={15}
+            height={15}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </span>
+      </button>
+    )
+  
   return (
     <>
       <section className={styles.exercise} aria-label={title}>
@@ -26,38 +100,7 @@ const CreateExerciseBlock = ({ title }: { title: string }) => {
           </button>
         </div>
   
-        <button type="button" className={styles.restRow}>
-          <svg
-            viewBox="0 0 24 24"
-            width={15}
-            height={15}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 6v6l4 2" />
-          </svg>
-          <span className={styles.restLabel}>Rest</span>
-          <span className={styles.restValue}>03:00</span>
-          <span className={styles.restCaret} aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width={15}
-              height={15}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </span>
-        </button>
+        {restRow}
   
         <div className={styles.sets}>
           <div className={styles.set}>
@@ -163,4 +206,4 @@ const CreateExerciseBlock = ({ title }: { title: string }) => {
   )
 }
 
-export default CreateExerciseBlock
+export default ExerciseCreateBlock
