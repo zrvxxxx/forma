@@ -81,25 +81,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
       </svg>
       01:00
     </button>
-  ) : (
-    <span className={styles.setRestTimer}>
-      <svg
-        viewBox="0 0 24 24"
-        width={12}
-        height={12}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 6v6l4 2" />
-      </svg>
-      01:00
-    </span>
-  )
+  ) : null
 
   return (
     <>
