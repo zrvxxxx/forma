@@ -90,13 +90,8 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
   
         <div className={styles.sets}>
           <SetInput timeMode={timeMode} />
-  
-          <input
-            className={`${styles.set} ${styles.setInput}`}
-            type="text"
-            placeholder="reps!weight"
-            aria-label="New set, repetitions and weight"
-          />
+          
+          <SetInput timeMode={timeMode} />
         </div>
       </section>
 

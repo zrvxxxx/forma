@@ -22,6 +22,20 @@ const SetInput = ({ timeMode = 'base' }) => {
       01:00
     </button>
   ) : null
+
+  return (
+    <>
+      <div className={styles.setBlock}>
+        <input
+          className={`${styles.set} ${styles.setInput}`}
+          type="text"
+          placeholder="reps!weight"
+          aria-label="New set, repetitions and weight"
+        />
+        {restTimer}
+      </div>
+    </>
+  )
   
   return (
     <div className={styles.setBlock}>
