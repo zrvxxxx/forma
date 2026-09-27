@@ -1,8 +1,24 @@
-import EditButton from '@/shared/ui/editButton'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+
+import ErrorIcon from '@/shared/ui/errorIcon'
+
+import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
 
 import styles from './SetInput.module.scss'
 
 const SetInput = ({ timeMode = 'base' }) => {
+  const {
+    register,
+    trigger,
+    formState: { errors, },
+  } = useForm<SetInputType>({
+    resolver: zodResolver(SetInputSchema),
+    defaultValues: {
+      input: ''
+    }
+  })
+  
   const restTimer = timeMode === 'custom' ? (
     <button type="button" className={styles.setRestTimer}>
       <svg
@@ -26,33 +42,44 @@ const SetInput = ({ timeMode = 'base' }) => {
   return (
     <>
       <div className={styles.setBlock}>
-        <input
-          className={`${styles.set} ${styles.setInput}`}
-          type="text"
-          placeholder="reps!weight"
-          aria-label="New set, repetitions and weight"
-        />
+        <div className={`${styles.set} ${errors.input ? styles.setError : ''}`}>
+          <input
+            {...register('input')}
+            className={styles.setInput}
+            type="text"
+            placeholder="reps!weight"
+            aria-label="New set, repetitions and weight"
+            aria-invalid={Boolean(errors.input)}
+          />
+
+          {errors.input ? (
+            <ErrorIcon />
+          ) : (
+            <button
+              type="button"
+              className={styles.setConfirm}
+              aria-label="Confirm set"
+              onClick={async () => await trigger('input')}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width={15}
+                height={15}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </button>
+          )}
+        </div>
         {restTimer}
       </div>
     </>
-  )
-  
-  return (
-    <div className={styles.setBlock}>
-      <div className={styles.set}>
-        <span className={styles.setText}>
-          <span className={styles.setNum}>10</span>
-          <span className={styles.setLabel}>repetitions</span>
-          <span className={styles.setDot} aria-hidden="true">
-            ·
-          </span>
-          <span className={styles.setNum}>20</span>
-          <span className={styles.setLabel}>kg</span>
-        </span>
-        <EditButton />
-      </div>
-      {restTimer}
-    </div>
   )
 }
 

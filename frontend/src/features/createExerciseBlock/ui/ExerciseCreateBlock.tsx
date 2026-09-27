@@ -90,8 +90,6 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
   
         <div className={styles.sets}>
           <SetInput timeMode={timeMode} />
-          
-          <SetInput timeMode={timeMode} />
         </div>
       </section>
 

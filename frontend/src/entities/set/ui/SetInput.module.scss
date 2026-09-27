@@ -5,7 +5,7 @@
 .set {
   @include m.flex-between(center, nowrap, 12px);
 
-  min-height: 42px;
+  min-height: 48px;
   width: 100%;
   padding: 10px 14px;
 
@@ -15,6 +15,16 @@
   background-color: var(--color-background);
 
   @include m.transition(border-color, background-color, box-shadow);
+
+  @include m.hover {
+    border-color: var(--color-accent-soft);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:not(.setError):focus-within {
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
 }
 
 .setText {
@@ -40,11 +50,14 @@
 }
 
 .setInput {
-  min-height: 48px;
+  flex: 1;
+  min-width: 0;
 
   font-family: v.$font-mono;
   font-size: v.$font-size-base;
   letter-spacing: 0.02em;
+
+  color: var(--color-text);
 
   cursor: text;
 
@@ -55,21 +68,50 @@
 
   &:focus-visible {
     outline: none;
-
-    border-color: var(--color-accent);
-    box-shadow: v.$focus-ring;
-
-    @include m.hover {
-      border-color: var(--color-accent);
-      background-color: var(--color-surface-hover);
-    }
   }
 }
 
-.set {
+.setError {
+  border-color: var(--color-error);
+
+  background: color-mix(in srgb, var(--color-error) 7%, var(--color-background));
+
   @include m.hover {
-    border-color: var(--color-accent-soft);
+    border-color: var(--color-error);
+    background-color: color-mix(in srgb, var(--color-error) 10%, var(--color-background));
+  }
+}
+
+.setConfirm {
+  display: grid;
+  place-items: center;
+  flex: none;
+
+  width: 30px;
+  height: 30px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-md;
+
+  background-color: var(--color-surface);
+
+  color: var(--color-text-muted);
+
+  @include m.transition(transform, border-color, color, background-color);
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  @include m.hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
     background-color: var(--color-surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.94);
   }
 }
 
