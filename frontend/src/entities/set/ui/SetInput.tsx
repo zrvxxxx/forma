@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import ErrorIcon from '@/shared/ui/errorIcon'
@@ -8,26 +9,41 @@ import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInput
 import styles from './SetInput.module.scss'
 
 const SetInput = ({ timeMode = 'base' }) => {
+  const [isClickingButton, setIsClickingButton] = useState(false)
+  
   const {
     register,
     trigger,
+    setFocus,
     formState: { errors },
   } = useForm<SetInputType>({
+    mode: 'onTouched',
     resolver: zodResolver(SetInputSchema),
     defaultValues: {
       input: '',
     },
   })
 
+  const confirmSet = async () => {
+    const isValid = await trigger('input')
+
+    if (!isValid) {
+      setFocus('input')
+    }
+
+    setIsClickingButton(false)
+  }
+
   const controlBlock =
-    errors.input ? (
+    (errors.input && !isClickingButton) ? (
       <ErrorIcon />
     ) : (
       <button
         type="button"
         className={styles.setConfirm}
         aria-label="Confirm set"
-        onClick={async () => await trigger('input')}
+        onMouseDown={() => setIsClickingButton(true)}
+        onClick={confirmSet}
       >
         <svg
           viewBox="0 0 24 24"
