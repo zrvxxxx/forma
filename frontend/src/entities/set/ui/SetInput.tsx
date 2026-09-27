@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import ErrorIcon from '@/shared/ui/errorIcon'
@@ -10,6 +10,8 @@ import styles from './SetInput.module.scss'
 
 const SetInput = ({ timeMode = 'base' }) => {
   const [isClickingButton, setIsClickingButton] = useState(false)
+
+  const isSubmittedRef = useRef(false)
   
   const {
     register,
@@ -25,8 +27,11 @@ const SetInput = ({ timeMode = 'base' }) => {
   })
 
   const confirmSet = async () => {
+    if (!isSubmittedRef.current) {
+      isSubmittedRef.current = true
+    }
+    
     const isValid = await trigger('input')
-
     if (!isValid) {
       setFocus('input')
     }
@@ -35,7 +40,7 @@ const SetInput = ({ timeMode = 'base' }) => {
   }
 
   const controlBlock =
-    (errors.input && !isClickingButton) ? (
+    (errors.input && !isClickingButton && isSubmittedRef.current) ? (
       <ErrorIcon />
     ) : (
       <button
@@ -85,7 +90,7 @@ const SetInput = ({ timeMode = 'base' }) => {
   return (
     <>
       <div className={styles.setBlock}>
-        <div className={`${styles.set} ${errors.input ? styles.setError : ''}`}>
+        <div className={`${styles.set} ${(errors.input && isSubmittedRef.current) ? styles.setError : ''}`}>
           <input
             {...register('input')}
             className={styles.setInput}
