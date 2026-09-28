@@ -2,21 +2,26 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
+import EditButton from '@/shared/ui/editButton'
 import ErrorIcon from '@/shared/ui/errorIcon'
 
+import parser from '../lib/parser'
 import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
 
 import styles from './SetInput.module.scss'
 
 const SetInput = ({ timeMode = 'base' }) => {
+  const [formState, setFormState] = useState<'input' | 'parsedBlock'>('input')
+
   const [isClickingButton, setIsClickingButton] = useState(false)
 
   const isSubmittedRef = useRef(false)
-  
+
   const {
     register,
     trigger,
     setFocus,
+    getValues,
     formState: { errors },
   } = useForm<SetInputType>({
     mode: 'onTouched',
@@ -30,17 +35,19 @@ const SetInput = ({ timeMode = 'base' }) => {
     if (!isSubmittedRef.current) {
       isSubmittedRef.current = true
     }
-    
+
     const isValid = await trigger('input')
     if (!isValid) {
       setFocus('input')
+    } else {
+      setFormState('parsedBlock')
     }
 
     setIsClickingButton(false)
   }
 
   const controlBlock =
-    (errors.input && !isClickingButton && isSubmittedRef.current) ? (
+    errors.input && !isClickingButton && isSubmittedRef.current ? (
       <ErrorIcon />
     ) : (
       <button
@@ -87,10 +94,12 @@ const SetInput = ({ timeMode = 'base' }) => {
       </button>
     ) : null
 
-  return (
+  return formState === 'input' ? (
     <>
       <div className={styles.setBlock}>
-        <div className={`${styles.set} ${(errors.input && isSubmittedRef.current) ? styles.setError : ''}`}>
+        <div
+          className={`${styles.set} ${errors.input && isSubmittedRef.current ? styles.setError : ''}`}
+        >
           <input
             {...register('input')}
             className={styles.setInput}
@@ -102,6 +111,36 @@ const SetInput = ({ timeMode = 'base' }) => {
 
           {controlBlock}
         </div>
+        {restTimer}
+      </div>
+    </>
+  ) : (
+    <>
+      <div className={styles.setBlock}>
+        <div className={styles.set}>
+          <span className={styles.setText}>
+            {parser(getValues().input).first ? (
+              <>
+                <span className={styles.setNum}>{parser(getValues().input).first}</span>
+                <span className={styles.setLabel}>repetitions</span>
+              </>
+            ) : null}
+            {parser(getValues().input).first && parser(getValues().input).second ? (
+              <span className={styles.setDot} aria-hidden="true">
+                ·
+              </span>
+            ) : null}
+            {parser(getValues().input).second ? (
+              <>
+                <span className={styles.setNum}>{parser(getValues().input).second}</span>
+                <span className={styles.setLabel}>kg</span>
+              </>
+            ) : null}
+          </span>
+
+          <EditButton onClick={() => setFormState('input')} />
+        </div>
+
         {restTimer}
       </div>
     </>
