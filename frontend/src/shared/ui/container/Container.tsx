@@ -7,10 +7,7 @@ type ContainerProps = {
 
 const Container = ({ children, width = '620px' }: ContainerProps) => {
   return (
-    <div
-      className={styles.container}
-      style={{ '--container-width': width } as React.CSSProperties}
-    >
+    <div className={styles.container} style={{ '--container-width': width } as React.CSSProperties}>
       {children}
     </div>
   )

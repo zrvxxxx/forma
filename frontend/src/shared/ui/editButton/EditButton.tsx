@@ -2,12 +2,7 @@ import styles from './EditButton.module.scss'
 
 const EditButton = ({ onClick }: { onClick: () => void }) => {
   return (
-    <button
-      type="button"
-      className={styles.setEdit}
-      aria-label="Edit set"
-      onClick={onClick}
-    >
+    <button type="button" className={styles.setEdit} aria-label="Edit set" onClick={onClick}>
       <svg
         viewBox="0 0 24 24"
         width={14}

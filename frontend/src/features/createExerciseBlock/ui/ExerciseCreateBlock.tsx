@@ -5,8 +5,8 @@ import type { ExerciseCreateBlockProps } from '../model/types'
 import styles from './ExerciseCreateBlock.module.scss'
 
 const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) => {
-  const restRow = timeMode === 'base' 
-    ? (
+  const restRow =
+    timeMode === 'base' ? (
       <button type="button" className={`${styles.restRow} ${styles.restRowInteractive}`}>
         <svg
           viewBox="0 0 24 24"
@@ -39,8 +39,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
           </svg>
         </span>
       </button>
-    )
-    : (
+    ) : (
       <div className={styles.restRow}>
         <svg
           viewBox="0 0 24 24"
@@ -85,9 +84,9 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
             </svg>
           </button>
         </div>
-  
+
         {restRow}
-  
+
         <div className={styles.sets}>
           <SetInput timeMode={timeMode} />
         </div>
@@ -120,7 +119,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
               </svg>
             </button>
           </div>
-  
+
           <div className={styles.picker}>
             <div className={styles.pickerCol} aria-hidden="true">
               <span className={styles.pickerValue}>02</span>
@@ -136,12 +135,12 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
               <span className={styles.pickerValue}>01</span>
             </div>
           </div>
-  
+
           <div className={styles.pickerUnits} aria-hidden="true">
             <span className={styles.pickerUnit}>Min</span>
             <span className={styles.pickerUnit}>Sec</span>
           </div>
-  
+
           <div className={styles.modalActions}>
             <button type="button" className={styles.buttonPrimary}>
               Save

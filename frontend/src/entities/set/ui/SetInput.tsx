@@ -94,57 +94,57 @@ const SetInput = ({ timeMode = 'base' }) => {
       </button>
     ) : null
 
-  return formState === 'input' ? (
-    <>
-      <div className={styles.setBlock}>
-        <div
-          className={`${styles.set} ${errors.input && isSubmittedRef.current ? styles.setError : ''}`}
-        >
-          <input
-            {...register('input')}
-            className={styles.setInput}
-            type="text"
-            placeholder="reps!weight"
-            aria-label="New set, repetitions and weight"
-            aria-invalid={Boolean(errors.input)}
-          />
+  const input = (
+    <div className={styles.setBlock}>
+      <div
+        className={`${styles.set} ${errors.input && isSubmittedRef.current ? styles.setError : ''}`}
+      >
+        <input
+          {...register('input')}
+          className={styles.setInput}
+          type="text"
+          placeholder="reps!weight"
+          aria-label="New set, repetitions and weight"
+          aria-invalid={Boolean(errors.input)}
+        />
 
-          {controlBlock}
-        </div>
-        {restTimer}
+        {controlBlock}
       </div>
-    </>
-  ) : (
-    <>
-      <div className={styles.setBlock}>
-        <div className={styles.set}>
-          <span className={styles.setText}>
-            {parser(getValues().input).first ? (
-              <>
-                <span className={styles.setNum}>{parser(getValues().input).first}</span>
-                <span className={styles.setLabel}>repetitions</span>
-              </>
-            ) : null}
-            {parser(getValues().input).first && parser(getValues().input).second ? (
-              <span className={styles.setDot} aria-hidden="true">
-                ·
-              </span>
-            ) : null}
-            {parser(getValues().input).second ? (
-              <>
-                <span className={styles.setNum}>{parser(getValues().input).second}</span>
-                <span className={styles.setLabel}>kg</span>
-              </>
-            ) : null}
-          </span>
-
-          <EditButton onClick={() => setFormState('input')} />
-        </div>
-
-        {restTimer}
-      </div>
-    </>
+      {restTimer}
+    </div>
   )
+
+  const parsedBlock = (
+    <div className={styles.setBlock}>
+      <div className={styles.set}>
+        <span className={styles.setText}>
+          {parser(getValues().input).first ? (
+            <>
+              <span className={styles.setNum}>{parser(getValues().input).first}</span>
+              <span className={styles.setLabel}>repetitions</span>
+            </>
+          ) : null}
+          {parser(getValues().input).first && parser(getValues().input).second ? (
+            <span className={styles.setDot} aria-hidden="true">
+              ·
+            </span>
+          ) : null}
+          {parser(getValues().input).second ? (
+            <>
+              <span className={styles.setNum}>{parser(getValues().input).second}</span>
+              <span className={styles.setLabel}>kg</span>
+            </>
+          ) : null}
+        </span>
+
+        <EditButton onClick={() => setFormState('input')} />
+      </div>
+
+      {restTimer}
+    </div>
+  )
+
+  return formState === 'input' ? input : parsedBlock
 }
 
 export default SetInput

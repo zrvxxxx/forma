@@ -5,8 +5,6 @@ import { useRef, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
 import CreateExerciseBlock from '@/features/createExerciseBlock'
-import EditButton from '@/shared/ui/editButton'
-import ErrorIcon from '@/shared/ui/errorIcon'
 import PlusSvg from '@/shared/ui/plusSvg'
 
 import { ExerciseAddModalSchema, type ExerciseAddModal } from '../model/ExerciseAddModalSchema'
@@ -25,26 +23,29 @@ const WorkoutCreate = () => {
     resetField,
     getValues,
     control,
-    formState: { isValid }
+    formState: { isValid },
   } = useForm<ExerciseAddModal>({
     resolver: zodResolver(ExerciseAddModalSchema),
     defaultValues: {
       exercise: '',
-      timeMode: 'base'
-    }
+      timeMode: 'base',
+    },
   })
 
   const addExercise = () => {
     if (isValid) {
-      setExercise([...exercise, {
-        exercise: getValues().exercise,
-        timeMode: getValues().timeMode,
-      }])
+      setExercise([
+        ...exercise,
+        {
+          exercise: getValues().exercise,
+          timeMode: getValues().timeMode,
+        },
+      ])
       setIsModalActive(false)
       resetField('exercise')
     }
   }
-  
+
   const renderExercises = () => {
     return exercise.map(({ exercise, timeMode }) => (
       <CreateExerciseBlock title={exercise} timeMode={timeMode} />
@@ -110,9 +111,9 @@ const WorkoutCreate = () => {
         <div className={styles.toggleRow}>
           <span className={styles.toggleLabel}>Custom rest after each set</span>
           <Controller
-            name='timeMode'
+            name="timeMode"
             control={control}
-            render={({ field: { onChange, ref }}) => (
+            render={({ field: { onChange, ref } }) => (
               <button
                 type="button"
                 role="switch"
@@ -133,31 +134,21 @@ const WorkoutCreate = () => {
           <button type="button" className={styles.buttonGhost}>
             Cancel
           </button>
-          <button
-            type="button"
-            className={styles.buttonPrimary}
-            onClick={addExercise}
-          >
+          <button type="button" className={styles.buttonPrimary} onClick={addExercise}>
             Add exercise
           </button>
         </div>
       </div>
     </div>
   )
-  
+
   return (
     <>
-      <div className={styles.exercises}>
-        {renderExercises()}
-      </div>
+      <div className={styles.exercises}>{renderExercises()}</div>
 
-      <button
-        type="button"
-        className={styles.addExercise}
-        onClick={() => setIsModalActive(true)}
-      >
+      <button type="button" className={styles.addExercise} onClick={() => setIsModalActive(true)}>
         <PlusSvg width={16} height={16} />
-        
+
         <span>Add Exercise</span>
       </button>
 

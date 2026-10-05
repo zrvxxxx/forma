@@ -18,7 +18,7 @@ const ThemeSettings = () => {
             <span className={styles.rowLabel}>Appearance</span>
             <span className={styles.rowHint}>Dark is the default theme.</span>
           </div>
-          
+
           <ThemeSwitch />
         </div>
       </div>
