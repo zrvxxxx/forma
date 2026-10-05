@@ -104,25 +104,32 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
           </button>
         </div>
 
-        <div className={styles.picker}>
-          <div className={styles.pickerCol} aria-hidden="true">
-            <span className={styles.pickerValue}>02</span>
-            <span className={`${styles.pickerValue} ${styles.pickerSelected}`}>03</span>
-            <span className={styles.pickerValue}>04</span>
-          </div>
-          <span className={styles.pickerColon} aria-hidden="true">
+        <div className={styles.timeInputs}>
+          <label className={styles.timeField}>
+            <input
+              type="text"
+              inputMode="numeric"
+              defaultValue="03"
+              maxLength={2}
+              aria-label="Minutes"
+              className={styles.timeInput}
+            />
+            <span className={styles.timeUnit}>Min</span>
+          </label>
+          <span className={styles.timeColon} aria-hidden="true">
             :
           </span>
-          <div className={styles.pickerCol} aria-hidden="true">
-            <span className={styles.pickerValue}>59</span>
-            <span className={`${styles.pickerValue} ${styles.pickerSelected}`}>00</span>
-            <span className={styles.pickerValue}>01</span>
-          </div>
-        </div>
-
-        <div className={styles.pickerUnits} aria-hidden="true">
-          <span className={styles.pickerUnit}>Min</span>
-          <span className={styles.pickerUnit}>Sec</span>
+          <label className={styles.timeField}>
+            <input
+              type="text"
+              inputMode="numeric"
+              defaultValue="00"
+              maxLength={2}
+              aria-label="Seconds"
+              className={styles.timeInput}
+            />
+            <span className={styles.timeUnit}>Sec</span>
+          </label>
         </div>
 
         <div className={styles.modalActions}>
