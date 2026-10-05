@@ -3,11 +3,11 @@
   "mcp": {
     "context7": {
       "type": "local",
-      "command": ["cmd", "/c", "npx", "-y", "@upstash/context7-mcp@latest"]
+      "command": ["npx", "-y", "@upstash/context7-mcp@latest"]
     },
     "playwright": {
       "type": "local",
-      "command": ["cmd", "/c", "npx", "-y", "@playwright/mcp@latest"],
+      "command": ["npx", "-y", "@playwright/mcp@latest"]
     }
   }
 }
