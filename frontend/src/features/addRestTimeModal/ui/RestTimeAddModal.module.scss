@@ -1,0 +1,162 @@
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background-color: v.$overlay-background;
+  backdrop-filter: blur(v.$overlay-blur);
+}
+
+.modal {
+  width: 100%;
+  max-width: 400px;
+
+  padding: 20px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-3xl;
+
+  background-color: var(--color-surface);
+
+  box-shadow: v.$modal-shadow;
+}
+
+.modalHeader {
+  @include m.flex-between(center, nowrap, 12px);
+
+  margin-bottom: 18px;
+}
+
+.modalTitle {
+  font-size: m.rem(17);
+  font-weight: 500;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-surface);
+
+  color: var(--color-text-muted);
+
+  @include m.transition(transform, border-color, color, background-color);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @include m.hover {
+    border-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.timeInputs {
+  @include m.flex-center;
+
+  gap: 8px;
+
+  padding: 22px 0 12px;
+}
+
+.timeField {
+  @include m.flex-center(column);
+
+  gap: 8px;
+}
+
+.timeInput {
+  width: 84px;
+  height: 64px;
+
+  text-align: center;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-xl;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-2xl;
+
+  @include m.transition(border-color, box-shadow);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.65;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
+}
+
+.timeColon {
+  padding-bottom: 26px;
+
+  font-family: v.$font-mono;
+  font-size: v.$font-size-2xl;
+
+  color: var(--color-text-muted);
+}
+
+.timeUnit {
+  font-size: v.$font-size-sm;
+  color: var(--color-text-muted);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.buttonPrimary {
+  padding: 10px 16px;
+
+  border: 1px solid var(--color-accent);
+  border-radius: v.$radius-md;
+
+  background-color: var(--color-accent);
+
+  color: #ffffff;
+  font-size: v.$font-size-base;
+  font-weight: 500;
+
+  box-shadow: 0 0 20px -8px var(--color-accent-glow);
+
+  @include m.transition(filter, transform);
+
+  @include m.hover {
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
