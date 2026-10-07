@@ -1,8 +1,21 @@
+import { useRef } from 'react'
+
 import styles from './RestTimeAddModal.module.scss'
 
-const RestTimeAddModal = () => {
+const RestTimeAddModal = ({ setIsModalActive }: { setIsModalActive: () => void }) => {
+  const overlayRef = useRef(null)
+
   return (
-    <div className={styles.modalOverlay} role="presentation">
+    <div 
+      className={styles.modalOverlay} 
+      role="presentation"
+      ref={overlayRef}
+      onClick={(e) => {
+        if (e.target === overlayRef.current) {
+          setIsModalActive(false)
+        }
+      }}
+    >
       <div
         className={styles.modal}
         role="dialog"

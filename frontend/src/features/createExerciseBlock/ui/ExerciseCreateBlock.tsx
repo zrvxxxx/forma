@@ -8,14 +8,14 @@ import type { ExerciseCreateBlockProps } from '../model/types'
 import styles from './ExerciseCreateBlock.module.scss'
 
 const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) => {
-  const [isModalActive, setIsModalActive] = useState<boolean | { time: string }>(false)
+  const [isModalActive, setIsModalActive] = useState<boolean>(false)
 
   const restRow =
     timeMode === 'base' ? (
       <button
         type="button"
         className={`${styles.restRow} ${styles.restRowInteractive}`}
-        onClick={() => setIsModalActive({ time: '01:00' })}
+        onClick={() => setIsModalActive(true)}
       >
         <svg
           viewBox="0 0 24 24"
@@ -101,7 +101,7 @@ const ExerciseCreateBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockPr
         </div>
       </section>
 
-      {isModalActive ? <RestTimeAddModal /> : null}
+      {isModalActive ? <RestTimeAddModal setIsModalActive={setIsModalActive} /> : null}
     </>
   )
 }
