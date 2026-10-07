@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 
 import SetInput from '@/entities/set'
 import RestTimeAddModal from '@/features/addRestTimeModal'
@@ -9,6 +9,8 @@ import styles from './ExerciseBlock.module.scss'
 
 const ExerciseBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) => {
   const [isModalActive, setIsModalActive] = useState<boolean>(false)
+
+  const timeSpanRef = useRef(null)
 
   const restRow =
     timeMode === 'base' ? (
@@ -32,7 +34,7 @@ const ExerciseBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) =
           <path d="M12 6v6l4 2" />
         </svg>
         <span className={styles.restLabel}>Rest</span>
-        <span className={styles.restValue}>03:00</span>
+        <span className={styles.restValue} ref={timeSpanRef}>01:00</span>
         <span className={styles.restCaret} aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
@@ -101,7 +103,9 @@ const ExerciseBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) =
         </div>
       </section>
 
-      {isModalActive ? <RestTimeAddModal setIsModalActive={setIsModalActive} /> : null}
+      {isModalActive 
+        ? <RestTimeAddModal setIsModalActive={setIsModalActive} ref={timeSpanRef} /> 
+        : null}
     </>
   )
 }

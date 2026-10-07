@@ -1,9 +1,30 @@
 import { useRef } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+
+import { RestTimeAddModalSchema, type RestTimeAddModal as RestTimeAddModalType } from '../model/RestTimeAddModalSchema.ts'
+import { RestTimeAddModalProps } from '../model/types.ts'
 
 import styles from './RestTimeAddModal.module.scss'
 
-const RestTimeAddModal = ({ setIsModalActive }: { setIsModalActive: () => void }) => {
+const RestTimeAddModal = (props: RestTimeAddModalProps) => {
+  const { 
+    seconds = '00',
+    minutes = '01',
+    setIsModalActive,
+  } = props
+
   const overlayRef = useRef(null)
+
+  const {
+    register,
+  } = useForm<RestTimeAddModalType>({
+    resolver: zodResolver(RestTimeAddModalSchema),
+    defaultValue: {
+      minutes: '',
+      seconds: '',
+    }
+  })
 
   return (
     <div
@@ -51,9 +72,10 @@ const RestTimeAddModal = ({ setIsModalActive }: { setIsModalActive: () => void }
         <div className={styles.timeInputs}>
           <label className={styles.timeField}>
             <input
+              {...register('minutes')}
               type="text"
               inputMode="numeric"
-              defaultValue="03"
+              defaultValue={minutes}
               maxLength={2}
               aria-label="Minutes"
               className={styles.timeInput}
@@ -65,9 +87,10 @@ const RestTimeAddModal = ({ setIsModalActive }: { setIsModalActive: () => void }
           </span>
           <label className={styles.timeField}>
             <input
+              {...register('seconds')}
               type="text"
               inputMode="numeric"
-              defaultValue="00"
+              defaultValue={seconds}
               maxLength={2}
               aria-label="Seconds"
               className={styles.timeInput}
@@ -77,7 +100,10 @@ const RestTimeAddModal = ({ setIsModalActive }: { setIsModalActive: () => void }
         </div>
 
         <div className={styles.modalActions}>
-          <button type="button" className={styles.buttonPrimary}>
+          <button 
+            type="button" 
+            className={styles.buttonPrimary}
+          >
             Save
           </button>
         </div>
