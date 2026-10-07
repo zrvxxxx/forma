@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import CreateExerciseBlock from '@/features/createExerciseBlock'
+import CreateExerciseBlock from '@/widgets/exerciseBlock'
 import PlusSvg from '@/shared/ui/plusSvg'
 
 import { ExerciseAddModalSchema, type ExerciseAddModal } from '../model/ExerciseAddModalSchema'
