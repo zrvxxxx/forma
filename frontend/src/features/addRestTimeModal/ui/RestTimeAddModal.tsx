@@ -6,8 +6,8 @@ const RestTimeAddModal = ({ setIsModalActive }: { setIsModalActive: () => void }
   const overlayRef = useRef(null)
 
   return (
-    <div 
-      className={styles.modalOverlay} 
+    <div
+      className={styles.modalOverlay}
       role="presentation"
       ref={overlayRef}
       onClick={(e) => {
