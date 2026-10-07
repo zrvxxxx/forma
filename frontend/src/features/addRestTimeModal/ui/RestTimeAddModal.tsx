@@ -1,6 +1,8 @@
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+
+import ErrorIcon from '@/shared/ui/errorIcon'
 
 import { RestTimeAddModalSchema, type RestTimeAddModal as RestTimeAddModalType } from '../model/RestTimeAddModalSchema.ts'
 import { RestTimeAddModalProps } from '../model/types.ts'
@@ -14,17 +16,34 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
     setIsModalActive,
   } = props
 
+  const isSubmittedRef = useRef(false)
+
   const overlayRef = useRef(null)
 
   const {
     register,
+    trigger,
+    formState: { errors },
   } = useForm<RestTimeAddModalType>({
+    mode: 'onTouched',
     resolver: zodResolver(RestTimeAddModalSchema),
     defaultValue: {
       minutes: '',
       seconds: '',
     }
   })
+
+  const save = async () => {
+    if (!isSubmittedRef.current) {
+      isSubmittedRef.current = true
+    }
+
+    await trigger()
+  }
+
+  const minutesError = errors.minutes?.message
+  const secondsError = errors.seconds?.message
+  const errorMessage = minutesError ?? secondsError
 
   return (
     <div
@@ -78,7 +97,9 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
               defaultValue={minutes}
               maxLength={2}
               aria-label="Minutes"
-              className={styles.timeInput}
+              aria-invalid={Boolean(minutesError)}
+              aria-describedby={minutesError ? 'rest-time-error' : undefined}
+              className={`${styles.timeInput} ${minutesError && isSubmittedRef.current ? styles.timeInputError : ''}`}
             />
             <span className={styles.timeUnit}>Min</span>
           </label>
@@ -93,16 +114,26 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
               defaultValue={seconds}
               maxLength={2}
               aria-label="Seconds"
-              className={styles.timeInput}
+              aria-invalid={Boolean(secondsError)}
+              aria-describedby={secondsError ? 'rest-time-error' : undefined}
+              className={`${styles.timeInput} ${secondsError && isSubmittedRef.current ? styles.timeInputError : ''}`}
             />
             <span className={styles.timeUnit}>Sec</span>
           </label>
         </div>
 
+        {errorMessage && isSubmittedRef.current ? (
+          <p id="rest-time-error" className={styles.error} role="alert">
+            <ErrorIcon />
+            <span className={styles.errorText}>{errorMessage}</span>
+          </p>
+        ) : null}
+
         <div className={styles.modalActions}>
           <button 
             type="button" 
             className={styles.buttonPrimary}
+            onClick={save}
           >
             Save
           </button>
