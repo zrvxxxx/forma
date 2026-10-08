@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
 import ErrorIcon from '@/shared/ui/errorIcon'
+import parser from '@/shared/lib/parser'
 
 import { RestTimeAddModalSchema, type RestTimeAddModal as RestTimeAddModalType } from '../model/RestTimeAddModalSchema.ts'
 import { RestTimeAddModalProps } from '../model/types.ts'
@@ -11,8 +12,8 @@ import styles from './RestTimeAddModal.module.scss'
 
 const RestTimeAddModal = (props: RestTimeAddModalProps) => {
   const { 
-    seconds = '00',
-    minutes = '01',
+    initialTime,
+    setTime,
     setIsModalActive,
   } = props
 
@@ -23,13 +24,14 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
   const {
     register,
     trigger,
+    getValues,
     formState: { errors },
   } = useForm<RestTimeAddModalType>({
     mode: 'onTouched',
     resolver: zodResolver(RestTimeAddModalSchema),
-    defaultValue: {
-      minutes: '',
-      seconds: '',
+    defaultValues: {
+      minutes: parser(initialTime, ':').first,
+      seconds: parser(initialTime, ':').second,
     }
   })
 
@@ -38,7 +40,11 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
       isSubmittedRef.current = true
     }
 
-    await trigger()
+    const isValid = await trigger()
+    if (isValid) {
+      setTime(`${getValues().minutes.padStart(2, '0')}:${getValues().seconds.padStart(2, '0')}`)
+      setIsModalActive(false)
+    }
   }
 
   const minutesError = errors.minutes?.message
@@ -94,7 +100,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
               {...register('minutes')}
               type="text"
               inputMode="numeric"
-              defaultValue={minutes}
+              defaultValue={getValues().minutes}
               maxLength={2}
               aria-label="Minutes"
               aria-invalid={Boolean(minutesError)}
@@ -111,7 +117,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
               {...register('seconds')}
               type="text"
               inputMode="numeric"
-              defaultValue={seconds}
+              defaultValue={getValues().seconds}
               maxLength={2}
               aria-label="Seconds"
               aria-invalid={Boolean(secondsError)}

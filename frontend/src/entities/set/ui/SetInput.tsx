@@ -4,8 +4,8 @@ import { useForm } from 'react-hook-form'
 
 import EditButton from '@/shared/ui/editButton'
 import ErrorIcon from '@/shared/ui/errorIcon'
+import parser from '@/shared/lib/parser'
 
-import parser from '../lib/parser'
 import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
 
 import styles from './SetInput.module.scss'

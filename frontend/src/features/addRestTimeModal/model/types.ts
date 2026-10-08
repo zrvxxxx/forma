@@ -1,6 +1,5 @@
 export interface RestTimeAddModalProps {
-  minutes: string
-  seconds: string
+  initialTime: string
+  setTime: () => void
   setIsModalActive: () => void
-  ref: RefObject<HTMLInputElement | null>
 }
