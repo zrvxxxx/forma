@@ -1,10 +1,12 @@
+'use client'
+
 import { useState } from 'react'
 
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
 
-const ExerciseBlock = ({ children, title, timeMode = 'base' }: ExerciseBlockProps) => {
+const ExerciseBlock = ({ children, name, timeMode = 'base' }: ExerciseBlockProps) => {
   const [restTime, setRestTime] = useState<string>('01:00')
 
   const restRow =
@@ -69,9 +71,9 @@ const ExerciseBlock = ({ children, title, timeMode = 'base' }: ExerciseBlockProp
     )
 
   return (
-      <section className={styles.exercise} aria-label={title}>
+      <section className={styles.exercise} aria-label={name}>
         <div className={styles.exerciseHeader}>
-          <h2 className={styles.exerciseName}>{title}</h2>
+          <h2 className={styles.exerciseName}>{name}</h2>
           <button type="button" className={styles.completeButton} aria-label="Complete exercise">
             <svg
               viewBox="0 0 24 24"

@@ -1,4 +1,9 @@
+export interface Exercise {
+  name: string
+  timeMode?: 'base' | 'custom'
+}
+
 export interface ExerciseBlockProps {
-  title: string
+  name: string
   timeMode?: 'base' | 'custom'
 }

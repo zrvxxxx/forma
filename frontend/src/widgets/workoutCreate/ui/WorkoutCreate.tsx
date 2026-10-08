@@ -5,30 +5,21 @@ import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
 import PlusSvg from '@/shared/ui/plusSvg'
-import { ExerciseAddModal } from '@/entities/exercise'
+import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
+import SetInput from '@/entities/set'
+import type { Exercise } from '@/entities/exercise/model/types.ts'
 
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
-  const [exercise, setExercise] = useState<[] | ExerciseAddModal[]>([])
+  const [exercises, setExercises] = useState<[] | Exercise[]>([])
 
-  const addExercise = () => {
-    if (isValid) {
-      setExercise([
-        ...exercise,
-        {
-          exercise: getValues().exercise,
-          timeMode: getValues().timeMode,
-        },
-      ])
-      setIsModalActive(false)
-      resetField('exercise')
-    }
-  }
 
   const renderExercises = () => {
-    return exercise.map(({ exercise, timeMode }) => (
-      <ExerciseBlock title={exercise} timeMode={timeMode} />
+    return exercises.map(({ name, timeMode }) => (
+      <ExerciseBlock name={name} timeMode={timeMode}>
+        <SetInput />
+      </ExerciseBlock>
     ))
   }
 
@@ -36,7 +27,9 @@ const WorkoutCreate = () => {
     <>
       <div className={styles.exercises}>{renderExercises()}</div>
 
-      <ExerciseAddModal />
+      <ExerciseAddModal 
+        setExercise={(exercise) => setExercises([...exercises, exercise])} 
+      />
     </>
   )
 }

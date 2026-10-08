@@ -1,3 +1,5 @@
+'use client'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
@@ -5,10 +7,11 @@ import { useForm, Controller } from 'react-hook-form'
 import PlusSvg from '@/shared/ui/plusSvg'
 
 import { ExerciseAddModalSchema, type ExerciseAddModalType } from '../../model/ExerciseAddModalSchema'
+import type { Exercise } from '../../model/types'
 
 import styles from './ExerciseAddModal.module.scss'
 
-const ExerciseAddModal = () => {
+const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: Exercise) => void }) => {
   const [isModalActive, setIsModalActive] = useState(false)
 
   const overlayRef = useRef(null)
@@ -18,14 +21,25 @@ const ExerciseAddModal = () => {
     resetField,
     getValues,
     control,
-    formState: { isValid },
+    formState: { isValid }
   } = useForm<ExerciseAddModalType>({
     resolver: zodResolver(ExerciseAddModalSchema),
     defaultValues: {
-      exercise: '',
+      name: '',
       timeMode: 'base',
     },
   })
+
+  const addExercise = async () => {
+    if (isValid) {
+      setExercise({
+        name: getValues().name,
+        timeMode: getValues().timeMode,
+      })
+      setIsModalActive(false)
+      resetField('name')
+    }
+  }
 
   const modal = (
     <div
@@ -75,7 +89,7 @@ const ExerciseAddModal = () => {
             Exercise name
           </label>
           <input
-            {...register('exercise')}
+            {...register('name')}
             id="exercise-name"
             className={styles.input}
             type="text"
@@ -125,7 +139,7 @@ const ExerciseAddModal = () => {
           <span>Add Exercise</span>
         </button>
 
-        {isModalActive ? addExerciseModal : null}
+        {isModalActive ? modal : null}
     </>
   )
 }

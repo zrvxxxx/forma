@@ -1,7 +1,7 @@
 import z from 'zod'
 
 export const ExerciseAddModalSchema = z.object({
-  exercise: z.string().min(1).max(40),
+  name: z.string().min(1).max(40),
   timeMode: z.enum(['base', 'custom']),
 })
 

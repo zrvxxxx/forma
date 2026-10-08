@@ -1,9 +1,3 @@
-'use client'
-
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useState, useRef } from 'react'
-import { useForm, Controller } from 'react-hook-form'
-
 import Container from '@/shared/ui/container'
 import Header from '@/shared/ui/header'
 import WorkoutCreate from '@/widgets/workoutCreate'
