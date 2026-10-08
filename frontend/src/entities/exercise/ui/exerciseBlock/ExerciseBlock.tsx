@@ -2,6 +2,8 @@ import { useState } from 'react'
 
 import type { ExerciseBlockProps } from '../../model/types'
 
+import styles from './ExerciseBlock.module.scss'
+
 const ExerciseBlock = ({ children, title, timeMode = 'base' }: ExerciseBlockProps) => {
   const [restTime, setRestTime] = useState<string>('01:00')
 

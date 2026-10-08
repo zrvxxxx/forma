@@ -5,9 +5,7 @@ import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
 import PlusSvg from '@/shared/ui/plusSvg'
-import ExerciseBlock from '@/widgets/exerciseBlock'
-
-import { ExerciseAddModalSchema, type ExerciseAddModal } from '../model/ExerciseAddModalSchema'
+import { ExerciseAddModal } from '@/entities/exercise'
 
 import styles from './WorkoutCreate.module.scss'
 
@@ -34,13 +32,11 @@ const WorkoutCreate = () => {
     ))
   }
 
-  const addExerciseModal = (
-  )
-
   return (
     <>
-        <div className={styles.exercises}>{renderExercises()}</div>
+      <div className={styles.exercises}>{renderExercises()}</div>
 
+      <ExerciseAddModal />
     </>
   )
 }

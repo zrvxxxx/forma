@@ -1,0 +1,254 @@
+.addExercise {
+  @include m.flex-center;
+
+  gap: 8px;
+
+  width: 100%;
+  padding: 14px;
+
+  border: 1px dashed var(--color-border-strong);
+  border-radius: v.$radius-xl;
+
+  background-color: transparent;
+
+  color: var(--color-text-muted);
+  font-size: v.$font-size-base;
+  font-weight: 500;
+
+  @include m.transition(transform, border-color, color, background-color);
+
+  svg {
+    flex: none;
+  }
+
+  @include m.hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+
+  &:active {
+    transform: scale(0.985);
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background-color: v.$overlay-background;
+  backdrop-filter: blur(v.$overlay-blur);
+}
+
+.modal {
+  width: 100%;
+  max-width: 400px;
+
+  padding: 20px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-3xl;
+
+  background-color: var(--color-surface);
+
+  box-shadow: v.$modal-shadow;
+}
+
+.modalHeader {
+  @include m.flex-between(center, nowrap, 12px);
+
+  margin-bottom: 18px;
+}
+
+.modalTitle {
+  font-size: m.rem(17);
+  font-weight: 500;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-surface);
+
+  color: var(--color-text-muted);
+
+  @include m.transition(transform, border-color, color, background-color);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  @include m.hover {
+    border-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.field {
+  @include m.flex-column(flex-start, stretch, 8px);
+}
+
+.fieldLabel {
+  font-size: v.$font-size-md;
+  color: var(--color-text-muted);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+  font-size: v.$font-size-lg;
+
+  @include m.transition(border-color, box-shadow);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
+}
+
+.toggleRow {
+  @include m.flex-between(center, nowrap, 16px);
+
+  margin-top: 16px;
+  padding: 14px 0;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.toggleLabel {
+  font-size: v.$font-size-base;
+}
+
+.switch {
+  flex: none;
+
+  .switchTrack {
+    position: relative;
+    display: block;
+
+    width: 42px;
+    height: 24px;
+
+    border: 1px solid var(--color-border);
+    border-radius: v.$radius-pill;
+
+    background-color: var(--color-surface-hover);
+
+    @include m.transition(background-color, border-color);
+
+    .switchThumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+
+      width: 18px;
+      height: 18px;
+
+      border-radius: 50%;
+
+      background-color: var(--color-text-muted);
+
+      @include m.transition(transform, background-color);
+    }
+  }
+}
+
+.switchOn {
+  .switchTrack {
+    border-color: var(--color-accent);
+
+    background-color: var(--color-accent);
+
+    .switchThumb {
+      transform: translateX(18px);
+
+      background-color: #ffffff;
+    }
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.buttonGhost {
+  padding: 10px 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-md;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+  font-size: v.$font-size-base;
+
+  @include m.transition(border-color, background-color);
+
+  @include m.hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.buttonPrimary {
+  padding: 10px 16px;
+
+  border: 1px solid var(--color-accent);
+  border-radius: v.$radius-md;
+
+  background-color: var(--color-accent);
+
+  color: #ffffff;
+  font-size: v.$font-size-base;
+  font-weight: 500;
+
+  box-shadow: 0 0 20px -8px var(--color-accent-glow);
+
+  @include m.transition(filter, transform);
+
+  @include m.hover {
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
