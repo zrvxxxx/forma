@@ -1,13 +1,11 @@
 'use client'
 
-import { useState } from 'react'
-
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
 
-const ExerciseBlock = ({ children, name, timeMode = 'base' }: ExerciseBlockProps) => {
-  const [restTime, setRestTime] = useState<string>('01:00')
+const ExerciseBlock = (props: ExerciseBlockProps) => {
+  const { children, name, timeMode = 'base', setIsModalActive, restTime } = props
 
   const restRow =
     timeMode === 'base' ? (
@@ -71,33 +69,31 @@ const ExerciseBlock = ({ children, name, timeMode = 'base' }: ExerciseBlockProps
     )
 
   return (
-      <section className={styles.exercise} aria-label={name}>
-        <div className={styles.exerciseHeader}>
-          <h2 className={styles.exerciseName}>{name}</h2>
-          <button type="button" className={styles.completeButton} aria-label="Complete exercise">
-            <svg
-              viewBox="0 0 24 24"
-              width={16}
-              height={16}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </button>
-        </div>
+    <section className={styles.exercise} aria-label={name}>
+      <div className={styles.exerciseHeader}>
+        <h2 className={styles.exerciseName}>{name}</h2>
+        <button type="button" className={styles.completeButton} aria-label="Complete exercise">
+          <svg
+            viewBox="0 0 24 24"
+            width={16}
+            height={16}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
 
-        {restRow}
+      {restRow}
 
-        <div className={styles.sets}>
-          {children}
-        </div>
-      </section>
+      <div className={styles.sets}>{children}</div>
+    </section>
   )
 }
 

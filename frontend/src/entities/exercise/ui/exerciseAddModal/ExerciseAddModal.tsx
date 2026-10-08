@@ -6,7 +6,10 @@ import { useForm, Controller } from 'react-hook-form'
 
 import PlusSvg from '@/shared/ui/plusSvg'
 
-import { ExerciseAddModalSchema, type ExerciseAddModalType } from '../../model/ExerciseAddModalSchema'
+import {
+  ExerciseAddModalSchema,
+  type ExerciseAddModalType,
+} from '../../model/ExerciseAddModalSchema'
 import type { Exercise } from '../../model/types'
 
 import styles from './ExerciseAddModal.module.scss'
@@ -21,7 +24,7 @@ const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: Exercise) =
     resetField,
     getValues,
     control,
-    formState: { isValid }
+    formState: { isValid },
   } = useForm<ExerciseAddModalType>({
     resolver: zodResolver(ExerciseAddModalSchema),
     defaultValues: {
@@ -133,13 +136,13 @@ const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: Exercise) =
 
   return (
     <>
-        <button type="button" className={styles.addExercise} onClick={() => setIsModalActive(true)}>
-          <PlusSvg width={16} height={16} />
+      <button type="button" className={styles.addExercise} onClick={() => setIsModalActive(true)}>
+        <PlusSvg width={16} height={16} />
 
-          <span>Add Exercise</span>
-        </button>
+        <span>Add Exercise</span>
+      </button>
 
-        {isModalActive ? modal : null}
+      {isModalActive ? modal : null}
     </>
   )
 }
