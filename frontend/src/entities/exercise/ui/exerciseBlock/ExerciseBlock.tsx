@@ -1,15 +1,8 @@
 import { useState } from 'react'
 
-import SetInput from '@/entities/set'
-import RestTimeAddModal from '@/features/addRestTimeModal'
+import type { ExerciseBlockProps } from '../../model/types'
 
-import type { ExerciseCreateBlockProps } from '../model/types'
-
-import styles from './ExerciseBlock.module.scss'
-
-const ExerciseBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) => {
-  const [isModalActive, setIsModalActive] = useState<boolean>(false)
-
+const ExerciseBlock = ({ children, title, timeMode = 'base' }: ExerciseBlockProps) => {
   const [restTime, setRestTime] = useState<string>('01:00')
 
   const restRow =
@@ -74,7 +67,6 @@ const ExerciseBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) =
     )
 
   return (
-    <>
       <section className={styles.exercise} aria-label={title}>
         <div className={styles.exerciseHeader}>
           <h2 className={styles.exerciseName}>{title}</h2>
@@ -99,18 +91,9 @@ const ExerciseBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) =
         {restRow}
 
         <div className={styles.sets}>
-          <SetInput timeMode={timeMode} />
+          {children}
         </div>
       </section>
-
-      {isModalActive ? (
-        <RestTimeAddModal
-          setIsModalActive={setIsModalActive}
-          initialTime={restTime}
-          setTime={setRestTime}
-        />
-      ) : null}
-    </>
   )
 }
 
