@@ -14,11 +14,10 @@ import styles from './WorkoutCreate.module.scss'
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
 
-
   const renderExercises = () => {
-    return exercises.map(({ name, timeMode }) => (
-      <ExerciseBlock name={name} timeMode={timeMode}>
-        <SetInput />
+    return exercises.map(({ name, timeMode }, index) => (
+      <ExerciseBlock name={name} timeMode={timeMode} key={index}>
+        <SetInput timeMode={timeMode} key={`input${index}`} />
       </ExerciseBlock>
     ))
   }

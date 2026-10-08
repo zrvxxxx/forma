@@ -10,6 +10,9 @@ export const SetInputSchema = z.object({
     })
     .refine((val) => (val.match(/\./g) || []).length <= 2, {
       message: 'В строке должно быть не более двух точек',
+    })
+    .refine((val) => !val.includes('!') || /[0-9]/.test(val), {
+      message: "Символ '!' нельзя вводить отдельно, например: 2! или !2",
     }),
 })
 
