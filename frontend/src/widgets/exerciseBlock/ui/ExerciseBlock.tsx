@@ -103,9 +103,13 @@ const ExerciseBlock = ({ title, timeMode = 'base' }: ExerciseCreateBlockProps) =
         </div>
       </section>
 
-      {isModalActive 
-        ? <RestTimeAddModal setIsModalActive={setIsModalActive} initialTime={restTime} setTime={setRestTime} /> 
-        : null}
+      {isModalActive ? (
+        <RestTimeAddModal
+          setIsModalActive={setIsModalActive}
+          initialTime={restTime}
+          setTime={setRestTime}
+        />
+      ) : null}
     </>
   )
 }

@@ -2,20 +2,19 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
-import ErrorIcon from '@/shared/ui/errorIcon'
 import parser from '@/shared/lib/parser'
+import ErrorIcon from '@/shared/ui/errorIcon'
 
-import { RestTimeAddModalSchema, type RestTimeAddModal as RestTimeAddModalType } from '../model/RestTimeAddModalSchema.ts'
+import {
+  RestTimeAddModalSchema,
+  type RestTimeAddModal as RestTimeAddModalType,
+} from '../model/RestTimeAddModalSchema.ts'
 import { RestTimeAddModalProps } from '../model/types.ts'
 
 import styles from './RestTimeAddModal.module.scss'
 
 const RestTimeAddModal = (props: RestTimeAddModalProps) => {
-  const { 
-    initialTime,
-    setTime,
-    setIsModalActive,
-  } = props
+  const { initialTime, setTime, setIsModalActive } = props
 
   const isSubmittedRef = useRef(false)
 
@@ -32,7 +31,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
     defaultValues: {
       minutes: parser(initialTime, ':').first,
       seconds: parser(initialTime, ':').second,
-    }
+    },
   })
 
   const save = async () => {
@@ -136,11 +135,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
         ) : null}
 
         <div className={styles.modalActions}>
-          <button 
-            type="button" 
-            className={styles.buttonPrimary}
-            onClick={save}
-          >
+          <button type="button" className={styles.buttonPrimary} onClick={save}>
             Save
           </button>
         </div>

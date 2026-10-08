@@ -2,9 +2,9 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
+import parser from '@/shared/lib/parser'
 import EditButton from '@/shared/ui/editButton'
 import ErrorIcon from '@/shared/ui/errorIcon'
-import parser from '@/shared/lib/parser'
 
 import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
 
