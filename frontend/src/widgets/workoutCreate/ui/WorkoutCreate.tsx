@@ -18,9 +18,20 @@ const WorkoutCreate = () => {
     boolean | { time: string; index: number }
   >(false)
 
-  const renderSets = (sets: Set[]) => {
+  const renderSets = (sets: Set[], exerciseIndex: number) => {
     return sets.map(({ repetitions, kg, restTime }, index) => (
-      <SetInput timeMode={restTime ? 'custom' : 'base'} key={index} />
+      <SetInput
+        restTime={restTime}
+        timeMode={restTime ? 'custom' : 'base'}
+        key={index}
+        setIsModalActive={() =>
+          setIsRestTimeModalActive({
+            time: restTime,
+            exerciseIndex,
+            index,
+          })
+        }
+      />
     ))
   }
 
@@ -38,7 +49,7 @@ const WorkoutCreate = () => {
           })
         }
       >
-        {renderSets(sets)}
+        {renderSets(sets, index)}
       </ExerciseBlock>
     ))
   }
@@ -52,14 +63,36 @@ const WorkoutCreate = () => {
           setIsModalActive={setIsRestTimeModalActive}
           initialTime={isRestTimeModalActive.time}
           setTime={(time) => {
-            setExercises((prevExercises) =>
-              prevExercises.map((exercise, index) => {
-                if (index === isRestTimeModalActive.index) {
-                  return { ...exercise, restTime: time }
-                }
-                return exercise
-              }),
-            )
+            if (!isRestTimeModalActive.exerciseIndex) {
+              setExercises((prevExercises) =>
+                prevExercises.map((exercise, index) => {
+                  if (index === isRestTimeModalActive.index) {
+                    return { ...exercise, restTime: time }
+                  }
+                  return exercise
+                }),
+              )
+            } else {
+              setExercises((prevExercises) =>
+                prevExercises.map((exercise, index) => {
+                  const setIndex = isRestTimeModalActive.index
+
+                  if (index === isRestTimeModalActive.exerciseIndex) {
+                    return {
+                      ...exercise,
+                      sets: exercise.sets.map((set, i) => {
+                        if (i === setIndex) {
+                          return { ...set, restTime: time }
+                        }
+
+                        return set
+                      }),
+                    }
+                  }
+                  return exercise
+                }),
+              )
+            }
           }}
         />
       ) : null}
