@@ -3,3 +3,10 @@ export interface Set {
   kg: number | null
   restTime?: string
 }
+
+export interface SetInputProps {
+  timeMode: string
+  restTime: string
+  setIsModalActive: () => void
+  addSetValues: () => void
+}

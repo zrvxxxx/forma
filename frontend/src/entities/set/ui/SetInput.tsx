@@ -7,6 +7,7 @@ import EditButton from '@/shared/ui/editButton'
 import ErrorIcon from '@/shared/ui/errorIcon'
 
 import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
+import type { SetInputProps } from '../model/types'
 
 import styles from './SetInput.module.scss'
 
@@ -14,11 +15,8 @@ const SetInput = ({
   timeMode = 'base',
   setIsModalActive,
   restTime,
-}: {
-  timeMode: string
-  setIsModalActive: () => void
-  restTime: string
-}) => {
+  addSetValues
+}: SetInputProps) => {
   const [formState, setFormState] = useState<'input' | 'parsedBlock'>('input')
 
   const [isClickingButton, setIsClickingButton] = useState(false)
@@ -39,6 +37,9 @@ const SetInput = ({
     },
   })
 
+  const repetitions = parser(getValues().input).first
+  const kg = parser(getValues().input).second
+
   const confirmSet = async () => {
     if (!isSubmittedRef.current) {
       isSubmittedRef.current = true
@@ -48,6 +49,10 @@ const SetInput = ({
     if (!isValid) {
       setFocus('input')
     } else {
+      addSetValues(
+        repetitions ? repetitions : null,
+        kg ? kg : null
+      )
       setFormState('parsedBlock')
     }
 
