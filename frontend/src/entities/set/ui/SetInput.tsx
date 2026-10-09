@@ -15,7 +15,7 @@ const SetInput = ({
   timeMode = 'base',
   setIsModalActive,
   restTime,
-  addSetValues
+  addSetValues,
 }: SetInputProps) => {
   const [formState, setFormState] = useState<'input' | 'parsedBlock'>('input')
 
@@ -49,10 +49,7 @@ const SetInput = ({
     if (!isValid) {
       setFocus('input')
     } else {
-      addSetValues(
-        repetitions ? repetitions : null,
-        kg ? kg : null
-      )
+      addSetValues(repetitions ? repetitions : null, kg ? kg : null)
       setFormState('parsedBlock')
     }
 
