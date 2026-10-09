@@ -38,7 +38,7 @@ const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: Exercise) =
       setExercise({
         name: getValues().name,
         timeMode: getValues().timeMode,
-      })
+      }, getValues().timeMode)
       setIsModalActive(false)
       resetField('name')
     }

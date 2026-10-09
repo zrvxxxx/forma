@@ -3,21 +3,29 @@
 import { useState } from 'react'
 
 import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
-import type { Exercise } from '@/entities/exercise/model/types.ts'
+import type { Exercise } from '@/entities/exercise/model/types'
 import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
+import type { Set } from '@/entities/set/model/types'
 
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
+  console.log(exercises)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     boolean | { time: string; index: number }
   >(false)
 
+  const renderSets = (sets: Set[]) => {
+    return sets.map(({ repetitions, kg, restTime }, index) => (
+      <SetInput timeMode={restTime ? 'custom' : 'base'} key={index} />
+    ))
+  }
+
   const renderExercises = () => {
-    return exercises.map(({ name, timeMode, restTime = '01:00' }, index) => (
+    return exercises.map(({ name, timeMode, restTime = '01:00', sets }, index) => (
       <ExerciseBlock
         name={name}
         timeMode={timeMode}
@@ -30,7 +38,7 @@ const WorkoutCreate = () => {
           })
         }
       >
-        <SetInput timeMode={timeMode} key={`input${index}`} />
+        {renderSets(sets)}
       </ExerciseBlock>
     ))
   }
@@ -57,7 +65,26 @@ const WorkoutCreate = () => {
       ) : null}
 
       <ExerciseAddModal
-        setExercise={(exercise) => setExercises([...exercises, { ...exercise, restTime: '03:00' }])}
+        setExercise={(exercise, timeMode) => {
+          if (timeMode === 'base') {
+            setExercises([
+              ...exercises,
+              {
+                ...exercise,
+                restTime: '03:00',
+                sets: [{ repetitions: null, kg: null }],
+              },
+            ])
+          } else {
+            setExercises([
+              ...exercises,
+              {
+                ...exercise,
+                sets: [{ repetitions: null, kg: null, restTime: '03:00' }],
+              },
+            ])
+          }
+        }}
       />
     </>
   )

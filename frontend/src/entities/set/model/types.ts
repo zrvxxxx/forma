@@ -1,5 +1,5 @@
 export interface Set {
-  repetitions: number
-  kg: number
-  restTime: string
+  repetitions: number | null
+  kg: number | null
+  restTime?: string
 }
