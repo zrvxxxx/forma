@@ -1,5 +1,7 @@
 'use client'
 
+import AddButton from '@/shared/ui/addButton'
+
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
@@ -92,7 +94,11 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
 
       {restRow}
 
-      <div className={styles.sets}>{children}</div>
+      <div className={styles.sets}>
+        {children}
+
+        <AddButton text={'Add Repetition'} />
+      </div>
     </section>
   )
 }

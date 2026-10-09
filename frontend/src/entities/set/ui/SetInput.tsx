@@ -10,7 +10,15 @@ import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInput
 
 import styles from './SetInput.module.scss'
 
-const SetInput = ({ timeMode = 'base', setIsModalActive, restTime }: { timeMode: string, setIsModalActive: () => void, restTime: string }) => {
+const SetInput = ({
+  timeMode = 'base',
+  setIsModalActive,
+  restTime,
+}: {
+  timeMode: string
+  setIsModalActive: () => void
+  restTime: string
+}) => {
   const [formState, setFormState] = useState<'input' | 'parsedBlock'>('input')
 
   const [isClickingButton, setIsClickingButton] = useState(false)
@@ -75,11 +83,7 @@ const SetInput = ({ timeMode = 'base', setIsModalActive, restTime }: { timeMode:
 
   const restTimer =
     timeMode === 'custom' ? (
-      <button 
-        type="button" 
-        className={styles.setRestTimer}
-        onClick={setIsModalActive}
-      >
+      <button type="button" className={styles.setRestTimer} onClick={setIsModalActive}>
         <svg
           viewBox="0 0 24 24"
           width={12}
