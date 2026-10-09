@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import PlusSvg from '@/shared/ui/plusSvg'
+import AddButton from '@/shared/ui/addButton'
 
 import {
   ExerciseAddModalSchema,
@@ -139,11 +139,7 @@ const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: Exercise) =
 
   return (
     <>
-      <button type="button" className={styles.addExercise} onClick={() => setIsModalActive(true)}>
-        <PlusSvg width={16} height={16} />
-
-        <span>Add Exercise</span>
-      </button>
+      <AddButton text={'Add Exercise'} onClick={() => setIsModalActive(true)} />
 
       {isModalActive ? modal : null}
     </>

@@ -12,7 +12,6 @@ import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
-  console.log(exercises)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     boolean | { time: string; index: number }
