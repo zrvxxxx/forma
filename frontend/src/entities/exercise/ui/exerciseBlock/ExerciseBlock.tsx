@@ -7,7 +7,7 @@ import type { ExerciseBlockProps } from '../../model/types'
 import styles from './ExerciseBlock.module.scss'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
-  const { children, name, timeMode = 'base', setIsModalActive, restTime } = props
+  const { children, name, timeMode = 'base', setIsModalActive, restTime, addSet } = props
 
   const restRow =
     timeMode === 'base' ? (
@@ -97,7 +97,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
       <div className={styles.sets}>
         {children}
 
-        <AddButton text={'Add Repetition'} />
+        <AddButton text={'Add Set'} onClick={addSet} />
       </div>
     </section>
   )

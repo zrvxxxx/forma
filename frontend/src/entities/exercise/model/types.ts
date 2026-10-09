@@ -12,4 +12,5 @@ export interface ExerciseBlockProps {
   timeMode?: 'base' | 'custom'
   restTime: 'string'
   setIsModalActive: () => void
+  addSet: () => void
 }

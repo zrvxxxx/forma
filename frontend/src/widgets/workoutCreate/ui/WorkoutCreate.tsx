@@ -12,6 +12,7 @@ import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
+  console.log(exercises)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     boolean | { time: string; index: number }
@@ -41,6 +42,23 @@ const WorkoutCreate = () => {
         timeMode={timeMode}
         restTime={restTime}
         key={index}
+        addSet={() => 
+          setExercises((prevExercises) => 
+            prevExercises.map((exercise, i) => {
+              if (index === i) {
+                return exercise.timeMode === 'base' ? {
+                  ...exercise,
+                  sets: [...exercise.sets, { repetitions: null, kg: null }]
+                } : {
+                  ...exercise,
+                  sets: [...exercise.sets, { repetitions: null, kg: null, restTime: '03:00' }]
+                }
+              } else {
+                return { ...exercise }
+              }
+            })
+          )
+        }
         setIsModalActive={() =>
           setIsRestTimeModalActive({
             time: restTime,
