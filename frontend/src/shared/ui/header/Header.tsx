@@ -1,4 +1,4 @@
-import BackButton from '@/shared/ui/backButton'
+import { BackButton } from '@/shared/ui'
 
 import styles from './Header.module.scss'
 

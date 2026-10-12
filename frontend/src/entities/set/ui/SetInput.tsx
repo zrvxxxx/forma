@@ -3,15 +3,12 @@ import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import parser from '@/shared/lib/parser'
-import EditButton from '@/shared/ui/editButton'
-import ErrorIcon from '@/shared/ui/errorIcon'
+import { EditButton, ErrorIcon, ConfirmButton, DeleteButton } from '@/shared/ui'
 
 import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
 import type { SetInputProps } from '../model/types'
 
 import styles from './SetInput.module.scss'
-import ConfimButton from '@/shared/ui/confirmButton'
-import DeleteButton from '@/shared/ui/deleteButton'
 
 const SetInput = ({
   timeMode = 'base',
@@ -64,7 +61,7 @@ const SetInput = ({
       {errors.input && !isClickingButton && isSubmittedRef.current ? (
         <ErrorIcon />
       ) : (
-        <ConfimButton onClick={confirmSet} onMouseDown={() => setIsClickingButton(true)} />
+        <ConfirmButton onClick={confirmSet} onMouseDown={() => setIsClickingButton(true)} />
       )}
     </>
   )

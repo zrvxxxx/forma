@@ -1,4 +1,4 @@
-import PlusSvg from '@/shared/ui/plusSvg'
+import { PlusSvg } from '@/shared/ui'
 
 import styles from './AddButton.module.scss'
 

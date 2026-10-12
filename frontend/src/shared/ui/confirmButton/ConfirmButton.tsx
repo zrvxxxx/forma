@@ -1,6 +1,6 @@
 import styles from './ConfirmButton.module.scss'
 
-const ConfimButton = ({
+const ConfirmButton = ({
   onClick,
   onMouseDown,
 }: {
@@ -32,4 +32,4 @@ const ConfimButton = ({
   )
 }
 
-export default ConfimButton
+export default ConfirmButton

@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
 import parser from '@/shared/lib/parser'
-import ErrorIcon from '@/shared/ui/errorIcon'
+import { ErrorIcon } from '@/shared/ui'
 
 import {
   RestTimeAddModalSchema,

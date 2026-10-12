@@ -1,12 +1,10 @@
 'use client'
 
-import AddButton from '@/shared/ui/addButton'
+import { AddButton, ConfirmButton, DeleteButton } from '@/shared/ui'
 
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
-import ConfimButton from '@/shared/ui/confirmButton'
-import DeleteButton from '@/shared/ui/deleteButton'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
   const { children, name, timeMode = 'base', setIsModalActive, restTime, addSet } = props
@@ -77,7 +75,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
       <div className={styles.exerciseHeader}>
         <h2 className={styles.exerciseName}>{name}</h2>
         <DeleteButton onClick={() => undefined} />
-        <ConfimButton onClick={() => undefined} />
+        <ConfirmButton onClick={() => undefined} />
       </div>
 
       {restRow}
