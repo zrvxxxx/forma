@@ -8,8 +8,8 @@ import ErrorIcon from '@/shared/ui/errorIcon'
 import {
   RestTimeAddModalSchema,
   type RestTimeAddModal as RestTimeAddModalType,
-} from '../model/RestTimeAddModalSchema.ts'
-import { RestTimeAddModalProps } from '../model/types.ts'
+} from '../model/RestTimeAddModalSchema'
+import type { RestTimeAddModalProps } from '../model/types'
 
 import styles from './RestTimeAddModal.module.scss'
 

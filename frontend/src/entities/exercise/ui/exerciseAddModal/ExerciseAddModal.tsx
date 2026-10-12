@@ -8,13 +8,12 @@ import AddButton from '@/shared/ui/addButton'
 
 import {
   ExerciseAddModalSchema,
-  type ExerciseAddModalType,
+  type ExerciseAddModal as ExerciseAddModalType,
 } from '../../model/ExerciseAddModalSchema'
-import type { Exercise } from '../../model/types'
 
 import styles from './ExerciseAddModal.module.scss'
 
-const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: Exercise) => void }) => {
+const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: { name: string, timeMode: 'base' | 'custom' }) => void }) => {
   const [isModalActive, setIsModalActive] = useState(false)
 
   const overlayRef = useRef(null)
@@ -40,7 +39,6 @@ const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: Exercise) =
           name: getValues().name,
           timeMode: getValues().timeMode,
         },
-        getValues().timeMode,
       )
       setIsModalActive(false)
       resetField('name')

@@ -1,12 +1,12 @@
 export interface Set {
   repetitions: number | null
-  kg: number | null
+  weight: number | null
   restTime?: string
 }
 
 export interface SetInputProps {
   timeMode: string
-  restTime: string
+  restTime: string | undefined
   setIsModalActive: () => void
-  addSetValues: () => void
+  addSetValues: (repetitions: number | null, weight: number | null) => void
 }

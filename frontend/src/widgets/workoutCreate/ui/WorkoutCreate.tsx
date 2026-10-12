@@ -12,9 +12,10 @@ import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
+  console.log(exercises)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
-    boolean | { time: string; index: number }
+    false | { time: string; index: number, exerciseIndex?: number }
   >(false)
 
   const renderSets = (sets: Set[], exerciseIndex: number) => {
@@ -25,12 +26,12 @@ const WorkoutCreate = () => {
         key={index}
         setIsModalActive={() =>
           setIsRestTimeModalActive({
-            time: restTime,
+            time: restTime ?? '',
             exerciseIndex,
             index,
           })
         }
-        addSetValues={(repetitions, kg) =>
+        addSetValues={(repetitions, weight) =>
           setExercises((prevExercises) =>
             prevExercises.map((exercise, i) => {
               if (i === exerciseIndex) {
@@ -41,12 +42,12 @@ const WorkoutCreate = () => {
                       return exercise.timeMode === 'base'
                         ? {
                             repetitions,
-                            kg,
+                            weight,
                           }
                         : {
                             ...set,
                             repetitions,
-                            kg,
+                            weight,
                           }
                     } else {
                       return set
@@ -77,11 +78,11 @@ const WorkoutCreate = () => {
                 return exercise.timeMode === 'base'
                   ? {
                       ...exercise,
-                      sets: [...exercise.sets, { repetitions: null, kg: null }],
+                      sets: [...exercise.sets, { repetitions: null, weight: null }],
                     }
                   : {
                       ...exercise,
-                      sets: [...exercise.sets, { repetitions: null, kg: null, restTime: '03:00' }],
+                      sets: [...exercise.sets, { repetitions: null, weight: null, restTime: '03:00' }],
                     }
               } else {
                 return { ...exercise }
@@ -145,14 +146,14 @@ const WorkoutCreate = () => {
       ) : null}
 
       <ExerciseAddModal
-        setExercise={(exercise, timeMode) => {
-          if (timeMode === 'base') {
+        setExercise={(exercise) => {
+          if (exercise.timeMode === 'base') {
             setExercises([
               ...exercises,
               {
                 ...exercise,
                 restTime: '03:00',
-                sets: [{ repetitions: null, kg: null }],
+                sets: [{ repetitions: null, weight: null }],
               },
             ])
           } else {
@@ -160,7 +161,7 @@ const WorkoutCreate = () => {
               ...exercises,
               {
                 ...exercise,
-                sets: [{ repetitions: null, kg: null, restTime: '03:00' }],
+                sets: [{ repetitions: null, weight: null, restTime: '03:00' }],
               },
             ])
           }

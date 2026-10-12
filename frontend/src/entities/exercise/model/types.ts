@@ -1,4 +1,4 @@
-import type { Set } from '@/entities/set/module/types'
+import type { Set } from '@/entities/set/model/types'
 
 export interface Exercise {
   name: string
@@ -10,7 +10,8 @@ export interface Exercise {
 export interface ExerciseBlockProps {
   name: string
   timeMode?: 'base' | 'custom'
-  restTime: 'string'
-  setIsModalActive: () => void
+  restTime: string
+  setIsModalActive: (flag: boolean) => void
   addSet: () => void
+  children: React.ReactNode
 }

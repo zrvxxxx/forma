@@ -49,7 +49,7 @@ const SetInput = ({
     if (!isValid) {
       setFocus('input')
     } else {
-      addSetValues(repetitions ? repetitions : null, kg ? kg : null)
+      addSetValues(repetitions ? Number(repetitions) : null, kg ? Number(kg) : null)
       setFormState('parsedBlock')
     }
 
