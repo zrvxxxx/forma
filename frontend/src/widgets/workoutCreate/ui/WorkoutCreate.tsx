@@ -12,10 +12,9 @@ import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
-  console.log(exercises)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
-    false | { time: string; index: number, exerciseIndex?: number }
+    false | { time: string; index: number; exerciseIndex?: number }
   >(false)
 
   const renderSets = (sets: Set[], exerciseIndex: number) => {
@@ -82,7 +81,10 @@ const WorkoutCreate = () => {
                     }
                   : {
                       ...exercise,
-                      sets: [...exercise.sets, { repetitions: null, weight: null, restTime: '03:00' }],
+                      sets: [
+                        ...exercise.sets,
+                        { repetitions: null, weight: null, restTime: '03:00' },
+                      ],
                     }
               } else {
                 return { ...exercise }

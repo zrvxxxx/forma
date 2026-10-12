@@ -5,6 +5,8 @@ import AddButton from '@/shared/ui/addButton'
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
+import ConfimButton from '@/shared/ui/confirmButton'
+import DeleteButton from '@/shared/ui/deleteButton'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
   const { children, name, timeMode = 'base', setIsModalActive, restTime, addSet } = props
@@ -74,22 +76,8 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
     <section className={styles.exercise} aria-label={name}>
       <div className={styles.exerciseHeader}>
         <h2 className={styles.exerciseName}>{name}</h2>
-        <button type="button" className={styles.completeButton} aria-label="Complete exercise">
-          <svg
-            viewBox="0 0 24 24"
-            width={16}
-            height={16}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </button>
+        <DeleteButton onClick={() => undefined} />
+        <ConfimButton onClick={() => undefined} />
       </div>
 
       {restRow}

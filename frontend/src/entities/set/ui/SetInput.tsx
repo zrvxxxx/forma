@@ -10,6 +10,8 @@ import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInput
 import type { SetInputProps } from '../model/types'
 
 import styles from './SetInput.module.scss'
+import ConfimButton from '@/shared/ui/confirmButton'
+import DeleteButton from '@/shared/ui/deleteButton'
 
 const SetInput = ({
   timeMode = 'base',
@@ -56,32 +58,16 @@ const SetInput = ({
     setIsClickingButton(false)
   }
 
-  const controlBlock =
-    errors.input && !isClickingButton && isSubmittedRef.current ? (
-      <ErrorIcon />
-    ) : (
-      <button
-        type="button"
-        className={styles.setConfirm}
-        aria-label="Confirm set"
-        onMouseDown={() => setIsClickingButton(true)}
-        onClick={confirmSet}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          width={15}
-          height={15}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M20 6 9 17l-5-5" />
-        </svg>
-      </button>
-    )
+  const controlBlock = (
+    <>
+      <DeleteButton onClick={() => undefined} />
+      {errors.input && !isClickingButton && isSubmittedRef.current ? (
+        <ErrorIcon />
+      ) : (
+        <ConfimButton onClick={confirmSet} onMouseDown={() => setIsClickingButton(true)} />
+      )}
+    </>
+  )
 
   const restTimer =
     timeMode === 'custom' ? (

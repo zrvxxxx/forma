@@ -13,7 +13,11 @@ import {
 
 import styles from './ExerciseAddModal.module.scss'
 
-const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: { name: string, timeMode: 'base' | 'custom' }) => void }) => {
+const ExerciseAddModal = ({
+  setExercise,
+}: {
+  setExercise: (exercise: { name: string; timeMode: 'base' | 'custom' }) => void
+}) => {
   const [isModalActive, setIsModalActive] = useState(false)
 
   const overlayRef = useRef(null)
@@ -34,12 +38,10 @@ const ExerciseAddModal = ({ setExercise }: { setExercise: (exercise: { name: str
 
   const addExercise = async () => {
     if (isValid) {
-      setExercise(
-        {
-          name: getValues().name,
-          timeMode: getValues().timeMode,
-        },
-      )
+      setExercise({
+        name: getValues().name,
+        timeMode: getValues().timeMode,
+      })
       setIsModalActive(false)
       resetField('name')
     }
