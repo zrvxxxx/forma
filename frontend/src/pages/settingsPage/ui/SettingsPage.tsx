@@ -1,5 +1,4 @@
-import Container from '@/shared/ui/container'
-import Header from '@/shared/ui/header'
+import { Container, Header } from '@/shared/ui'
 import ProfileSettings from '@/widgets/profileSettings'
 import ThemeSettings from '@/widgets/themeSettings'
 

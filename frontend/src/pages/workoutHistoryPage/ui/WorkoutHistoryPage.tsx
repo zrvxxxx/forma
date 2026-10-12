@@ -1,9 +1,8 @@
-import Container from '@/shared/ui/container'
-import Header from '@/shared/ui/header'
+import { Container, Header } from '@/shared/ui'
 import WorkoutHistory from '@/widgets/workoutHistory'
 import WorkoutInfoModal from '@/widgets/workoutInfoModal'
 
-const WorkoutsHistoryPage = () => {
+const WorkoutHistoryPage = () => {
   return (
     <main className="app-viewport">
       <div className="ambient-glow" aria-hidden="true" />
@@ -18,4 +17,4 @@ const WorkoutsHistoryPage = () => {
   )
 }
 
-export default WorkoutsHistoryPage
+export default WorkoutHistoryPage

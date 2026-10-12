@@ -1,4 +1,4 @@
-import WorkoutsHistoryPage from '@/pages/workoutsHistoryPage'
+import WorkoutsHistoryPage from '@/pages/workoutHistoryPage'
 
 export default function () {
   return <WorkoutsHistoryPage />
