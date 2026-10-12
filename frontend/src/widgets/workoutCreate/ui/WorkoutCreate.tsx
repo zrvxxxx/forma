@@ -59,6 +59,20 @@ const WorkoutCreate = () => {
             }),
           )
         }
+        deleteSet={() => 
+          setExercises((prevExercises) => 
+            prevExercises.map((exercise, i) => {
+              if (i !== exerciseIndex) {
+                return exercise
+              }
+
+              return {
+                ...exercise,
+                sets: exercise.sets.filter((_, setIndex) => setIndex !== index)
+              }
+            })
+          )
+        }
       />
     ))
   }

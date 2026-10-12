@@ -10,12 +10,9 @@ import type { SetInputProps } from '../model/types'
 
 import styles from './SetInput.module.scss'
 
-const SetInput = ({
-  timeMode = 'base',
-  setIsModalActive,
-  restTime,
-  addSetValues,
-}: SetInputProps) => {
+const SetInput = (props: SetInputProps) => {
+  const { timeMode = 'base', setIsModalActive, restTime, addSetValues, deleteSet } = props
+
   const [formState, setFormState] = useState<'input' | 'parsedBlock'>('input')
 
   const [isClickingButton, setIsClickingButton] = useState(false)
@@ -57,7 +54,7 @@ const SetInput = ({
 
   const controlBlock = (
     <>
-      <DeleteButton onClick={() => undefined} />
+      <DeleteButton onClick={deleteSet} />
       {errors.input && !isClickingButton && isSubmittedRef.current ? (
         <ErrorIcon />
       ) : (
