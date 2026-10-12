@@ -59,8 +59,8 @@ const WorkoutCreate = () => {
             }),
           )
         }
-        deleteSet={() => 
-          setExercises((prevExercises) => 
+        deleteSet={() =>
+          setExercises((prevExercises) =>
             prevExercises.map((exercise, i) => {
               if (i !== exerciseIndex) {
                 return exercise
@@ -68,9 +68,9 @@ const WorkoutCreate = () => {
 
               return {
                 ...exercise,
-                sets: exercise.sets.filter((_, setIndex) => setIndex !== index)
+                sets: exercise.sets.filter((_, setIndex) => setIndex !== index),
               }
-            })
+            }),
           )
         }
       />
