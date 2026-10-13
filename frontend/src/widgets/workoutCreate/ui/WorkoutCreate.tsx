@@ -113,6 +113,11 @@ const WorkoutCreate = () => {
             index,
           })
         }
+        deleteExercise={() => 
+          setExercises((prevExercises) => 
+            prevExercises.filter((_, i) => i !== index)
+          )
+        }
       >
         {renderSets(sets, index)}
       </ExerciseBlock>

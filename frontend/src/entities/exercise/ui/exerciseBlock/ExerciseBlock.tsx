@@ -7,7 +7,7 @@ import type { ExerciseBlockProps } from '../../model/types'
 import styles from './ExerciseBlock.module.scss'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
-  const { children, name, timeMode = 'base', setIsModalActive, restTime, addSet } = props
+  const { children, name, timeMode = 'base', setIsModalActive, restTime, addSet, deleteExercise } = props
 
   const restRow =
     timeMode === 'base' ? (
@@ -74,7 +74,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
     <section className={styles.exercise} aria-label={name}>
       <div className={styles.exerciseHeader}>
         <h2 className={styles.exerciseName}>{name}</h2>
-        <DeleteButton onClick={() => undefined} />
+        <DeleteButton onClick={deleteExercise} />
         <ConfirmButton onClick={() => undefined} />
       </div>
 

@@ -12,7 +12,8 @@ export interface ExerciseBlockProps {
   name: string
   timeMode?: 'base' | 'custom'
   restTime: string
+  children: React.ReactNode
   setIsModalActive: (flag: boolean) => void
   addSet: () => void
-  children: React.ReactNode
+  deleteExercise: () => void
 }
