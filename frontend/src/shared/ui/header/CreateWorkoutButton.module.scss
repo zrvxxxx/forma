@@ -1,0 +1,36 @@
+.createWorkout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+  padding: 10px 16px;
+
+  border: 1px solid var(--color-accent);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-accent);
+
+  color: #ffffff;
+  font-size: v.$font-size-md;
+  font-weight: 500;
+  white-space: nowrap;
+
+  box-shadow: 0 0 20px -8px var(--color-accent-glow);
+
+  @include m.transition(filter, transform);
+
+  @include m.hover {
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.createWorkoutLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

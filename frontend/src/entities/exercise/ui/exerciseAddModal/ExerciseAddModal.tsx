@@ -126,9 +126,6 @@ const ExerciseAddModal = ({
         </div>
 
         <div className={styles.modalActions}>
-          <button type="button" className={styles.buttonGhost}>
-            Cancel
-          </button>
           <button type="button" className={styles.buttonPrimary} onClick={addExercise}>
             Add exercise
           </button>
