@@ -1,6 +1,7 @@
 import type { Set } from '@/entities/set/model/types'
 
 export interface Exercise {
+  id: string
   name: string
   timeMode: 'base' | 'custom'
   restTime?: string

@@ -18,11 +18,11 @@ const WorkoutCreate = () => {
   >(false)
 
   const renderSets = (sets: Set[], exerciseIndex: number) => {
-    return sets.map(({ restTime }, index) => (
+    return sets.map(({ restTime, id }, index) => (
       <SetInput
         restTime={restTime}
         timeMode={restTime ? 'custom' : 'base'}
-        key={index}
+        key={id}
         setIsModalActive={() =>
           setIsRestTimeModalActive({
             time: restTime ?? '',
@@ -40,6 +40,7 @@ const WorkoutCreate = () => {
                     if (index === setIndex) {
                       return exercise.timeMode === 'base'
                         ? {
+                            id: set.id,
                             repetitions,
                             weight,
                           }
@@ -78,12 +79,12 @@ const WorkoutCreate = () => {
   }
 
   const renderExercises = () => {
-    return exercises.map(({ name, timeMode, restTime = '01:00', sets }, index) => (
+    return exercises.map(({ name, timeMode, restTime = '01:00', sets, id }, index) => (
       <ExerciseBlock
         name={name}
         timeMode={timeMode}
         restTime={restTime}
-        key={index}
+        key={id}
         addSet={() =>
           setExercises((prevExercises) =>
             prevExercises.map((exercise, i) => {
@@ -91,13 +92,13 @@ const WorkoutCreate = () => {
                 return exercise.timeMode === 'base'
                   ? {
                       ...exercise,
-                      sets: [...exercise.sets, { repetitions: null, weight: null }],
+                      sets: [...exercise.sets, { id: crypto.randomUUID(), repetitions: null, weight: null }],
                     }
                   : {
                       ...exercise,
                       sets: [
                         ...exercise.sets,
-                        { repetitions: null, weight: null, restTime: '03:00' },
+                        { id: crypto.randomUUID(), repetitions: null, weight: null, restTime: '03:00' },
                       ],
                     }
               } else {
@@ -168,8 +169,9 @@ const WorkoutCreate = () => {
               ...exercises,
               {
                 ...exercise,
+                id: crypto.randomUUID(),
                 restTime: '03:00',
-                sets: [{ repetitions: null, weight: null }],
+                sets: [{ id: crypto.randomUUID(), repetitions: null, weight: null }],
               },
             ])
           } else {
@@ -177,7 +179,8 @@ const WorkoutCreate = () => {
               ...exercises,
               {
                 ...exercise,
-                sets: [{ repetitions: null, weight: null, restTime: '03:00' }],
+                id: crypto.randomUUID(),
+                sets: [{ id: crypto.randomUUID(), repetitions: null, weight: null, restTime: '03:00' }],
               },
             ])
           }

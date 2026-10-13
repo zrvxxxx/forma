@@ -1,4 +1,5 @@
 export interface Set {
+  id: string
   repetitions: number | null
   weight: number | null
   restTime?: string

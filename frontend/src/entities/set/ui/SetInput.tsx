@@ -34,7 +34,7 @@ const SetInput = (props: SetInputProps) => {
   })
 
   const repetitions = parser(getValues().input).first
-  const kg = parser(getValues().input).second
+  const weight = parser(getValues().input).second 
 
   const confirmSet = async () => {
     if (!isSubmittedRef.current) {
@@ -45,7 +45,7 @@ const SetInput = (props: SetInputProps) => {
     if (!isValid) {
       setFocus('input')
     } else {
-      addSetValues(repetitions ? Number(repetitions) : null, kg ? Number(kg) : null)
+      addSetValues(repetitions ? Number(repetitions) : null, weight ? Number(weight) : null)
       setFormState('parsedBlock')
     }
 
@@ -108,20 +108,20 @@ const SetInput = (props: SetInputProps) => {
     <div className={styles.setBlock}>
       <div className={styles.set}>
         <span className={styles.setText}>
-          {parser(getValues().input).first ? (
+          {repetitions ? (
             <>
-              <span className={styles.setNum}>{parser(getValues().input).first}</span>
+              <span className={styles.setNum}>{repetitions}</span>
               <span className={styles.setLabel}>repetitions</span>
             </>
           ) : null}
-          {parser(getValues().input).first && parser(getValues().input).second ? (
+          {repetitions && weight ? (
             <span className={styles.setDot} aria-hidden="true">
               ·
             </span>
           ) : null}
-          {parser(getValues().input).second ? (
+          {weight ? (
             <>
-              <span className={styles.setNum}>{parser(getValues().input).second}</span>
+              <span className={styles.setNum}>{weight}</span>
               <span className={styles.setLabel}>kg</span>
             </>
           ) : null}
