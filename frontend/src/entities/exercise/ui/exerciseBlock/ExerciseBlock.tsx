@@ -1,13 +1,27 @@
 'use client'
 
-import { AddButton, ConfirmButton, DeleteButton } from '@/shared/ui'
+import { AddButton, ConfirmButton, DeleteButton, EditButton } from '@/shared/ui'
 
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
+import { useState } from 'react'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
   const { children, name, timeMode = 'base', setIsModalActive, restTime, addSet, deleteExercise } = props
+
+  const [blockState, setBlockState] = useState<'confirmed' | 'unconfirmed'>('unconfirmed')
+
+  const buttons = (
+    blockState === 'unconfirmed' ? (
+    <>
+        <DeleteButton onClick={deleteExercise} />
+        <ConfirmButton onClick={() => setBlockState('confirmed')} />
+    </>
+    ) : (
+      <EditButton onClick={() => setBlockState('unconfirmed')} />
+    )
+  )
 
   const restRow =
     timeMode === 'base' ? (
@@ -74,8 +88,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
     <section className={styles.exercise} aria-label={name}>
       <div className={styles.exerciseHeader}>
         <h2 className={styles.exerciseName}>{name}</h2>
-        <DeleteButton onClick={deleteExercise} />
-        <ConfirmButton onClick={() => undefined} />
+        {buttons}
       </div>
 
       {restRow}
@@ -83,7 +96,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
       <div className={styles.sets}>
         {children}
 
-        <AddButton text={'Add Set'} onClick={addSet} />
+        {blockState === 'unconfirmed' ? <AddButton text={'Add Set'} onClick={addSet} /> : null}
       </div>
     </section>
   )
