@@ -1,7 +1,7 @@
 'use client'
 
-import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes'
+import { useEffect, useState } from 'react'
 
 import styles from './ThemeSwitch.module.scss'
 
@@ -11,9 +11,11 @@ const ThemeSwitch = () => {
 
   useEffect(() => {
     setMounted(true)
-  }, []);
+  }, [])
 
-  if (!mounted) {return null}
+  if (!mounted) {
+    return null
+  }
 
   return (
     <div className={styles.segmented} role="group" aria-label="Theme">
@@ -25,7 +27,7 @@ const ThemeSwitch = () => {
       >
         Dark
       </button>
-      <button 
+      <button
         type="button"
         className={`${styles.segment} ${theme === 'light' ? styles.segmentActive : ''}`}
         aria-pressed="false"

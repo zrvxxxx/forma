@@ -92,13 +92,21 @@ const WorkoutCreate = () => {
                 return exercise.timeMode === 'base'
                   ? {
                       ...exercise,
-                      sets: [...exercise.sets, { id: crypto.randomUUID(), repetitions: null, weight: null }],
+                      sets: [
+                        ...exercise.sets,
+                        { id: crypto.randomUUID(), repetitions: null, weight: null },
+                      ],
                     }
                   : {
                       ...exercise,
                       sets: [
                         ...exercise.sets,
-                        { id: crypto.randomUUID(), repetitions: null, weight: null, restTime: '03:00' },
+                        {
+                          id: crypto.randomUUID(),
+                          repetitions: null,
+                          weight: null,
+                          restTime: '03:00',
+                        },
                       ],
                     }
               } else {
@@ -113,10 +121,8 @@ const WorkoutCreate = () => {
             index,
           })
         }
-        deleteExercise={() => 
-          setExercises((prevExercises) => 
-            prevExercises.filter((_, i) => i !== index)
-          )
+        deleteExercise={() =>
+          setExercises((prevExercises) => prevExercises.filter((_, i) => i !== index))
         }
       >
         {renderSets(sets, index)}
@@ -185,7 +191,9 @@ const WorkoutCreate = () => {
               {
                 ...exercise,
                 id: crypto.randomUUID(),
-                sets: [{ id: crypto.randomUUID(), repetitions: null, weight: null, restTime: '03:00' }],
+                sets: [
+                  { id: crypto.randomUUID(), repetitions: null, weight: null, restTime: '03:00' },
+                ],
               },
             ])
           }

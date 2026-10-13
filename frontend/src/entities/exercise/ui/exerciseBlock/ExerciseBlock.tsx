@@ -1,27 +1,35 @@
 'use client'
 
+import { useState } from 'react'
+
 import { AddButton, ConfirmButton, DeleteButton, EditButton } from '@/shared/ui'
 
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
-import { useState } from 'react'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
-  const { children, name, timeMode = 'base', setIsModalActive, restTime, addSet, deleteExercise } = props
+  const {
+    children,
+    name,
+    timeMode = 'base',
+    setIsModalActive,
+    restTime,
+    addSet,
+    deleteExercise,
+  } = props
 
   const [blockState, setBlockState] = useState<'confirmed' | 'unconfirmed'>('unconfirmed')
 
-  const buttons = (
+  const buttons =
     blockState === 'unconfirmed' ? (
-    <>
+      <>
         <DeleteButton onClick={deleteExercise} />
         <ConfirmButton onClick={() => setBlockState('confirmed')} />
-    </>
+      </>
     ) : (
       <EditButton onClick={() => setBlockState('unconfirmed')} />
     )
-  )
 
   const restRow =
     timeMode === 'base' ? (

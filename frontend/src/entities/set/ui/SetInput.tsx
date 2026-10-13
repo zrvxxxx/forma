@@ -34,7 +34,7 @@ const SetInput = (props: SetInputProps) => {
   })
 
   const repetitions = parser(getValues().input).first
-  const weight = parser(getValues().input).second 
+  const weight = parser(getValues().input).second
 
   const confirmSet = async () => {
     if (!isSubmittedRef.current) {
