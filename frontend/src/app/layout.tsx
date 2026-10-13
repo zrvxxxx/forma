@@ -1,5 +1,7 @@
 import { Roboto } from 'next/font/google'
 
+import { ThemeProvider } from '@/features/themeSwitch'
+
 import '@/shared/styles/globals.scss'
 
 const roboto = Roboto({
@@ -9,7 +11,11 @@ const roboto = Roboto({
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={roboto.className}>{children}</body>
+      <body className={roboto.className}>
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   )
 }
