@@ -1,25 +1,16 @@
-import { defineConfig } from '@playwright/test'
-import dotenv from 'dotenv'
-
-dotenv.config({ path: '../.env.test' })
-
-const FRONTEND_URL = process.env.FRONTEND_URL
-
-if (!FRONTEND_URL) {
-  throw new Error('FRONTEND_URL is not defined')
-}
+import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
 
   use: {
-    baseURL: FRONTEND_URL,
+    baseURL: 'http://localhost:5173',
     headless: true,
   },
 
   webServer: {
     command: 'pnpm dev',
-    url: FRONTEND_URL,
+    url: 'http://localhost:5173',
     reuseExistingServer: !process.env.CI,
   },
-})
+});
