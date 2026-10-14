@@ -8,7 +8,7 @@ import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
 
-import CreateWorkoutButton from './CreateWorkoutButton/CreateWorkoutButton'
+import CreateWorkoutButton from './createWorkoutButton/CreateWorkoutButton'
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
