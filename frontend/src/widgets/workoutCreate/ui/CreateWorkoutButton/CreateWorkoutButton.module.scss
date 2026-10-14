@@ -1,20 +1,18 @@
 .createWorkout {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @include m.flex-center;
 
-  margin-left: auto;
-  padding: 10px 16px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
 
   border: 1px solid var(--color-accent);
-  border-radius: v.$radius-lg;
+  border-radius: v.$radius-xl;
 
   background-color: var(--color-accent);
 
   color: #ffffff;
-  font-size: v.$font-size-md;
+  font-size: v.$font-size-base;
   font-weight: 500;
-  white-space: nowrap;
 
   box-shadow: 0 0 20px -8px var(--color-accent-glow);
 
@@ -32,5 +30,6 @@
 .createWorkoutLabel {
   min-width: 0;
   overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
