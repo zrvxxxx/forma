@@ -16,10 +16,10 @@ const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
-    false | { time: string; index: number; exerciseIndex?: number }
+    false | { time: string; setIndex?: number; exerciseIndex: number }
   >(false)
 
-  const { addSet, addSetValues, deleteSet, setExercise } = useWorkoutCreate(setExercises)
+  const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime } = useWorkoutCreate(setExercises)
 
   const renderSets = (sets: Set[], exerciseIndex: number) => {
     return sets.map(({ restTime, id }, index) => (
@@ -31,7 +31,7 @@ const WorkoutCreate = () => {
           setIsRestTimeModalActive({
             time: restTime ?? '',
             exerciseIndex,
-            index,
+            setIndex: index,
           })
         }
         addSetValues={(repetitions, weight) =>
@@ -53,12 +53,10 @@ const WorkoutCreate = () => {
         setIsModalActive={() =>
           setIsRestTimeModalActive({
             time: restTime,
-            index,
+            exerciseIndex: index,
           })
         }
-        deleteExercise={() =>
-          setExercises((prevExercises) => prevExercises.filter((_, i) => i !== index))
-        }
+        deleteExercise={() => deleteExercise(index)}
       >
         {renderSets(sets, index)}
       </ExerciseBlock>
@@ -73,38 +71,7 @@ const WorkoutCreate = () => {
         <RestTimeAddModal
           setIsModalActive={setIsRestTimeModalActive}
           initialTime={isRestTimeModalActive.time}
-          setTime={(time) => {
-            if (!isRestTimeModalActive.exerciseIndex) {
-              setExercises((prevExercises) =>
-                prevExercises.map((exercise, index) => {
-                  if (index === isRestTimeModalActive.index) {
-                    return { ...exercise, restTime: time }
-                  }
-                  return exercise
-                }),
-              )
-            } else {
-              setExercises((prevExercises) =>
-                prevExercises.map((exercise, index) => {
-                  const setIndex = isRestTimeModalActive.index
-
-                  if (index === isRestTimeModalActive.exerciseIndex) {
-                    return {
-                      ...exercise,
-                      sets: exercise.sets.map((set, i) => {
-                        if (i === setIndex) {
-                          return { ...set, restTime: time }
-                        }
-
-                        return set
-                      }),
-                    }
-                  }
-                  return exercise
-                }),
-              )
-            }
-          }}
+          setTime={(time) => setTime(time, isRestTimeModalActive.setIndex, isRestTimeModalActive.exerciseIndex)}
         />
       ) : null}
 

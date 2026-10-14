@@ -110,11 +110,48 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
     })
   }, [])
 
+  const deleteExercise = useCallback((exerciseIndex: number) => {
+    setExercises((prevExercises) => prevExercises.filter((_, index) => exerciseIndex !== index))
+  }, [])
+
+  const setTime = useCallback((time: string, setIndex: number | undefined, exerciseIndex: number) => {
+    if (!setIndex) {
+      setExercises((prevExercises) =>
+        prevExercises.map((exercise, index) => {
+          if (exerciseIndex === index) {
+            return { ...exercise, restTime: time }
+          }
+          return exercise
+        }),
+      )
+    } else {
+      setExercises((prevExercises) =>
+        prevExercises.map((exercise, index) => {
+          if (exerciseIndex === index) {
+            return {
+              ...exercise,
+              sets: exercise.sets.map((set, i) => {
+                if (setIndex === i) {
+                  return { ...set, restTime: time }
+                }
+
+                return set
+              }),
+            }
+          }
+          return exercise
+        }),
+      )
+    }
+  }, [])
+
   return {
     addSet,
     addSetValues,
     deleteSet,
     setExercise,
+    deleteExercise,
+    setTime,
   }
 }
 
