@@ -115,7 +115,7 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
   }, [])
 
   const setTime = useCallback((time: string, setIndex: number | undefined, exerciseIndex: number) => {
-    if (!setIndex) {
+    if (!(typeof setIndex === 'number')) {
       setExercises((prevExercises) =>
         prevExercises.map((exercise, index) => {
           if (exerciseIndex === index) {
