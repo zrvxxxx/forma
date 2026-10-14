@@ -1,8 +1,46 @@
+import { useCallback } from 'react'
+
 import type { Exercise } from '@/entities/exercise/model/types'
 
 const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] | Exercise[]>>) => {
-  const addSetValues = (setIndex: number, exerciseIndex: number) => {
-    return (repetitions: number | null, weight: number | null) =>
+  const addSet = useCallback((exerciseIndex: number) => {
+    setExercises((prevExercises) =>
+      prevExercises.map((exercise, index) => {
+        if (exerciseIndex === index) {
+          return exercise.timeMode === 'base'
+            ? {
+                ...exercise,
+                sets: [
+                  ...exercise.sets,
+                  { id: crypto.randomUUID(), repetitions: null, weight: null },
+                ],
+              }
+            : {
+                ...exercise,
+                sets: [
+                  ...exercise.sets,
+                  {
+                    id: crypto.randomUUID(),
+                    repetitions: null,
+                    weight: null,
+                    restTime: '03:00',
+                  },
+                ],
+              }
+        } else {
+          return { ...exercise }
+        }
+      }),
+    )
+  }, [])
+
+  const addSetValues = useCallback(
+    (
+      repetitions: number | null,
+      weight: number | null,
+      setIndex: number,
+      exerciseIndex: number,
+    ) => {
       setExercises((prevExercises) =>
         prevExercises.map((exercise, ei) => {
           if (exerciseIndex === ei) {
@@ -31,10 +69,52 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
           }
         }),
       )
-  }
+    },
+    [],
+  )
+
+  const deleteSet = useCallback((setIndex: number, exerciseIndex: number) => {
+    setExercises((prevExercises) =>
+      prevExercises.map((exercise, ei) => {
+        if (exerciseIndex !== ei) {
+          return exercise
+        }
+
+        return {
+          ...exercise,
+          sets: exercise.sets.filter((_, si) => setIndex !== si),
+        }
+      }),
+    )
+  }, [])
+
+  const setExercise = useCallback((exercise: { name: string; timeMode: 'base' | 'custom' }) => {
+    setExercises((prevExercises) => {
+      const newExercise =
+        exercise.timeMode === 'base'
+          ? {
+              ...exercise,
+              id: crypto.randomUUID(),
+              restTime: '03:00',
+              sets: [{ id: crypto.randomUUID(), repetitions: null, weight: null }],
+            }
+          : {
+              ...exercise,
+              id: crypto.randomUUID(),
+              sets: [
+                { id: crypto.randomUUID(), repetitions: null, weight: null, restTime: '03:00' },
+              ],
+            }
+
+      return [...prevExercises, newExercise]
+    })
+  }, [])
 
   return {
+    addSet,
     addSetValues,
+    deleteSet,
+    setExercise,
   }
 }
 

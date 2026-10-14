@@ -19,7 +19,7 @@ const WorkoutCreate = () => {
     false | { time: string; index: number; exerciseIndex?: number }
   >(false)
 
-  const { addSetValues } = useWorkoutCreate(setExercises)
+  const { addSet, addSetValues, deleteSet, setExercise } = useWorkoutCreate(setExercises)
 
   const renderSets = (sets: Set[], exerciseIndex: number) => {
     return sets.map(({ restTime, id }, index) => (
@@ -34,21 +34,10 @@ const WorkoutCreate = () => {
             index,
           })
         }
-        addSetValues={addSetValues(index, exerciseIndex)}
-        deleteSet={() =>
-          setExercises((prevExercises) =>
-            prevExercises.map((exercise, i) => {
-              if (i !== exerciseIndex) {
-                return exercise
-              }
-
-              return {
-                ...exercise,
-                sets: exercise.sets.filter((_, setIndex) => setIndex !== index),
-              }
-            }),
-          )
+        addSetValues={(repetitions, weight) =>
+          addSetValues(repetitions, weight, index, exerciseIndex)
         }
+        deleteSet={() => deleteSet(index, exerciseIndex)}
       />
     ))
   }
@@ -60,36 +49,7 @@ const WorkoutCreate = () => {
         timeMode={timeMode}
         restTime={restTime}
         key={id}
-        addSet={() =>
-          setExercises((prevExercises) =>
-            prevExercises.map((exercise, i) => {
-              if (index === i) {
-                return exercise.timeMode === 'base'
-                  ? {
-                      ...exercise,
-                      sets: [
-                        ...exercise.sets,
-                        { id: crypto.randomUUID(), repetitions: null, weight: null },
-                      ],
-                    }
-                  : {
-                      ...exercise,
-                      sets: [
-                        ...exercise.sets,
-                        {
-                          id: crypto.randomUUID(),
-                          repetitions: null,
-                          weight: null,
-                          restTime: '03:00',
-                        },
-                      ],
-                    }
-              } else {
-                return { ...exercise }
-              }
-            }),
-          )
-        }
+        addSet={() => addSet(index)}
         setIsModalActive={() =>
           setIsRestTimeModalActive({
             time: restTime,
@@ -148,32 +108,7 @@ const WorkoutCreate = () => {
         />
       ) : null}
 
-      <ExerciseAddModal
-        setExercise={(exercise) => {
-          if (exercise.timeMode === 'base') {
-            setExercises([
-              ...exercises,
-              {
-                ...exercise,
-                id: crypto.randomUUID(),
-                restTime: '03:00',
-                sets: [{ id: crypto.randomUUID(), repetitions: null, weight: null }],
-              },
-            ])
-          } else {
-            setExercises([
-              ...exercises,
-              {
-                ...exercise,
-                id: crypto.randomUUID(),
-                sets: [
-                  { id: crypto.randomUUID(), repetitions: null, weight: null, restTime: '03:00' },
-                ],
-              },
-            ])
-          }
-        }}
-      />
+      <ExerciseAddModal setExercise={(exercise) => setExercise(exercise)} />
 
       <button type="button" className={styles.createWorkout}>
         <span className={styles.createWorkoutLabel}>Create workout</span>
