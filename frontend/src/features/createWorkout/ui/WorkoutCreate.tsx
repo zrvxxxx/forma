@@ -8,6 +8,8 @@ import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
 
+import useWorkoutCreate from '../model/useWorkoutCreate'
+
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
@@ -16,6 +18,8 @@ const WorkoutCreate = () => {
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; index: number; exerciseIndex?: number }
   >(false)
+
+  const { addSetValues } = useWorkoutCreate(setExercises)
 
   const renderSets = (sets: Set[], exerciseIndex: number) => {
     return sets.map(({ restTime, id }, index) => (
@@ -30,36 +34,7 @@ const WorkoutCreate = () => {
             index,
           })
         }
-        addSetValues={(repetitions, weight) =>
-          setExercises((prevExercises) =>
-            prevExercises.map((exercise, i) => {
-              if (i === exerciseIndex) {
-                return {
-                  ...exercise,
-                  sets: exercise.sets.map((set, setIndex) => {
-                    if (index === setIndex) {
-                      return exercise.timeMode === 'base'
-                        ? {
-                            id: set.id,
-                            repetitions,
-                            weight,
-                          }
-                        : {
-                            ...set,
-                            repetitions,
-                            weight,
-                          }
-                    } else {
-                      return set
-                    }
-                  }),
-                }
-              } else {
-                return exercise
-              }
-            }),
-          )
-        }
+        addSetValues={addSetValues(index, exerciseIndex)}
         deleteSet={() =>
           setExercises((prevExercises) =>
             prevExercises.map((exercise, i) => {
