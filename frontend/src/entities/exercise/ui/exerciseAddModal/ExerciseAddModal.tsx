@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { AddButton } from '@/shared/ui'
+import { AddButton, Input } from '@/shared/ui'
 
 import {
   ExerciseAddModalSchema,
@@ -27,7 +27,7 @@ const ExerciseAddModal = ({
     resetField,
     getValues,
     control,
-    formState: { isValid },
+    formState: { isValid, errors },
   } = useForm<ExerciseAddModalType>({
     resolver: zodResolver(ExerciseAddModalSchema),
     defaultValues: {
@@ -94,12 +94,13 @@ const ExerciseAddModal = ({
           <label className={styles.fieldLabel} htmlFor="exercise-name">
             Exercise name
           </label>
-          <input
-            {...register('name')}
+          <Input<ExerciseAddModalType>
             id="exercise-name"
-            className={styles.input}
             type="text"
             placeholder="e.g. Pull Ups"
+            register={register}
+            name="name"
+            errorMessage={errors.name?.message}
           />
         </div>
 

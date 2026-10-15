@@ -1,5 +1,5 @@
 import SignUpPage from '@/pages/signUpPage'
 
-export default function() {
+export default function () {
   return <SignUpPage />
 }

@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
 import parser from '@/shared/lib/parser'
-import { ErrorIcon } from '@/shared/ui'
+import ErrorMessage from '@/shared/ui/errorMessage/ErrorMessage'
 
 import {
   RestTimeAddModalSchema,
@@ -128,10 +128,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
         </div>
 
         {errorMessage && isSubmittedRef.current ? (
-          <p id="rest-time-error" className={styles.error} role="alert">
-            <ErrorIcon />
-            <span className={styles.errorText}>{errorMessage}</span>
-          </p>
+          <ErrorMessage id="rest-time-error" errorMessage={errorMessage} />
         ) : null}
 
         <div className={styles.modalActions}>

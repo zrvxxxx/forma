@@ -1,3 +1,5 @@
+import type { Input } from '@/shared/ui'
+
 import styles from './SignIn.module.scss'
 
 const SignIn = () => {
@@ -7,22 +9,15 @@ const SignIn = () => {
         <label className={styles.fieldLabel} htmlFor="sign-in-login">
           Login
         </label>
-        <input
-          id="sign-in-login"
-          className={styles.input}
-          type="text"
-          placeholder="e.g. egor"
-          autoComplete="username"
-        />
+        <Input id="sign-in-login" type="text" placeholder="e.g. egor" autoComplete="username" />
       </div>
 
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-in-password">
           Password
         </label>
-        <input
+        <Input
           id="sign-in-password"
-          className={styles.input}
           type="password"
           placeholder="e.g. 1qaz2wsx"
           autoComplete="current-password"
