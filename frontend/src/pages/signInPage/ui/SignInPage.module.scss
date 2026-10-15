@@ -1,0 +1,22 @@
+.page {
+  display: flex;
+  flex-direction: column;
+
+  min-height: calc(100svh - 92px);
+
+  @include bp.respond-to('md') {
+    min-height: calc(100svh - 112px);
+  }
+}
+
+.shell {
+  @include m.flex-center;
+
+  flex: 1;
+  width: 100%;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+}
