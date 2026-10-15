@@ -114,36 +114,39 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
     setExercises((prevExercises) => prevExercises.filter((_, index) => exerciseIndex !== index))
   }, [])
 
-  const setTime = useCallback((time: string, setIndex: number | undefined, exerciseIndex: number) => {
-    if (!(typeof setIndex === 'number')) {
-      setExercises((prevExercises) =>
-        prevExercises.map((exercise, index) => {
-          if (exerciseIndex === index) {
-            return { ...exercise, restTime: time }
-          }
-          return exercise
-        }),
-      )
-    } else {
-      setExercises((prevExercises) =>
-        prevExercises.map((exercise, index) => {
-          if (exerciseIndex === index) {
-            return {
-              ...exercise,
-              sets: exercise.sets.map((set, i) => {
-                if (setIndex === i) {
-                  return { ...set, restTime: time }
-                }
-
-                return set
-              }),
+  const setTime = useCallback(
+    (time: string, setIndex: number | undefined, exerciseIndex: number) => {
+      if (!(typeof setIndex === 'number')) {
+        setExercises((prevExercises) =>
+          prevExercises.map((exercise, index) => {
+            if (exerciseIndex === index) {
+              return { ...exercise, restTime: time }
             }
-          }
-          return exercise
-        }),
-      )
-    }
-  }, [])
+            return exercise
+          }),
+        )
+      } else {
+        setExercises((prevExercises) =>
+          prevExercises.map((exercise, index) => {
+            if (exerciseIndex === index) {
+              return {
+                ...exercise,
+                sets: exercise.sets.map((set, i) => {
+                  if (setIndex === i) {
+                    return { ...set, restTime: time }
+                  }
+
+                  return set
+                }),
+              }
+            }
+            return exercise
+          }),
+        )
+      }
+    },
+    [],
+  )
 
   return {
     addSet,

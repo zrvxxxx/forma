@@ -14,13 +14,13 @@ import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
-  console.log(exercises)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }
   >(false)
 
-  const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime } = useWorkoutCreate(setExercises)
+  const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime } =
+    useWorkoutCreate(setExercises)
 
   const renderSets = (sets: Set[], exerciseIndex: number) => {
     return sets.map(({ restTime, id }, index) => (
@@ -72,7 +72,9 @@ const WorkoutCreate = () => {
         <RestTimeAddModal
           setIsModalActive={setIsRestTimeModalActive}
           initialTime={isRestTimeModalActive.time}
-          setTime={(time) => setTime(time, isRestTimeModalActive.setIndex, isRestTimeModalActive.exerciseIndex)}
+          setTime={(time) =>
+            setTime(time, isRestTimeModalActive.setIndex, isRestTimeModalActive.exerciseIndex)
+          }
         />
       ) : null}
 
