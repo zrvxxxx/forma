@@ -26,7 +26,7 @@ const SignUp = () => {
         {/* /> */}
       </div>
 
-      <PrimaryButton text='Sign up' type='submit' onClick={() => {}} />
+      <PrimaryButton text="Sign up" type="submit" onClick={() => {}} />
     </form>
   )
 }

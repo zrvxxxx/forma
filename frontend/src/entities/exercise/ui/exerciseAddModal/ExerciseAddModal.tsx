@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { AddButton, Input, ErrorMessage, PrimaryButton } from '@/shared/ui'
+import { Input, ErrorMessage, PrimaryButton, PlusSvg, SecondButton } from '@/shared/ui'
 
 import {
   ExerciseAddModalSchema,
@@ -142,7 +142,7 @@ const ExerciseAddModal = ({
         </div>
 
         <div className={styles.modalActions}>
-          <PrimaryButton text='Add exercise' padding='10px 16px' onClick={addExercise} />
+          <PrimaryButton text="Add exercise" padding="10px 16px" onClick={addExercise} />
         </div>
       </div>
     </div>
@@ -150,7 +150,9 @@ const ExerciseAddModal = ({
 
   return (
     <>
-      <AddButton text={'Add Exercise'} onClick={() => setIsModalActive(true)} />
+      <SecondButton text="Add exercise" onClick={() => setIsModalActive(true)}>
+        <PlusSvg width={16} height={16} />
+      </SecondButton>
 
       {isModalActive ? modal : null}
     </>

@@ -1,4 +1,4 @@
-export { default as AddButton } from './addButton/AddButton'
+export { default as SecondButton } from './secondButton/SecondButton'
 export { default as BackButton } from './backButton/BackButton'
 export { default as ConfirmButton } from './confirmButton/ConfirmButton'
 export { default as Container } from './container/Container'

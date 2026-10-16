@@ -132,7 +132,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
         ) : null}
 
         <div className={styles.modalActions}>
-          <PrimaryButton text='Save' onClick={save} />
+          <PrimaryButton text="Save" onClick={save} />
         </div>
       </div>
     </div>

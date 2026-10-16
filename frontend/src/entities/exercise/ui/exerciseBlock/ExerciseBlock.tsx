@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { AddButton, ConfirmButton, DeleteButton, EditButton } from '@/shared/ui'
+import { SecondButton, ConfirmButton, DeleteButton, EditButton, PlusSvg } from '@/shared/ui'
 
 import type { ExerciseBlockProps } from '../../model/types'
 
@@ -104,7 +104,10 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
       <div className={styles.sets}>
         {children}
 
-        {blockState === 'unconfirmed' ? <AddButton text={'Add Set'} onClick={addSet} /> : null}
+        {blockState === 'unconfirmed' ?
+          <SecondButton text='Add Set' onClick={addSet}>
+            <PlusSvg width={16} height={16} />
+          </SecondButton> : null}
       </div>
     </section>
   )

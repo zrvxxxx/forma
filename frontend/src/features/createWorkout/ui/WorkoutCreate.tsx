@@ -81,7 +81,7 @@ const WorkoutCreate = () => {
 
       <ExerciseAddModal setExercise={(exercise) => setExercise(exercise)} />
 
-      <PrimaryButton text="Create workout" width='100%' onClick={() => {}} />
+      <PrimaryButton text="Create workout" width="100%" onClick={() => {}} />
     </>
   )
 }
