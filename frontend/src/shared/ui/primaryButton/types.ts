@@ -1,5 +1,5 @@
 export interface PrimaryButtonProps {
-  type?: 'button'
+  type?: 'button' | 'submit'
   text: string
   width?: string
   padding?: string

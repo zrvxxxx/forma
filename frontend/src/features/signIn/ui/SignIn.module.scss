@@ -18,28 +18,3 @@
   color: var(--color-text-muted);
   font-size: v.$font-size-md;
 }
-
-.submit {
-  padding: 12px 16px;
-
-  border: 1px solid var(--color-accent);
-  border-radius: v.$radius-lg;
-
-  background-color: var(--color-accent);
-
-  color: #ffffff;
-  font-size: v.$font-size-base;
-  font-weight: 500;
-
-  box-shadow: 0 0 20px -8px var(--color-accent-glow);
-
-  @include m.transition(filter, transform);
-
-  @include m.hover {
-    filter: brightness(1.08);
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-}

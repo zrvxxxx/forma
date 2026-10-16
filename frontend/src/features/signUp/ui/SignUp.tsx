@@ -1,4 +1,6 @@
-import { Input } from '@/shared/ui'
+'use client'
+
+import { Input, PrimaryButton } from '@/shared/ui'
 
 import styles from './SignUp.module.scss'
 
@@ -9,24 +11,22 @@ const SignUp = () => {
         <label className={styles.fieldLabel} htmlFor="sign-up-login">
           Login
         </label>
-        <Input id="sign-up-login" type="text" placeholder="e.g. egor" autoComplete="username" />
+        {/* <Input id="sign-up-login" type="text" placeholder="e.g. egor" autoComplete="username" /> */}
       </div>
 
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-password">
           Password
         </label>
-        <Input
-          id="sign-up-password"
-          type="password"
-          placeholder="e.g. 1qaz2wsx"
-          autoComplete="new-password"
-        />
+        {/* <Input */}
+        {/*   id="sign-up-password" */}
+        {/*   type="password" */}
+        {/*   placeholder="e.g. 1qaz2wsx" */}
+        {/*   autoComplete="new-password" */}
+        {/* /> */}
       </div>
 
-      <button type="submit" className={styles.submit}>
-        Sign up
-      </button>
+      <PrimaryButton text='Sign up' type='submit' onClick={() => {}} />
     </form>
   )
 }
