@@ -1,0 +1,32 @@
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 14px;
+  padding: 10px 12px;
+
+  border: 1px solid color-mix(in srgb, var(--color-error) 40%, transparent);
+  border-radius: v.$radius-lg;
+
+  background: color-mix(in srgb, var(--color-error) 8%, transparent);
+
+  color: var(--color-error);
+  font-size: v.$font-size-sm;
+  line-height: 1.4;
+
+  @include m.transition(border-color, background-color);
+}
+
+.errorText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+

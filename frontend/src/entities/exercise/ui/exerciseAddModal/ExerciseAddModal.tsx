@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { AddButton, Input } from '@/shared/ui'
+import { AddButton, Input, ErrorMessage } from '@/shared/ui'
 
 import {
   ExerciseAddModalSchema,
@@ -22,13 +22,17 @@ const ExerciseAddModal = ({
 
   const overlayRef = useRef(null)
 
+  const isSubmittedRef = useRef(false)
+
   const {
     register,
     resetField,
     getValues,
     control,
-    formState: { isValid, errors },
+    trigger,
+    formState: { errors },
   } = useForm<ExerciseAddModalType>({
+    mode: 'onTouched',
     resolver: zodResolver(ExerciseAddModalSchema),
     defaultValues: {
       name: '',
@@ -37,6 +41,12 @@ const ExerciseAddModal = ({
   })
 
   const addExercise = async () => {
+    if (!isSubmittedRef.current) {
+      isSubmittedRef.current = true
+    }
+
+    const isValid = await trigger('name')
+
     if (isValid) {
       setExercise({
         name: getValues().name,
@@ -46,6 +56,8 @@ const ExerciseAddModal = ({
       resetField('name')
     }
   }
+
+  const nameError = errors.name?.message
 
   const modal = (
     <div
@@ -100,8 +112,10 @@ const ExerciseAddModal = ({
             placeholder="e.g. Pull Ups"
             register={register}
             name="name"
-            errorMessage={errors.name?.message}
           />
+          {nameError && isSubmittedRef.current 
+            ? <ErrorMessage id='exercise-name-error' errorMessage={errors.name?.message} /> : null
+          }
         </div>
 
         <div className={styles.toggleRow}>

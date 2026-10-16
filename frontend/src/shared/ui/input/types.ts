@@ -7,5 +7,4 @@ export interface InputProps<T extends FieldValues> {
   autoComplete?: 'username' | 'current-password' | 'new-password'
   name: Path<T>
   register: UseFormRegister<T>
-  errorMessage: string | undefined
 }
