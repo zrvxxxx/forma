@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { AddButton, Input, ErrorMessage } from '@/shared/ui'
+import { AddButton, Input, ErrorMessage, PrimaryButton } from '@/shared/ui'
 
 import {
   ExerciseAddModalSchema,
@@ -54,6 +54,7 @@ const ExerciseAddModal = ({
       })
       setIsModalActive(false)
       resetField('name')
+      isSubmittedRef.current = false
     }
   }
 
@@ -113,9 +114,9 @@ const ExerciseAddModal = ({
             register={register}
             name="name"
           />
-          {nameError && isSubmittedRef.current 
-            ? <ErrorMessage id='exercise-name-error' errorMessage={errors.name?.message} /> : null
-          }
+          {nameError && isSubmittedRef.current ? (
+            <ErrorMessage id="exercise-name-error" errorMessage={errors.name?.message} />
+          ) : null}
         </div>
 
         <div className={styles.toggleRow}>
@@ -141,9 +142,7 @@ const ExerciseAddModal = ({
         </div>
 
         <div className={styles.modalActions}>
-          <button type="button" className={styles.buttonPrimary} onClick={addExercise}>
-            Add exercise
-          </button>
+          <PrimaryButton text='Add exercise' padding='10px 16px' onClick={addExercise} />
         </div>
       </div>
     </div>

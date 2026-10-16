@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
 import parser from '@/shared/lib/parser'
-import ErrorMessage from '@/shared/ui/errorMessage/ErrorMessage'
+import { PrimaryButton, ErrorMessage } from '@/shared/ui'
 
 import {
   RestTimeAddModalSchema,
@@ -132,9 +132,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
         ) : null}
 
         <div className={styles.modalActions}>
-          <button type="button" className={styles.buttonPrimary} onClick={save}>
-            Save
-          </button>
+          <PrimaryButton text='Save' onClick={save} />
         </div>
       </div>
     </div>

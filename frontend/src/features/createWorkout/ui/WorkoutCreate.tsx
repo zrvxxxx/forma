@@ -7,6 +7,7 @@ import type { Exercise } from '@/entities/exercise/model/types'
 import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
+import { PrimaryButton } from '@/shared/ui'
 
 import useWorkoutCreate from '../model/useWorkoutCreate'
 
@@ -80,9 +81,7 @@ const WorkoutCreate = () => {
 
       <ExerciseAddModal setExercise={(exercise) => setExercise(exercise)} />
 
-      <button type="button" className={styles.createWorkout}>
-        <span className={styles.createWorkoutLabel}>Create workout</span>
-      </button>
+      <PrimaryButton text="Create workout" width='100%' onClick={() => {}} />
     </>
   )
 }
