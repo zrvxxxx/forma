@@ -1,6 +1,6 @@
 'use client'
 
-import { Input, PrimaryButton } from '@/shared/ui'
+import { Input, Link, PrimaryButton } from '@/shared/ui'
 
 import styles from './SignIn.module.scss'
 
@@ -27,6 +27,8 @@ const SignIn = () => {
       </div>
 
       <PrimaryButton text="Sign in" type="submit" onClick={() => {}} />
+
+      <Link href="/sign-up" text='No account? Sign up' />
     </form>
   )
 }

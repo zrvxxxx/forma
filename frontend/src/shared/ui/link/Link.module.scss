@@ -1,0 +1,12 @@
+.link {
+  color: var(--color-text-muted);
+  font-size: v.$font-size-md;
+  text-align: center;
+  white-space: nowrap;
+
+  @include m.transition(color);
+
+  @include m.hover {
+    color: var(--color-accent);
+  }
+}

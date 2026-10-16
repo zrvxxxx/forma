@@ -104,10 +104,11 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
       <div className={styles.sets}>
         {children}
 
-        {blockState === 'unconfirmed' ?
-          <SecondButton text='Add Set' onClick={addSet}>
+        {blockState === 'unconfirmed' ? (
+          <SecondButton text="Add Set" onClick={addSet}>
             <PlusSvg width={16} height={16} />
-          </SecondButton> : null}
+          </SecondButton>
+        ) : null}
       </div>
     </section>
   )
