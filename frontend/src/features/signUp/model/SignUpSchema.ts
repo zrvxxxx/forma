@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const registerSchema = z.object({
+export const SignUpSchema = z.object({
   login: z
     .string()
     .min(3, "Логин должен содержать минимум 3 символа")
@@ -16,14 +16,4 @@ export const registerSchema = z.object({
     .max(128, "Пароль должен содержать максимум 128 символов"),
 });
 
-export const loginSchema = z.object({
-  login: z
-    .string()
-    .trim()
-    .min(1, "Введите логин")
-    .transform((v) => v.normalize("NFKC")),
-  password: z.string().min(1, "Введите пароль"),
-});
-
-export type RegisterFormData = z.infer<typeof registerSchema>;
-export type LoginFormData = z.infer<typeof loginSchema>;
+export type SignUp = z.infer<typeof SignUpSchema>;
