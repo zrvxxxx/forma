@@ -28,7 +28,7 @@ const SignIn = () => {
 
       <PrimaryButton text="Sign in" type="submit" onClick={() => {}} />
 
-      <Link href="/sign-up" text='No account? Sign up' />
+      <Link href="/sign-up" text="No account? Sign up" />
     </form>
   )
 }
