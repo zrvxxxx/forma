@@ -1,18 +1,24 @@
 'use client'
 
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
-import styles from './BackButton.module.scss'
+import styles from './BackLink.module.scss'
 
-const BackButton = () => {
+const BackLink = ({ href = '#' }) => {
   const router = useRouter()
 
   return (
-    <button
-      type="button"
-      className={styles.iconButton}
+    <Link
+      href={href}
       aria-label="Back"
-      onClick={() => router.back()}
+      className={styles.iconLink}
+      onClick={(e) => {
+        if (href === '#') {
+          e.preventDefault()
+          router.back()
+        }
+      }}
     >
       <svg
         viewBox="0 0 24 24"
@@ -28,8 +34,8 @@ const BackButton = () => {
         <path d="M19 12H5" />
         <path d="m12 19-7-7 7-7" />
       </svg>
-    </button>
+    </Link>
   )
 }
 
-export default BackButton
+export default BackLink

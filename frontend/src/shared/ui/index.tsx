@@ -1,5 +1,5 @@
 export { default as SecondButton } from './secondButton/SecondButton'
-export { default as BackButton } from './backButton/BackButton'
+export { default as BackLink } from './backLink/BackLink'
 export { default as ConfirmButton } from './confirmButton/ConfirmButton'
 export { default as Container } from './container/Container'
 export { default as DeleteButton } from './deleteButton/DeleteButton'
