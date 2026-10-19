@@ -9,7 +9,7 @@ const SignUpPage = () => {
       <div className="ambient-glow" aria-hidden="true" />
       <Container>
         <div className={styles.page}>
-          <Header title="Sign up" />
+          <Header title="Sign up" href='/' />
 
           <div className={styles.shell}>
             <div className={styles.card}>

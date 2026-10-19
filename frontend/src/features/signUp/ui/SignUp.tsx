@@ -5,12 +5,12 @@ import { useForm } from 'react-hook-form'
 
 import { Input, Link, PrimaryButton } from '@/shared/ui'
 
-import { SignUpSchema, type SignUp } from '../model/SignUpSchema'
+import { SignUpSchema, type SignUp as SignUpType } from '../model/SignUpSchema'
 
 import styles from './SignUp.module.scss'
 
 const SignUp = () => {
-  const { register } = useForm<SignUp>({
+  const { register } = useForm<SignUpType>({
     resolver: zodResolver(SignUpSchema),
     defaultValues: {
       login: '',
@@ -26,7 +26,7 @@ const SignUp = () => {
           Login
         </label>
         <Input 
-          <SignUp>
+          <SignUpType>
           register={register}
           name='login'
           id="sign-up-login"
@@ -41,7 +41,7 @@ const SignUp = () => {
           Password
         </label>
         <Input
-          <SignUp>
+          <SignUpType>
           register={register}
           name='password'
           id="sign-up-password"
@@ -56,7 +56,7 @@ const SignUp = () => {
           Confirm password
         </label>
         <Input
-          <SignUp>
+          <SignUpType>
           register={register}
           name='confirmPassword'
           id="sign-up-confirm-password"
