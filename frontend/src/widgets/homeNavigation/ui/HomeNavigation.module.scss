@@ -53,6 +53,12 @@
   margin-left: auto;
 }
 
+.kbd-badge {
+  @media (any-hover: none) {
+    display: none;
+  }
+}
+
 @include bp.respond-to('md') {
   .menu {
     max-width: 440px;
