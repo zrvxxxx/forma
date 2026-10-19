@@ -3,5 +3,6 @@ export interface PrimaryButtonProps {
   text: string
   width?: string
   padding?: string
-  onClick: () => void
+  disabled?: boolean
+  onClick?: () => void
 }

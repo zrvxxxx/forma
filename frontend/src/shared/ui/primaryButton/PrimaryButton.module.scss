@@ -14,14 +14,23 @@
 
   box-shadow: 0 0 20px -8px var(--color-accent-glow);
 
-  @include m.transition(filter, transform);
+  @include m.transition(filter, transform, opacity);
 
-  @include m.hover {
-    filter: brightness(1.08);
+  &:not(:disabled) {
+    @include m.hover {
+      filter: brightness(1.08);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
   }
 
-  &:active {
-    transform: scale(0.98);
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    filter: saturate(0.6);
+    box-shadow: none;
   }
 }
 

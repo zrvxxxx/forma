@@ -3,14 +3,18 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 
-import { Input, Link, PrimaryButton } from '@/shared/ui'
+import { ErrorMessage, Input, Link, PrimaryButton } from '@/shared/ui'
 
 import { SignUpSchema, type SignUp as SignUpType } from '../model/SignUpSchema'
 
 import styles from './SignUp.module.scss'
 
 const SignUp = () => {
-  const { register } = useForm<SignUpType>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting }
+  } = useForm<SignUpType>({
     resolver: zodResolver(SignUpSchema),
     defaultValues: {
       login: '',
@@ -19,8 +23,19 @@ const SignUp = () => {
     },
   })
 
+  const onSumbit = () => {
+  }
+
+  const loginErrorMessage = errors.login?.message
+  const passwordErrorMessage = errors.password?.message
+  const confirmPasswordErrorMessage = errors.confirmPassword?.message
+
   return (
-    <form className={styles.form} aria-label="Sign up">
+    <form 
+      className={styles.form}
+      aria-label="Sign up"
+      onSubmit={handleSubmit(onSumbit)}
+    >
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-login">
           Login
@@ -34,6 +49,7 @@ const SignUp = () => {
           placeholder="e.g. egor"
           autoComplete="username"
         />
+        <ErrorMessage id='sign-up-login-error' errorMessage={loginErrorMessage} />
       </div>
 
       <div className={styles.field}>
@@ -49,6 +65,7 @@ const SignUp = () => {
           placeholder="e.g. 1qaz2wsx"
           autoComplete="new-password"
         />
+        <ErrorMessage id='sign-up-password' errorMessage={passwordErrorMessage} />
       </div>
 
       <div className={styles.field}>
@@ -64,9 +81,14 @@ const SignUp = () => {
           placeholder="Repeat your password"
           autoComplete="new-password"
         />
+        <ErrorMessage id='sign-up-confirm-password-error' errorMessage={confirmPasswordErrorMessage} />
       </div>
 
-      <PrimaryButton text="Sign up" type="submit" onClick={() => {}} />
+      <PrimaryButton 
+        text={isSubmitting ? "Signing up..." : "Sign up"}
+        type="submit"
+        disabled={isSubmitting}
+      />
 
       <Link href="/sign-in" text="Have account? Sign in" />
     </form>
