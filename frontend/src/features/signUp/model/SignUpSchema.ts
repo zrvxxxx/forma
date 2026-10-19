@@ -20,20 +20,26 @@ const LOGIN_REGEXES = SCRIPT_GROUPS.map(
   (group) => new RegExp(`^[${group.map((s) => `\\p{scx=${s}}`).join('')}\\p{N}_]+$`, 'u'),
 )
 
-export const SignUpSchema = z.object({
-  login: z
-    .string()
-    .min(3, 'Логин должен содержать минимум 3 символа')
-    .max(32, 'Логин должен содержать максимум 32 символа')
-    .transform((v) => v.normalize('NFKC'))
-    .refine((v) => LOGIN_REGEXES.some((re) => re.test(v)), {
-      message:
-        'Логин может содержать только буквы одного алфавита, цифры и _ (нельзя смешивать, например, латиницу и кириллицу)',
-    }),
-  password: z
-    .string()
-    .min(8, 'Пароль должен содержать минимум 8 символов')
-    .max(128, 'Пароль должен содержать максимум 128 символов'),
-})
+export const SignUpSchema = z
+  .object({
+    login: z
+      .string()
+      .min(3, 'Login must be at least 3 characters long')
+      .max(32, 'Login must be at most 32 characters long')
+      .transform((v) => v.normalize('NFKC'))
+      .refine((v) => LOGIN_REGEXES.some((re) => re.test(v)), {
+        message:
+          'Login may only contain letters from a single alphabet, digits, and _ (mixing, for example, Latin and Cyrillic is not allowed)',
+      }),
+    password: z
+      .string()
+      .min(8, 'Password must be at least 8 characters long')
+      .max(128, 'Password must be at most 128 characters long'),
+    confirmPassword: z.string().min(1, 'Please confirm your password'),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match',
+    path: ['confirmPassword'],
+  })
 
 export type SignUp = z.infer<typeof SignUpSchema>
