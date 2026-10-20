@@ -1,8 +1,8 @@
 import styles from './DeleteButton.module.scss'
 
-const DeleteButton = ({ onClick }: { onClick: () => void }) => {
+const DeleteButton = ({ ariaLabel, onClick }: { ariaLabel: string, onClick: () => void }) => {
   return (
-    <button type="button" className={styles.setDelete} aria-label="Delete set" onClick={onClick}>
+    <button type="button" className={styles.setDelete} aria-label={ariaLabel} onClick={onClick}>
       <svg
         viewBox="0 0 24 24"
         width={15}

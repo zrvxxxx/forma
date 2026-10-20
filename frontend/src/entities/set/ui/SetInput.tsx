@@ -54,7 +54,7 @@ const SetInput = (props: SetInputProps) => {
 
   const controlBlock = (
     <>
-      <DeleteButton onClick={deleteSet} />
+      <DeleteButton ariaLabel='Delete set' onClick={deleteSet} />
       {errors.input && !isClickingButton && isSubmittedRef.current ? (
         <ErrorIcon />
       ) : (

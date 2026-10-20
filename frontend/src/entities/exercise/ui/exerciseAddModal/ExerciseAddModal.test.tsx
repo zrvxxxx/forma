@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import ExerciseAddModal from './ExerciseAddModal'
 
 const openModal = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.click(screen.getByRole('button', { name: 'Add Exercise' }))
+  await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
   return screen.getByRole('dialog')
 }
@@ -17,7 +17,7 @@ describe('ExerciseAddModal', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Add Exercise' }))
+    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveAttribute('aria-modal', 'true')

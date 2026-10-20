@@ -7,7 +7,7 @@ import WorkoutCreate from './WorkoutCreate'
 type User = ReturnType<typeof userEvent.setup>
 
 const addExercise = async (user: User, name: string, options: { customRest?: boolean } = {}) => {
-  await user.click(screen.getByRole('button', { name: 'Add Exercise' }))
+  await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
   const dialog = screen.getByRole('dialog')
   await user.type(within(dialog).getByLabelText('Exercise name'), name)
@@ -34,7 +34,7 @@ describe('WorkoutCreate', () => {
     render(<WorkoutCreate />)
 
     expect(screen.queryByRole('region')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Add Exercise' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Add exercise' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Create workout' })).toBeInTheDocument()
   })
 
