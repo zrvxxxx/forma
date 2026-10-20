@@ -104,7 +104,9 @@ describe('WorkoutCreate', () => {
 
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
-    await user.click(within(getExerciseHeader(region)).getByRole('button', { name: 'Delete set' }))
+    await user.click(
+      within(getExerciseHeader(region)).getByRole('button', { name: 'Delete exercise' }),
+    )
 
     expect(screen.queryByRole('region', { name: 'Bench Press' })).not.toBeInTheDocument()
   })
