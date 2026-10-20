@@ -1,25 +1,17 @@
+import { SwitchButton } from '@/shared/ui'
+
 import styles from './WorkoutControls.module.scss'
 
-const WorkoutControls = () => {
+const WorkoutControls = ({ controls }: { controls: { label: string, isActive: boolean, onClick: () => void }[] }) => {
   return (
-      <div className={styles.workoutControls}>
-        {['Set workout date', 'Mark for next workout', 'Review workout'].map((label) => (
-          <div className={styles.toggleRow} key={label}>
-            <span className={styles.toggleLabel}>{label}</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked="false"
-              aria-label={label}
-              className={styles.switch}
-            >
-              <span className={styles.switchTrack}>
-                <span className={styles.switchThumb} />
-              </span>
-            </button>
-          </div>
-        ))}
-      </div>
+    <div className={styles.workoutControls}>
+      {controls.map(({ label, isActive, onClick }) => (
+        <div className={styles.toggleRow} key={label}>
+          <span className={styles.toggleLabel}>{label}</span>
+          <SwitchButton ariaLabel={label} isActive={isActive} onClick={onClick} />
+        </div>
+      ))}
+    </div>
   )
 }
 

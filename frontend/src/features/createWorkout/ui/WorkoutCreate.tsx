@@ -9,6 +9,7 @@ import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
 import { PrimaryButton } from '@/shared/ui'
 
+import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
 
 import WorkoutControls from './parts/WorkoutControls'
@@ -20,6 +21,8 @@ const WorkoutCreate = () => {
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }
   >(false)
+
+  const { controls } = useWorkoutControls()
 
   const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime } =
     useWorkoutCreate(setExercises)
@@ -68,7 +71,7 @@ const WorkoutCreate = () => {
 
   return (
     <>
-      <WorkoutControls />
+      <WorkoutControls controls={controls} />
 
       <div className={styles.exercises}>{renderExercises()}</div>
 

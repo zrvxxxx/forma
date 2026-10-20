@@ -7,7 +7,7 @@ const SwitchButton = ({
   onClick,
 }: {
   isActive: boolean
-  ref: React.Ref<HTMLButtonElement>
+  ref?: React.Ref<HTMLButtonElement>
   ariaLabel: string
   onClick: () => void
 }) => {
