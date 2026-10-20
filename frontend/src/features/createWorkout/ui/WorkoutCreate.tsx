@@ -11,6 +11,7 @@ import { PrimaryButton } from '@/shared/ui'
 
 import useWorkoutCreate from '../model/useWorkoutCreate'
 
+import WorkoutControls from './parts/WorkoutControls'
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
@@ -67,24 +68,7 @@ const WorkoutCreate = () => {
 
   return (
     <>
-      <div className={styles.workoutControls}>
-        {['Set workout date', 'Mark for next workout', 'Review workout'].map((label) => (
-          <div className={styles.toggleRow} key={label}>
-            <span className={styles.toggleLabel}>{label}</span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked="false"
-              aria-label={label}
-              className={styles.switch}
-            >
-              <span className={styles.switchTrack}>
-                <span className={styles.switchThumb} />
-              </span>
-            </button>
-          </div>
-        ))}
-      </div>
+      <WorkoutControls />
 
       <div className={styles.exercises}>{renderExercises()}</div>
 
