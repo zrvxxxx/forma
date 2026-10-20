@@ -13,7 +13,7 @@ const SignIn = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting }
+    formState: { errors, isSubmitting },
   } = useForm<SignInType>({
     resolver: zodResolver(SignInSchema),
     defaultValues: {
@@ -22,31 +22,26 @@ const SignIn = () => {
     },
   })
 
-  const onSubmit = () => {
-  }
+  const onSubmit = () => {}
 
   const loginErrorMessage = errors.login?.message
   const passwordErrorMessage = errors.password?.message
 
   return (
-    <form
-      className={styles.form}
-      aria-label="Sign in"
-      onSubmit={handleSubmit(onSubmit)}
-    >
+    <form className={styles.form} aria-label="Sign in" onSubmit={handleSubmit(onSubmit)}>
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-in-login">
           Login
         </label>
         <Input
           register={register}
-          name='login'
+          name="login"
           id="sign-in-login"
           type="text"
           placeholder="e.g. egor"
           autoComplete="username"
         />
-        <ErrorMessage id='sign-in-login-error' errorMessage={loginErrorMessage} />
+        <ErrorMessage id="sign-in-login-error" errorMessage={loginErrorMessage} />
       </div>
 
       <div className={styles.field}>
@@ -55,18 +50,18 @@ const SignIn = () => {
         </label>
         <Input
           register={register}
-          name='password'
+          name="password"
           id="sign-in-password"
           type="password"
           placeholder="e.g. 1qaz2wsx"
           autoComplete="current-password"
         />
-        <ErrorMessage id='sign-in-password-error' errorMessage={passwordErrorMessage} />
+        <ErrorMessage id="sign-in-password-error" errorMessage={passwordErrorMessage} />
       </div>
 
       <PrimaryButton
-        text={isSubmitting ? "Signing in..." : "Sign in"}
-        type="submit" 
+        text={isSubmitting ? 'Signing in...' : 'Sign in'}
+        type="submit"
         disabled={isSubmitting}
       />
 

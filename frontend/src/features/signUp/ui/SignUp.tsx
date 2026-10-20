@@ -13,7 +13,7 @@ const SignUp = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting }
+    formState: { errors, isSubmitting },
   } = useForm<SignUpType>({
     resolver: zodResolver(SignUpSchema),
     defaultValues: {
@@ -23,69 +23,64 @@ const SignUp = () => {
     },
   })
 
-  const onSumbit = () => {
-  }
+  const onSumbit = () => {}
 
   const loginErrorMessage = errors.login?.message
   const passwordErrorMessage = errors.password?.message
   const confirmPasswordErrorMessage = errors.confirmPassword?.message
 
   return (
-    <form 
-      className={styles.form}
-      aria-label="Sign up"
-      onSubmit={handleSubmit(onSumbit)}
-    >
+    <form className={styles.form} aria-label="Sign up" onSubmit={handleSubmit(onSumbit)}>
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-login">
           Login
         </label>
-        <Input 
-          <SignUpType>
+        <Input<SignUpType>
           register={register}
-          name='login'
+          name="login"
           id="sign-up-login"
-          type="text" 
+          type="text"
           placeholder="e.g. egor"
           autoComplete="username"
         />
-        <ErrorMessage id='sign-up-login-error' errorMessage={loginErrorMessage} />
+        <ErrorMessage id="sign-up-login-error" errorMessage={loginErrorMessage} />
       </div>
 
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-password">
           Password
         </label>
-        <Input
-          <SignUpType>
+        <Input<SignUpType>
           register={register}
-          name='password'
+          name="password"
           id="sign-up-password"
           type="password"
           placeholder="e.g. 1qaz2wsx"
           autoComplete="new-password"
         />
-        <ErrorMessage id='sign-up-password' errorMessage={passwordErrorMessage} />
+        <ErrorMessage id="sign-up-password" errorMessage={passwordErrorMessage} />
       </div>
 
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-confirm-password">
           Confirm password
         </label>
-        <Input
-          <SignUpType>
+        <Input<SignUpType>
           register={register}
-          name='confirmPassword'
+          name="confirmPassword"
           id="sign-up-confirm-password"
           type="password"
           placeholder="Repeat your password"
           autoComplete="new-password"
         />
-        <ErrorMessage id='sign-up-confirm-password-error' errorMessage={confirmPasswordErrorMessage} />
+        <ErrorMessage
+          id="sign-up-confirm-password-error"
+          errorMessage={confirmPasswordErrorMessage}
+        />
       </div>
 
-      <PrimaryButton 
-        text={isSubmitting ? "Signing up..." : "Sign up"}
+      <PrimaryButton
+        text={isSubmitting ? 'Signing up...' : 'Sign up'}
         type="submit"
         disabled={isSubmitting}
       />

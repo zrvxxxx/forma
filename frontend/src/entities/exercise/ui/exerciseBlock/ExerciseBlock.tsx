@@ -24,7 +24,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
   const buttons =
     blockState === 'unconfirmed' ? (
       <>
-        <DeleteButton ariaLabel='Delete exercise' onClick={deleteExercise} />
+        <DeleteButton ariaLabel="Delete exercise" onClick={deleteExercise} />
         <ConfirmButton onClick={() => setBlockState('confirmed')} />
       </>
     ) : (

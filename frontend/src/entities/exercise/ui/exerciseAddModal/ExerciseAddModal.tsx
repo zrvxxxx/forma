@@ -4,7 +4,14 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { Input, ErrorMessage, PrimaryButton, PlusSvg, SecondButton } from '@/shared/ui'
+import {
+  Input,
+  ErrorMessage,
+  PrimaryButton,
+  PlusSvg,
+  SecondButton,
+  SwitchButton,
+} from '@/shared/ui'
 
 import {
   ExerciseAddModalSchema,
@@ -125,18 +132,12 @@ const ExerciseAddModal = ({
             name="timeMode"
             control={control}
             render={({ field: { onChange, ref } }) => (
-              <button
-                type="button"
-                role="switch"
+              <SwitchButton
+                isActive={getValues().timeMode === 'custom'}
                 ref={ref}
-                className={`${styles.switch} ${getValues().timeMode === 'custom' ? styles.switchOn : ''}`}
-                aria-label="Custom rest after each set"
+                ariaLabel="Custom rest after each set"
                 onClick={() => onChange(getValues().timeMode === 'base' ? 'custom' : 'base')}
-              >
-                <span className={styles.switchTrack}>
-                  <span className={styles.switchThumb} />
-                </span>
-              </button>
+              />
             )}
           />
         </div>
