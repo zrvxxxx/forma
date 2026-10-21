@@ -7,7 +7,7 @@ import type { Exercise } from '@/entities/exercise/model/types'
 import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
-import { PrimaryButton } from '@/shared/ui'
+import { ConfirmButton, PrimaryButton } from '@/shared/ui'
 
 import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
@@ -15,17 +15,30 @@ import useWorkoutCreate from '../model/useWorkoutCreate'
 import WorkoutControls from './parts/WorkoutControls'
 import styles from './WorkoutCreate.module.scss'
 
+const NOTE_MAX_LENGTH = 500
+
+const NOTE_FIELDS = [
+  {
+    key: 'nextWorkout',
+    label: 'Notes for next workout',
+    placeholder: 'Add a note for your next workout',
+  },
+  { key: 'review', label: 'Review notes', placeholder: 'Add your review of this workout' },
+] as const
+
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
+
+  const [notes, setNotes] = useState<Record<string, string>>({})
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }
   >(false)
 
-  const { controls } = useWorkoutControls()
-
   const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime } =
     useWorkoutCreate(setExercises)
+
+  const { controls } = useWorkoutControls()
 
   const renderSets = (sets: Set[], exerciseIndex: number) => {
     return sets.map(({ restTime, id }, index) => (
@@ -84,6 +97,31 @@ const WorkoutCreate = () => {
           }
         />
       ) : null}
+
+      <div className={styles.notes}>
+        {NOTE_FIELDS.map(({ key, label, placeholder }) => (
+          <div className={styles.noteField} key={key}>
+            <span className={styles.noteLabel}>{label}</span>
+            <div className={styles.note}>
+              <textarea
+                className={styles.noteTextarea}
+                placeholder={placeholder}
+                aria-label={label}
+                maxLength={NOTE_MAX_LENGTH}
+                value={notes[key] ?? ''}
+                onChange={(event) =>
+                  setNotes((prevNotes) => ({ ...prevNotes, [key]: event.target.value }))
+                }
+                rows={2}
+              />
+              <ConfirmButton onClick={() => {}} />
+            </div>
+            <span className={styles.noteCounter}>
+              {notes[key]?.length ?? 0}/{NOTE_MAX_LENGTH}
+            </span>
+          </div>
+        ))}
+      </div>
 
       <ExerciseAddModal setExercise={(exercise) => setExercise(exercise)} />
 
