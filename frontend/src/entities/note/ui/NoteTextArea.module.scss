@@ -1,0 +1,52 @@
+.note {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+
+  width: 100%;
+  padding: 10px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  @include m.transition(border-color, background-color, box-shadow);
+
+  @include m.hover {
+    border-color: var(--color-accent-soft);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
+}
+
+.noteTextarea {
+  flex: 1;
+  min-width: 0;
+
+  height: 60px;
+
+  font-family: inherit;
+  font-size: v.$font-size-base;
+  line-height: 1.4;
+
+  color: var(--color-text);
+
+  resize: none;
+
+  cursor: text;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.65;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+

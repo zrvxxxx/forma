@@ -4,18 +4,17 @@ import { useState } from 'react'
 
 import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
 import type { Exercise } from '@/entities/exercise/model/types'
+import NoteTextArea from '@/entities/note'
 import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
-import { ConfirmButton, PrimaryButton } from '@/shared/ui'
+import { PrimaryButton } from '@/shared/ui'
 
 import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
 
 import WorkoutControls from './parts/WorkoutControls'
 import styles from './WorkoutCreate.module.scss'
-
-const NOTE_MAX_LENGTH = 500
 
 const NOTE_FIELDS = [
   {
@@ -28,8 +27,6 @@ const NOTE_FIELDS = [
 
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
-
-  const [notes, setNotes] = useState<Record<string, string>>({})
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }
@@ -102,23 +99,7 @@ const WorkoutCreate = () => {
         {NOTE_FIELDS.map(({ key, label, placeholder }) => (
           <div className={styles.noteField} key={key}>
             <span className={styles.noteLabel}>{label}</span>
-            <div className={styles.note}>
-              <textarea
-                className={styles.noteTextarea}
-                placeholder={placeholder}
-                aria-label={label}
-                maxLength={NOTE_MAX_LENGTH}
-                value={notes[key] ?? ''}
-                onChange={(event) =>
-                  setNotes((prevNotes) => ({ ...prevNotes, [key]: event.target.value }))
-                }
-                rows={2}
-              />
-              <ConfirmButton onClick={() => {}} />
-            </div>
-            <span className={styles.noteCounter}>
-              {notes[key]?.length ?? 0}/{NOTE_MAX_LENGTH}
-            </span>
+            <NoteTextArea placeholder={placeholder} ariaLabel={label} onClick={() => {}} />
           </div>
         ))}
       </div>
