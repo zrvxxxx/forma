@@ -4,7 +4,6 @@ import { useState } from 'react'
 
 import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
 import type { Exercise } from '@/entities/exercise/model/types'
-import NoteTextArea from '@/entities/note'
 import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
@@ -14,16 +13,8 @@ import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
 
 import WorkoutControls from './parts/WorkoutControls'
+import WorkoutNotes from './parts/WorkoutNotes'
 import styles from './WorkoutCreate.module.scss'
-
-const NOTE_FIELDS = [
-  {
-    key: 'nextWorkout',
-    label: 'Notes for next workout',
-    placeholder: 'Add a note for your next workout',
-  },
-  { key: 'review', label: 'Review notes', placeholder: 'Add your review of this workout' },
-] as const
 
 const WorkoutCreate = () => {
   const [exercises, setExercises] = useState<[] | Exercise[]>([])
@@ -95,14 +86,7 @@ const WorkoutCreate = () => {
         />
       ) : null}
 
-      <div className={styles.notes}>
-        {NOTE_FIELDS.map(({ key, label, placeholder }) => (
-          <div className={styles.noteField} key={key}>
-            <span className={styles.noteLabel}>{label}</span>
-            <NoteTextArea placeholder={placeholder} ariaLabel={label} onClick={() => {}} />
-          </div>
-        ))}
-      </div>
+      <WorkoutNotes isNextWorkoutActive={controls[1].isActive} isWorkoutReviewActive={controls[2].isActive} />
 
       <ExerciseAddModal setExercise={(exercise) => setExercise(exercise)} />
 

@@ -1,0 +1,14 @@
+.notes {
+  @include m.flex-column(flex-start, stretch, 14px);
+
+  margin-bottom: 18px;
+}
+
+.noteField {
+  @include m.flex-column(flex-start, stretch, 8px);
+}
+
+.noteLabel {
+  font-size: v.$font-size-md;
+  color: var(--color-text-muted);
+}

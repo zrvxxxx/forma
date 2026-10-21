@@ -10,6 +10,13 @@
   background-color: var(--color-surface);
 }
 
+@include bp.respond-to('md') {
+  .workoutControls {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
 .toggleRow {
   @include m.flex-between(center, nowrap, 16px);
 

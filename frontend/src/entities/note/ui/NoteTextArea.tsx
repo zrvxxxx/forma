@@ -3,7 +3,10 @@ import { useForm } from 'react-hook-form'
 
 import { ConfirmButton } from '@/shared/ui'
 
-import { NoteTextAreaSchema, type NoteTextArea as NoteTextAreaType } from '../model/NoteTextAreaSchema'
+import {
+  NoteTextAreaSchema,
+  type NoteTextArea as NoteTextAreaType,
+} from '../model/NoteTextAreaSchema'
 
 import styles from './NoteTextArea.module.scss'
 import Counter from './parts/Counter'
@@ -17,14 +20,11 @@ const NoteTextArea = ({
   ariaLabel: string
   onClick: () => void
 }) => {
-  const {
-    register,
-    control
-  } = useForm<NoteTextAreaType>({
+  const { register, control } = useForm<NoteTextAreaType>({
     resolver: zodResolver(NoteTextAreaSchema),
     defaultValues: {
-      note: ''
-    }
+      note: '',
+    },
   })
 
   return (
@@ -40,7 +40,7 @@ const NoteTextArea = ({
         />
         <ConfirmButton onClick={onClick} />
       </div>
-      <Counter control={control} name='note' />
+      <Counter control={control} name="note" />
     </>
   )
 }
