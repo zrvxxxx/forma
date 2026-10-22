@@ -94,6 +94,7 @@ const WorkoutCreate = () => {
       <WorkoutNotes
         isNextWorkoutActive={controls[1].isActive}
         isWorkoutReviewActive={controls[2].isActive}
+        setWorkout={setWorkout}
       />
 
       <ExerciseAddModal setExercise={(exercise) => setExercise(exercise)} />

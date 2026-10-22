@@ -18,9 +18,9 @@ const NoteTextArea = ({
 }: {
   placeholder: string
   ariaLabel: string
-  onClick: () => void
+  onClick: (text: string) => void
 }) => {
-  const { register, control } = useForm<NoteTextAreaType>({
+  const { register, control, getValues } = useForm<NoteTextAreaType>({
     resolver: zodResolver(NoteTextAreaSchema),
     defaultValues: {
       note: '',
@@ -38,7 +38,7 @@ const NoteTextArea = ({
           maxLength={500}
           rows={2}
         />
-        <ConfirmButton onClick={onClick} />
+        <ConfirmButton onClick={() => onClick(getValues().note)} />
       </div>
       <Counter control={control} name="note" />
     </>
