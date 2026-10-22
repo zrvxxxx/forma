@@ -1,11 +1,11 @@
 import { useCallback } from 'react'
 
-import type { Exercise } from '@/entities/exercise/model/types'
+import type { Workout } from '@/entities/workout/model/types'
 
-const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] | Exercise[]>>) => {
+const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workout>>) => {
   const addSet = useCallback((exerciseIndex: number) => {
-    setExercises((prevExercises) =>
-      prevExercises.map((exercise, index) => {
+    setWorkout((prevWorkout) => {
+      const exercises = prevWorkout.exercises?.map((exercise, index) => {
         if (exerciseIndex === index) {
           return exercise.timeMode === 'base'
             ? {
@@ -30,8 +30,13 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
         } else {
           return { ...exercise }
         }
-      }),
-    )
+      })
+
+      return {
+        ...prevWorkout,
+        exercises
+      }
+    })
   }, [])
 
   const addSetValues = useCallback(
@@ -41,8 +46,8 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
       setIndex: number,
       exerciseIndex: number,
     ) => {
-      setExercises((prevExercises) =>
-        prevExercises.map((exercise, ei) => {
+      setWorkout((prevWorkout) => {
+        const exercises = prevWorkout.exercises?.map((exercise, ei) => {
           if (exerciseIndex === ei) {
             return {
               ...exercise,
@@ -67,15 +72,20 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
           } else {
             return exercise
           }
-        }),
-      )
+        })
+
+        return {
+          ...prevWorkout,
+          exercises
+        }
+      })
     },
     [],
   )
 
   const deleteSet = useCallback((setIndex: number, exerciseIndex: number) => {
-    setExercises((prevExercises) =>
-      prevExercises.map((exercise, ei) => {
+    setWorkout((prevWorkout) => {
+      const exercises = prevWorkout.exercises?.map((exercise, ei) => {
         if (exerciseIndex !== ei) {
           return exercise
         }
@@ -84,12 +94,17 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
           ...exercise,
           sets: exercise.sets.filter((_, si) => setIndex !== si),
         }
-      }),
-    )
+      })
+
+      return {
+        ...prevWorkout,
+        exercises
+      }
+    })
   }, [])
 
   const setExercise = useCallback((exercise: { name: string; timeMode: 'base' | 'custom' }) => {
-    setExercises((prevExercises) => {
+    setWorkout((prevWorkout) => {
       const newExercise =
         exercise.timeMode === 'base'
           ? {
@@ -106,28 +121,43 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
               ],
             }
 
-      return [...prevExercises, newExercise]
+      return {
+        ...prevWorkout,
+        exercises: [...prevWorkout.exercises, newExercise]
+      }
     })
   }, [])
 
   const deleteExercise = useCallback((exerciseIndex: number) => {
-    setExercises((prevExercises) => prevExercises.filter((_, index) => exerciseIndex !== index))
+    setWorkout((prevWorkout) => {
+      const exercises = prevWorkout.exercises?.filter((_, index) => exerciseIndex !== index)
+
+      return {
+        ...prevWorkout,
+        exercises
+      }
+    })
   }, [])
 
   const setTime = useCallback(
     (time: string, setIndex: number | undefined, exerciseIndex: number) => {
       if (!(typeof setIndex === 'number')) {
-        setExercises((prevExercises) =>
-          prevExercises.map((exercise, index) => {
+        setWorkout((prevWorkout) => {
+          const exercises = prevWorkout.exercises?.map((exercise, index) => {
             if (exerciseIndex === index) {
               return { ...exercise, restTime: time }
             }
             return exercise
-          }),
-        )
+          })
+
+          return {
+            ...prevWorkout,
+            exercises
+          }
+        })
       } else {
-        setExercises((prevExercises) =>
-          prevExercises.map((exercise, index) => {
+        setWorkout((prevWorkout) => {
+          const exercises = prevWorkout.exercises?.map((exercise, index) => {
             if (exerciseIndex === index) {
               return {
                 ...exercise,
@@ -141,8 +171,13 @@ const useWorkoutCreate = (setExercises: React.Dispatch<React.SetStateAction<[] |
               }
             }
             return exercise
-          }),
-        )
+          })
+
+          return {
+            ...prevWorkout,
+            exercises
+          }
+        })
       }
     },
     [],

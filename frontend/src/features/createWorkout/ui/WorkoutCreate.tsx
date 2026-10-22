@@ -3,10 +3,10 @@
 import { useState } from 'react'
 
 import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
-import type { Exercise } from '@/entities/exercise/model/types'
 import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
+import type { Workout } from '@/entities/workout/model/types'
 import { PrimaryButton } from '@/shared/ui'
 
 import useWorkoutControls from '../model/useWorkoutControls'
@@ -17,14 +17,19 @@ import WorkoutNotes from './parts/WorkoutNotes'
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
-  const [exercises, setExercises] = useState<[] | Exercise[]>([])
+  const [workout, setWorkout] = useState<Workout>({
+    date: '',
+    review: '',
+    nextNote: '',
+    exercises: []
+  })
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }
   >(false)
 
   const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime } =
-    useWorkoutCreate(setExercises)
+    useWorkoutCreate(setWorkout)
 
   const { controls } = useWorkoutControls()
 
@@ -50,7 +55,7 @@ const WorkoutCreate = () => {
   }
 
   const renderExercises = () => {
-    return exercises.map(({ name, timeMode, restTime = '01:00', sets, id }, index) => (
+    return workout.exercises?.map(({ name, timeMode, restTime = '01:00', sets, id }, index) => (
       <ExerciseBlock
         name={name}
         timeMode={timeMode}
