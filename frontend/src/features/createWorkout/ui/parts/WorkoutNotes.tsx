@@ -8,7 +8,7 @@ import styles from './WorkoutNotes.module.scss'
 const WorkoutNotes = ({
   isNextWorkoutActive,
   isWorkoutReviewActive,
-  setWorkout
+  setWorkout,
 }: {
   isNextWorkoutActive: boolean
   isWorkoutReviewActive: boolean

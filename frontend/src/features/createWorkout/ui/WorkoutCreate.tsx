@@ -21,7 +21,7 @@ const WorkoutCreate = () => {
     date: '',
     review: '',
     nextNote: '',
-    exercises: []
+    exercises: [],
   })
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<

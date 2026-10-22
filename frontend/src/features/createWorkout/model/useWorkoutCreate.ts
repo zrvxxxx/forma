@@ -34,7 +34,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
 
       return {
         ...prevWorkout,
-        exercises
+        exercises,
       }
     })
   }, [])
@@ -76,7 +76,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
 
         return {
           ...prevWorkout,
-          exercises
+          exercises,
         }
       })
     },
@@ -98,7 +98,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
 
       return {
         ...prevWorkout,
-        exercises
+        exercises,
       }
     })
   }, [])
@@ -123,7 +123,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
 
       return {
         ...prevWorkout,
-        exercises: [...prevWorkout.exercises, newExercise]
+        exercises: [...prevWorkout.exercises, newExercise],
       }
     })
   }, [])
@@ -134,7 +134,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
 
       return {
         ...prevWorkout,
-        exercises
+        exercises,
       }
     })
   }, [])
@@ -152,7 +152,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
 
           return {
             ...prevWorkout,
-            exercises
+            exercises,
           }
         })
       } else {
@@ -175,7 +175,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
 
           return {
             ...prevWorkout,
-            exercises
+            exercises,
           }
         })
       }

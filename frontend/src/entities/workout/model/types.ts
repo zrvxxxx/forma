@@ -1,4 +1,4 @@
-import type { Exercise } from "@/entities/exercise/model/types"
+import type { Exercise } from '@/entities/exercise/model/types'
 
 export interface Workout {
   date: string

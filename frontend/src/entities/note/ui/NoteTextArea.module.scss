@@ -24,6 +24,23 @@
   }
 }
 
+.noteText {
+  flex: 1;
+  min-width: 0;
+
+  height: 60px;
+
+  font-family: inherit;
+  font-size: v.$font-size-base;
+  line-height: 1.4;
+
+  color: var(--color-text);
+
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
 .noteTextarea {
   flex: 1;
   min-width: 0;

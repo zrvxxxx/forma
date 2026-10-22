@@ -1,4 +1,4 @@
-import type { Workout } from "@/entities/workout/model/types"
+import type { Workout } from '@/entities/workout/model/types'
 
 const useWorkoutNotes = (setWorkout: React.Dispatch<React.SetStateAction<Workout>>) => {
   const setReview = (text: string) => {
@@ -11,7 +11,7 @@ const useWorkoutNotes = (setWorkout: React.Dispatch<React.SetStateAction<Workout
 
   return {
     setReview,
-    setNextNote
+    setNextNote,
   }
 }
 
