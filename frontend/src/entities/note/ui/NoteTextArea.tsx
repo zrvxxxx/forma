@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { ConfirmButton, EditButton } from '@/shared/ui'
+import { ConfirmButton, EditButton, ErrorIcon } from '@/shared/ui'
 
 import {
   NoteTextAreaSchema,
@@ -10,25 +11,36 @@ import {
 
 import styles from './NoteTextArea.module.scss'
 import Counter from './parts/Counter'
-import { useState } from 'react'
 
 const NoteTextArea = ({
   placeholder,
   ariaLabel,
-  onClick,
+  setText,
 }: {
   placeholder: string
   ariaLabel: string
-  onClick: (text: string) => void
+  setText: (text: string) => void
 }) => {
   const [isConfirmed, setIsConfirmed] = useState(false)
 
-  const { register, control, getValues } = useForm<NoteTextAreaType>({
+  const { register, control, getValues, trigger, formState: { errors } } = useForm<NoteTextAreaType>({
+    mode: 'onTouched',
     resolver: zodResolver(NoteTextAreaSchema),
     defaultValues: {
       note: '',
     },
   })
+
+  const onClick = async () => {
+    const isValid = await trigger('note')
+
+    if (isValid) {
+      setText(getValues().note)
+      setIsConfirmed(true)
+    }
+  }
+
+  const isError = errors.note?.message
 
   if (isConfirmed) {
     return (
@@ -41,7 +53,7 @@ const NoteTextArea = ({
 
   return (
     <>
-      <div className={styles.note}>
+      <div className={`${styles.note} ${isError ? styles.noteError : ''}`}>
         <textarea
           {...register('note')}
           className={styles.noteTextarea}
@@ -50,12 +62,11 @@ const NoteTextArea = ({
           maxLength={500}
           rows={2}
         />
-        <ConfirmButton
-          onClick={() => {
-            onClick(getValues().note)
-            setIsConfirmed(true)
-          }}
-        />
+        {isError ? <ErrorIcon /> : (
+          <ConfirmButton
+            onClick={onClick}
+          />
+        )}
       </div>
       <Counter control={control} name="note" />
     </>

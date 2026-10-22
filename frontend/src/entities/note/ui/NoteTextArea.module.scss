@@ -41,6 +41,14 @@
   overflow-wrap: break-word;
 }
 
+.noteError {
+  border-color: var(--color-error);
+
+  &:focus-within {
+    border-color: var(--color-error);
+  }
+}
+
 .noteTextarea {
   flex: 1;
   min-width: 0;
