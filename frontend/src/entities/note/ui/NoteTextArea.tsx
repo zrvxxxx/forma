@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { ConfirmButton, EditButton, ErrorIcon } from '@/shared/ui'
@@ -23,6 +23,8 @@ const NoteTextArea = ({
 }) => {
   const [isConfirmed, setIsConfirmed] = useState(false)
 
+  const isSubmittedRef = useRef(false)
+
   const { register, control, getValues, trigger, formState: { errors } } = useForm<NoteTextAreaType>({
     mode: 'onTouched',
     resolver: zodResolver(NoteTextAreaSchema),
@@ -32,15 +34,18 @@ const NoteTextArea = ({
   })
 
   const onClick = async () => {
-    const isValid = await trigger('note')
+    if (!isSubmittedRef.current) {
+      isSubmittedRef.current = true
+    }
 
+    const isValid = await trigger('note')
     if (isValid) {
       setText(getValues().note)
       setIsConfirmed(true)
     }
   }
 
-  const isError = errors.note?.message
+  const isError = errors.note?.message && isSubmittedRef.current
 
   if (isConfirmed) {
     return (

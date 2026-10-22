@@ -22,7 +22,7 @@ const WorkoutNotes = ({
       <NoteTextArea
         placeholder={'Add a note for your next workout'}
         ariaLabel={'Notes for next workout'}
-        onClick={(text: string) => setNextNote(text)}
+        setText={(text: string) => setNextNote(text)}
       />
     </div>
   ) : null
@@ -33,7 +33,7 @@ const WorkoutNotes = ({
       <NoteTextArea
         placeholder={'Add your review of this workout'}
         ariaLabel={'Review notes'}
-        onClick={(text: string) => setReview(text)}
+        setText={(text: string) => setReview(text)}
       />
     </div>
   ) : null

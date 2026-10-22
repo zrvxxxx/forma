@@ -41,11 +41,12 @@
   overflow-wrap: break-word;
 }
 
-.noteError {
+.note.noteError {
   border-color: var(--color-error);
 
   &:focus-within {
     border-color: var(--color-error);
+    box-shadow: none;
   }
 }
 
