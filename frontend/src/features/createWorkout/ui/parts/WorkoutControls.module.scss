@@ -1,7 +1,7 @@
 .workoutControls {
   @include m.flex-column(flex-start, stretch, 0);
 
-  margin-bottom: 18px;
+  margin-bottom: 30px;
   padding: 4px 16px;
 
   border: 1px solid var(--color-border);

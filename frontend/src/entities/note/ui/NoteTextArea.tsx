@@ -25,7 +25,13 @@ const NoteTextArea = ({
 
   const isSubmittedRef = useRef(false)
 
-  const { register, control, getValues, trigger, formState: { errors } } = useForm<NoteTextAreaType>({
+  const {
+    register,
+    control,
+    getValues,
+    trigger,
+    formState: { errors },
+  } = useForm<NoteTextAreaType>({
     mode: 'onTouched',
     resolver: zodResolver(NoteTextAreaSchema),
     defaultValues: {
@@ -67,11 +73,7 @@ const NoteTextArea = ({
           maxLength={500}
           rows={2}
         />
-        {isError ? <ErrorIcon /> : (
-          <ConfirmButton
-            onClick={onClick}
-          />
-        )}
+        {isError ? <ErrorIcon /> : <ConfirmButton onClick={onClick} />}
       </div>
       <Counter control={control} name="note" />
     </>
