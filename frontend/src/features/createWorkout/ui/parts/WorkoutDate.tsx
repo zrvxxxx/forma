@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { ConfirmButton } from '@/shared/ui'
@@ -8,10 +9,14 @@ import { WorkoutDateSchema, type WorkoutDate as WorkoutDateType } from '../../mo
 import styles from './WorkoutDate.module.scss'
 
 const WorkoutDate = () => {
+  const isSubmittedRef = useRef(false)
+
   const {
     register,
+    // trigger,
     formState: { errors }
   } = useForm<WorkoutDateType>({
+    mode: 'onTouched',
     resolver: zodResolver(WorkoutDateSchema),
     defaultValues: {
       day: '',
@@ -20,9 +25,20 @@ const WorkoutDate = () => {
     }
   })
 
-  const dayError = errors.day?.message
-  const monthError = errors.month?.message
-  const yearError = errors.year?.message
+  const onClick = async () => {
+    if (!isSubmittedRef.current) {
+      isSubmittedRef.current = true
+    }
+
+    // const isValid = await trigger()
+    //
+    // if (isValid) {
+    // }
+  }
+
+  const dayError = errors.day?.message && isSubmittedRef.current
+  const monthError = errors.month?.message && isSubmittedRef.current
+  const yearError = errors.year?.message && isSubmittedRef.current
 
   return (
     <fieldset className={styles.root}>
@@ -72,7 +88,7 @@ const WorkoutDate = () => {
         </label>
 
         <div className={styles.confirm}>
-          <ConfirmButton onClick={() => {}} />
+          <ConfirmButton onClick={onClick} />
         </div>
       </div>
     </fieldset>
