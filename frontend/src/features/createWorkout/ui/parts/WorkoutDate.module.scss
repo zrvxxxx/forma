@@ -106,3 +106,21 @@
     margin-left: 8px;
   }
 }
+
+.input.inputError {
+  border-color: var(--color-error);
+
+  &::placeholder {
+    color: var(--color-error);
+    opacity: 0.6;
+  }
+
+  @include m.hover(false) {
+    border-color: var(--color-error);
+  }
+
+  &:focus-visible {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 20%, transparent);
+  }
+}
