@@ -1,19 +1,22 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { ConfirmButton, ErrorIcon, ErrorMessage } from '@/shared/ui'
+import { ConfirmButton, EditButton, ErrorIcon, ErrorMessage } from '@/shared/ui'
 
 import { WorkoutDateSchema, type WorkoutDate as WorkoutDateType } from '../../model/WorkoutDateSchema'
 
 import styles from './WorkoutDate.module.scss'
 
 const WorkoutDate = () => {
+  const [state, setState] = useState(false)
+
   const isSubmittedRef = useRef(false)
 
   const {
     register,
     trigger,
+    getValues,
     formState: { errors }
   } = useForm<WorkoutDateType>({
     mode: 'onTouched',
@@ -33,6 +36,7 @@ const WorkoutDate = () => {
     const isValid = await trigger()
 
     if (isValid) {
+      setState(true)
     }
   }
 
@@ -48,6 +52,41 @@ const WorkoutDate = () => {
   ) : (
     <ErrorIcon />
   )
+
+  const { day, month, year } = getValues()
+
+  if (state) {
+    return (
+      <fieldset className={styles.root}>
+        <div className={styles.fields}>
+          <div className={`${styles.field} ${styles.fieldDay}`}>
+            <span className={styles.value}>{day}</span>
+          </div>
+
+          <span className={styles.divider} aria-hidden="true">
+            /
+          </span>
+
+          <div className={`${styles.field} ${styles.fieldMonth}`}>
+            <span className={styles.value}>{month}</span>
+          </div>
+
+          <span className={styles.divider} aria-hidden="true">
+            /
+          </span>
+
+          <div className={`${styles.field} ${styles.fieldYear}`}>
+            <span className={styles.value}>{year}</span>
+          </div>
+
+          <div className={`${styles.confirm} ${styles.confirmEdit}`}>
+            <EditButton onClick={() => setState(false)} />
+          </div>
+        </div>
+
+      </fieldset>
+    )
+  }
 
   return (
     <fieldset className={styles.root}>
