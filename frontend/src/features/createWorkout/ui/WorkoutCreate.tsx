@@ -24,6 +24,7 @@ const WorkoutCreate = () => {
     nextNote: '',
     exercises: [],
   })
+  console.log(workout)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }
@@ -80,7 +81,7 @@ const WorkoutCreate = () => {
     <>
       <WorkoutControls controls={controls} />
 
-      <WorkoutDate />
+      <WorkoutDate setDate={(date) => setWorkout((prevWorkout) => ({ ...prevWorkout, date }))} />
 
       <div className={styles.exercises}>{renderExercises()}</div>
 

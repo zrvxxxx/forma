@@ -8,7 +8,7 @@ import { WorkoutDateSchema, type WorkoutDate as WorkoutDateType } from '../../mo
 
 import styles from './WorkoutDate.module.scss'
 
-const WorkoutDate = () => {
+const WorkoutDate = ({ setDate }: { setDate: (date: string) => void }) => {
   const [state, setState] = useState(false)
 
   const isSubmittedRef = useRef(false)
@@ -28,6 +28,8 @@ const WorkoutDate = () => {
     }
   })
 
+  const { day, month, year } = getValues()
+
   const onClick = async () => {
     if (!isSubmittedRef.current) {
       isSubmittedRef.current = true
@@ -36,6 +38,7 @@ const WorkoutDate = () => {
     const isValid = await trigger()
 
     if (isValid) {
+      setDate(`${day.padStart(2, '0')}-${month.padStart(2, '0')}-${year}`)
       setState(true)
     }
   }
@@ -52,8 +55,6 @@ const WorkoutDate = () => {
   ) : (
     <ErrorIcon />
   )
-
-  const { day, month, year } = getValues()
 
   if (state) {
     return (
