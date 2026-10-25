@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { ConfirmButton } from '@/shared/ui'
+import { ConfirmButton, ErrorIcon, ErrorMessage } from '@/shared/ui'
 
 import { WorkoutDateSchema, type WorkoutDate as WorkoutDateType } from '../../model/WorkoutDateSchema'
 
@@ -13,7 +13,7 @@ const WorkoutDate = () => {
 
   const {
     register,
-    // trigger,
+    trigger,
     formState: { errors }
   } = useForm<WorkoutDateType>({
     mode: 'onTouched',
@@ -30,15 +30,24 @@ const WorkoutDate = () => {
       isSubmittedRef.current = true
     }
 
-    // const isValid = await trigger()
-    //
-    // if (isValid) {
-    // }
+    const isValid = await trigger()
+
+    if (isValid) {
+    }
   }
 
   const dayError = errors.day?.message && isSubmittedRef.current
   const monthError = errors.month?.message && isSubmittedRef.current
   const yearError = errors.year?.message && isSubmittedRef.current
+  const errorMessage = isSubmittedRef.current
+    ? (errors.day?.message ?? errors.month?.message ?? errors.year?.message)
+    : undefined
+
+  const controls = !errorMessage ? (
+    <ConfirmButton onClick={onClick} />
+  ) : (
+    <ErrorIcon />
+  )
 
   return (
     <fieldset className={styles.root}>
@@ -88,9 +97,11 @@ const WorkoutDate = () => {
         </label>
 
         <div className={styles.confirm}>
-          <ConfirmButton onClick={onClick} />
+          {controls}
         </div>
       </div>
+
+      <ErrorMessage id="workout-date-error" errorMessage={errorMessage} />
     </fieldset>
   )
 }
