@@ -19,7 +19,7 @@ const WorkoutDate = () => {
     getValues,
     formState: { errors }
   } = useForm<WorkoutDateType>({
-    mode: 'onTouched',
+    mode: 'onChange',
     resolver: zodResolver(WorkoutDateSchema),
     defaultValues: {
       day: '',

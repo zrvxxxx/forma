@@ -23,7 +23,7 @@ export const WorkoutDateSchema = z
       const date = new Date(y, m - 1, d)
       return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d
     },
-    { message: 'Такой даты не существует', path: ['day'] },
+    { message: 'Такой даты не существует' },
   )
 
 export type WorkoutDate = z.infer<typeof WorkoutDateSchema>
