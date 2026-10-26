@@ -8,6 +8,7 @@ import { EditButton, ErrorIcon, ConfirmButton, DeleteButton } from '@/shared/ui'
 import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
 import type { SetInputProps } from '../model/types'
 
+import RestTimer from './parts/RestTimer'
 import styles from './SetInput.module.scss'
 
 const SetInput = (props: SetInputProps) => {
@@ -63,45 +64,6 @@ const SetInput = (props: SetInputProps) => {
     </>
   )
 
-  const restTimer =
-    formState === 'input' ? (
-      <button type="button" className={styles.setRestTimer} onClick={setIsModalActive}>
-        <svg
-          viewBox="0 0 24 24"
-          width={12}
-          height={12}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v6l4 2" />
-        </svg>
-        {restTime}
-      </button>
-    ) : (
-      <div className={styles.setRestTimer}>
-        <svg
-          viewBox="0 0 24 24"
-          width={12}
-          height={12}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v6l4 2" />
-        </svg>
-        {restTime}
-      </div>
-    )
-
   const input = (
     <div className={styles.setBlock}>
       <div
@@ -118,7 +80,8 @@ const SetInput = (props: SetInputProps) => {
 
         {controlBlock}
       </div>
-      {timeMode === 'custom' ? restTimer : null}
+
+      <RestTimer timeMode={timeMode} state={formState} restTime={restTime} onClick={setIsModalActive} />
     </div>
   )
 
@@ -148,7 +111,7 @@ const SetInput = (props: SetInputProps) => {
         <EditButton onClick={() => setFormState('input')} />
       </div>
 
-      {timeMode === 'custom' ? restTimer : null}
+      <RestTimer timeMode={timeMode} state={formState} restTime={restTime} onClick={setIsModalActive} />
     </div>
   )
 

@@ -4,12 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import {
-  Input,
-  ErrorMessage,
-  PrimaryButton,
-  SwitchButton,
-} from '@/shared/ui'
+import { Input, ErrorMessage, PrimaryButton, SwitchButton } from '@/shared/ui'
 
 import {
   ExerciseAddModalSchema,

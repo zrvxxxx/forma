@@ -8,10 +8,7 @@ import { ConfirmButton, EditButton, ErrorIcon } from '@/shared/ui'
 
 import styles from './NoteTextarea.module.scss'
 import Counter from './parts/Counter'
-import {
-  NoteTextAreaSchema,
-  type NoteTextArea as NoteTextAreaType,
-} from './schema'
+import { NoteTextAreaSchema, type NoteTextArea as NoteTextAreaType } from './schema'
 
 const NoteTextarea = ({
   placeholder,
