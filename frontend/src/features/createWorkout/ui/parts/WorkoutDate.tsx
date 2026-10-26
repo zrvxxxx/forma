@@ -4,11 +4,20 @@ import { useForm } from 'react-hook-form'
 
 import { ConfirmButton, EditButton, ErrorIcon, ErrorMessage } from '@/shared/ui'
 
-import { WorkoutDateSchema, type WorkoutDate as WorkoutDateType } from '../../model/WorkoutDateSchema'
+import {
+  WorkoutDateSchema,
+  type WorkoutDate as WorkoutDateType,
+} from '../../model/WorkoutDateSchema'
 
 import styles from './WorkoutDate.module.scss'
 
-const WorkoutDate = ({ setDate }: { setDate: (date: string) => void }) => {
+const WorkoutDate = ({
+  isActive,
+  setDate,
+}: {
+  isActive: boolean
+  setDate: (date: string) => void
+}) => {
   const [state, setState] = useState(false)
 
   const isSubmittedRef = useRef(false)
@@ -17,15 +26,15 @@ const WorkoutDate = ({ setDate }: { setDate: (date: string) => void }) => {
     register,
     trigger,
     getValues,
-    formState: { errors }
+    formState: { errors },
   } = useForm<WorkoutDateType>({
     mode: 'onChange',
     resolver: zodResolver(WorkoutDateSchema),
     defaultValues: {
       day: '',
       month: '',
-      year: ''
-    }
+      year: '',
+    },
   })
 
   const { day, month, year } = getValues()
@@ -50,46 +59,41 @@ const WorkoutDate = ({ setDate }: { setDate: (date: string) => void }) => {
     ? (errors.day?.message ?? errors.month?.message ?? errors.year?.message)
     : undefined
 
-  const controls = !errorMessage ? (
-    <ConfirmButton onClick={onClick} />
-  ) : (
-    <ErrorIcon />
-  )
+  const controls = !errorMessage ? <ConfirmButton onClick={onClick} /> : <ErrorIcon />
 
-  if (state) {
-    return (
-      <fieldset className={styles.root}>
-        <div className={styles.fields}>
-          <div className={`${styles.field} ${styles.fieldDay}`}>
-            <span className={styles.value}>{day}</span>
-          </div>
-
-          <span className={styles.divider} aria-hidden="true">
-            /
-          </span>
-
-          <div className={`${styles.field} ${styles.fieldMonth}`}>
-            <span className={styles.value}>{month}</span>
-          </div>
-
-          <span className={styles.divider} aria-hidden="true">
-            /
-          </span>
-
-          <div className={`${styles.field} ${styles.fieldYear}`}>
-            <span className={styles.value}>{year}</span>
-          </div>
-
-          <div className={`${styles.confirm} ${styles.confirmEdit}`}>
-            <EditButton onClick={() => setState(false)} />
-          </div>
-        </div>
-
-      </fieldset>
-    )
+  if (!isActive) {
+    return null
   }
 
-  return (
+  return state ? (
+    <fieldset className={styles.root}>
+      <div className={styles.fields}>
+        <div className={`${styles.field} ${styles.fieldDay}`}>
+          <span className={styles.value}>{day}</span>
+        </div>
+
+        <span className={styles.divider} aria-hidden="true">
+          /
+        </span>
+
+        <div className={`${styles.field} ${styles.fieldMonth}`}>
+          <span className={styles.value}>{month}</span>
+        </div>
+
+        <span className={styles.divider} aria-hidden="true">
+          /
+        </span>
+
+        <div className={`${styles.field} ${styles.fieldYear}`}>
+          <span className={styles.value}>{year}</span>
+        </div>
+
+        <div className={`${styles.confirm} ${styles.confirmEdit}`}>
+          <EditButton onClick={() => setState(false)} />
+        </div>
+      </div>
+    </fieldset>
+  ) : (
     <fieldset className={styles.root}>
       <div className={styles.fields}>
         <label className={`${styles.field} ${styles.fieldDay}`}>
@@ -136,9 +140,7 @@ const WorkoutDate = ({ setDate }: { setDate: (date: string) => void }) => {
           />
         </label>
 
-        <div className={styles.confirm}>
-          {controls}
-        </div>
+        <div className={styles.confirm}>{controls}</div>
       </div>
 
       <ErrorMessage id="workout-date-error" errorMessage={errorMessage} />
