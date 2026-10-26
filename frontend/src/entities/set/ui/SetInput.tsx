@@ -63,8 +63,7 @@ const SetInput = (props: SetInputProps) => {
     </>
   )
 
-  const restTimer =
-    timeMode === 'custom' ? (
+  const restTimer = formState === 'input' ? (
       <button type="button" className={styles.setRestTimer} onClick={setIsModalActive}>
         <svg
           viewBox="0 0 24 24"
@@ -82,7 +81,25 @@ const SetInput = (props: SetInputProps) => {
         </svg>
         {restTime}
       </button>
-    ) : null
+    ) : (
+      <div className={styles.setRestTimer}>
+        <svg
+          viewBox="0 0 24 24"
+          width={12}
+          height={12}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </svg>
+        {restTime}
+      </div>
+    )
 
   const input = (
     <div className={styles.setBlock}>
@@ -100,7 +117,7 @@ const SetInput = (props: SetInputProps) => {
 
         {controlBlock}
       </div>
-      {restTimer}
+      {timeMode === 'custom' ? restTimer : null}
     </div>
   )
 
@@ -130,7 +147,7 @@ const SetInput = (props: SetInputProps) => {
         <EditButton onClick={() => setFormState('input')} />
       </div>
 
-      {restTimer}
+      {timeMode === 'custom' ? restTimer : null}
     </div>
   )
 

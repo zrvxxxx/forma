@@ -183,6 +183,10 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
     [],
   )
 
+  const setDate = useCallback((date: string) => {
+    setWorkout((prevWorkout) => ({ ...prevWorkout, date }))
+  }, [])
+
   return {
     addSet,
     addSetValues,
@@ -190,6 +194,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
     setExercise,
     deleteExercise,
     setTime,
+    setDate,
   }
 }
 

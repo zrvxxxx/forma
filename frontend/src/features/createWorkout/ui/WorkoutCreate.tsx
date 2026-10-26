@@ -29,7 +29,7 @@ const WorkoutCreate = () => {
     false | { time: string; setIndex?: number; exerciseIndex: number }
   >(false)
 
-  const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime } =
+  const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime, setDate } =
     useWorkoutCreate(setWorkout)
 
   const { controls } = useWorkoutControls()
@@ -80,10 +80,7 @@ const WorkoutCreate = () => {
     <>
       <WorkoutControls controls={controls} />
 
-      <WorkoutDate 
-        isActive={controls[0].isActive}
-        setDate={(date) => setWorkout((prevWorkout) => ({ ...prevWorkout, date }))}
-      />
+      <WorkoutDate isActive={controls[0].isActive} setDate={(date) => setDate(date)} />
 
       <div className={styles.exercises}>{renderExercises()}</div>
 
