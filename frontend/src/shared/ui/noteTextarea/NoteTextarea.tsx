@@ -1,18 +1,19 @@
+'use client'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { ConfirmButton, EditButton, ErrorIcon } from '@/shared/ui'
 
+import styles from './NoteTextarea.module.scss'
+import Counter from './parts/Counter'
 import {
   NoteTextAreaSchema,
   type NoteTextArea as NoteTextAreaType,
-} from '../model/NoteTextAreaSchema'
+} from './schema'
 
-import styles from './NoteTextArea.module.scss'
-import Counter from './parts/Counter'
-
-const NoteTextArea = ({
+const NoteTextarea = ({
   placeholder,
   ariaLabel,
   setText,
@@ -80,4 +81,4 @@ const NoteTextArea = ({
   )
 }
 
-export default NoteTextArea
+export default NoteTextarea

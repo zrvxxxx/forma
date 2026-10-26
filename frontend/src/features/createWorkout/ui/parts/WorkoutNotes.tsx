@@ -1,5 +1,5 @@
-import NoteTextArea from '@/entities/note'
 import type { Workout } from '@/entities/workout/model/types'
+import { NoteTextarea } from '@/shared/ui'
 
 import useWorkoutNotes from '../../model/useWorkoutNotes'
 
@@ -19,7 +19,7 @@ const WorkoutNotes = ({
   const nextWorkoutNote = isNextWorkoutActive ? (
     <div className={styles.noteField} key={'nextWorkout'}>
       <span className={styles.noteLabel}>{'Notes for next workout'}</span>
-      <NoteTextArea
+      <NoteTextarea
         placeholder={'Add a note for your next workout'}
         ariaLabel={'Notes for next workout'}
         setText={(text: string) => setNextNote(text)}
@@ -30,7 +30,7 @@ const WorkoutNotes = ({
   const workoutReviewNote = isWorkoutReviewActive ? (
     <div className={styles.noteField} key={'review'}>
       <span className={styles.noteLabel}>{'Review notes'}</span>
-      <NoteTextArea
+      <NoteTextarea
         placeholder={'Add your review of this workout'}
         ariaLabel={'Review notes'}
         setText={(text: string) => setReview(text)}
