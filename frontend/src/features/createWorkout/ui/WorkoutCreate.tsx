@@ -7,7 +7,7 @@ import RestTimeAddModal from '@/entities/rest'
 import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
-import { PrimaryButton } from '@/shared/ui'
+import { PlusSvg, PrimaryButton, SecondButton } from '@/shared/ui'
 
 import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
@@ -28,6 +28,8 @@ const WorkoutCreate = () => {
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }
   >(false)
+
+  const [isExerciseAddModalActive, setIsExerciseAddModalActive] = useState(false)
 
   const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime, setDate } =
     useWorkoutCreate(setWorkout)
@@ -84,6 +86,18 @@ const WorkoutCreate = () => {
 
       <div className={styles.exercises}>{renderExercises()}</div>
 
+      <WorkoutNotes
+        isNextWorkoutActive={controls[1].isActive}
+        isWorkoutReviewActive={controls[2].isActive}
+        setWorkout={setWorkout}
+      />
+
+      <SecondButton text="Add exercise" onClick={() => setIsExerciseAddModalActive(true)}>
+        <PlusSvg width={16} height={16} />
+      </SecondButton>
+
+      <PrimaryButton text="Create workout" width="100%" onClick={() => {}} />
+
       {isRestTimeModalActive ? (
         <RestTimeAddModal
           setIsModalActive={setIsRestTimeModalActive}
@@ -94,15 +108,12 @@ const WorkoutCreate = () => {
         />
       ) : null}
 
-      <WorkoutNotes
-        isNextWorkoutActive={controls[1].isActive}
-        isWorkoutReviewActive={controls[2].isActive}
-        setWorkout={setWorkout}
-      />
-
-      <ExerciseAddModal setExercise={(exercise) => setExercise(exercise)} />
-
-      <PrimaryButton text="Create workout" width="100%" onClick={() => {}} />
+      {isExerciseAddModalActive ? (
+        <ExerciseAddModal
+          onClose={() => setIsExerciseAddModalActive(false)}
+          setExercise={(exercise) => setExercise(exercise)}
+        />
+      ) : null}
     </>
   )
 }

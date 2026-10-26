@@ -1,15 +1,13 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState, useRef } from 'react'
+import { useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
 import {
   Input,
   ErrorMessage,
   PrimaryButton,
-  PlusSvg,
-  SecondButton,
   SwitchButton,
 } from '@/shared/ui'
 
@@ -22,11 +20,11 @@ import styles from './ExerciseAddModal.module.scss'
 
 const ExerciseAddModal = ({
   setExercise,
+  onClose,
 }: {
   setExercise: (exercise: { name: string; timeMode: 'base' | 'custom' }) => void
+  onClose: () => void
 }) => {
-  const [isModalActive, setIsModalActive] = useState(false)
-
   const overlayRef = useRef(null)
 
   const isSubmittedRef = useRef(false)
@@ -59,7 +57,7 @@ const ExerciseAddModal = ({
         name: getValues().name,
         timeMode: getValues().timeMode,
       })
-      setIsModalActive(false)
+      onClose()
       resetField('name')
       isSubmittedRef.current = false
     }
@@ -67,14 +65,14 @@ const ExerciseAddModal = ({
 
   const nameError = errors.name?.message
 
-  const modal = (
+  return (
     <div
       className={styles.modalOverlay}
       role="presentation"
       ref={overlayRef}
       onClick={(e) => {
         if (e.target === overlayRef.current) {
-          setIsModalActive(false)
+          onClose()
         }
       }}
     >
@@ -88,12 +86,7 @@ const ExerciseAddModal = ({
           <h3 id="new-exercise-title" className={styles.modalTitle}>
             New Exercise
           </h3>
-          <button
-            type="button"
-            className={styles.iconButton}
-            aria-label="Close"
-            onClick={() => setIsModalActive(false)}
-          >
+          <button type="button" className={styles.iconButton} aria-label="Close" onClick={onClose}>
             <svg
               viewBox="0 0 24 24"
               width={18}
@@ -147,16 +140,6 @@ const ExerciseAddModal = ({
         </div>
       </div>
     </div>
-  )
-
-  return (
-    <>
-      <SecondButton text="Add exercise" onClick={() => setIsModalActive(true)}>
-        <PlusSvg width={16} height={16} />
-      </SecondButton>
-
-      {isModalActive ? modal : null}
-    </>
   )
 }
 
