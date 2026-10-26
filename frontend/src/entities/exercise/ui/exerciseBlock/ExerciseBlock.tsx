@@ -7,6 +7,7 @@ import { SecondButton, ConfirmButton, DeleteButton, EditButton, PlusSvg } from '
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
+import RestRow from './parts/RestRow'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
   const {
@@ -31,107 +32,6 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
       <EditButton onClick={() => setBlockState('unconfirmed')} />
     )
 
-  const restRow = () => {
-    if (timeMode === 'base') {
-      return blockState === 'unconfirmed' ? (
-      <button
-        type="button"
-        className={`${styles.restRow} ${styles.restRowInteractive}`}
-        onClick={() => setIsModalActive(true)}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          width={15}
-          height={15}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v6l4 2" />
-        </svg>
-        <span className={styles.restLabel}>Rest</span>
-        <span className={styles.restValue}>{restTime}</span>
-        <span className={styles.restCaret} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width={15}
-            height={15}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </span>
-      </button>
-      ) : (
-      <div
-        className={`${styles.restRow}`}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          width={15}
-          height={15}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v6l4 2" />
-        </svg>
-        <span className={styles.restLabel}>Rest</span>
-        <span className={styles.restValue}>{restTime}</span>
-        <span className={styles.restCaret} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width={15}
-            height={15}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </span>
-      </div>
-      )
-    }
-
-    return (
-      <div className={styles.restRow}>
-        <svg
-          viewBox="0 0 24 24"
-          width={15}
-          height={15}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v6l4 2" />
-        </svg>
-        <span className={styles.restLabel}>Rest per set</span>
-        <span className={`${styles.restBadge} ${styles.restBadgeActive}`} aria-hidden="true">
-          Custom
-        </span>
-      </div>
-    )
-  }
-
   return (
     <section className={styles.exercise} aria-label={name}>
       <div className={styles.exerciseHeader}>
@@ -139,7 +39,12 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
         {buttons}
       </div>
 
-      {restRow()}
+      <RestRow
+        state={blockState}
+        restTime={restTime}
+        timeMode={timeMode}
+        onClick={() => setIsModalActive(true)}
+      />
 
       <div className={styles.sets}>
         {children}

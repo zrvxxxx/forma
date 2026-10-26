@@ -63,7 +63,8 @@ const SetInput = (props: SetInputProps) => {
     </>
   )
 
-  const restTimer = formState === 'input' ? (
+  const restTimer =
+    formState === 'input' ? (
       <button type="button" className={styles.setRestTimer} onClick={setIsModalActive}>
         <svg
           viewBox="0 0 24 24"

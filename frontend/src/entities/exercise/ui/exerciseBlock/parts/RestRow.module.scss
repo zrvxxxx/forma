@@ -1,0 +1,70 @@
+.restRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  padding: 10px 16px;
+
+  border-top: 1px solid var(--color-border);
+
+  color: var(--color-text-muted);
+  font-size: v.$font-size-md;
+
+  svg {
+    flex: none;
+  }
+}
+
+.restRowInteractive {
+  @include m.transition(color);
+
+  @include m.hover {
+    color: var(--color-accent);
+  }
+}
+
+.restLabel {
+  padding-left: 4px;
+}
+
+.restValue {
+  margin-left: auto;
+
+  color: var(--color-text);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-md;
+  letter-spacing: 0.04em;
+}
+
+.restCaret {
+  display: grid;
+  place-items: center;
+  margin-left: 2px;
+
+  color: inherit;
+}
+
+.restBadge {
+  display: inline-flex;
+  align-items: center;
+
+  margin-left: auto;
+
+  padding: 3px 8px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-pill;
+
+  background-color: var(--color-background);
+
+  font-size: m.rem(11);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.restBadgeActive {
+  border-color: var(--color-accent-soft);
+
+  color: var(--color-accent);
+}
