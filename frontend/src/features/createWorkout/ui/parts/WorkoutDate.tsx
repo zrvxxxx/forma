@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { LinkButton, EditButton, ErrorIcon, ErrorMessage, ConfirmIcon } from '@/shared/ui'
+import { LinkButton, ErrorIcon, ErrorMessage, ConfirmIcon, EditIcon } from '@/shared/ui'
 
 import {
   WorkoutDateSchema,
@@ -95,7 +95,9 @@ const WorkoutDate = ({
         </div>
 
         <div className={`${styles.confirm} ${styles.confirmEdit}`}>
-          <EditButton onClick={() => setState(false)} />
+          <LinkButton onClick={() => setState(false)}>
+            <EditIcon />
+          </LinkButton>
         </div>
       </div>
     </fieldset>

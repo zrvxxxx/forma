@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { ConfirmIcon, LinkButton, EditButton, ErrorIcon } from '@/shared/ui'
+import { ConfirmIcon, LinkButton, ErrorIcon, EditIcon } from '@/shared/ui'
 
 import styles from './NoteTextarea.module.scss'
 import Counter from './parts/Counter'
@@ -55,7 +55,9 @@ const NoteTextarea = ({
     return (
       <div className={styles.note}>
         <div className={styles.noteText}>{getValues().note}</div>
-        <EditButton onClick={() => setIsConfirmed(false)} />
+        <LinkButton onClick={() => setIsConfirmed(false)}>
+          <EditIcon />
+        </LinkButton>
       </div>
     )
   }

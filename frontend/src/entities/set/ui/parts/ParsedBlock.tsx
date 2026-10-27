@@ -1,4 +1,4 @@
-import { EditButton } from '@/shared/ui'
+import { LinkButton } from '@/shared/ui'
 
 import { useSetInputContext } from '../SetInputContext'
 
@@ -31,7 +31,7 @@ const ParsedBlock = () => {
           ) : null}
         </span>
 
-        <EditButton onClick={() => setFormState('input')} />
+        <LinkButton onClick={() => setFormState('input')} />
       </div>
 
       {timeMode === 'custom' ? <RestTimer /> : null}

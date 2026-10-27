@@ -6,9 +6,9 @@ import {
   SecondButton,
   LinkButton,
   DeleteButton,
-  EditButton,
   PlusSvg,
   ConfirmIcon,
+  EditIcon,
 } from '@/shared/ui'
 
 import type { ExerciseBlockProps } from '../../model/types'
@@ -38,7 +38,9 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
         </LinkButton>
       </>
     ) : (
-      <EditButton onClick={() => setBlockState('unconfirmed')} />
+      <LinkButton onClick={() => setBlockState('unconfirmed')}>
+        <EditIcon />
+      </LinkButton>
     )
 
   return (
