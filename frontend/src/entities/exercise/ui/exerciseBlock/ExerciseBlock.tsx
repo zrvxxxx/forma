@@ -43,7 +43,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
         state={blockState}
         restTime={restTime}
         timeMode={timeMode}
-        onClick={() => setIsModalActive(true)}
+        onClick={setIsModalActive}
       />
 
       <div className={styles.sets}>
