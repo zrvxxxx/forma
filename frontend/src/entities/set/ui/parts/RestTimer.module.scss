@@ -1,0 +1,32 @@
+.setRestTimer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-end;
+
+  padding: 3px 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-pill;
+
+  background-color: var(--color-surface);
+
+  color: var(--color-text-muted);
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
+  letter-spacing: 0.04em;
+
+  svg {
+    flex: none;
+  }
+}
+
+button.setRestTimer {
+  @include m.transition(border-color, color, background-color);
+
+  @include m.hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background-color: var(--color-surface-hover);
+  }
+}

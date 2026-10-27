@@ -1,22 +1,12 @@
+import { useSetInputContext } from '../SetInputContext'
+
 import styles from './RestTimer.module.scss'
 
-const RestTimer = ({
-  timeMode,
-  state,
-  restTime,
-  onClick,
-}: {
-  timeMode: string
-  state: string
-  restTime: string | undefined 
-  onClick: () => void
-}) => {
-  if (timeMode === 'base') {
-    return null
-  }
+const RestTimer = () => {
+  const { state, restTime, setIsModalActive } = useSetInputContext()
 
   return state === 'input' ? (
-    <button type="button" className={styles.setRestTimer} onClick={onClick}>
+    <button type="button" className={styles.setRestTimer} onClick={setIsModalActive}>
       <svg
         viewBox="0 0 24 24"
         width={12}

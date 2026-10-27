@@ -1,0 +1,68 @@
+.set {
+  @include m.flex-between(center, nowrap, 12px);
+
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  @include m.transition(border-color, background-color, box-shadow);
+
+  @include m.hover {
+    border-color: var(--color-accent-soft);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:not(.setError):focus-within {
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
+}
+
+.setBlock {
+  @include m.flex-column(flex-start, stretch, 6px);
+}
+
+.setInput {
+  flex: 1;
+  min-width: 0;
+
+  font-family: v.$font-mono;
+  font-size: v.$font-size-base;
+  letter-spacing: 0.02em;
+
+  color: var(--color-text);
+
+  cursor: text;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.65;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.setError {
+  border-color: var(--color-error);
+
+  background: color-mix(in srgb, var(--color-error) 7%, var(--color-background));
+
+  @include m.hover {
+    border-color: var(--color-error);
+    background-color: color-mix(in srgb, var(--color-error) 10%, var(--color-background));
+  }
+
+  &:focus-within {
+    border-color: color-mix(in srgb, var(--color-error) 60%, var(--color-background));
+
+    background: color-mix(in srgb, var(--color-error) 3%, var(--color-background));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 12%, transparent);
+  }
+}

@@ -1,0 +1,46 @@
+.set {
+  @include m.flex-between(center, nowrap, 12px);
+
+  min-height: 48px;
+  width: 100%;
+  padding: 10px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  @include m.transition(border-color, background-color, box-shadow);
+
+  @include m.hover {
+    border-color: var(--color-accent-soft);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:not(.setError):focus-within {
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
+}
+
+.setText {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+
+  font-size: v.$font-size-base;
+}
+
+.setNum {
+  font-family: v.$font-mono;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.setLabel {
+  color: var(--color-text-muted);
+}
+
+.setDot {
+  color: var(--color-border-strong);
+}

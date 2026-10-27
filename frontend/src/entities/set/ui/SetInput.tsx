@@ -3,13 +3,13 @@ import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import parser from '@/shared/lib/parser'
-import { EditButton, ErrorIcon, ConfirmButton, DeleteButton } from '@/shared/ui'
 
 import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
 import type { SetInputProps } from '../model/types'
 
-import RestTimer from './parts/RestTimer'
-import styles from './SetInput.module.scss'
+import Input from './parts/Input'
+import ParsedBlock from './parts/ParsedBlock'
+import { SetInputContext } from './SetInputContext'
 
 const SetInput = (props: SetInputProps) => {
   const { timeMode = 'base', setIsModalActive, restTime, addSetValues, deleteSet } = props
@@ -53,69 +53,28 @@ const SetInput = (props: SetInputProps) => {
     setIsClickingButton(false)
   }
 
-  const controlBlock = (
-    <>
-      <DeleteButton ariaLabel="Delete set" onClick={deleteSet} />
-      {errors.input && !isClickingButton && isSubmittedRef.current ? (
-        <ErrorIcon />
-      ) : (
-        <ConfirmButton onClick={confirmSet} onMouseDown={() => setIsClickingButton(true)} />
-      )}
-    </>
+  return (
+    <SetInputContext
+      value={{
+        repetitions,
+        weight,
+        error: errors.input?.message,
+        timeMode,
+        restTime,
+        state: formState,
+        isClickingButton,
+        isSubmitted: isSubmittedRef.current,
+        register,
+        confirmSet,
+        setIsClickingButton,
+        setFormState,
+        setIsModalActive,
+        deleteSet,
+      }}
+    >
+      {formState === 'input' ? <Input /> : <ParsedBlock />}
+    </SetInputContext>
   )
-
-  const input = (
-    <div className={styles.setBlock}>
-      <div
-        className={`${styles.set} ${errors.input && isSubmittedRef.current ? styles.setError : ''}`}
-      >
-        <input
-          {...register('input')}
-          className={styles.setInput}
-          type="text"
-          placeholder="reps!weight"
-          aria-label="New set, repetitions and weight"
-          aria-invalid={Boolean(errors.input)}
-        />
-
-        {controlBlock}
-      </div>
-
-      <RestTimer timeMode={timeMode} state={formState} restTime={restTime} onClick={setIsModalActive} />
-    </div>
-  )
-
-  const parsedBlock = (
-    <div className={styles.setBlock}>
-      <div className={styles.set}>
-        <span className={styles.setText}>
-          {repetitions ? (
-            <>
-              <span className={styles.setNum}>{repetitions}</span>
-              <span className={styles.setLabel}>repetitions</span>
-            </>
-          ) : null}
-          {repetitions && weight ? (
-            <span className={styles.setDot} aria-hidden="true">
-              ·
-            </span>
-          ) : null}
-          {weight ? (
-            <>
-              <span className={styles.setNum}>{weight}</span>
-              <span className={styles.setLabel}>kg</span>
-            </>
-          ) : null}
-        </span>
-
-        <EditButton onClick={() => setFormState('input')} />
-      </div>
-
-      <RestTimer timeMode={timeMode} state={formState} restTime={restTime} onClick={setIsModalActive} />
-    </div>
-  )
-
-  return formState === 'input' ? input : parsedBlock
 }
 
 export default SetInput
