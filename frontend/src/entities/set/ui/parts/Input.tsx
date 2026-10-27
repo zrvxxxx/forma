@@ -1,4 +1,4 @@
-import { ConfirmButton, DeleteButton, ErrorIcon } from '@/shared/ui'
+import { LinkButton, DeleteButton, ErrorIcon, ConfirmIcon } from '@/shared/ui'
 
 import { useSetInputContext } from '../SetInputContext'
 
@@ -23,7 +23,9 @@ const Input = () => {
       {error && !isClickingButton && isSubmitted ? (
         <ErrorIcon />
       ) : (
-        <ConfirmButton onClick={confirmSet} onMouseDown={() => setIsClickingButton(true)} />
+        <LinkButton onClick={confirmSet} onMouseDown={() => setIsClickingButton(true)}>
+          <ConfirmIcon />
+        </LinkButton>
       )}
     </>
   )

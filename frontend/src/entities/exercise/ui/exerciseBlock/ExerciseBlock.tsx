@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { SecondButton, ConfirmButton, DeleteButton, EditButton, PlusSvg } from '@/shared/ui'
+import { SecondButton, LinkButton, DeleteButton, EditButton, PlusSvg, ConfirmIcon } from '@/shared/ui'
 
 import type { ExerciseBlockProps } from '../../model/types'
 
@@ -26,7 +26,9 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
     blockState === 'unconfirmed' ? (
       <>
         <DeleteButton ariaLabel="Delete exercise" onClick={deleteExercise} />
-        <ConfirmButton onClick={() => setBlockState('confirmed')} />
+        <LinkButton onClick={() => setBlockState('confirmed')}>
+          <ConfirmIcon />
+        </LinkButton>
       </>
     ) : (
       <EditButton onClick={() => setBlockState('unconfirmed')} />

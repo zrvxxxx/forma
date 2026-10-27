@@ -100,7 +100,7 @@ const WorkoutCreate = () => {
 
       {isRestTimeModalActive ? (
         <RestTimeAddModal
-          setIsModalActive={setIsRestTimeModalActive}
+          setIsModalActive={() => setIsRestTimeModalActive(false)}
           initialTime={isRestTimeModalActive.time}
           setTime={(time) =>
             setTime(time, isRestTimeModalActive.setIndex, isRestTimeModalActive.exerciseIndex)

@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
-import { ConfirmButton, EditButton, ErrorIcon, ErrorMessage } from '@/shared/ui'
+import { LinkButton, EditButton, ErrorIcon, ErrorMessage, ConfirmIcon } from '@/shared/ui'
 
 import {
   WorkoutDateSchema,
@@ -59,7 +59,9 @@ const WorkoutDate = ({
     ? (errors.day?.message ?? errors.month?.message ?? errors.year?.message)
     : undefined
 
-  const controls = !errorMessage ? <ConfirmButton onClick={onClick} /> : <ErrorIcon />
+  const controls = !errorMessage ? <LinkButton onClick={onClick}>
+    <ConfirmIcon />
+  </LinkButton> : <ErrorIcon />
 
   if (!isActive) {
     return null

@@ -42,7 +42,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
     const isValid = await trigger()
     if (isValid) {
       setTime(`${getValues().minutes.padStart(2, '0')}:${getValues().seconds.padStart(2, '0')}`)
-      setIsModalActive(false)
+      setIsModalActive()
     }
   }
 
@@ -57,7 +57,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
       ref={overlayRef}
       onClick={(e) => {
         if (e.target === overlayRef.current) {
-          setIsModalActive(false)
+          setIsModalActive()
         }
       }}
     >
@@ -75,7 +75,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
             type="button"
             className={styles.iconButton}
             aria-label="Close"
-            onClick={() => setIsModalActive(false)}
+            onClick={() => setIsModalActive()}
           >
             <svg
               viewBox="0 0 24 24"
