@@ -59,9 +59,13 @@ const WorkoutDate = ({
     ? (errors.day?.message ?? errors.month?.message ?? errors.year?.message)
     : undefined
 
-  const controls = !errorMessage ? <LinkButton onClick={onClick}>
-    <ConfirmIcon />
-  </LinkButton> : <ErrorIcon />
+  const controls = !errorMessage ? (
+    <LinkButton onClick={onClick}>
+      <ConfirmIcon />
+    </LinkButton>
+  ) : (
+    <ErrorIcon />
+  )
 
   if (!isActive) {
     return null

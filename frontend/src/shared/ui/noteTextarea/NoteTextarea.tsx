@@ -71,9 +71,13 @@ const NoteTextarea = ({
           maxLength={500}
           rows={2}
         />
-        {isError ? <ErrorIcon /> : <LinkButton onClick={onClick}>
-          <ConfirmIcon />
-        </LinkButton>}
+        {isError ? (
+          <ErrorIcon />
+        ) : (
+          <LinkButton onClick={onClick}>
+            <ConfirmIcon />
+          </LinkButton>
+        )}
       </div>
       <Counter control={control} name="note" />
     </>

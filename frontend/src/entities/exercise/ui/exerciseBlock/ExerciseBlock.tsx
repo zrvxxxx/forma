@@ -2,7 +2,14 @@
 
 import { useState } from 'react'
 
-import { SecondButton, LinkButton, DeleteButton, EditButton, PlusSvg, ConfirmIcon } from '@/shared/ui'
+import {
+  SecondButton,
+  LinkButton,
+  DeleteButton,
+  EditButton,
+  PlusSvg,
+  ConfirmIcon,
+} from '@/shared/ui'
 
 import type { ExerciseBlockProps } from '../../model/types'
 

@@ -7,7 +7,7 @@ import ArrowLeftIcon from '../arrowLeftIcon/ArrowLeftIcon'
 
 import styles from './LinkButton.module.scss'
 
-const LinkButton = ({ 
+const LinkButton = ({
   children,
   href = '#',
   onClick,
@@ -22,15 +22,15 @@ const LinkButton = ({
 
   if (onClick || onMouseDown) {
     return (
-    <button
-      type="button"
-      className={styles.setConfirm}
-      aria-label="Confirm set"
-      onMouseDown={onMouseDown}
-      onClick={onClick}
-    >
-      {children}
-    </button>
+      <button
+        type="button"
+        className={styles.setConfirm}
+        aria-label="Confirm set"
+        onMouseDown={onMouseDown}
+        onClick={onClick}
+      >
+        {children}
+      </button>
     )
   }
 
