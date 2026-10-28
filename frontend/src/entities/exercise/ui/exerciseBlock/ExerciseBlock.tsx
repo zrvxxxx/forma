@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { memo, useState } from 'react'
 
 import { SecondButton, PlusSvg } from '@/shared/ui'
 
@@ -12,7 +12,9 @@ import RestRow from './parts/RestRow'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
   const {
-    children,
+    index,
+    sets,
+    renderSets,
     name,
     timeMode = 'base',
     setIsModalActive,
@@ -30,7 +32,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
         <Button
           blockState={blockState}
           setBlockState={setBlockState}
-          deleteExercise={deleteExercise}
+          deleteExercise={() => deleteExercise(index)}
         />
       </div>
 
@@ -38,14 +40,19 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
         state={blockState}
         restTime={restTime}
         timeMode={timeMode}
-        onClick={setIsModalActive}
+        onClick={() =>
+          setIsModalActive({
+            time: restTime,
+            exerciseIndex: index,
+          })
+        }
       />
 
       <div className={styles.sets}>
-        {children}
+        {renderSets(sets, index)}
 
         {blockState === 'unconfirmed' ? (
-          <SecondButton text="Add Set" onClick={addSet}>
+          <SecondButton text="Add Set" onClick={() => addSet(index)}>
             <PlusSvg width={16} height={16} />
           </SecondButton>
         ) : null}
@@ -54,4 +61,4 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
   )
 }
 
-export default ExerciseBlock
+export default memo(ExerciseBlock)

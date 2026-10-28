@@ -6,7 +6,7 @@ const Button = ({
   deleteExercise,
 }: {
   blockState: string
-  setBlockState: React.Dispatch<React.SetStateAction<"confirmed" | "unconfirmed">>
+  setBlockState: React.Dispatch<React.SetStateAction<'confirmed' | 'unconfirmed'>>
   deleteExercise: () => void
 }) => {
   return blockState === 'unconfirmed' ? (

@@ -9,11 +9,17 @@ export interface Exercise {
 }
 
 export interface ExerciseBlockProps {
+  index: number
+  sets: Set[]
   name: string
   timeMode?: 'base' | 'custom'
   restTime: string
-  children: React.ReactNode
-  setIsModalActive: () => void
-  addSet: () => void
-  deleteExercise: () => void
+  renderSets: (sets: Set[], index: number) => React.JSX.Element
+  setIsModalActive: React.Dispatch<
+    React.SetStateAction<
+      false | { time: string; setIndex?: number | undefined; exerciseIndex: number }
+    >
+  >
+  addSet: (exerciseIndex: number) => void
+  deleteExercise: (exerciseIndex: number) => void
 }

@@ -1,10 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
 import RestTimeAddModal from '@/entities/rest'
-import SetInput from '@/entities/set'
 import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
 import { PlusSvg, PrimaryButton, SecondButton } from '@/shared/ui'
@@ -12,6 +11,7 @@ import { PlusSvg, PrimaryButton, SecondButton } from '@/shared/ui'
 import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
 
+import SetsList from './parts/SetsList'
 import WorkoutControls from './parts/WorkoutControls'
 import WorkoutDate from './parts/WorkoutDate'
 import WorkoutNotes from './parts/WorkoutNotes'
@@ -36,39 +36,33 @@ const WorkoutCreate = () => {
 
   const { controls } = useWorkoutControls()
 
-  const renderSets = (sets: Set[], exerciseIndex: number) => {
-    return sets.map(({ restTime, id }, index) => (
-      <SetInput
-        index={index}
+  const renderSets = useCallback(
+    (sets: Set[], exerciseIndex: number) => (
+      <SetsList
+        sets={sets}
         exerciseIndex={exerciseIndex}
-        restTime={restTime}
-        timeMode={restTime ? 'custom' : 'base'}
-        key={id}
-        setIsModalActive={setIsRestTimeModalActive}
         addSetValues={addSetValues}
+        setIsModalActive={setIsRestTimeModalActive}
         deleteSet={deleteSet}
       />
-    ))
-  }
+    ),
+    [addSetValues, setIsRestTimeModalActive, deleteSet],
+  )
 
   const renderExercises = () => {
     return workout.exercises?.map(({ name, timeMode, restTime = '01:00', sets, id }, index) => (
       <ExerciseBlock
+        index={index}
+        sets={sets}
         name={name}
         timeMode={timeMode}
         restTime={restTime}
         key={id}
-        addSet={() => addSet(index)}
-        setIsModalActive={() =>
-          setIsRestTimeModalActive({
-            time: restTime,
-            exerciseIndex: index,
-          })
-        }
-        deleteExercise={() => deleteExercise(index)}
-      >
-        {renderSets(sets, index)}
-      </ExerciseBlock>
+        addSet={addSet}
+        setIsModalActive={setIsRestTimeModalActive}
+        deleteExercise={deleteExercise}
+        renderSets={renderSets}
+      ></ExerciseBlock>
     ))
   }
 
