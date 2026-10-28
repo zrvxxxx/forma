@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useRef, useState } from 'react'
+import { memo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import parser from '@/shared/lib/parser'
@@ -12,7 +12,15 @@ import ParsedBlock from './parts/ParsedBlock'
 import { SetInputContext } from './SetInputContext'
 
 const SetInput = (props: SetInputProps) => {
-  const { timeMode = 'base', setIsModalActive, restTime, addSetValues, deleteSet } = props
+  const {
+    index,
+    exerciseIndex,
+    restTime,
+    timeMode = 'base',
+    setIsModalActive,
+    addSetValues,
+    deleteSet,
+  } = props
 
   const [formState, setFormState] = useState<'input' | 'parsedBlock'>('input')
 
@@ -46,7 +54,12 @@ const SetInput = (props: SetInputProps) => {
     if (!isValid) {
       setFocus('input')
     } else {
-      addSetValues(repetitions ? Number(repetitions) : null, weight ? Number(weight) : null)
+      addSetValues(
+        repetitions ? Number(repetitions) : null,
+        weight ? Number(weight) : null,
+        index,
+        exerciseIndex,
+      )
       setFormState('parsedBlock')
     }
 
@@ -68,8 +81,13 @@ const SetInput = (props: SetInputProps) => {
         confirmSet,
         setIsClickingButton,
         setFormState,
-        setIsModalActive,
-        deleteSet,
+        setIsModalActive: () =>
+          setIsModalActive({
+            time: restTime ?? '',
+            exerciseIndex,
+            setIndex: index,
+          }),
+        deleteSet: () => deleteSet(index, exerciseIndex),
       }}
     >
       {formState === 'input' ? <Input /> : <ParsedBlock />}
@@ -77,4 +95,4 @@ const SetInput = (props: SetInputProps) => {
   )
 }
 
-export default SetInput
+export default memo(SetInput)

@@ -39,20 +39,14 @@ const WorkoutCreate = () => {
   const renderSets = (sets: Set[], exerciseIndex: number) => {
     return sets.map(({ restTime, id }, index) => (
       <SetInput
+        index={index}
+        exerciseIndex={exerciseIndex}
         restTime={restTime}
         timeMode={restTime ? 'custom' : 'base'}
         key={id}
-        setIsModalActive={() =>
-          setIsRestTimeModalActive({
-            time: restTime ?? '',
-            exerciseIndex,
-            setIndex: index,
-          })
-        }
-        addSetValues={(repetitions, weight) =>
-          addSetValues(repetitions, weight, index, exerciseIndex)
-        }
-        deleteSet={() => deleteSet(index, exerciseIndex)}
+        setIsModalActive={setIsRestTimeModalActive}
+        addSetValues={addSetValues}
+        deleteSet={deleteSet}
       />
     ))
   }

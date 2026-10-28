@@ -6,9 +6,20 @@ export interface Set {
 }
 
 export interface SetInputProps {
+  index: number
+  exerciseIndex: number
   timeMode: string
   restTime: string | undefined
-  setIsModalActive: () => void
-  addSetValues: (repetitions: number | null, weight: number | null) => void
-  deleteSet: () => void
+  setIsModalActive: React.Dispatch<
+    React.SetStateAction<
+      false | { time: string; setIndex?: number | undefined; exerciseIndex: number }
+    >
+  >
+  addSetValues: (
+    repetitions: number | null,
+    weight: number | null,
+    setIndex: number,
+    exerciseIndex: number,
+  ) => void
+  deleteSet: (setIndex: number, exerciseIndex: number) => void
 }
