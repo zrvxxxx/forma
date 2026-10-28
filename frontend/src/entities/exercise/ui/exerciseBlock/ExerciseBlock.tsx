@@ -2,11 +2,12 @@
 
 import { useState } from 'react'
 
-import { SecondButton, LinkButton, DeleteButton, PlusSvg, ConfirmIcon, EditIcon } from '@/shared/ui'
+import { SecondButton, PlusSvg } from '@/shared/ui'
 
 import type { ExerciseBlockProps } from '../../model/types'
 
 import styles from './ExerciseBlock.module.scss'
+import Button from './parts/Button'
 import RestRow from './parts/RestRow'
 
 const ExerciseBlock = (props: ExerciseBlockProps) => {
@@ -22,25 +23,15 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
 
   const [blockState, setBlockState] = useState<'confirmed' | 'unconfirmed'>('unconfirmed')
 
-  const buttons =
-    blockState === 'unconfirmed' ? (
-      <>
-        <DeleteButton ariaLabel="Delete exercise" onClick={deleteExercise} />
-        <LinkButton onClick={() => setBlockState('confirmed')}>
-          <ConfirmIcon />
-        </LinkButton>
-      </>
-    ) : (
-      <LinkButton onClick={() => setBlockState('unconfirmed')}>
-        <EditIcon />
-      </LinkButton>
-    )
-
   return (
     <section className={styles.exercise} aria-label={name}>
       <div className={styles.exerciseHeader}>
         <h2 className={styles.exerciseName}>{name}</h2>
-        {buttons}
+        <Button
+          blockState={blockState}
+          setBlockState={setBlockState}
+          deleteExercise={deleteExercise}
+        />
       </div>
 
       <RestRow
