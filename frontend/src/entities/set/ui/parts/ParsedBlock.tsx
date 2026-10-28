@@ -31,7 +31,7 @@ const ParsedBlock = () => {
           ) : null}
         </span>
 
-        <LinkButton onClick={() => setFormState('input')}>
+        <LinkButton onClick={() => setFormState('input')} ariaLabel="Edit set">
           <EditIcon />
         </LinkButton>
       </div>

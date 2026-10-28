@@ -17,7 +17,7 @@ const Button = ({
       </LinkButton>
     </>
   ) : (
-    <LinkButton onClick={() => setBlockState('unconfirmed')}>
+    <LinkButton onClick={() => setBlockState('unconfirmed')} ariaLabel="Edit set">
       <EditIcon />
     </LinkButton>
   )

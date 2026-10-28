@@ -1,59 +1,34 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 import ExerciseAddModal from './ExerciseAddModal'
 
-const openModal = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.click(screen.getByRole('button', { name: 'Add exercise' }))
-
-  return screen.getByRole('dialog')
+const setup = (overrides: Partial<Parameters<typeof ExerciseAddModal>[0]> = {}) => {
+  const setExercise = vi.fn()
+  const onClose = vi.fn()
+  render(<ExerciseAddModal setExercise={setExercise} onClose={onClose} {...overrides} />)
+  return { setExercise, onClose }
 }
 
 describe('ExerciseAddModal', () => {
-  it('keeps the dialog hidden until the trigger button is clicked', async () => {
-    const user = userEvent.setup()
-    render(<ExerciseAddModal setExercise={vi.fn()} />)
-
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
+  it('renders the dialog with title, name input, switch and controls', () => {
+    setup()
 
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveAttribute('aria-modal', 'true')
     expect(dialog).toHaveAccessibleName('New Exercise')
-  })
-
-  it('closes the dialog with the close button', async () => {
-    const user = userEvent.setup()
-    render(<ExerciseAddModal setExercise={vi.fn()} />)
-
-    const dialog = await openModal(user)
-    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
-
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-  })
-
-  it('closes on overlay click but keeps the dialog when its own area is clicked', async () => {
-    const user = userEvent.setup()
-    render(<ExerciseAddModal setExercise={vi.fn()} />)
-
-    await openModal(user)
-
-    await user.click(screen.getByRole('dialog'))
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
-
-    await user.click(screen.getByRole('presentation'))
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Exercise name')).toBeInTheDocument()
+    expect(screen.getByRole('switch', { name: 'Custom rest after each set' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Add exercise' })).toBeInTheDocument()
   })
 
   it('does not submit an empty exercise name', async () => {
     const user = userEvent.setup()
-    const setExercise = vi.fn()
-    render(<ExerciseAddModal setExercise={setExercise} />)
+    const { setExercise } = setup()
 
-    const dialog = await openModal(user)
-    await user.click(within(dialog).getByRole('button', { name: 'Add exercise' }))
+    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     expect(setExercise).not.toHaveBeenCalled()
     expect(screen.getByRole('dialog')).toBeInTheDocument()
@@ -61,58 +36,68 @@ describe('ExerciseAddModal', () => {
 
   it('does not submit a name longer than 40 characters', async () => {
     const user = userEvent.setup()
-    const setExercise = vi.fn()
-    render(<ExerciseAddModal setExercise={setExercise} />)
+    const { setExercise } = setup()
 
-    const dialog = await openModal(user)
-    await user.type(within(dialog).getByLabelText('Exercise name'), 'a'.repeat(41))
-    await user.click(within(dialog).getByRole('button', { name: 'Add exercise' }))
+    await user.type(screen.getByLabelText('Exercise name'), 'a'.repeat(41))
+    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     expect(setExercise).not.toHaveBeenCalled()
     expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
 
-  it('submits a base timeMode exercise, closes the dialog and resets the name', async () => {
+  it('submits a base timeMode exercise and calls onClose', async () => {
     const user = userEvent.setup()
-    const setExercise = vi.fn()
-    render(<ExerciseAddModal setExercise={setExercise} />)
+    const { setExercise, onClose } = setup()
 
-    const dialog = await openModal(user)
-    await user.type(within(dialog).getByLabelText('Exercise name'), 'Bench Press')
-    await user.click(within(dialog).getByRole('button', { name: 'Add exercise' }))
+    await user.type(screen.getByLabelText('Exercise name'), 'Bench Press')
+    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     expect(setExercise).toHaveBeenCalledTimes(1)
     expect(setExercise).toHaveBeenCalledWith({ name: 'Bench Press', timeMode: 'base' })
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-
-    const reopenedDialog = await openModal(user)
-    expect(within(reopenedDialog).getByLabelText('Exercise name')).toHaveValue('')
+    expect(onClose).toHaveBeenCalled()
+    expect(screen.getByLabelText('Exercise name')).toHaveValue('')
   })
 
   it('submits a custom timeMode exercise after the switch is toggled on', async () => {
     const user = userEvent.setup()
-    const setExercise = vi.fn()
-    render(<ExerciseAddModal setExercise={setExercise} />)
+    const { setExercise } = setup()
 
-    const dialog = await openModal(user)
-    await user.type(within(dialog).getByLabelText('Exercise name'), 'Plank')
-    await user.click(within(dialog).getByRole('switch', { name: 'Custom rest after each set' }))
-    await user.click(within(dialog).getByRole('button', { name: 'Add exercise' }))
+    await user.type(screen.getByLabelText('Exercise name'), 'Plank')
+    await user.click(screen.getByRole('switch', { name: 'Custom rest after each set' }))
+    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     expect(setExercise).toHaveBeenCalledWith({ name: 'Plank', timeMode: 'custom' })
   })
 
   it('toggles the switch back to base timeMode', async () => {
     const user = userEvent.setup()
-    const setExercise = vi.fn()
-    render(<ExerciseAddModal setExercise={setExercise} />)
+    const { setExercise } = setup()
 
-    const dialog = await openModal(user)
-    await user.type(within(dialog).getByLabelText('Exercise name'), 'Squat')
-    await user.click(within(dialog).getByRole('switch', { name: 'Custom rest after each set' }))
-    await user.click(within(dialog).getByRole('switch', { name: 'Custom rest after each set' }))
-    await user.click(within(dialog).getByRole('button', { name: 'Add exercise' }))
+    await user.type(screen.getByLabelText('Exercise name'), 'Squat')
+    await user.click(screen.getByRole('switch', { name: 'Custom rest after each set' }))
+    await user.click(screen.getByRole('switch', { name: 'Custom rest after each set' }))
+    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     expect(setExercise).toHaveBeenCalledWith({ name: 'Squat', timeMode: 'base' })
+  })
+
+  it('calls onClose when the close button is clicked', async () => {
+    const user = userEvent.setup()
+    const { onClose } = setup()
+
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+
+    expect(onClose).toHaveBeenCalled()
+  })
+
+  it('calls onClose on overlay click but not on dialog click', async () => {
+    const user = userEvent.setup()
+    const { onClose } = setup()
+
+    await user.click(screen.getByRole('dialog'))
+    expect(onClose).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('presentation'))
+    expect(onClose).toHaveBeenCalled()
   })
 })

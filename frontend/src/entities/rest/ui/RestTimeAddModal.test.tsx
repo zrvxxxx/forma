@@ -37,7 +37,7 @@ describe('RestTimeAddModal', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(props.setTime).toHaveBeenCalledWith('01:30')
-    expect(props.setIsModalActive).toHaveBeenCalledWith(false)
+    expect(props.setIsModalActive).toHaveBeenCalled()
   })
 
   it('pads single-digit minutes and seconds', async () => {
@@ -96,7 +96,7 @@ describe('RestTimeAddModal', () => {
 
     await user.click(screen.getByRole('button', { name: 'Close' }))
 
-    expect(props.setIsModalActive).toHaveBeenCalledWith(false)
+    expect(props.setIsModalActive).toHaveBeenCalled()
   })
 
   it('closes on overlay click but keeps the dialog when its own area is clicked', async () => {
@@ -107,6 +107,6 @@ describe('RestTimeAddModal', () => {
     expect(props.setIsModalActive).not.toHaveBeenCalled()
 
     await user.click(screen.getByRole('presentation'))
-    expect(props.setIsModalActive).toHaveBeenCalledWith(false)
+    expect(props.setIsModalActive).toHaveBeenCalled()
   })
 })

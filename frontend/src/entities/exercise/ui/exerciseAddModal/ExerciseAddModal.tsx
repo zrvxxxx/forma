@@ -18,7 +18,7 @@ const ExerciseAddModal = ({
   onClose,
 }: {
   setExercise: (exercise: { name: string; timeMode: 'base' | 'custom' }) => void
-  onClose: () => void
+  onClose?: () => void
 }) => {
   const overlayRef = useRef(null)
 
@@ -52,7 +52,7 @@ const ExerciseAddModal = ({
         name: getValues().name,
         timeMode: getValues().timeMode,
       })
-      onClose()
+      onClose?.()
       resetField('name')
       isSubmittedRef.current = false
     }

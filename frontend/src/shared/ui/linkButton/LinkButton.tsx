@@ -12,11 +12,13 @@ const LinkButton = ({
   href = '#',
   onClick,
   onMouseDown,
+  ariaLabel = 'Confirm set',
 }: {
   children?: React.ReactNode
   href?: string
   onClick?: () => void
   onMouseDown?: () => void
+  ariaLabel?: string
 }) => {
   const router = useRouter()
 
@@ -25,7 +27,7 @@ const LinkButton = ({
       <button
         type="button"
         className={styles.setConfirm}
-        aria-label="Confirm set"
+        aria-label={ariaLabel}
         onMouseDown={onMouseDown}
         onClick={onClick}
       >

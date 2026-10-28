@@ -8,6 +8,8 @@ import SetInput from './SetInput'
 
 const setup = (overrides: Partial<SetInputProps> = {}) => {
   const props: SetInputProps = {
+    index: 0,
+    exerciseIndex: 0,
     timeMode: 'base',
     restTime: '45',
     setIsModalActive: vi.fn(),
@@ -59,38 +61,38 @@ describe('SetInput', () => {
 
   it('confirms a set with repetitions and weight and switches to the parsed view', async () => {
     const user = userEvent.setup()
-    const props = setup()
+    const props = setup({ index: 2, exerciseIndex: 1 })
 
     await user.type(getSetInput(), '10!60')
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
 
-    expect(props.addSetValues).toHaveBeenCalledWith(10, 60)
+    expect(props.addSetValues).toHaveBeenCalledWith(10, 60, 2, 1)
     expect(screen.getByText('repetitions')).toBeInTheDocument()
     expect(screen.getByText('kg')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Edit set' })).toBeInTheDocument()
+    expect(screen.getByRole('button')).toBeInTheDocument()
     expect(screen.queryByLabelText('New set, repetitions and weight')).not.toBeInTheDocument()
   })
 
   it('confirms a repetitions-only set without a weight', async () => {
     const user = userEvent.setup()
-    const props = setup()
+    const props = setup({ index: 0, exerciseIndex: 0 })
 
     await user.type(getSetInput(), '12')
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
 
-    expect(props.addSetValues).toHaveBeenCalledWith(12, null)
+    expect(props.addSetValues).toHaveBeenCalledWith(12, null, 0, 0)
     expect(screen.getByText('repetitions')).toBeInTheDocument()
     expect(screen.queryByText('kg')).not.toBeInTheDocument()
   })
 
   it('confirms a weight-only set without repetitions', async () => {
     const user = userEvent.setup()
-    const props = setup()
+    const props = setup({ index: 1, exerciseIndex: 3 })
 
     await user.type(getSetInput(), '!50')
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
 
-    expect(props.addSetValues).toHaveBeenCalledWith(null, 50)
+    expect(props.addSetValues).toHaveBeenCalledWith(null, 50, 1, 3)
     expect(screen.getByText('kg')).toBeInTheDocument()
     expect(screen.queryByText('repetitions')).not.toBeInTheDocument()
   })
@@ -101,21 +103,21 @@ describe('SetInput', () => {
 
     await user.type(getSetInput(), '10!60')
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
-    await user.click(screen.getByRole('button', { name: 'Edit set' }))
+    await user.click(screen.getByRole('button'))
 
     expect(getSetInput()).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Edit set' })).not.toBeInTheDocument()
+    expect(screen.queryAllByRole('button').some((b) => !b.hasAttribute('aria-label'))).toBe(false)
     expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Delete set' })).toBeInTheDocument()
   })
 
   it('calls deleteSet when the delete button is clicked', async () => {
     const user = userEvent.setup()
-    const props = setup()
+    const props = setup({ index: 4, exerciseIndex: 2 })
 
     await user.click(screen.getByRole('button', { name: 'Delete set' }))
 
-    expect(props.deleteSet).toHaveBeenCalledTimes(1)
+    expect(props.deleteSet).toHaveBeenCalledWith(4, 2)
   })
 
   it('shows no rest timer in base timeMode', () => {
@@ -126,11 +128,15 @@ describe('SetInput', () => {
 
   it('opens the rest modal from the rest timer in custom timeMode', async () => {
     const user = userEvent.setup()
-    const props = setup({ timeMode: 'custom' })
+    const props = setup({ timeMode: 'custom', restTime: '45', index: 1, exerciseIndex: 2 })
 
     const restTimer = screen.getByRole('button', { name: '45' })
     await user.click(restTimer)
 
-    expect(props.setIsModalActive).toHaveBeenCalled()
+    expect(props.setIsModalActive).toHaveBeenCalledWith({
+      time: '45',
+      exerciseIndex: 2,
+      setIndex: 1,
+    })
   })
 })

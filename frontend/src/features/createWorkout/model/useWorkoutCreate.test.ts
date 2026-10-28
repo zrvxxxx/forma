@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
 
 import type { Exercise } from '@/entities/exercise/model/types'
+import type { Workout } from '@/entities/workout/model/types'
 
 import useWorkoutCreate from './useWorkoutCreate'
 
@@ -17,10 +18,15 @@ const createExercise = (overrides: Partial<Exercise> = {}): Exercise => ({
 
 const renderUseWorkoutCreate = (initialExercises: Exercise[] = []) => {
   return renderHook(() => {
-    const [exercises, setExercises] = useState<Exercise[]>(initialExercises)
-    const workout = useWorkoutCreate(setExercises)
+    const [workout, setWorkout] = useState<Workout>({
+      date: '',
+      review: '',
+      nextNote: '',
+      exercises: initialExercises,
+    })
+    const actions = useWorkoutCreate(setWorkout)
 
-    return { exercises, ...workout }
+    return { exercises: workout.exercises, ...actions }
   })
 }
 

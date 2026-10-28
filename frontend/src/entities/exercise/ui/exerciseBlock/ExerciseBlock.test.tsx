@@ -8,13 +8,15 @@ import ExerciseBlock from './ExerciseBlock'
 
 const setup = (overrides: Partial<ExerciseBlockProps> = {}) => {
   const props: ExerciseBlockProps = {
+    index: 0,
+    sets: [],
     name: 'Bench Press',
     timeMode: 'base',
     restTime: '60',
+    renderSets: vi.fn(),
     setIsModalActive: vi.fn(),
     addSet: vi.fn(),
     deleteExercise: vi.fn(),
-    children: <span>First set</span>,
     ...overrides,
   }
 
@@ -25,7 +27,7 @@ const setup = (overrides: Partial<ExerciseBlockProps> = {}) => {
 
 describe('ExerciseBlock', () => {
   it('renders the exercise name, section label and children', () => {
-    setup()
+    setup({ renderSets: () => <span>First set</span> })
 
     expect(screen.getByRole('region', { name: 'Bench Press' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Bench Press' })).toBeInTheDocument()
@@ -35,7 +37,7 @@ describe('ExerciseBlock', () => {
   it('starts unconfirmed with delete, confirm and add set controls', () => {
     setup()
 
-    expect(screen.getByRole('button', { name: 'Delete set' })).toBeInTheDocument()
+    expect(screen.getByRole('button', {   name: 'Delete exercise' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add Set' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Edit set' })).not.toBeInTheDocument()
@@ -48,7 +50,7 @@ describe('ExerciseBlock', () => {
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
 
     expect(screen.getByRole('button', { name: 'Edit set' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Delete set' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', {   name: 'Delete exercise' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Confirm set' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Add Set' })).not.toBeInTheDocument()
   })
@@ -60,7 +62,7 @@ describe('ExerciseBlock', () => {
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
     await user.click(screen.getByRole('button', { name: 'Edit set' }))
 
-    expect(screen.getByRole('button', { name: 'Delete set' })).toBeInTheDocument()
+    expect(screen.getByRole('button', {   name: 'Delete exercise' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add Set' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Edit set' })).not.toBeInTheDocument()
@@ -70,7 +72,7 @@ describe('ExerciseBlock', () => {
     const user = userEvent.setup()
     const props = setup()
 
-    await user.click(screen.getByRole('button', { name: 'Delete set' }))
+    await user.click(screen.getByRole('button', {   name: 'Delete exercise' }))
 
     expect(props.deleteExercise).toHaveBeenCalledTimes(1)
   })
@@ -93,7 +95,7 @@ describe('ExerciseBlock', () => {
 
     await user.click(restRow)
 
-    expect(props.setIsModalActive).toHaveBeenCalledWith(true)
+    expect(props.setIsModalActive).toHaveBeenCalledWith({ time: '90', exerciseIndex: 0 })
   })
 
   it('renders a non-interactive custom rest row in custom timeMode', () => {

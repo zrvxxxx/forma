@@ -84,6 +84,27 @@ const RestRow = ({
       </div>
     )
   }
+
+  return (
+    <div className={styles.restRow}>
+      <svg
+        viewBox="0 0 24 24"
+        width={15}
+        height={15}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </svg>
+      <span className={styles.restLabel}>Rest per set</span>
+      <span className={styles.restValue}>Custom</span>
+    </div>
+  )
 }
 
 export default RestRow
