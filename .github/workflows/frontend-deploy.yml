@@ -13,10 +13,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: frontend
-
     permissions:
       contents: read
 
@@ -37,12 +33,14 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --dir frontend
 
       - name: Run Linter
+        working-directory: ./frontend
         run: pnpm lint
 
       - name: Run Tests
+        working-directory: ./frontend
         run: pnpm vitest
 
       - name: Install Vercel CLI
