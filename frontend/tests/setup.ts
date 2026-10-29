@@ -13,7 +13,7 @@ vi.mock('next/navigation', () => ({
   }),
   usePathname: () => '/',
   useSearchParams: () => new URLSearchParams(),
-}))
+})) 
 
 afterEach(() => {
   cleanup()
