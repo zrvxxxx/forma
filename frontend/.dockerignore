@@ -1,0 +1,17 @@
+node_modules
+.next
+dist
+coverage
+.git
+.env*
+*.log
+*.tsbuildinfo
+Dockerfile
+.dockerignore
+docker-compose*.yml
+.prettierrc
+*.md
+vitest*.ts
+playwright*.ts
+eslint*.mjs
+tests
