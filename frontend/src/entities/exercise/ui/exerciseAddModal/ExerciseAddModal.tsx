@@ -18,7 +18,7 @@ const ExerciseAddModal = ({
   onClose,
 }: {
   setExercise: (exercise: { name: string; timeMode: 'base' | 'custom' }) => void
-  onClose?: () => void
+  onClose: () => void
 }) => {
   const overlayRef = useRef(null)
 
