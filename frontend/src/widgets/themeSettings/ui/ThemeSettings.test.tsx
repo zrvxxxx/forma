@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 const setTheme = vi.hoisted(() => vi.fn())
 
 vi.mock('next-themes', () => ({
-  useTheme: () => ({ theme: 'dark', setTheme: setTheme.value }),
+  useTheme: () => ({ theme: 'dark', setTheme: setTheme }),
 }))
 
 import ThemeSettings from './ThemeSettings'

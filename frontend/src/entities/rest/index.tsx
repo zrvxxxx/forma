@@ -1,1 +1,1 @@
-export { default } from './ui/RestTimeAddModal.tsx'
+export { default } from './ui/RestTimeAddModal'

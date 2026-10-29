@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import type { UseFormRegister } from 'react-hook-form'
+import { describe, expect, it, vi } from 'vitest'
 
 import Input from './Input'
 
@@ -12,7 +13,7 @@ vi.mock('react-hook-form', () => ({
 
 describe('Input', () => {
   it('renders input with given props', () => {
-    const register = vi.fn(() => ({ onChange: vi.fn(), onBlur: vi.fn(), name: 'login', ref: vi.fn() }))
+    const register = vi.fn(() => ({ onChange: vi.fn(), onBlur: vi.fn(), name: 'login', ref: vi.fn() })) as UseFormRegister<{ login: any; } & { login: any; } & { login: any; } & { login: any; }>
 
     const { container } = render(
       <Input
