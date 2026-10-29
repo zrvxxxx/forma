@@ -46,7 +46,7 @@ jobs:
         run: pnpm vitest
 
       - name: Install Vercel CLI
-        run: npx install -g vercel
+        run: npm install -g vercel
 
       - name: Pull Vercel Environment Information
         run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
