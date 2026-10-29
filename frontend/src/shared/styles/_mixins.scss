@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'sass:math';
 
 @function rem($pixels, $context: 16) {
@@ -79,7 +80,7 @@
 
   @each $property in $properties {
     @if $property != null {
-      $result: append($result, #{$property} #{$duration} cubic-bezier(0.4, 0, 0.2, 1), comma);
+      $result: list.append($result, #{$property} #{$duration} cubic-bezier(0.4, 0, 0.2, 1), comma);
     }
   }
   transition: $result;
