@@ -1,3 +1,4 @@
+@use 'sass:meta';
 @use 'sass:list';
 @use 'sass:math';
 
@@ -71,11 +72,11 @@
 @mixin transition($properties...) {
   $result: ();
   $duration: 0.2s;
-  $last-arg: nth($properties, length($properties));
+  $last-arg: list.nth($properties, list.length($properties));
 
-  @if type-of($last-arg) == 'number' {
+  @if meta.type-of($last-arg) == 'number' {
     $duration: $last-arg;
-    $properties: set-nth($properties, length($properties), null);
+    $properties: list.set-nth($properties, list.length($properties), null);
   }
 
   @each $property in $properties {
