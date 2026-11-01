@@ -1,5 +1,5 @@
 import { Module, Global } from '@nestjs/common';
-import postgresProvider from './database/postgres.provider.js';
+import { postgresProvider } from './database/postgres.provider.js';
 
 @Global()
 @Module({
