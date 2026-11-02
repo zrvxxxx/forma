@@ -9,6 +9,8 @@ export const redisProvider = {
     const client = createClient({ url: configService.getOrThrow('REDIS_URL') })
 
     await client.connect()
+    console.log('[REDIS_STARTED]')
+
     return client
   },
   inject: [ConfigService]
