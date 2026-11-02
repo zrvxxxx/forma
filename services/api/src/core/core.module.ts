@@ -1,13 +1,16 @@
 import { Module, Global } from '@nestjs/common';
 import { postgresProvider } from './database/postgres.provider.js';
+import { redisProvider } from './database/redis.provider.js';
 
 @Global()
 @Module({
   providers: [
-    postgresProvider
+    postgresProvider,
+    redisProvider
   ],
   exports: [
-    postgresProvider
+    postgresProvider,
+    redisProvider,
   ],
 })
 export class CoreModule {}
