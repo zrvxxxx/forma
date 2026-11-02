@@ -1,6 +1,11 @@
 {
   "compilerOptions": {
     "module": "nodenext",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@pipes/*": ["src/common/pipes/*"]
+    },
     "moduleResolution": "nodenext",
     "resolvePackageJsonExports": true,
     "esModuleInterop": true,
