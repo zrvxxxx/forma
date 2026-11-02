@@ -3,6 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 
+import api from '@/shared/api/api'
 import { ErrorMessage, Input, Link, PrimaryButton } from '@/shared/ui'
 
 import { SignUpSchema, type SignUp as SignUpType } from '../model/SignUpSchema'
@@ -23,7 +24,9 @@ const SignUp = () => {
     },
   })
 
-  const onSumbit = () => {}
+  const onSumbit = async () => {
+    api('users/register')
+  }
 
   const loginErrorMessage = errors.login?.message
   const passwordErrorMessage = errors.password?.message
