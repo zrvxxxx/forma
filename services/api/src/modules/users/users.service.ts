@@ -9,4 +9,8 @@ export class UsersService {
   async create(data: Register) {
     this.usersRepository.create(data)
   }
+
+  async existsByName(name: string) {
+    return await this.usersRepository.existsByName(name)
+  }
 }

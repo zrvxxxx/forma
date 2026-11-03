@@ -12,4 +12,10 @@ export class UsersRepository {
     const { rows } = await this.db.query(query, [name, password])
     return rows[0]
   }
+
+  async existsByName(name: string): Promise<boolean> {
+    const query = 'SELECT EXISTS (SELECT 1 FROM users WHERE name = $1)'
+    const { rows } = await this.db.query(query, [name])
+    return rows[0].exists
+  }
 }

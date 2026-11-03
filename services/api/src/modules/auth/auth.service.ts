@@ -10,11 +10,16 @@ export class AuthService {
     private readonly password: PasswordService
   ) {}
 
-  async register(data: Register) {
-    const hashPassword = await this.password.hash(data.password)
+  async register({ name, password }: Register) {
+    const isUserExist = await this.users.existsByName(name)
+    if (isUserExist) {
+      return
+    }
+
+    const hashPassword = await this.password.hash(password)
 
     this.users.create({ 
-      name: data.name,
+      name,
       password: hashPassword
     })
   }
