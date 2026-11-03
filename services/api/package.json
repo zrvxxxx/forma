@@ -8,7 +8,14 @@
   "license": "UNLICENSED",
   "type": "module",
   "imports": {
-    "#pipes/*": "./dist/common/pipes/*"
+    "@/*": {
+      "types": "./src/*",
+      "default": "./dist/*"
+    },
+    "#pipes/*": {
+      "types": "./src/common/pipes/*",
+      "default": "./dist/common/pipes/*"
+    }
   },
   "scripts": {
     "build": "nest build",
