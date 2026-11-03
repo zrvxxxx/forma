@@ -8,6 +8,9 @@ async function bootstrap() {
     AppModule,
     new NodeAdapter(),
   );
+
+  app.enableCors()
+
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();

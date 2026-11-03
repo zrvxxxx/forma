@@ -7,6 +7,9 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
+  "imports": {
+    "#pipes/*": "./dist/common/pipes/*"
+  },
   "scripts": {
     "build": "nest build",
     "deploy": "nest deploy",

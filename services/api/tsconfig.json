@@ -3,7 +3,7 @@
     "module": "nodenext",
     "paths": {
       "@/*": ["./src/*"],
-      "@pipes/*": ["./src/common/pipes/*"]
+      "#pipes/*": ["./src/common/pipes/*"]
     },
     "moduleResolution": "nodenext",
     "resolvePackageJsonExports": true,

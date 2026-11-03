@@ -6,6 +6,8 @@ services:
       - /app/node_modules
     ports:
       - "3000:3000"
+    env_file: 
+      - ./frontend/.env
   backend:
     build: ./services/api
     volumes:
@@ -25,6 +27,16 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+  redis:
+    image: redis:8.10-alpine
+    # command:
+    #   - ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
 
 volumes:
   pg_data:
+  redis_data:
