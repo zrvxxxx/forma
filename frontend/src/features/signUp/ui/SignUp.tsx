@@ -3,9 +3,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 
-import api from '@/shared/api/api'
 import { ErrorMessage, Input, Link, PrimaryButton } from '@/shared/ui'
 
+import onSubmit from '../model/onSubmit'
 import { SignUpSchema, type SignUp as SignUpType } from '../model/SignUpSchema'
 
 import styles from './SignUp.module.scss'
@@ -24,26 +24,12 @@ const SignUp = () => {
     },
   })
 
-  const onSumbit = async () => {
-    fetch('http://192.168.0.19:3001/auth/register', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json;charset=utf-8'
-      },
-      body: JSON.stringify({
-        login: 'asfs',
-        password: '12345678',
-        confirmPassword: '12345678'
-      })
-    })
-  }
-
   const loginErrorMessage = errors.login?.message
   const passwordErrorMessage = errors.password?.message
   const confirmPasswordErrorMessage = errors.confirmPassword?.message
 
   return (
-    <form className={styles.form} aria-label="Sign up" onSubmit={handleSubmit(onSumbit)}>
+    <form className={styles.form} aria-label="Sign up" onSubmit={handleSubmit(onSubmit)}>
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-login">
           Login
