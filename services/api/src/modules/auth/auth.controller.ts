@@ -1,6 +1,6 @@
 import { Controller, HttpCode, Post } from "@nestjs/common";
+import { ZodBody } from "@/common/pipes/zod.pipe.js";
 import { AuthService } from "./auth.service.js";
-import { ZodBody } from "@pipes/zod.pipe.js";
 import { type Register, RegisterSchema } from "./dto/RegisterDto.js";
 
 @Controller('auth')

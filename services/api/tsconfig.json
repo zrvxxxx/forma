@@ -2,8 +2,7 @@
   "compilerOptions": {
     "module": "nodenext",
     "paths": {
-      "@/*": ["./src/*"],
-      "@pipes/*": ["./src/common/pipes/*"]
+      "@/*": ["./src/*"]
     },
     "moduleResolution": "nodenext",
     "resolvePackageJsonExports": true,
