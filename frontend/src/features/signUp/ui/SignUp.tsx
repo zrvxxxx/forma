@@ -25,7 +25,17 @@ const SignUp = () => {
   })
 
   const onSumbit = async () => {
-    api('users/register')
+    fetch('http://192.168.0.19:3001/auth/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json;charset=utf-8'
+      },
+      body: JSON.stringify({
+        login: 'asfs',
+        password: '12345678',
+        confirmPassword: '12345678'
+      })
+    })
   }
 
   const loginErrorMessage = errors.login?.message
