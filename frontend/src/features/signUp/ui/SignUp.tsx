@@ -18,31 +18,31 @@ const SignUp = () => {
   } = useForm<SignUpType>({
     resolver: zodResolver(SignUpSchema),
     defaultValues: {
-      login: '',
+      name: '',
       password: '',
       confirmPassword: '',
     },
   })
 
-  const loginErrorMessage = errors.login?.message
+  const nameErrorMessage = errors.name?.message
   const passwordErrorMessage = errors.password?.message
   const confirmPasswordErrorMessage = errors.confirmPassword?.message
 
   return (
     <form className={styles.form} aria-label="Sign up" onSubmit={handleSubmit(onSubmit)}>
       <div className={styles.field}>
-        <label className={styles.fieldLabel} htmlFor="sign-up-login">
-          Login
+        <label className={styles.fieldLabel} htmlFor="sign-up-name">
+          Name
         </label>
         <Input<SignUpType>
           register={register}
-          name="login"
-          id="sign-up-login"
+          name="name"
+          id="sign-up-name"
           type="text"
           placeholder="e.g. egor"
           autoComplete="username"
         />
-        <ErrorMessage id="sign-up-login-error" errorMessage={loginErrorMessage} />
+        <ErrorMessage id="sign-up-name-error" errorMessage={nameErrorMessage} />
       </div>
 
       <div className={styles.field}>
