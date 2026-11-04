@@ -1,8 +1,8 @@
-import z from "zod";
+import { z } from 'zod';
 
 export const LoginSchema = z.object({
-  login: z.string(),
-  password: z.string()
-})
+  login: z.string().min(1).max(50).transform((v) => v.normalize('NFKC')),
+  password: z.string().min(1).max(128),
+});
 
-export type Login = z.infer<typeof LoginSchema>
+export type Login = z.infer<typeof LoginSchema>;

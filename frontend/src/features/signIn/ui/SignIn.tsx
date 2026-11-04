@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 
 import { ErrorMessage, Input, Link, PrimaryButton } from '@/shared/ui'
 
+import onSubmit from '../model/onSubmit'
 import { SignInSchema, type SignIn as SignInType } from '../model/SignInSchema'
 
 import styles from './SignIn.module.scss'
@@ -21,8 +22,6 @@ const SignIn = () => {
       password: '',
     },
   })
-
-  const onSubmit = () => {}
 
   const loginErrorMessage = errors.login?.message
   const passwordErrorMessage = errors.password?.message
