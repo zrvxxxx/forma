@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { Register } from './dto/RegisterDto.js';
+import { Register } from './dto/register.js';
 import { UsersService } from '../users/users.service.js';
 import { PasswordService } from './password.service.js';
 import { UserAlreadyExistsException } from './auth.exception.js';
+import { Login } from './dto/login.js';
 
 @Injectable()
 export class AuthService {
@@ -23,5 +24,19 @@ export class AuthService {
       name,
       password: hashPassword
     })
+  }
+
+  async login({ name, password }: Login) {
+    const user = await this.users.findByName(name)
+    if (!user) {
+      return
+    }
+    
+    const isValid = await this.password.verify(user.password, password)
+    if (!isValid) {
+      return
+    }
+
+    return user.id
   }
 }
