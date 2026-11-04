@@ -3,6 +3,8 @@ import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
 
 import { AppModule } from './app.module.js';
 import session from 'express-session';
+import { REDIS_CLIENT } from './core/database/redis.provider.js';
+import { RedisStore } from 'connect-redis';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestNodeApplication>(
@@ -12,9 +14,12 @@ async function bootstrap() {
 
   app.enableCors()
 
+  const redisClient = app.get(REDIS_CLIENT)
+
   app.use(
     session({
-      secret: 'любая-длинная-случайная-строка',
+      store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
+      secret: '',
       resave: false,
       saveUninitialized: false,
       cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },

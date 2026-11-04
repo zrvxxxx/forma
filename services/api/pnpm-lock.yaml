@@ -184,6 +184,9 @@ importers:
       argon2:
         specifier: ^0.45.1
         version: 0.45.1
+      connect-redis:
+        specifier: ^10.0.0
+        version: 10.0.0(express-session@1.19.0(supports-color@7.2.0))(redis@6.3.1)
       express-session:
         specifier: ^1.19.0
         version: 1.19.0(supports-color@7.2.0)
@@ -1162,6 +1165,13 @@ packages:
   concat-stream@2.0.0:
     resolution: {integrity: sha512-MWufYdFw53ccGjCA+Ol7XJYpAlW6/prSMzuPOTRnJGcGzuhLn4Scrz7qf6o8bROZ514ltazcIFJZevcfbo0x7A==}
     engines: {'0': node >= 6.0}
+
+  connect-redis@10.0.0:
+    resolution: {integrity: sha512-x6EotIY20pvocamMtcOsgxFzYufAMfipE+rjWa0cZMeSx+3K0yoHi4Nv4sfMlgF+Z5KnUbMFxyCx9pDZP39p0Q==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      express-session: '>=1'
+      redis: '>=5'
 
   content-disposition@1.1.0:
     resolution: {integrity: sha512-5jRCH9Z/+DRP7rkvY83B+yGIGX96OYdJmzngqnw2SBSxqCFPd0w2km3s5iawpGX8krnwSGmF0FW5Nhr0Hfai3g==}
@@ -3111,6 +3121,11 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
       typedarray: 0.0.6
+
+  connect-redis@10.0.0(express-session@1.19.0(supports-color@7.2.0))(redis@6.3.1):
+    dependencies:
+      express-session: 1.19.0(supports-color@7.2.0)
+      redis: 6.3.1
 
   content-disposition@1.1.0: {}
 
