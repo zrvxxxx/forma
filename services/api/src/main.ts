@@ -14,7 +14,7 @@ async function bootstrap() {
   );
 
   app.enableCors()
-  app.setGlobalPrefix('api')
+  app.setGlobalPrefix('api/v1')
 
   const config = app.get(ConfigService)
   const redisClient = app.get(REDIS_CLIENT)

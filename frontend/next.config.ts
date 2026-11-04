@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
       @use "@/shared/styles/_breakpoints.scss" as bp;
     `,
   },
+
+  async rewrites() {
+    return [
+      {
+        source: '/api/v1/:path*',
+        destination: `${process.env.API_URL}/api/v1/:path*`,
+      },
+    ]
+  },
 }
 
 export default nextConfig

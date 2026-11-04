@@ -1,5 +1,3 @@
-'use server'
-
 import api from "@/shared/api/api"
 
 import type { SignIn } from "./SignInSchema"
