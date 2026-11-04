@@ -13,8 +13,15 @@ export class AuthController {
 
   @Post('register')
   @HttpCode(201)
-  async register(@ZodBody(RegisterSchema) dto: Register) {
-    this.authService.register(dto) 
+  async register(@ZodBody(RegisterSchema) dto: Register, @Req() req: AuthRequest) {
+    const user = await this.authService.register(dto) 
+
+    req.session.userId = user.id
+
+    return {
+      success: true,
+      data: user
+    }
   }
 
   @Post('login')

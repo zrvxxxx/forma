@@ -20,7 +20,7 @@ export class AuthService {
 
     const hashPassword = await this.password.hash(password)
 
-    this.users.create({ 
+    return await this.users.create({ 
       name,
       password: hashPassword
     })
