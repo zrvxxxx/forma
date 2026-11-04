@@ -5,6 +5,7 @@ import { AppModule } from './app.module.js';
 import session from 'express-session';
 import { REDIS_CLIENT } from './core/database/redis.provider.js';
 import { RedisStore } from 'connect-redis';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestNodeApplication>(
@@ -15,12 +16,13 @@ async function bootstrap() {
   app.enableCors()
   app.setGlobalPrefix('api')
 
+  const config = app.get(ConfigService)
   const redisClient = app.get(REDIS_CLIENT)
 
   app.use(
     session({
       store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
-      secret: '',
+      secret: config.getOrThrow('SESSION_SECRET'),
       resave: false,
       saveUninitialized: false,
       cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
