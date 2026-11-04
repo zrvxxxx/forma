@@ -8,7 +8,7 @@ export class UsersRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {} 
 
   async create({ name, password }: Register) {
-    const query = 'INSERT INTO users (name, password) VALUES ($1, $2) RETURNING *'
+    const query = 'INSERT INTO users (name, password) VALUES ($1, $2) RETURNING name, id'
     const { rows } = await this.db.query(query, [name, password])
     return rows[0]
   }

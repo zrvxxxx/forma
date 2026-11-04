@@ -7,7 +7,7 @@ export class UsersService {
   constructor(private readonly usersRepository: UsersRepository) {}
 
   async create(data: Register) {
-    this.usersRepository.create(data)
+    return await this.usersRepository.create(data)
   }
 
   async existsByName(name: string) {
