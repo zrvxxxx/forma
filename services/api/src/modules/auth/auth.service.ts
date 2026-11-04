@@ -26,8 +26,8 @@ export class AuthService {
     })
   }
 
-  async login({ name, password }: Login) {
-    const user = await this.users.findByName(name)
+  async login({ login, password }: Login) {
+    const user = await this.users.findByName(login)
     if (!user) {
       return
     }
