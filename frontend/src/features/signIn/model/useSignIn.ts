@@ -15,7 +15,7 @@ const useSignIn = (setError: UseFormSetError<SignIn>) => {
     })
 
     if (!response.success) {
-      setError('server', { message: 'неверный логин или пароль' })
+      setError('root.server', { message: 'неверный логин или пароль' })
 
       return
     }

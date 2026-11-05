@@ -15,6 +15,7 @@ const SignIn = () => {
     register,
     handleSubmit,
     setError,
+    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<SignInType>({
     resolver: zodResolver(SignInSchema),
@@ -28,9 +29,19 @@ const SignIn = () => {
 
   const loginErrorMessage = errors.login?.message
   const passwordErrorMessage = errors.password?.message
+  const serverErrorMessage = errors.root?.server?.message
 
   return (
-    <form className={styles.form} aria-label="Sign in" onSubmit={handleSubmit(onSubmit)}>
+    <form 
+      className={styles.form}
+      aria-label="Sign in"
+      onSubmit={handleSubmit(onSubmit)}
+      onChange={() => {
+        if (serverErrorMessage) { 
+          clearErrors('root.server')
+        }
+      }}
+    >
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-in-login">
           Login
@@ -59,8 +70,7 @@ const SignIn = () => {
           autoComplete="current-password"
         />
         <ErrorMessage id="sign-in-password-error" errorMessage={passwordErrorMessage} />
-
-        {errors.server?.message}
+        <ErrorMessage id="sign-in-server-error" errorMessage={serverErrorMessage} />
       </div>
 
       <PrimaryButton

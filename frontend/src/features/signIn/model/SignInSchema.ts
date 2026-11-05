@@ -9,9 +9,5 @@ export const SignInSchema = z.object({
   password: z.string().min(1, 'Введите пароль'),
 })
 
-export type schema = z.infer<typeof SignInSchema>
-
-export type SignIn = schema & {
-  server?: string
-}
+export type SignIn = z.infer<typeof SignInSchema>
 
