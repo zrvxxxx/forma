@@ -1,10 +1,11 @@
 import { useRouter } from 'next/navigation'
+import type { UseFormSetError } from 'react-hook-form'
 
 import api from '@/shared/api/api'
 
 import type { SignIn } from './SignInSchema'
 
-const useSignIn = () => {
+const useSignIn = (setError: UseFormSetError<SignIn>) => {
   const router = useRouter()
 
   const onSubmit = async (data: SignIn) => {
@@ -14,6 +15,8 @@ const useSignIn = () => {
     })
 
     if (!response.success) {
+      setError('server', { message: 'неверный логин или пароль' })
+
       return
     }
 

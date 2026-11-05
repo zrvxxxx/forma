@@ -29,12 +29,12 @@ export class AuthService {
   async login({ login, password }: Login) {
     const user = await this.users.findByName(login)
     if (!user) {
-      throw new UserUnauthorizedException('Неверный email или пароль')
+      throw new UserUnauthorizedException('Неверный логин или пароль')
     }
     
     const isValid = await this.password.verify(user.password, password)
     if (!isValid) {
-      throw new UserUnauthorizedException('Неверный email или пароль')
+      throw new UserUnauthorizedException('Неверный логин или пароль')
     }
 
     return user.id

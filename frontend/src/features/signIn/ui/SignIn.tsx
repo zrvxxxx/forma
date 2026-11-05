@@ -14,6 +14,7 @@ const SignIn = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<SignInType>({
     resolver: zodResolver(SignInSchema),
@@ -23,7 +24,7 @@ const SignIn = () => {
     },
   })
 
-  const { onSubmit } = useSignIn()
+  const { onSubmit } = useSignIn(setError)
 
   const loginErrorMessage = errors.login?.message
   const passwordErrorMessage = errors.password?.message
@@ -58,6 +59,8 @@ const SignIn = () => {
           autoComplete="current-password"
         />
         <ErrorMessage id="sign-in-password-error" errorMessage={passwordErrorMessage} />
+
+        {errors.server?.message}
       </div>
 
       <PrimaryButton
