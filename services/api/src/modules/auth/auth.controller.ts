@@ -27,12 +27,13 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   async login(@ZodBody(LoginSchema) dto: Login, @Req() req: AuthRequest) {
-    const id = await this.authService.login(dto)
+    const user = await this.authService.login(dto)
 
-    req.session.userId = id
+    req.session.userId = user.id
 
     return {
-      success: true
+      success: true,
+      data: user
     }
   }
 }

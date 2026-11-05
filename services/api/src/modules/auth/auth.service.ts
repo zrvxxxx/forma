@@ -37,6 +37,9 @@ export class AuthService {
       throw new UserUnauthorizedException('Неверный логин или пароль')
     }
 
-    return user.id
+    return {
+      id: user.id,
+      name: user.name
+    }
   }
 }

@@ -5,8 +5,8 @@ import { useForm } from 'react-hook-form'
 
 import { ErrorMessage, Input, Link, PrimaryButton } from '@/shared/ui'
 
-import onSubmit from '../model/onSubmit'
 import { SignUpSchema, type SignUp as SignUpType } from '../model/SignUpSchema'
+import useSignUp from '../model/useSignUp'
 
 import styles from './SignUp.module.scss'
 
@@ -14,6 +14,7 @@ const SignUp = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<SignUpType>({
     resolver: zodResolver(SignUpSchema),
@@ -23,6 +24,8 @@ const SignUp = () => {
       confirmPassword: '',
     },
   })
+
+  const { onSubmit } = useSignUp(setError)
 
   const nameErrorMessage = errors.name?.message
   const passwordErrorMessage = errors.password?.message

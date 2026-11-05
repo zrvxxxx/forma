@@ -15,6 +15,6 @@ export class UsersService {
   }
 
   async findByName(name: string) {
-    return this.usersRepository.findByName(name)
+    return await this.usersRepository.findByName(name)
   }
 }

@@ -20,7 +20,7 @@ export class UsersRepository {
   }
 
   async findByName(name: string) {
-    const query = 'SELECT id, password FROM users WHERE name = $1 LIMIT 1'
+    const query = 'SELECT id, name, password FROM users WHERE name = $1 LIMIT 1'
     const { rows } = await this.db.query(query, [name])
     return rows[0] ?? null
   }
