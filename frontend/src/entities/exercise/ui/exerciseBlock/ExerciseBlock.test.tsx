@@ -37,7 +37,7 @@ describe('ExerciseBlock', () => {
   it('starts unconfirmed with delete, confirm and add set controls', () => {
     setup()
 
-    expect(screen.getByRole('button', {   name: 'Delete exercise' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Delete exercise' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add Set' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Edit set' })).not.toBeInTheDocument()
@@ -50,7 +50,7 @@ describe('ExerciseBlock', () => {
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
 
     expect(screen.getByRole('button', { name: 'Edit set' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', {   name: 'Delete exercise' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Delete exercise' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Confirm set' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Add Set' })).not.toBeInTheDocument()
   })
@@ -62,7 +62,7 @@ describe('ExerciseBlock', () => {
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
     await user.click(screen.getByRole('button', { name: 'Edit set' }))
 
-    expect(screen.getByRole('button', {   name: 'Delete exercise' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Delete exercise' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add Set' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Edit set' })).not.toBeInTheDocument()
@@ -72,7 +72,7 @@ describe('ExerciseBlock', () => {
     const user = userEvent.setup()
     const props = setup()
 
-    await user.click(screen.getByRole('button', {   name: 'Delete exercise' }))
+    await user.click(screen.getByRole('button', { name: 'Delete exercise' }))
 
     expect(props.deleteExercise).toHaveBeenCalledTimes(1)
   })

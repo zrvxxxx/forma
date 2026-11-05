@@ -16,9 +16,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <html lang="en" suppressHydrationWarning>
       <body className={roboto.className}>
         <ThemeProvider>
-          <UserProvider initialUser={user}>
-            {children}
-          </UserProvider>
+          <UserProvider initialUser={user}>{children}</UserProvider>
         </ThemeProvider>
       </body>
     </html>

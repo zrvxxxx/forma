@@ -18,11 +18,7 @@ export function UserProvider({
 }) {
   const [user, setUser] = useState<string | null>(initialUser)
 
-  return (
-    <UserContext.Provider value={{ user, setUser }}>
-      {children}
-    </UserContext.Provider>
-  )
+  return <UserContext.Provider value={{ user, setUser }}>{children}</UserContext.Provider>
 }
 
 export function useUser() {

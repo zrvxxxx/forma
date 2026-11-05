@@ -13,7 +13,12 @@ vi.mock('react-hook-form', () => ({
 
 describe('Input', () => {
   it('renders input with given props', () => {
-    const register = vi.fn(() => ({ onChange: vi.fn(), onBlur: vi.fn(), name: 'login', ref: vi.fn() })) as UseFormRegister<{ login: any; } & { login: any; } & { login: any; } & { login: any; }>
+    const register = vi.fn(() => ({
+      onChange: vi.fn(),
+      onBlur: vi.fn(),
+      name: 'login',
+      ref: vi.fn(),
+    })) as UseFormRegister<{ login: any } & { login: any } & { login: any } & { login: any }>
 
     const { container } = render(
       <Input

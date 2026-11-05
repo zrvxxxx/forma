@@ -15,7 +15,9 @@ const mockRegister = vi.fn(() => ({
   ref: vi.fn(),
 })) as unknown as UseFormRegister<SetInput>
 
-const renderWithContext = (overrides: Partial<React.ComponentProps<typeof SetInputContext>['value']> = {}) => {
+const renderWithContext = (
+  overrides: Partial<React.ComponentProps<typeof SetInputContext>['value']> = {},
+) => {
   const value = {
     register: mockRegister,
     repetitions: '',

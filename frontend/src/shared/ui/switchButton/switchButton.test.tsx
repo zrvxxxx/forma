@@ -8,9 +8,7 @@ describe('SwitchButton', () => {
   it('renders switch with aria-label, active state and calls onClick', async () => {
     const user = userEvent.setup()
     const onClick = vi.fn()
-    render(
-      <SwitchButton isActive ariaLabel="Custom rest after each set" onClick={onClick} />,
-    )
+    render(<SwitchButton isActive ariaLabel="Custom rest after each set" onClick={onClick} />)
 
     const button = screen.getByRole('switch', { name: 'Custom rest after each set' })
     expect(button).toBeInTheDocument()
