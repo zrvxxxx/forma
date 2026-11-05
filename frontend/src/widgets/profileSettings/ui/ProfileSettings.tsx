@@ -1,6 +1,12 @@
+'use client'
+
+import { useUser } from '@/app/_providers/UserProvider'
+
 import styles from './ProfileSettings.module.scss'
 
 const ProfileSettings = () => {
+  const { user } = useUser()
+
   return (
     <section className={styles.section} aria-labelledby="profile-section">
       <div className={styles.sectionHead}>
@@ -22,7 +28,7 @@ const ProfileSettings = () => {
             id="profile-name"
             className={styles.input}
             type="text"
-            defaultValue="Alex"
+            defaultValue={user ?? ''}
             placeholder="Your name"
           />
         </div>
