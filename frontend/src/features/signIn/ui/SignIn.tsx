@@ -32,12 +32,12 @@ const SignIn = () => {
   const serverErrorMessage = errors.root?.server?.message
 
   return (
-    <form 
+    <form
       className={styles.form}
       aria-label="Sign in"
       onSubmit={handleSubmit(onSubmit)}
       onChange={() => {
-        if (serverErrorMessage) { 
+        if (serverErrorMessage) {
           clearErrors('root.server')
         }
       }}

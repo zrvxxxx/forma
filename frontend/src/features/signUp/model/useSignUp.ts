@@ -1,10 +1,10 @@
-import { useRouter } from "next/navigation"
-import type { UseFormSetError } from "react-hook-form"
+import { useRouter } from 'next/navigation'
+import type { UseFormSetError } from 'react-hook-form'
 
-import { useUser } from "@/app/_providers/UserProvider"
-import api from "@/shared/api/api"
+import { useUser } from '@/app/_providers/UserProvider'
+import api from '@/shared/api/api'
 
-import type { SignUp } from "./SignUpSchema"
+import type { SignUp } from './SignUpSchema'
 
 const useSignUp = (setError: UseFormSetError<SignUp>) => {
   const router = useRouter()
