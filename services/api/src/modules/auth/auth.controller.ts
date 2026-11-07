@@ -8,13 +8,13 @@ import { type AuthRequest } from './auth-request.js';
 @Controller('auth')
 export class AuthController {
   constructor(
-    private readonly authService: AuthService
+    private readonly service: AuthService
   ) {}
 
   @Post('register')
   @HttpCode(201)
   async register(@ZodBody(RegisterSchema) dto: Register, @Req() req: AuthRequest) {
-    const user = await this.authService.register(dto) 
+    const user = await this.service.register(dto) 
 
     req.session.userId = user.id
 
@@ -27,7 +27,7 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   async login(@ZodBody(LoginSchema) dto: Login, @Req() req: AuthRequest) {
-    const user = await this.authService.login(dto)
+    const user = await this.service.login(dto)
 
     req.session.userId = user.id
 
