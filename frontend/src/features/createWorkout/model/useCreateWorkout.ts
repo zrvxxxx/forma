@@ -29,13 +29,29 @@ const useCreateWorkout = (
   }
 
   const check = () => {
+    const sets = workout.exercises.some(exercise => {
+      return exercise.sets.some(set => !set.isConfirmed)
+    })
+
+    const setsLength = workout.exercises.some(exercise => {
+      return exercise.sets.length === 0
+    })
+
     if (controls[0].isActive && !workout.date) {
       return 'введите свою дату или уберите флаг'
     } else if (controls[1].isActive && !workout.nextNote) {
       return 'введите заметку для следующей тренировки или уберите флаг'
     } else if (controls[2].isActive && !workout.review) {
       return 'введите ревью или уберите флаг'
-    }
+    } else if (workout.exercises.length === 0) {
+      return 'должно быть хотя бы одно упражнение'
+    } else if (setsLength) {
+      return 'в каждом упранении должен быть хотя бы один подход'
+    } else if (sets) {
+      return 'подтвердите все существующие подходы'
+    } else if (workout.exercises.some(exercise => !exercise.isConfirmed)) {
+      return 'подтвердите все существующие упражнения'
+    }  
   }
 
   return {
