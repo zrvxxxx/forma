@@ -1,7 +1,7 @@
-import { Controller, HttpCode, Post } from "@nestjs/common";
-import { WorkoutsService } from "./workouts.service.js";
-import { ZodBody } from "#pipes/zod.pipe.js";
-import { type CreateWorkout, CreateWorkoutSchema } from "./dto/create-workout.js";
+import { Controller, HttpCode, Post, Session } from '@nestjs/common'
+import { WorkoutsService } from './workouts.service.js'
+import { ZodBody } from '#pipes/zod.pipe.js'
+import { type CreateWorkout, CreateWorkoutSchema } from './dto/create-workout.js'
 
 @Controller('workouts')
 export class WorkoutsController {
@@ -9,11 +9,14 @@ export class WorkoutsController {
 
   @HttpCode(201)
   @Post()
-  async create(@ZodBody(CreateWorkoutSchema) dto: CreateWorkout) {
-    await this.service.create(dto)
+  async create(
+    @ZodBody(CreateWorkoutSchema) dto: CreateWorkout,
+    @Session() session: Record<string, any>,
+  ) {
+    await this.service.create(session.userId, dto)
 
     return {
-      success: true
+      success: true,
     }
   }
 }

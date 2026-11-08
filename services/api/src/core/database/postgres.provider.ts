@@ -1,5 +1,5 @@
-import { ConfigService } from "@nestjs/config"
-import { Pool } from "pg"
+import { ConfigService } from '@nestjs/config'
+import { Pool } from 'pg'
 
 export const POSTGRES_POOL = 'POSTGRES_POOL'
 
@@ -7,7 +7,7 @@ export const postgresProvider = {
   provide: POSTGRES_POOL,
   useFactory: async (configService: ConfigService) => {
     const pool = new Pool({
-      connectionString: configService.getOrThrow<string>('POSTGRES_URL')
+      connectionString: configService.getOrThrow<string>('POSTGRES_URL'),
     })
 
     await pool.query('SELECT NOW()')
@@ -15,5 +15,5 @@ export const postgresProvider = {
 
     return pool
   },
-  inject: [ConfigService]
+  inject: [ConfigService],
 }

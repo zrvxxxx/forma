@@ -1,5 +1,5 @@
-import { ConfigService } from "@nestjs/config"
-import { createClient } from "redis"
+import { ConfigService } from '@nestjs/config'
+import { createClient } from 'redis'
 
 export const REDIS_CLIENT = 'REDIS_CLIENT'
 
@@ -13,5 +13,5 @@ export const redisProvider = {
 
     return client
   },
-  inject: [ConfigService]
+  inject: [ConfigService],
 }

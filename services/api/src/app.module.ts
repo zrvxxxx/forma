@@ -1,9 +1,9 @@
-import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { CoreModule } from './core/core.module.js';
-import { UsersModule } from './modules/users/users.module.js';
-import { AuthModule } from './modules/auth/auth.module.js';
-import { WorkoutsModule } from './modules/workouts/workouts.module.js';
+import { Module } from '@nestjs/common'
+import { ConfigModule } from '@nestjs/config'
+import { CoreModule } from './core/core.module.js'
+import { UsersModule } from './modules/users/users.module.js'
+import { AuthModule } from './modules/auth/auth.module.js'
+import { WorkoutsModule } from './modules/workouts/workouts.module.js'
 
 @Module({
   imports: [
@@ -11,9 +11,9 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js';
     CoreModule,
     AuthModule,
     UsersModule,
-    WorkoutsModule
+    WorkoutsModule,
   ],
-  controllers: [], 
-  providers: [],   
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}

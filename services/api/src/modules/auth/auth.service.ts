@@ -1,15 +1,15 @@
-import { Injectable } from '@nestjs/common';
-import { Register } from './dto/register.js';
-import { UsersService } from '../users/users.service.js';
-import { PasswordService } from './password.service.js';
-import { UserAlreadyExistsException, UserUnauthorizedException } from './auth.exception.js';
-import { Login } from './dto/login.js';
+import { Injectable } from '@nestjs/common'
+import { Register } from './dto/register.js'
+import { UsersService } from '../users/users.service.js'
+import { PasswordService } from './password.service.js'
+import { UserAlreadyExistsException, UserUnauthorizedException } from './auth.exception.js'
+import { Login } from './dto/login.js'
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly users: UsersService,
-    private readonly password: PasswordService
+    private readonly password: PasswordService,
   ) {}
 
   async register({ name, password }: Register) {
@@ -20,9 +20,9 @@ export class AuthService {
 
     const hashPassword = await this.password.hash(password)
 
-    return await this.users.create({ 
+    return await this.users.create({
       name,
-      password: hashPassword
+      password: hashPassword,
     })
   }
 
@@ -31,7 +31,7 @@ export class AuthService {
     if (!user) {
       throw new UserUnauthorizedException('Неверный логин или пароль')
     }
-    
+
     const isValid = await this.password.verify(user.password, password)
     if (!isValid) {
       throw new UserUnauthorizedException('Неверный логин или пароль')
@@ -39,7 +39,7 @@ export class AuthService {
 
     return {
       id: user.id,
-      name: user.name
+      name: user.name,
     }
   }
 }

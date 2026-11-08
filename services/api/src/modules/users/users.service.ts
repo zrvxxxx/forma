@@ -1,6 +1,6 @@
-import { Injectable } from "@nestjs/common";
-import { UsersRepository } from "./users.repository.js";
-import { Register } from "./users.types.js";
+import { Injectable } from '@nestjs/common'
+import { UsersRepository } from './users.repository.js'
+import { Register } from './users.types.js'
 
 @Injectable()
 export class UsersService {

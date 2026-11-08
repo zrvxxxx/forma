@@ -1,13 +1,62 @@
-import { Inject, Injectable } from "@nestjs/common";
-import { POSTGRES_POOL } from "../../core/database/postgres.provider.js";
-import { Pool } from "pg";
-import { type CreateWorkout } from "./dto/create-workout.js";
+import { Inject, Injectable } from '@nestjs/common'
+import { POSTGRES_POOL } from '../../core/database/postgres.provider.js'
+import { Pool } from 'pg'
+import { type CreateWorkout } from './dto/create-workout.js'
 
 @Injectable()
 export class WorkoutsRepository {
-  constructor(@Inject(POSTGRES_POOL) db: Pool) {}
+  constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}
 
-  async create(data: CreateWorkout) {
-    console.log(data)
+  async create(userId: string, data: CreateWorkout) {
+    const client = await this.db.connect()
+
+    try {
+      await client.query('BEGIN')
+
+      const {
+        rows: [workout],
+      } = await client.query(
+        `INSERT INTO workouts (owner_id, review, next_note, performed_on)
+      VALUES ($1, $2, $3, $4)
+      RETURNING id
+    `,
+        [userId, data.review, data.nextNote, data.date],
+      )
+
+      for (const [i, ex] of data.exercises.entries()) {
+        const {
+          rows: [exercise],
+        } = await client.query(
+          `
+        INSERT INTO exercises (workout_id, name, rest_type, rest_time, position)
+        VALUES ($1, $2, $3, $4, $5) RETURNING id, 
+      `,
+          [workout.id, ex.name, ex.timeMode, ex.restTime, i],
+        )
+
+        await client.query(
+          `
+        INSERT INTO sets (exercise_id, exercise_rest_type, weight, repetitions, rest_time, position)
+        SELECT $1::uuid $2::varchar t.weight t.repetitions t.rest_time t.position
+        FROM unnest($3::numeric[], $4::smallint[], $5::smallint[], $6::smallint[]) 
+        AS t(weight, repetitions, rest_time, position)
+      `,
+          [
+            exercise.id,
+            ex.timeMode,
+            ex.sets.map((s) => s.weight),
+            ex.sets.map((s) => s.repetitions),
+            ex.sets.map((s) => s.restTime ?? null),
+            ex.sets.map((_, j) => j),
+          ],
+        )
+      }
+
+      await client.query('COMMIT')
+    } catch {
+      await client.query('ROLLBACK')
+    } finally {
+      client.release()
+    }
   }
 }
