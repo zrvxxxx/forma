@@ -23,6 +23,10 @@
   }
 }
 
+.setBlock {
+  @include m.flex-column(flex-start, stretch, 6px);
+}
+
 .setText {
   display: flex;
   align-items: baseline;

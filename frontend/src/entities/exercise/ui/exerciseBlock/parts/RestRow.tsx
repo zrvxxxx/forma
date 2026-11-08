@@ -102,7 +102,7 @@ const RestRow = ({
         <path d="M12 6v6l4 2" />
       </svg>
       <span className={styles.restLabel}>Rest per set</span>
-      <span className={styles.restValue}>Custom</span>
+      <span className={`${styles.restValue} ${styles.restBadge}`}>Custom</span>
     </div>
   )
 }
