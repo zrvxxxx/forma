@@ -4,17 +4,17 @@ import { Register } from "./users.types.js";
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly usersRepository: UsersRepository) {}
+  constructor(private readonly repository: UsersRepository) {}
 
   async create(data: Register) {
-    return await this.usersRepository.create(data)
+    return await this.repository.create(data)
   }
 
   async existsByName(name: string) {
-    return await this.usersRepository.existsByName(name)
+    return await this.repository.existsByName(name)
   }
 
   async findByName(name: string) {
-    return await this.usersRepository.findByName(name)
+    return await this.repository.findByName(name)
   }
 }
