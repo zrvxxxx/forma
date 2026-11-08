@@ -32,12 +32,20 @@ const WorkoutCreate = () => {
 
   const [isExerciseAddModalActive, setIsExerciseAddModalActive] = useState(false)
 
-  const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime, setDate } =
-    useWorkoutCreate(setWorkout)
+  const {
+    addSet,
+    addSetValues,
+    deleteSet,
+    setExercise,
+    setExerciseConfirmed,
+    deleteExercise,
+    setTime,
+    setDate,
+  } = useWorkoutCreate(setWorkout)
 
   const { controls } = useWorkoutControls()
 
-  const { onClick } = useCreateWorkout(workout, controls)
+  const { onClick, check } = useCreateWorkout(workout, controls)
 
   const renderSets = useCallback(
     (sets: Set[], exerciseIndex: number) => (
@@ -62,6 +70,7 @@ const WorkoutCreate = () => {
         restTime={restTime}
         key={id}
         addSet={addSet}
+        setExerciseConfirmed={setExerciseConfirmed}
         setIsModalActive={setIsRestTimeModalActive}
         deleteExercise={deleteExercise}
         renderSets={renderSets}
@@ -87,6 +96,7 @@ const WorkoutCreate = () => {
         <PlusSvg width={16} height={16} />
       </SecondButton>
 
+      {check ? check : null}
       <PrimaryButton text="Create workout" width="100%" onClick={onClick} />
 
       {isRestTimeModalActive ? (

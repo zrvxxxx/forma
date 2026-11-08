@@ -3,6 +3,7 @@ export interface Set {
   repetitions: number | null
   weight: number | null
   restTime?: string
+  isConfirmed: boolean
 }
 
 export interface SetInputProps {
@@ -18,6 +19,7 @@ export interface SetInputProps {
   addSetValues: (
     repetitions: number | null,
     weight: number | null,
+    confirmed: boolean,
     setIndex: number,
     exerciseIndex: number,
   ) => void

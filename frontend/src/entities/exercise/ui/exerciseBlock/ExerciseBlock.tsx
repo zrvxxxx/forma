@@ -20,6 +20,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
     setIsModalActive,
     restTime,
     addSet,
+    setExerciseConfirmed,
     deleteExercise,
   } = props
 
@@ -32,6 +33,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
         <Button
           blockState={blockState}
           setBlockState={setBlockState}
+          setExerciseConfirmed={(confirmed) => setExerciseConfirmed(confirmed, index)}
           deleteExercise={() => deleteExercise(index)}
         />
       </div>

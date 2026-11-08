@@ -17,6 +17,7 @@ type SetInputContextType = {
   setFormState: React.Dispatch<React.SetStateAction<'input' | 'parsedBlock'>>
   setIsModalActive: () => void
   confirmSet: () => void
+  addSetValues: (repetitions: number | null, weight: number | null, confirmed: boolean) => void
   deleteSet: () => void
 }
 

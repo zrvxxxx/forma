@@ -18,6 +18,7 @@ const SetsList = ({
   addSetValues: (
     repetitions: number | null,
     weight: number | null,
+    confirmed: boolean,
     setIndex: number,
     exerciseIndex: number,
   ) => void

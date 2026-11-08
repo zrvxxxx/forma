@@ -57,6 +57,7 @@ const SetInput = (props: SetInputProps) => {
       addSetValues(
         repetitions ? Number(repetitions) : null,
         weight ? Number(weight) : null,
+        true,
         index,
         exerciseIndex,
       )
@@ -79,6 +80,8 @@ const SetInput = (props: SetInputProps) => {
         isSubmitted: isSubmittedRef.current,
         register,
         confirmSet,
+        addSetValues: (repetitions, weight, confirmed) =>
+          addSetValues(repetitions, weight, confirmed, index, exerciseIndex),
         setIsClickingButton,
         setFormState,
         setIsModalActive: () =>

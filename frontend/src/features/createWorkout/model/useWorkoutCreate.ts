@@ -12,7 +12,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
                 ...exercise,
                 sets: [
                   ...exercise.sets,
-                  { id: crypto.randomUUID(), repetitions: null, weight: null },
+                  { id: crypto.randomUUID(), repetitions: null, weight: null, isConfirmed: false },
                 ],
               }
             : {
@@ -24,6 +24,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
                     repetitions: null,
                     weight: null,
                     restTime: '03:00',
+                    isConfirmed: false,
                   },
                 ],
               }
@@ -43,6 +44,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
     (
       repetitions: number | null,
       weight: number | null,
+      confirmed: boolean,
       setIndex: number,
       exerciseIndex: number,
     ) => {
@@ -55,14 +57,16 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
                 if (setIndex === si) {
                   return exercise.timeMode === 'base'
                     ? {
-                        id: set.id,
+                        ...set,
                         repetitions,
                         weight,
+                        isConfirmed: confirmed,
                       }
                     : {
                         ...set,
                         repetitions,
                         weight,
+                        isConfirmed: confirmed,
                       }
                 } else {
                   return set
@@ -111,19 +115,49 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
               ...exercise,
               id: crypto.randomUUID(),
               restTime: '03:00',
-              sets: [{ id: crypto.randomUUID(), repetitions: null, weight: null }],
+              sets: [
+                { id: crypto.randomUUID(), repetitions: null, weight: null, isConfirmed: false },
+              ],
+              isConfirmed: false,
             }
           : {
               ...exercise,
               id: crypto.randomUUID(),
               sets: [
-                { id: crypto.randomUUID(), repetitions: null, weight: null, restTime: '03:00' },
+                {
+                  id: crypto.randomUUID(),
+                  repetitions: null,
+                  weight: null,
+                  restTime: '03:00',
+                  isConfirmed: false,
+                },
               ],
+              isConfirmed: false,
             }
 
       return {
         ...prevWorkout,
         exercises: [...prevWorkout.exercises, newExercise],
+      }
+    })
+  }, [])
+
+  const setExerciseConfirmed = useCallback((confirmed: boolean, exerciseIndex: number) => {
+    setWorkout((prevWorkout) => {
+      const exercises = prevWorkout.exercises.map((exercise, index) => {
+        if (exerciseIndex === index) {
+          return {
+            ...exercise,
+            isConfirmed: confirmed,
+          }
+        }
+
+        return exercise
+      })
+
+      return {
+        ...prevWorkout,
+        exercises,
       }
     })
   }, [])
@@ -192,6 +226,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
     addSetValues,
     deleteSet,
     setExercise,
+    setExerciseConfirmed,
     deleteExercise,
     setTime,
     setDate,

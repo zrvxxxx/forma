@@ -6,7 +6,7 @@ import styles from './ParsedBlock.module.scss'
 import RestTimer from './RestTimer'
 
 const ParsedBlock = () => {
-  const { repetitions, weight, timeMode, setFormState } = useSetInputContext()
+  const { repetitions, weight, timeMode, setFormState, addSetValues } = useSetInputContext()
 
   return (
     <div className={styles.setBlock}>
@@ -31,7 +31,13 @@ const ParsedBlock = () => {
           ) : null}
         </span>
 
-        <LinkButton onClick={() => setFormState('input')} ariaLabel="Edit set">
+        <LinkButton
+          onClick={() => {
+            addSetValues(Number(repetitions), Number(weight), false)
+            setFormState('input')
+          }}
+          ariaLabel="Edit set"
+        >
           <EditIcon />
         </LinkButton>
       </div>

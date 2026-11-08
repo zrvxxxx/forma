@@ -6,6 +6,7 @@ export interface Exercise {
   timeMode: 'base' | 'custom'
   restTime?: string
   sets: Set[]
+  isConfirmed: boolean
 }
 
 export interface ExerciseBlockProps {
@@ -20,6 +21,7 @@ export interface ExerciseBlockProps {
       false | { time: string; setIndex?: number | undefined; exerciseIndex: number }
     >
   >
+  setExerciseConfirmed: (confirmed: boolean, index: number) => void
   addSet: (exerciseIndex: number) => void
   deleteExercise: (exerciseIndex: number) => void
 }
