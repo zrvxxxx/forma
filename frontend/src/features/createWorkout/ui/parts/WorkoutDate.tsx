@@ -16,7 +16,7 @@ const WorkoutDate = ({
   setDate,
 }: {
   isActive: boolean
-  setDate: (date: string) => void
+  setDate: (date: string | null) => void
 }) => {
   const [state, setState] = useState(false)
 
@@ -95,7 +95,12 @@ const WorkoutDate = ({
         </div>
 
         <div className={`${styles.confirm} ${styles.confirmEdit}`}>
-          <LinkButton onClick={() => setState(false)}>
+          <LinkButton
+            onClick={() => {
+              setDate(null)
+              setState(false)
+            }}
+          >
             <EditIcon />
           </LinkButton>
         </div>

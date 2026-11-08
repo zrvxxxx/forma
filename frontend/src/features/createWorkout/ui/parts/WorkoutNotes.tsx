@@ -1,3 +1,5 @@
+import { memo } from 'react'
+
 import type { Workout } from '@/entities/workout/model/types'
 import { NoteTextarea } from '@/shared/ui'
 
@@ -22,7 +24,7 @@ const WorkoutNotes = ({
       <NoteTextarea
         placeholder={'Add a note for your next workout'}
         ariaLabel={'Notes for next workout'}
-        setText={(text: string) => setNextNote(text)}
+        setText={setNextNote}
       />
     </div>
   ) : null
@@ -33,7 +35,7 @@ const WorkoutNotes = ({
       <NoteTextarea
         placeholder={'Add your review of this workout'}
         ariaLabel={'Review notes'}
-        setText={(text: string) => setReview(text)}
+        setText={setReview}
       />
     </div>
   ) : null
@@ -50,4 +52,4 @@ const WorkoutNotes = ({
   )
 }
 
-export default WorkoutNotes
+export default memo(WorkoutNotes)

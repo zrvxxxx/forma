@@ -17,7 +17,7 @@ const NoteTextarea = ({
 }: {
   placeholder: string
   ariaLabel: string
-  setText: (text: string) => void
+  setText: (text?: string) => void
 }) => {
   const [isConfirmed, setIsConfirmed] = useState(false)
 
@@ -55,7 +55,12 @@ const NoteTextarea = ({
     return (
       <div className={styles.note}>
         <div className={styles.noteText}>{getValues().note}</div>
-        <LinkButton onClick={() => setIsConfirmed(false)}>
+        <LinkButton
+          onClick={() => {
+            setText()
+            setIsConfirmed(false)
+          }}
+        >
           <EditIcon />
         </LinkButton>
       </div>

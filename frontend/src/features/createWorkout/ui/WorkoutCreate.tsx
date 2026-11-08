@@ -20,7 +20,7 @@ import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
   const [workout, setWorkout] = useState<Workout>({
-    date: '',
+    date: null,
     review: null,
     nextNote: null,
     exercises: [],
@@ -32,12 +32,12 @@ const WorkoutCreate = () => {
 
   const [isExerciseAddModalActive, setIsExerciseAddModalActive] = useState(false)
 
-  const { onClick } = useCreateWorkout(workout)
-
   const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime, setDate } =
     useWorkoutCreate(setWorkout)
 
   const { controls } = useWorkoutControls()
+
+  const { onClick } = useCreateWorkout(workout, controls)
 
   const renderSets = useCallback(
     (sets: Set[], exerciseIndex: number) => (
@@ -73,7 +73,7 @@ const WorkoutCreate = () => {
     <>
       <WorkoutControls controls={controls} />
 
-      <WorkoutDate isActive={controls[0].isActive} setDate={(date) => setDate(date)} />
+      <WorkoutDate isActive={controls[0].isActive} setDate={setDate} />
 
       <div className={styles.exercises}>{renderExercises()}</div>
 
@@ -102,7 +102,7 @@ const WorkoutCreate = () => {
       {isExerciseAddModalActive ? (
         <ExerciseAddModal
           onClose={() => setIsExerciseAddModalActive(false)}
-          setExercise={(exercise) => setExercise(exercise)}
+          setExercise={setExercise}
         />
       ) : null}
     </>
