@@ -47,7 +47,7 @@ const WorkoutDate = ({
     const isValid = await trigger()
 
     if (isValid) {
-      setDate(`${day.padStart(2, '0')}-${month.padStart(2, '0')}-${year}`)
+      setDate(`${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`)
       setState(true)
     }
   }
