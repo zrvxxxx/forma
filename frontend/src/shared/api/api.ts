@@ -15,7 +15,7 @@ const api = async (path: string, options?: RequestInit) => {
     config.body = options.body
   }
 
-  const response = await fetch(`api/v1/${path}`, config)
+  const response = await fetch(`/api/v1/${path}`, config)
 
   return await response.json()
 }

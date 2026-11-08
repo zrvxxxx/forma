@@ -8,6 +8,7 @@ import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
 import { PlusSvg, PrimaryButton, SecondButton } from '@/shared/ui'
 
+import useCreateWorkout from '../model/useCreateWorkout'
 import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
 
@@ -20,8 +21,8 @@ import styles from './WorkoutCreate.module.scss'
 const WorkoutCreate = () => {
   const [workout, setWorkout] = useState<Workout>({
     date: '',
-    review: '',
-    nextNote: '',
+    review: null,
+    nextNote: null,
     exercises: [],
   })
 
@@ -30,6 +31,8 @@ const WorkoutCreate = () => {
   >(false)
 
   const [isExerciseAddModalActive, setIsExerciseAddModalActive] = useState(false)
+
+  const { onClick } = useCreateWorkout(workout)
 
   const { addSet, addSetValues, deleteSet, setExercise, deleteExercise, setTime, setDate } =
     useWorkoutCreate(setWorkout)
@@ -84,7 +87,7 @@ const WorkoutCreate = () => {
         <PlusSvg width={16} height={16} />
       </SecondButton>
 
-      <PrimaryButton text="Create workout" width="100%" onClick={() => {}} />
+      <PrimaryButton text="Create workout" width="100%" onClick={onClick} />
 
       {isRestTimeModalActive ? (
         <RestTimeAddModal
