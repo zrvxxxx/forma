@@ -1,19 +1,19 @@
 'use client'
 
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
 import RestTimeAddModal from '@/entities/rest'
 import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
-import { ErrorMessage, PlusSvg, PrimaryButton, SecondButton } from '@/shared/ui'
+import { PlusSvg, SecondButton } from '@/shared/ui'
 
-import useCreateWorkout from '../model/useCreateWorkout'
 import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
 
 import SetsList from './parts/SetsList'
 import WorkoutControls from './parts/WorkoutControls'
+import WorkoutCreateButton from './parts/WorkoutCreateButton'
 import WorkoutDate from './parts/WorkoutDate'
 import WorkoutNotes from './parts/WorkoutNotes'
 import styles from './WorkoutCreate.module.scss'
@@ -32,8 +32,6 @@ const WorkoutCreate = () => {
 
   const [isExerciseAddModalActive, setIsExerciseAddModalActive] = useState(false)
 
-  const isButtonClicked = useRef(false)
-
   const {
     addSet,
     addSetValues,
@@ -46,8 +44,6 @@ const WorkoutCreate = () => {
   } = useWorkoutCreate(setWorkout)
 
   const { controls } = useWorkoutControls()
-
-  const { onClick, check } = useCreateWorkout(workout, controls)
 
   const renderSets = useCallback(
     (sets: Set[], exerciseIndex: number) => (
@@ -98,15 +94,7 @@ const WorkoutCreate = () => {
         <PlusSvg width={16} height={16} />
       </SecondButton>
 
-      <ErrorMessage id='workout-create-error' errorMessage={isButtonClicked ? check : undefined} />
-      <PrimaryButton 
-        text="Create workout"
-        width="100%"
-        onClick={() => { 
-          isButtonClicked.current = true
-          onClick()
-        }}
-      />
+      <WorkoutCreateButton workout={workout} controls={controls} />
 
       {isRestTimeModalActive ? (
         <RestTimeAddModal
