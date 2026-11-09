@@ -1,7 +1,9 @@
 import { useRouter } from 'next/navigation'
 
+import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
-import api from '@/shared/api/api'
+
+import createWorkout from '../api/createWorkout'
 
 const useCreateWorkout = (
   workout: Workout,
@@ -9,7 +11,42 @@ const useCreateWorkout = (
 ) => {
   const router = useRouter()
 
-  const body = { ...workout }
+  const getSets = (sets: Set[]) => {
+    return sets.map((set) => {
+      if (set.restTime) {
+        return {
+          weight: set.weight,
+          repetitions: set.repetitions,
+          restTime: set.restTime,
+        }
+      }
+
+      return {
+        weight: set.weight,
+        repetitions: set.repetitions,
+      }
+    })
+  }
+
+  const body = {
+    ...workout,
+    exercises: workout.exercises.map((exercise) => {
+      if (exercise.restTime) {
+        return {
+          name: exercise.name,
+          timeMode: exercise.timeMode,
+          restTime: exercise.restTime,
+          sets: getSets(exercise.sets),
+        }
+      }
+
+      return {
+        name: exercise.name,
+        timeMode: exercise.timeMode,
+        sets: getSets(exercise.sets),
+      }
+    }),
+  }
 
   if (!controls[0].isActive) {
     const d = new Date()
@@ -18,10 +55,7 @@ const useCreateWorkout = (
   }
 
   const onClick = async () => {
-    const { success } = await api('workouts', {
-      method: 'POST',
-      body: JSON.stringify(body),
-    })
+    const { success } = await createWorkout(body)
 
     if (success) {
       router.push('/')

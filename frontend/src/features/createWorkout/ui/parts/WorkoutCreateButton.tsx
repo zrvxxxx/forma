@@ -1,16 +1,16 @@
-import { useState } from "react"
+import { useState } from 'react'
 
-import type { Workout } from "@/entities/workout/model/types"
-import { ErrorMessage, PrimaryButton } from "@/shared/ui"
+import type { Workout } from '@/entities/workout/model/types'
+import { ErrorMessage, PrimaryButton } from '@/shared/ui'
 
-import useCreateWorkout from "../../model/useCreateWorkout";
+import useCreateWorkout from '../../model/useCreateWorkout'
 
 const WorkoutCreateButton = ({
   workout,
   controls,
 }: {
-  workout: Workout,
-  controls: { onClick: () => void; label: string; isActive: boolean }[],
+  workout: Workout
+  controls: { onClick: () => void; label: string; isActive: boolean }[]
 }) => {
   const [isButtonClicked, setIsButtonClicked] = useState(false)
 
@@ -32,7 +32,7 @@ const WorkoutCreateButton = ({
         return 'в каждом упранении должен быть хотя бы один подход'
       }
 
-      if (exercise.sets.some(set => !set.isConfirmed)) {
+      if (exercise.sets.some((set) => !set.isConfirmed)) {
         return 'подтвердите все существующие подходы'
       }
 
@@ -46,11 +46,13 @@ const WorkoutCreateButton = ({
 
   return (
     <>
-      {isButtonClicked ? <ErrorMessage id='workout-create-error' errorMessage={check() ?? undefined} /> : null}
-      <PrimaryButton 
+      {isButtonClicked ? (
+        <ErrorMessage id="workout-create-error" errorMessage={check() ?? undefined} />
+      ) : null}
+      <PrimaryButton
         text="Create workout"
         width="100%"
-        onClick={() => { 
+        onClick={() => {
           setIsButtonClicked(true)
           onClick()
         }}
