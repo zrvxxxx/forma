@@ -1,4 +1,4 @@
-import { UnauthorizedException } from "@nestjs/common";
+import { UnauthorizedException } from '@nestjs/common'
 
 export class UserUnauthorizedException extends UnauthorizedException {
   constructor(message = 'неверный логин или пароль') {

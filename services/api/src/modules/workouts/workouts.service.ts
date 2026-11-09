@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common'
-import { WorkoutsRepository } from './workouts.repository.js'
+
 import { type CreateWorkout } from './dto/create-workout.js'
+import { WorkoutsRepository } from './workouts.repository.js'
 
 @Injectable()
 export class WorkoutsService {

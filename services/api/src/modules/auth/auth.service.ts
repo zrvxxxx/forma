@@ -1,10 +1,12 @@
 import { Injectable } from '@nestjs/common'
-import { Register } from './dto/register.js'
+
+import { UserUnauthorizedException } from '../../common/exceptions/user-unauthorized.js'
 import { UsersService } from '../users/users.service.js'
-import { PasswordService } from './password.service.js'
+
 import { UserAlreadyExistsException } from './auth.exception.js'
 import { Login } from './dto/login.js'
-import { UserUnauthorizedException } from '../../common/exceptions/user-unauthorized.js'
+import { Register } from './dto/register.js'
+import { PasswordService } from './password.service.js'
 
 @Injectable()
 export class AuthService {

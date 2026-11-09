@@ -1,8 +1,10 @@
 import { Controller, HttpCode, Post, Session, UseGuards } from '@nestjs/common'
-import { WorkoutsService } from './workouts.service.js'
+
+import { SessionAuthGuard } from '#guards/session-auth.js'
 import { ZodBody } from '#pipes/zod.pipe.js'
+
 import { type CreateWorkout, CreateWorkoutSchema } from './dto/create-workout.js'
-import { SessionAuthGuard } from '../../common/guards/session-auth.js'
+import { WorkoutsService } from './workouts.service.js'
 
 @Controller('workouts')
 export class WorkoutsController {
@@ -15,7 +17,7 @@ export class WorkoutsController {
     @ZodBody(CreateWorkoutSchema) dto: CreateWorkout,
     @Session() session: Record<string, any>,
   ) {
-    await this.service.create(session.userId, dto)
+    await this.service.create(session.userId as string, dto)
 
     return {
       success: true,
