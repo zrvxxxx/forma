@@ -1,6 +1,5 @@
 import { Container, Header } from '@/shared/ui'
 import WorkoutHistory from '@/widgets/workoutHistory'
-import WorkoutInfoModal from '@/widgets/workoutInfoModal'
 
 const WorkoutHistoryPage = () => {
   return (
@@ -11,8 +10,6 @@ const WorkoutHistoryPage = () => {
 
         <WorkoutHistory />
       </Container>
-
-      <WorkoutInfoModal />
     </main>
   )
 }

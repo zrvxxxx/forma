@@ -1,6 +1,6 @@
 import styles from './WorkoutInfoModal.module.scss'
 
-const WorkoutInfoModal = () => {
+const WorkoutInfoModal = ({ setIsActive }: { setIsActive: () => void }) => {
   return (
     <div className={styles.modalOverlay} role="presentation">
       <div
@@ -16,7 +16,12 @@ const WorkoutInfoModal = () => {
             </h3>
             <span className={styles.detailDate}>Fri, Sep 12 · 47 min</span>
           </div>
-          <button type="button" className={styles.iconButton} aria-label="Close">
+          <button
+            type="button"
+            className={styles.iconButton}
+            aria-label="Close"
+            onClick={setIsActive}
+          >
             <svg
               viewBox="0 0 24 24"
               width={18}

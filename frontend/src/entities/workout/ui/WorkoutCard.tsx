@@ -1,31 +1,49 @@
+'use client'
+
+import { useState } from 'react'
+
+import type { WorkoutCardProps } from '../model/types'
+
+import WorkoutInfoModal from './parts/WorkoutInfoModal'
 import styles from './WorkoutCard.module.scss'
 
-const WorkoutCard = () => {
+const WorkoutCard = (props: WorkoutCardProps) => {
+  const { date } = props
+
+  const [isModalActive, setIsModalActive] = useState(false)
+
   return (
-    <button type="button" className={`spotlight-card ${styles.workout}`}>
-      <span className={styles.workoutText}>
-        <span className={styles.workoutDate}>Fri, Sep 12</span>
-        <span className={styles.workoutName}>Push Day</span>
-        <span className={styles.workoutMeta}>
-          4 Exercises <span aria-hidden="true">·</span> 21 Sets
-          <span aria-hidden="true">·</span> 47 min
-        </span>
-      </span>
-      <svg
-        className={styles.workoutChevron}
-        viewBox="0 0 24 24"
-        width={18}
-        height={18}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
+    <>
+      {isModalActive ? <WorkoutInfoModal setIsActive={() => setIsModalActive(false)} /> : null}
+      <button
+        type="button"
+        className={`spotlight-card ${styles.workout}`}
+        onClick={() => setIsModalActive(true)}
       >
-        <path d="m9 18 6-6-6-6" />
-      </svg>
-    </button>
+        <span className={styles.workoutText}>
+          <span className={styles.workoutDate}>{date}</span>
+          <span className={styles.workoutName}>Push Day</span>
+          <span className={styles.workoutMeta}>
+            4 Exercises <span aria-hidden="true">·</span> 21 Sets
+            <span aria-hidden="true">·</span> 47 min
+          </span>
+        </span>
+        <svg
+          className={styles.workoutChevron}
+          viewBox="0 0 24 24"
+          width={18}
+          height={18}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </>
   )
 }
 

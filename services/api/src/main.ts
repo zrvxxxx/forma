@@ -1,11 +1,11 @@
+import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node'
+import { RedisStore } from 'connect-redis'
+import session from 'express-session'
 
 import { AppModule } from './app.module.js'
-import session from 'express-session'
 import { REDIS_CLIENT } from './core/database/redis.provider.js'
-import { RedisStore } from 'connect-redis'
-import { ConfigService } from '@nestjs/config'
 
 async function bootstrap() {
   const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter())

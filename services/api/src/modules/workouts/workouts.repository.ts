@@ -1,6 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common'
-import { POSTGRES_POOL } from '../../core/database/postgres.provider.js'
 import { Pool } from 'pg'
+
+import { POSTGRES_POOL } from '../../core/database/postgres.provider.js'
+
 import { type CreateWorkout } from './dto/create-workout.js'
 
 @Injectable()
@@ -15,7 +17,7 @@ export class WorkoutsRepository {
 
       const {
         rows: [workout],
-      } = await client.query(
+      } = await client.query<{ id: string }>(
         `INSERT INTO workouts (owner_id, review, next_note, performed_on)
       VALUES ($1, $2, $3, $4)
       RETURNING id
@@ -26,7 +28,7 @@ export class WorkoutsRepository {
       for (const [i, ex] of data.exercises.entries()) {
         const {
           rows: [exercise],
-        } = await client.query(
+        } = await client.query<{ id: string }>(
           `
         INSERT INTO exercises (workout_id, name, rest_type, rest_time, position)
         VALUES ($1, $2, $3, $4, $5) RETURNING id
