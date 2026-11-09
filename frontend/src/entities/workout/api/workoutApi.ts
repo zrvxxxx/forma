@@ -1,7 +1,7 @@
 const workoutApi = {
   async getWorkouts() {
-    return [{ name: 'oleg' }]
-  }
+    return [{ date: '2008' }]
+  },
 }
 
 export default workoutApi

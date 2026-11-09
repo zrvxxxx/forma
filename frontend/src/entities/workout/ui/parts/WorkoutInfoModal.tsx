@@ -16,7 +16,7 @@ const WorkoutInfoModal = ({ setIsActive }: { setIsActive: () => void }) => {
             </h3>
             <span className={styles.detailDate}>Fri, Sep 12 · 47 min</span>
           </div>
-          <button 
+          <button
             type="button"
             className={styles.iconButton}
             aria-label="Close"

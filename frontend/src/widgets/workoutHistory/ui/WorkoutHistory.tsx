@@ -1,8 +1,25 @@
+'use client'
+
 import WorkoutCard from '@/entities/workout'
+
+import useWorkoutsQuery from '../model/useWorkoutsQuery'
 
 import styles from './WorkoutHistory.module.scss'
 
 const WorkoutHistory = () => {
+  const { data } = useWorkoutsQuery()
+
+  const renderWorkouts = () => {
+    const workouts = data?.pages.flat()
+    if (!workouts) {
+      return null
+    }
+
+    return workouts.map((workout) => {
+      return <WorkoutCard date={workout.date} />
+    })
+  }
+
   return (
     <>
       <section className={styles.month} aria-labelledby="month-september">
@@ -11,9 +28,7 @@ const WorkoutHistory = () => {
         </h2>
 
         <ul className={styles.list}>
-          <li>
-            <WorkoutCard />
-          </li>
+          <li>{renderWorkouts()}</li>
 
           <li>
             <button type="button" className={`spotlight-card ${styles.workout}`}>

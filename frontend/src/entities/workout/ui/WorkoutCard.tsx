@@ -2,10 +2,14 @@
 
 import { useState } from 'react'
 
+import type { WorkoutCardProps } from '../model/types'
+
 import WorkoutInfoModal from './parts/WorkoutInfoModal'
 import styles from './WorkoutCard.module.scss'
 
-const WorkoutCard = () => {
+const WorkoutCard = (props: WorkoutCardProps) => {
+  const { date } = props
+
   const [isModalActive, setIsModalActive] = useState(false)
 
   return (
@@ -17,7 +21,7 @@ const WorkoutCard = () => {
         onClick={() => setIsModalActive(true)}
       >
         <span className={styles.workoutText}>
-          <span className={styles.workoutDate}>Fri, Sep 12</span>
+          <span className={styles.workoutDate}>{date}</span>
           <span className={styles.workoutName}>Push Day</span>
           <span className={styles.workoutMeta}>
             4 Exercises <span aria-hidden="true">·</span> 21 Sets
