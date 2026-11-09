@@ -2,8 +2,9 @@ import { Injectable } from '@nestjs/common'
 import { Register } from './dto/register.js'
 import { UsersService } from '../users/users.service.js'
 import { PasswordService } from './password.service.js'
-import { UserAlreadyExistsException, UserUnauthorizedException } from './auth.exception.js'
+import { UserAlreadyExistsException } from './auth.exception.js'
 import { Login } from './dto/login.js'
+import { UserUnauthorizedException } from '../../common/exceptions/user-unauthorized.js'
 
 @Injectable()
 export class AuthService {
@@ -29,12 +30,12 @@ export class AuthService {
   async login({ login, password }: Login) {
     const user = await this.users.findByName(login)
     if (!user) {
-      throw new UserUnauthorizedException('Неверный логин или пароль')
+      throw new UserUnauthorizedException()
     }
 
     const isValid = await this.password.verify(user.password, password)
     if (!isValid) {
-      throw new UserUnauthorizedException('Неверный логин или пароль')
+      throw new UserUnauthorizedException()
     }
 
     return {
