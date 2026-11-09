@@ -2,7 +2,8 @@ import { useRouter } from 'next/navigation'
 import type { UseFormSetError } from 'react-hook-form'
 
 import { useUser } from '@/app/_providers/UserProvider'
-import api from '@/shared/api/api'
+
+import login from '../api/login'
 
 import type { SignIn } from './SignInSchema'
 
@@ -12,10 +13,7 @@ const useSignIn = (setError: UseFormSetError<SignIn>) => {
   const { setUser } = useUser()
 
   const onSubmit = async (data: SignIn) => {
-    const response = await api('auth/login', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    })
+    const response = await login(data)
 
     if (!response.success) {
       setError('root.server', { message: 'неверный логин или пароль' })

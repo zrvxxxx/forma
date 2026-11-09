@@ -2,7 +2,8 @@ import { useRouter } from 'next/navigation'
 import type { UseFormSetError } from 'react-hook-form'
 
 import { useUser } from '@/app/_providers/UserProvider'
-import api from '@/shared/api/api'
+
+import register from '../api/register'
 
 import type { SignUp } from './SignUpSchema'
 
@@ -12,10 +13,7 @@ const useSignUp = (setError: UseFormSetError<SignUp>) => {
   const { setUser } = useUser()
 
   const onSubmit = async (data: SignUp) => {
-    const response = await api('auth/register', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    })
+    const response = await register(data)
 
     if (!response.success) {
       setError('name', { message: 'пользователь с таким именем уже существует' })
