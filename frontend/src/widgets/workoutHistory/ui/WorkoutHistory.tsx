@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+
 import WorkoutCard from '@/entities/workout'
 
 import useWorkoutsQuery from '../model/useWorkoutsQuery'
@@ -7,7 +9,9 @@ import useWorkoutsQuery from '../model/useWorkoutsQuery'
 import styles from './WorkoutHistory.module.scss'
 
 const WorkoutHistory = () => {
-  const { data } = useWorkoutsQuery()
+  const loaderRef = useRef(null)
+
+  const { data, fetchNextPage, hasNextPage } = useWorkoutsQuery()
 
   const renderWorkouts = () => {
     const workouts = data?.pages.flat()
@@ -19,6 +23,23 @@ const WorkoutHistory = () => {
       return <WorkoutCard date={workout.date} />
     })
   }
+
+  useEffect(() => {
+    const loaderTarget = loaderRef.current
+    if (!loaderTarget) {return}
+
+    const observer = new IntersectionObserver((entries) => {
+      const [entry] = entries;
+
+      if (entry.isIntersecting && hasNextPage) {
+        fetchNextPage();
+      }
+    });
+
+    observer.observe(loaderTarget)
+
+    return () => observer.disconnect()
+  }, [fetchNextPage, hasNextPage])
 
   return (
     <>
@@ -147,6 +168,7 @@ const WorkoutHistory = () => {
           </li>
         </ul>
       </section>
+      <div ref={loaderRef} />
     </>
   )
 }
