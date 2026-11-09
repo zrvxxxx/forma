@@ -29,7 +29,7 @@ export class WorkoutsRepository {
         } = await client.query(
           `
         INSERT INTO exercises (workout_id, name, rest_type, rest_time, position)
-        VALUES ($1, $2, $3, $4, $5) RETURNING id, 
+        VALUES ($1, $2, $3, $4, $5) RETURNING id
       `,
           [workout.id, ex.name, ex.timeMode, ex.restTime, i],
         )
@@ -37,9 +37,9 @@ export class WorkoutsRepository {
         await client.query(
           `
         INSERT INTO sets (exercise_id, exercise_rest_type, weight, repetitions, rest_time, position)
-        SELECT $1::uuid $2::varchar t.weight t.repetitions t.rest_time t.position
+        SELECT $1::uuid, $2::varchar, t.weight, t.repetitions, t.rest_time, t.pos
         FROM unnest($3::numeric[], $4::smallint[], $5::smallint[], $6::smallint[]) 
-        AS t(weight, repetitions, rest_time, position)
+        AS t(weight, repetitions, rest_time, pos)
       `,
           [
             exercise.id,
@@ -53,8 +53,9 @@ export class WorkoutsRepository {
       }
 
       await client.query('COMMIT')
-    } catch {
+    } catch (err) {
       await client.query('ROLLBACK')
+      throw err
     } finally {
       client.release()
     }
