@@ -18,7 +18,7 @@ const WorkoutInfoModal = ({
   const renderSets = (sets: Set[]) => {
     return sets.map((set, i) => {
       if (set.restTime) {
-        setAllTime(prev => prev + Number(set.restTime))
+        setAllTime((prev) => prev + Number(set.restTime))
       }
 
       return (
@@ -36,7 +36,7 @@ const WorkoutInfoModal = ({
   const renderExercises = () => {
     return workout.exercises.map((exercise) => {
       if (exercise.restTime) {
-        setAllTime(prev => prev + Number(exercise.restTime))
+        setAllTime((prev) => prev + Number(exercise.restTime))
       }
 
       return (
@@ -64,7 +64,9 @@ const WorkoutInfoModal = ({
             <h3 id="workout-detail-title" className={styles.detailTitle}>
               Push Day
             </h3>
-            <span className={styles.detailDate}>{workout.date} · {allTime} min</span>
+            <span className={styles.detailDate}>
+              {workout.date} · {allTime} min
+            </span>
           </div>
           <button
             type="button"
@@ -152,9 +154,7 @@ const WorkoutInfoModal = ({
               <h4 id="detail-next-title" className={styles.detailSectionTitle}>
                 Next Session
               </h4>
-              <p className={`${styles.note} ${styles.notePlan}`}>
-                {workout.nextNote}
-              </p>
+              <p className={`${styles.note} ${styles.notePlan}`}>{workout.nextNote}</p>
             </section>
           ) : null}
 
@@ -163,9 +163,7 @@ const WorkoutInfoModal = ({
               <h4 id="detail-review-title" className={styles.detailSectionTitle}>
                 Review
               </h4>
-              <p className={styles.note}>
-                {workout.review}
-              </p>
+              <p className={styles.note}>{workout.review}</p>
             </section>
           ) : null}
         </div>

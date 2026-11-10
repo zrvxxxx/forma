@@ -1,11 +1,12 @@
 import { Controller, HttpCode, Post, Req } from '@nestjs/common'
 
-import { ZodBody } from '#pipes/zod.pipe.js'
 
 import { type AuthRequest } from './auth-request.js'
 import { AuthService } from './auth.service.js'
 import { type Login, LoginSchema } from './dto/login.js'
 import { type Register, RegisterSchema } from './dto/register.js'
+
+import { ZodBody } from '#pipes/zod.pipe.js'
 
 @Controller('auth')
 export class AuthController {

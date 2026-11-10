@@ -40,7 +40,7 @@ export class WorkoutsRepository {
         ), '[]'::json) AS exercises
       FROM workouts w 
       WHERE w.owner_id = $1 
-      ORDER BY w.performed_on DESC, w.created_at DESC 
+      ORDER BY w.performed_on DESC, w.created_at DESC, w.id DESC
       LIMIT $2 OFFSET $3;
     `
     const { rows } = await this.db.query(query, [userId, limit, offset])

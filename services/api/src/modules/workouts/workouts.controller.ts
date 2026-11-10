@@ -13,7 +13,10 @@ export class WorkoutsController {
 
   @HttpCode(200)
   @Get()
-  async get(@ZodQuery(GetWorkoutsSchema) query: GetWorkouts, @Session() session: Record<string, string>) {
+  async get(
+    @ZodQuery(GetWorkoutsSchema) query: GetWorkouts,
+    @Session() session: Record<string, string>,
+  ) {
     const userId = session.userId
 
     const workouts = await this.service.get(userId, query)
