@@ -1,9 +1,10 @@
-import { Controller, Get, HttpCode, Post, Query, Session, UseGuards } from '@nestjs/common'
+import { Controller, Get, HttpCode, Post, Session, UseGuards } from '@nestjs/common'
 
 import { SessionAuthGuard } from '#guards/session-auth.js'
-import { ZodBody } from '#pipes/zod.pipe.js'
+import { ZodBody, ZodQuery } from '#pipes/zod.js'
 
 import { type CreateWorkout, CreateWorkoutSchema } from './dto/create-workout.js'
+import { type GetWorkouts, GetWorkoutsSchema } from './dto/get-workouts.js'
 import { WorkoutsService } from './workouts.service.js'
 
 @Controller('workouts')
@@ -12,7 +13,7 @@ export class WorkoutsController {
 
   @HttpCode(200)
   @Get()
-  get(@Query() query: any) {
+  get(@ZodQuery(GetWorkoutsSchema) query: GetWorkouts) {
     console.log(query)
 
     return {

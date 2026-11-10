@@ -1,5 +1,5 @@
-import { BadRequestException, Body, PipeTransform } from '@nestjs/common'
-import { ZodType } from 'zod'
+import { BadRequestException, Body, PipeTransform, Query } from "@nestjs/common";
+import { ZodType } from "zod";
 
 export class ZodPipe implements PipeTransform {
   constructor(private readonly schema: ZodType) {}
@@ -24,3 +24,4 @@ export class ZodPipe implements PipeTransform {
 }
 
 export const ZodBody = (schema: ZodType) => Body(new ZodPipe(schema))
+export const ZodQuery = (schema: ZodType) => Query(new ZodPipe(schema))
