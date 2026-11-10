@@ -15,20 +15,29 @@ export class WorkoutsRepository {
     const query = `
       select json_build_object(
         'id', w.id,
+        'review', w.review,
+        'nextNote', w.next_note,
+        'date', w.performed_on,
         'exercises', coalesce((
           select json_agg(
             json_build_object(
               'id', e.id,
+              'name', e.name,
+              'restType', e.rest_type,
+              'restTime', e.rest_time,
               'sets', coalesce((
                 select json_agg(
                   json_build_object(
-                    id, s.id
-                  )
+                    'id', s.id,
+                    'weight', s.weight,
+                    'repetitions', s.repetitions,
+                    'restTime', s.rest_time
+                  ) order by s.position
                 )
                 from sets s
                 where s.exercise_id = e.id
               ), '[]'::json)
-            )
+            ) order by e.position
           )
           from exercises e
           where e.workout_id = w.id
@@ -36,6 +45,7 @@ export class WorkoutsRepository {
       )
       from workouts w
       where w.owner_id = $1
+      order by w.performed_on desc
     `
     const { rows } = await this.db.query(query, [userId])
     return rows[0] as unknown
