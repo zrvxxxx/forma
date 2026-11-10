@@ -1,6 +1,44 @@
+import type { Set } from '@/entities/set/model/types'
+
+import type { Workout } from '../../model/types'
+
 import styles from './WorkoutInfoModal.module.scss'
 
-const WorkoutInfoModal = ({ setIsActive }: { setIsActive: () => void }) => {
+const WorkoutInfoModal = ({
+  workout,
+  setIsActive,
+}: {
+  workout: Workout
+  setIsActive: () => void
+}) => {
+  const renderSets = (sets: Set[]) => {
+    return sets.map((set, i) => {
+      return (
+        <li className={styles.setItem}>
+          <span className={styles.setTag}>Set {i + 1}</span>
+          <span className={styles.setValue}>
+            {set.weight} kg × {set.repetitions}
+          </span>
+          <span className={styles.setRest}>{set?.restTime}</span>
+        </li>
+      )
+    })
+  }
+
+  const renderExercises = () => {
+    return workout.exercises.map((exercise) => {
+      return (
+        <li className={styles.exerciseItem}>
+          <div className={styles.exerciseHead}>
+            <span className={styles.exerciseName}>{exercise.name}</span>
+            <span className={styles.exerciseSummary}>{exercise.sets.length} Sets</span>
+          </div>
+          <ul className={styles.setList}>{renderSets(exercise.sets)}</ul>
+        </li>
+      )
+    })
+  }
+
   return (
     <div className={styles.modalOverlay} role="presentation">
       <div
@@ -14,7 +52,7 @@ const WorkoutInfoModal = ({ setIsActive }: { setIsActive: () => void }) => {
             <h3 id="workout-detail-title" className={styles.detailTitle}>
               Push Day
             </h3>
-            <span className={styles.detailDate}>Fri, Sep 12 · 47 min</span>
+            <span className={styles.detailDate}>{workout.date} · 47 min</span>
           </div>
           <button
             type="button"
@@ -45,98 +83,80 @@ const WorkoutInfoModal = ({ setIsActive }: { setIsActive: () => void }) => {
             </h4>
 
             <ul className={styles.exerciseList}>
-              <li className={styles.exerciseItem}>
-                <div className={styles.exerciseHead}>
-                  <span className={styles.exerciseName}>Bench Press</span>
-                  <span className={styles.exerciseSummary}>3 sets</span>
-                </div>
-                <ul className={styles.setList}>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 1</span>
-                    <span className={styles.setValue}>80 kg × 10</span>
-                    <span className={styles.setRest}>03:00</span>
-                  </li>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 2</span>
-                    <span className={styles.setValue}>80 kg × 8</span>
-                    <span className={styles.setRest}>03:00</span>
-                  </li>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 3</span>
-                    <span className={styles.setValue}>85 kg × 6</span>
-                    <span className={styles.setRest}>03:00</span>
-                  </li>
-                </ul>
-              </li>
+              {renderExercises()}
 
-              <li className={styles.exerciseItem}>
-                <div className={styles.exerciseHead}>
-                  <span className={styles.exerciseName}>Overhead Press</span>
-                  <span className={styles.exerciseSummary}>3 sets</span>
-                </div>
-                <ul className={styles.setList}>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 1</span>
-                    <span className={styles.setValue}>50 kg × 8</span>
-                    <span className={styles.setRest}>02:30</span>
-                  </li>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 2</span>
-                    <span className={styles.setValue}>50 kg × 8</span>
-                    <span className={styles.setRest}>03:00</span>
-                  </li>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 3</span>
-                    <span className={styles.setValue}>50 kg × 7</span>
-                    <span className={styles.setRest}>03:00</span>
-                  </li>
-                </ul>
-              </li>
-
-              <li className={styles.exerciseItem}>
-                <div className={styles.exerciseHead}>
-                  <span className={styles.exerciseName}>Triceps Pushdown</span>
-                  <span className={styles.exerciseSummary}>3 sets</span>
-                </div>
-                <ul className={styles.setList}>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 1</span>
-                    <span className={styles.setValue}>30 kg × 12</span>
-                    <span className={styles.setRest}>01:30</span>
-                  </li>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 2</span>
-                    <span className={styles.setValue}>30 kg × 12</span>
-                    <span className={styles.setRest}>02:00</span>
-                  </li>
-                  <li className={styles.setItem}>
-                    <span className={styles.setTag}>Set 3</span>
-                    <span className={styles.setValue}>32.5 kg × 10</span>
-                    <span className={styles.setRest}>02:00</span>
-                  </li>
-                </ul>
-              </li>
+              {/* <li className={styles.exerciseItem}> */}
+              {/*   <div className={styles.exerciseHead}> */}
+              {/*     <span className={styles.exerciseName}>Overhead Press</span> */}
+              {/*     <span className={styles.exerciseSummary}>3 sets</span> */}
+              {/*   </div> */}
+              {/*   <ul className={styles.setList}> */}
+              {/*     <li className={styles.setItem}> */}
+              {/*       <span className={styles.setTag}>Set 1</span> */}
+              {/*       <span className={styles.setValue}>50 kg × 8</span> */}
+              {/*       <span className={styles.setRest}>02:30</span> */}
+              {/*     </li> */}
+              {/*     <li className={styles.setItem}> */}
+              {/*       <span className={styles.setTag}>Set 2</span> */}
+              {/*       <span className={styles.setValue}>50 kg × 8</span> */}
+              {/*       <span className={styles.setRest}>03:00</span> */}
+              {/*     </li> */}
+              {/*     <li className={styles.setItem}> */}
+              {/*       <span className={styles.setTag}>Set 3</span> */}
+              {/*       <span className={styles.setValue}>50 kg × 7</span> */}
+              {/*       <span className={styles.setRest}>03:00</span> */}
+              {/*     </li> */}
+              {/*   </ul> */}
+              {/* </li> */}
+              {/**/}
+              {/* <li className={styles.exerciseItem}> */}
+              {/*   <div className={styles.exerciseHead}> */}
+              {/*     <span className={styles.exerciseName}>Triceps Pushdown</span> */}
+              {/*     <span className={styles.exerciseSummary}>3 sets</span> */}
+              {/*   </div> */}
+              {/*   <ul className={styles.setList}> */}
+              {/*     <li className={styles.setItem}> */}
+              {/*       <span className={styles.setTag}>Set 1</span> */}
+              {/*       <span className={styles.setValue}>30 kg × 12</span> */}
+              {/*       <span className={styles.setRest}>01:30</span> */}
+              {/*     </li> */}
+              {/*     <li className={styles.setItem}> */}
+              {/*       <span className={styles.setTag}>Set 2</span> */}
+              {/*       <span className={styles.setValue}>30 kg × 12</span> */}
+              {/*       <span className={styles.setRest}>02:00</span> */}
+              {/*     </li> */}
+              {/*     <li className={styles.setItem}> */}
+              {/*       <span className={styles.setTag}>Set 3</span> */}
+              {/*       <span className={styles.setValue}>32.5 kg × 10</span> */}
+              {/*       <span className={styles.setRest}>02:00</span> */}
+              {/*     </li> */}
+              {/*   </ul> */}
+              {/* </li> */}
             </ul>
           </section>
 
-          <section aria-labelledby="detail-next-title">
-            <h4 id="detail-next-title" className={styles.detailSectionTitle}>
-              Next Session
-            </h4>
-            <p className={`${styles.note} ${styles.notePlan}`}>
-              Add 2.5 kg to bench press and try to hit 10 reps on the third set.
-            </p>
-          </section>
+          {workout.nextNote ? (
+            <section aria-labelledby="detail-next-title">
+              <h4 id="detail-next-title" className={styles.detailSectionTitle}>
+                Next Session
+              </h4>
+              <p className={`${styles.note} ${styles.notePlan}`}>
+                Add 2.5 kg to bench press and try to hit 10 reps on the third set.
+              </p>
+            </section>
+          ) : null}
 
-          <section aria-labelledby="detail-review-title">
-            <h4 id="detail-review-title" className={styles.detailSectionTitle}>
-              Review
-            </h4>
-            <p className={styles.note}>
-              Felt strong today. The last two sets of bench press were the heaviest, everything else
-              stayed comfortable.
-            </p>
-          </section>
+          {workout.review ? (
+            <section aria-labelledby="detail-review-title">
+              <h4 id="detail-review-title" className={styles.detailSectionTitle}>
+                Review
+              </h4>
+              <p className={styles.note}>
+                Felt strong today. The last two sets of bench press were the heaviest, everything
+                else stayed comfortable.
+              </p>
+            </section>
+          ) : null}
         </div>
       </div>
     </div>

@@ -2,8 +2,13 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 
 import workoutApi from '@/entities/workout/api/workoutApi'
 
-const getWorkouts = async () => {
-  return await workoutApi.get()
+const getWorkouts = async ({ pageParam = 0 }) => {
+  const { success, data } = await workoutApi.get(20, pageParam)
+  if (!success) {
+    return undefined
+  }
+
+  return data
 }
 
 const useWorkoutsQuery = () =>

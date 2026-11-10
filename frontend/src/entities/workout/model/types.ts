@@ -8,5 +8,5 @@ export interface Workout {
 }
 
 export interface WorkoutCardProps {
-  date: string
+  workout: Workout
 }

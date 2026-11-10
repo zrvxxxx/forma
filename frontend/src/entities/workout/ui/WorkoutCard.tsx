@@ -8,20 +8,22 @@ import WorkoutInfoModal from './parts/WorkoutInfoModal'
 import styles from './WorkoutCard.module.scss'
 
 const WorkoutCard = (props: WorkoutCardProps) => {
-  const { date } = props
+  const { workout } = props
 
   const [isModalActive, setIsModalActive] = useState(false)
 
   return (
     <>
-      {isModalActive ? <WorkoutInfoModal setIsActive={() => setIsModalActive(false)} /> : null}
+      {isModalActive ? (
+        <WorkoutInfoModal workout={workout} setIsActive={() => setIsModalActive(false)} />
+      ) : null}
       <button
         type="button"
         className={`spotlight-card ${styles.workout}`}
         onClick={() => setIsModalActive(true)}
       >
         <span className={styles.workoutText}>
-          <span className={styles.workoutDate}>{date}</span>
+          <span className={styles.workoutDate}>{workout.date}</span>
           <span className={styles.workoutName}>Push Day</span>
           <span className={styles.workoutMeta}>
             4 Exercises <span aria-hidden="true">·</span> 21 Sets

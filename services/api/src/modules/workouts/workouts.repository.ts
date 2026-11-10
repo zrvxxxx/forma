@@ -13,43 +13,38 @@ export class WorkoutsRepository {
 
   async get(userId: string, { limit, offset }: GetWorkouts) {
     const query = `
-      select json_build_object(
-        'id', w.id,
-        'review', w.review,
-        'nextNote', w.next_note,
-        'date', w.performed_on,
-        'exercises', coalesce((
-          select json_agg(
+      SELECT 
+        w.id AS id, 
+        w.review AS review, 
+        w.next_note AS nextNote, 
+        w.performed_on AS date, 
+        COALESCE((
+          SELECT json_agg(
             json_build_object(
-              'id', e.id,
-              'name', e.name,
-              'restType', e.rest_type,
-              'restTime', e.rest_time,
-              'sets', coalesce((
-                select json_agg(
+              'id', e.id, 
+              'name', e.name, 
+              'restType', e.rest_type, 
+              'restTime', e.rest_time, 
+              'sets', COALESCE((
+                SELECT json_agg(
                   json_build_object(
-                    'id', s.id,
-                    'weight', s.weight,
-                    'repetitions', s.repetitions,
+                    'id', s.id, 
+                    'weight', s.weight, 
+                    'repetitions', s.repetitions, 
                     'restTime', s.rest_time
-                  ) order by s.position
-                )
-                from sets s
-                where s.exercise_id = e.id
+                  ) ORDER BY s.position
+                ) FROM sets s WHERE s.exercise_id = e.id
               ), '[]'::json)
-            ) order by e.position
-          )
-          from exercises e
-          where e.workout_id = w.id
-        ), '[]'::json)
-      )
-      from workouts w
-      where w.owner_id = $1
-      order by w.performed_on desc, w.created_at desc
-      limit $2 offset $3
+            ) ORDER BY e.position
+          ) FROM exercises e WHERE e.workout_id = w.id
+        ), '[]'::json) AS exercises
+      FROM workouts w 
+      WHERE w.owner_id = $1 
+      ORDER BY w.performed_on DESC, w.created_at DESC 
+      LIMIT $2 OFFSET $3;
     `
     const { rows } = await this.db.query(query, [userId, limit, offset])
-    return rows[0]?.json_build_object as Workout[] ?? []
+    return rows as Workout[] | []
   }
 
   async create(userId: string, data: CreateWorkout) {

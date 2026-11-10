@@ -14,27 +14,30 @@ const WorkoutHistory = () => {
   const { data, fetchNextPage, hasNextPage } = useWorkoutsQuery()
 
   const renderWorkouts = () => {
+    console.log(data)
     const workouts = data?.pages.flat()
     if (!workouts) {
       return null
     }
 
     return workouts.map((workout) => {
-      return <WorkoutCard date={workout.date} />
+      return <WorkoutCard workout={workout} key={workout.id} />
     })
   }
 
   useEffect(() => {
     const loaderTarget = loaderRef.current
-    if (!loaderTarget) {return}
+    if (!loaderTarget) {
+      return
+    }
 
     const observer = new IntersectionObserver((entries) => {
-      const [entry] = entries;
+      const [entry] = entries
 
       if (entry.isIntersecting && hasNextPage) {
-        fetchNextPage();
+        fetchNextPage()
       }
-    });
+    })
 
     observer.observe(loaderTarget)
 
