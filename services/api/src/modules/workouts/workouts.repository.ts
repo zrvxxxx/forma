@@ -36,6 +36,7 @@ export class WorkoutsRepository {
       where w.owner_id = $1
     `
     const { rows } = await this.db.query(query, [userId])
+    console.log(rows)
     return rows as {id: string}[]
   }
 
