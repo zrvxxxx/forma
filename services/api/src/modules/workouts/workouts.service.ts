@@ -14,7 +14,7 @@ export class WorkoutsService {
       throw new Error()
     }
 
-    return jsonObject?.json_build_object
+    return jsonObject
   }
 
   async create(userId: string, data: CreateWorkout) {
