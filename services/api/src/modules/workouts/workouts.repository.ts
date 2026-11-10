@@ -5,13 +5,13 @@ import { POSTGRES_POOL } from '../../core/database/postgres.provider.js'
 
 import { type CreateWorkout } from './dto/create-workout.js'
 import { GetWorkouts } from './dto/get-workouts.js'
+import { Workout } from './workouts.entity.js'
 
 @Injectable()
 export class WorkoutsRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}
 
   async get(userId: string, { limit, offset }: GetWorkouts) {
-    console.log(limit, offset)
     const query = `
       select json_build_object(
         'id', w.id,
@@ -45,10 +45,11 @@ export class WorkoutsRepository {
       )
       from workouts w
       where w.owner_id = $1
-      order by w.performed_on desc
+      order by w.performed_on desc, w.created_at desc
+      limit $2 offset $3
     `
-    const { rows } = await this.db.query(query, [userId])
-    return rows[0] as unknown
+    const { rows } = await this.db.query(query, [userId, limit, offset])
+    return rows[0]?.json_build_object as Workout[] ?? []
   }
 
   async create(userId: string, data: CreateWorkout) {

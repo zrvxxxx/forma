@@ -1,0 +1,22 @@
+export interface Workout {
+  id: string
+  review: string | null
+  nextNote: string | null
+  date: string
+  exercises: Exercise[]
+}
+
+export interface Exercise {
+  id: string
+  name: string
+  restType: string
+  restTime: number | null
+  sets: Set[]
+}
+
+export interface Set {
+  id: string
+  weight: number
+  repetitions: number
+  restTime: number | null
+}
