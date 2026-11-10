@@ -33,7 +33,7 @@ export class WorkoutsRepository {
         ), '[]'::json)
       )
       from workouts w
-      where w.id = $1
+      where w.owner_id = $1
     `
     const { rows } = await this.db.query(query, [userId])
     console.log(rows)
