@@ -4,10 +4,40 @@ import { Pool } from 'pg'
 import { POSTGRES_POOL } from '../../core/database/postgres.provider.js'
 
 import { type CreateWorkout } from './dto/create-workout.js'
+import { GetWorkouts } from './dto/get-workouts.js'
 
 @Injectable()
 export class WorkoutsRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}
+
+  async get(userId: string, { limit, offset }: GetWorkouts) {
+    console.log(limit, offset)
+    const query = `
+      select json_build_object(
+        'id', w.id,
+        'exercises', coalesce((
+          select json_agg(
+            json_build_object(
+              'id', e.id,
+              'sets', coalesce((
+                select json_agg(
+                  json_build_object(
+                    id, s.id
+                  )
+                )
+                from sets s
+              ), '[]'::json)
+            )
+          )
+          from exercises e
+        ), '[]'::json)
+      )
+      from workouts w
+      where w.id = $1
+    `
+    const { rows } = await this.db.query(query, [userId])
+    console.log(rows)
+  }
 
   async create(userId: string, data: CreateWorkout) {
     const client = await this.db.connect()

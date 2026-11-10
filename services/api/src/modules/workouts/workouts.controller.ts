@@ -13,11 +13,14 @@ export class WorkoutsController {
 
   @HttpCode(200)
   @Get()
-  get(@ZodQuery(GetWorkoutsSchema) query: GetWorkouts) {
-    console.log(query)
+  get(@ZodQuery(GetWorkoutsSchema) query: GetWorkouts, @Session() session: Record<string, string>) {
+    const userId = session.userId
+
+    const workouts = this.service.get(userId, query)
 
     return {
-      success: true
+      success: true,
+      data: workouts,
     }
   }
 

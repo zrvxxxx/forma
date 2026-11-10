@@ -1,11 +1,16 @@
 import { Injectable } from '@nestjs/common'
 
 import { type CreateWorkout } from './dto/create-workout.js'
+import { GetWorkouts } from './dto/get-workouts.js'
 import { WorkoutsRepository } from './workouts.repository.js'
 
 @Injectable()
 export class WorkoutsService {
   constructor(private readonly repository: WorkoutsRepository) {}
+
+  async get(userId: string, data: GetWorkouts) {
+    await this.repository.get(userId, data)
+  }
 
   async create(userId: string, data: CreateWorkout) {
     return await this.repository.create(userId, data)
