@@ -26,18 +26,19 @@ export class WorkoutsRepository {
                   )
                 )
                 from sets s
+                where s.exercise_id = e.id
               ), '[]'::json)
             )
           )
           from exercises e
+          where e.workout_id = w.id
         ), '[]'::json)
       )
       from workouts w
       where w.owner_id = $1
     `
     const { rows } = await this.db.query(query, [userId])
-    console.log(rows)
-    return rows as {id: string}[]
+    return rows[0] as unknown
   }
 
   async create(userId: string, data: CreateWorkout) {

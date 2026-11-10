@@ -9,7 +9,12 @@ export class WorkoutsService {
   constructor(private readonly repository: WorkoutsRepository) {}
 
   async get(userId: string, data: GetWorkouts) {
-    return await this.repository.get(userId, data)
+    const jsonObject = await this.repository.get(userId, data)
+    if (!jsonObject) {
+      throw new Error()
+    }
+
+    return jsonObject?.json_build_object
   }
 
   async create(userId: string, data: CreateWorkout) {
