@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 import type { Set } from '@/entities/set/model/types'
 
 import type { Workout } from '../../model/types'
@@ -11,8 +13,14 @@ const WorkoutInfoModal = ({
   workout: Workout
   setIsActive: () => void
 }) => {
+  const [allTime, setAllTime] = useState(0)
+
   const renderSets = (sets: Set[]) => {
     return sets.map((set, i) => {
+      if (set.restTime) {
+        setAllTime(prev => prev + Number(set.restTime))
+      }
+
       return (
         <li className={styles.setItem}>
           <span className={styles.setTag}>Set {i + 1}</span>
@@ -27,6 +35,10 @@ const WorkoutInfoModal = ({
 
   const renderExercises = () => {
     return workout.exercises.map((exercise) => {
+      if (exercise.restTime) {
+        setAllTime(prev => prev + Number(exercise.restTime))
+      }
+
       return (
         <li className={styles.exerciseItem}>
           <div className={styles.exerciseHead}>
@@ -52,7 +64,7 @@ const WorkoutInfoModal = ({
             <h3 id="workout-detail-title" className={styles.detailTitle}>
               Push Day
             </h3>
-            <span className={styles.detailDate}>{workout.date} · 47 min</span>
+            <span className={styles.detailDate}>{workout.date} · {allTime} min</span>
           </div>
           <button
             type="button"
@@ -141,7 +153,7 @@ const WorkoutInfoModal = ({
                 Next Session
               </h4>
               <p className={`${styles.note} ${styles.notePlan}`}>
-                Add 2.5 kg to bench press and try to hit 10 reps on the third set.
+                {workout.nextNote}
               </p>
             </section>
           ) : null}
@@ -152,8 +164,7 @@ const WorkoutInfoModal = ({
                 Review
               </h4>
               <p className={styles.note}>
-                Felt strong today. The last two sets of bench press were the heaviest, everything
-                else stayed comfortable.
+                {workout.review}
               </p>
             </section>
           ) : null}

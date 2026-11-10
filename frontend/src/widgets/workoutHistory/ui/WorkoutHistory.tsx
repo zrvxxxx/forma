@@ -52,7 +52,7 @@ const WorkoutHistory = () => {
         </h2>
 
         <ul className={styles.list}>
-          <li>{renderWorkouts()}</li>
+          {renderWorkouts()}
 
           <li>
             <button type="button" className={`spotlight-card ${styles.workout}`}>
