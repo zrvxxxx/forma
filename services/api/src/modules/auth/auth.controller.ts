@@ -6,7 +6,7 @@ import { AuthService } from './auth.service.js'
 import { type Login, LoginSchema } from './dto/login.js'
 import { type Register, RegisterSchema } from './dto/register.js'
 
-import { ZodBody } from '#pipes/zod.pipe.js'
+import { ZodBody } from '#pipes/zod.js'
 
 @Controller('auth')
 export class AuthController {
