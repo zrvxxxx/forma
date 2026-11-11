@@ -30,9 +30,7 @@ const WorkoutHistory = () => {
     return dateArr.map((date) => {
       return (
         <section className={styles.month} key={date}>
-          <h2 className={styles.monthTitle}>
-            {date}
-          </h2>
+          <h2 className={styles.monthTitle}>{date}</h2>
 
           <ul className={styles.list}>
             {workouts
