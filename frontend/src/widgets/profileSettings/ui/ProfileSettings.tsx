@@ -24,13 +24,7 @@ const ProfileSettings = () => {
           <label className={styles.fieldLabel} htmlFor="profile-name">
             Name
           </label>
-          <input
-            id="profile-name"
-            className={styles.input}
-            type="text"
-            defaultValue={user ?? ''}
-            placeholder="Your name"
-          />
+          <span className={styles.input}>{user}</span>
         </div>
       </div>
     </section>

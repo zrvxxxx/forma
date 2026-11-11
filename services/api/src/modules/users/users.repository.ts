@@ -9,6 +9,12 @@ import { Register } from './users.types.js'
 export class UsersRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}
 
+  async getById(userId: string) {
+    const query = 'SELECT name FROM users WHERE id = $1 LIMIT 1'
+    const { rows } = await this.db.query(query, [userId])
+    return rows[0] as { name: string }
+  }
+
   async create({ name, password }: Register): Promise<{ name: string; id: string }> {
     const query = 'INSERT INTO users (name, password) VALUES ($1, $2) RETURNING name, id'
     const { rows } = await this.db.query(query, [name, password])

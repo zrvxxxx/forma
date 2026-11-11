@@ -7,6 +7,10 @@ import { Register } from './users.types.js'
 export class UsersService {
   constructor(private readonly repository: UsersRepository) {}
 
+  async getById(userId: string) {
+    return await this.repository.getById(userId)
+  }
+
   async create(data: Register) {
     return await this.repository.create(data)
   }
