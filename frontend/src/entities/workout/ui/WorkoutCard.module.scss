@@ -16,27 +16,8 @@
 }
 
 .workoutDate {
-  font-family: v.$font-mono;
-  font-size: v.$font-size-sm;
-  letter-spacing: 0.03em;
-
-  color: var(--color-text-muted);
-}
-
-.workoutName {
   font-size: v.$font-size-lg;
   font-weight: 500;
-}
-
-.workoutMeta {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-
-  font-family: v.$font-mono;
-  font-size: v.$font-size-sm;
-
-  color: var(--color-text-muted);
 }
 
 .workoutChevron {

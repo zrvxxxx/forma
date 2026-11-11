@@ -24,11 +24,6 @@ const WorkoutCard = (props: WorkoutCardProps) => {
       >
         <span className={styles.workoutText}>
           <span className={styles.workoutDate}>{workout.date}</span>
-          <span className={styles.workoutName}>Push Day</span>
-          <span className={styles.workoutMeta}>
-            4 Exercises <span aria-hidden="true">·</span> 21 Sets
-            <span aria-hidden="true">·</span> 47 min
-          </span>
         </span>
         <svg
           className={styles.workoutChevron}

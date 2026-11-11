@@ -11,6 +11,7 @@ import { WorkoutsService } from './workouts.service.js'
 export class WorkoutsController {
   constructor(private readonly service: WorkoutsService) {}
 
+  @UseGuards(SessionAuthGuard)
   @HttpCode(200)
   @Get()
   async get(
