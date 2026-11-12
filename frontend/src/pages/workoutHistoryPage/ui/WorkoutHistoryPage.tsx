@@ -6,7 +6,7 @@ const WorkoutHistoryPage = () => {
     <main className="app-viewport">
       <div className="ambient-glow" aria-hidden="true" />
       <Container>
-        <Header title="History" />
+        <Header title="History" href='/' />
 
         <WorkoutHistory />
       </Container>
