@@ -22,7 +22,7 @@ const WorkoutInfoModal = ({
       }
 
       return (
-        <li className={styles.setItem}>
+        <li className={styles.setItem} key={i}>
           <span className={styles.setTag}>Set {i + 1}</span>
           <span className={styles.setValue}>
             {set.weight && set.weight > 0 ? `${set.weight} kg × ` : `${set.repetitions} repetitions`}
@@ -40,7 +40,7 @@ const WorkoutInfoModal = ({
       }
 
       return (
-        <li className={styles.exerciseItem}>
+        <li className={styles.exerciseItem} key={exercise.name}>
           <div className={styles.exerciseHead}>
             <span className={styles.exerciseName}>{exercise.name}</span>
             <span className={styles.exerciseSummary}>{exercise.sets.length} Sets</span>
