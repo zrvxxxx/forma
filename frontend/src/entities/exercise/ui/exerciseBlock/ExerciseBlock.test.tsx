@@ -15,6 +15,7 @@ const setup = (overrides: Partial<ExerciseBlockProps> = {}) => {
     restTime: '60',
     renderSets: vi.fn(),
     setIsModalActive: vi.fn(),
+    setExerciseConfirmed: vi.fn(),
     addSet: vi.fn(),
     deleteExercise: vi.fn(),
     ...overrides,

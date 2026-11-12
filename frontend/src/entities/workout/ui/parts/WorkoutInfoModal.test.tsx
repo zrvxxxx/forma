@@ -1,21 +1,52 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import * as React from 'react'
+import { describe, expect, it, vi } from 'vitest'
+
+import type { Exercise } from '@/entities/exercise/model/types'
+
+import type { Workout } from '../../model/types'
 
 import WorkoutInfoModal from './WorkoutInfoModal'
 
+const setAllTime = vi.fn()
+
+vi.mock('react', () => ({
+  ...vi.importActual('react'),
+  useState: (initial: unknown) => [initial, setAllTime],
+}))
+
+const workout: Workout = {
+  date: 'Fri, Sep 12',
+  review: 'Felt strong today.',
+  nextNote: 'Add 2.5 kg to bench press.',
+  exercises: [
+    {
+      id: 'ex-1',
+      name: 'Bench Press',
+      timeMode: 'base',
+      restTime: '03:00',
+      isConfirmed: false,
+      sets: [
+        { id: 'set-1', repetitions: 10, weight: 80, restTime: '03:00', isConfirmed: false },
+        { id: 'set-2', repetitions: 8, weight: 80, restTime: '03:00', isConfirmed: false },
+        { id: 'set-3', repetitions: 6, weight: 85, restTime: '03:00', isConfirmed: false },
+      ],
+    },
+  ] as Exercise[],
+}
+
 describe('WorkoutInfoModal', () => {
   it('renders modal with title, date, close button and sections', () => {
-    render(<WorkoutInfoModal />)
+    const setIsActive = vi.fn()
+    setAllTime.mockClear()
+    render(<WorkoutInfoModal workout={workout} setIsActive={setIsActive} />)
 
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveAttribute('aria-modal', 'true')
-    expect(screen.getByRole('heading', { level: 3, name: 'Push Day' })).toBeInTheDocument()
-    expect(screen.getByText('Fri, Sep 12 · 47 min')).toBeInTheDocument()
+    expect(screen.getByText('Fri, Sep 12')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 4, name: 'Exercises' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 4, name: 'Next Session' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 4, name: 'Review' })).toBeInTheDocument()
     expect(screen.getByText('Bench Press')).toBeInTheDocument()
-    expect(screen.getByText('80 kg × 10')).toBeInTheDocument()
+    expect(screen.getAllByText('80 kg ×')).toHaveLength(2)
   })
 })

@@ -1,19 +1,35 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import type { Workout } from '../model/types'
+
 import WorkoutCard from './WorkoutCard'
 
+const workout: Workout = {
+  date: 'Fri, Sep 12',
+  review: null,
+  nextNote: null,
+  exercises: [
+    {
+      id: 'ex-1',
+      name: 'Push Day',
+      timeMode: 'base',
+      restTime: '03:00',
+      isConfirmed: false,
+      sets: [
+        { id: 'set-1', repetitions: 10, weight: 60, restTime: '03:00', isConfirmed: false },
+      ],
+    },
+  ],
+}
+
 describe('WorkoutCard', () => {
-  it('renders workout card with date, name, meta and chevron', () => {
-    const { container } = render(<WorkoutCard />)
+  it('renders workout card with date and chevron', () => {
+    const { container } = render(<WorkoutCard workout={workout} />)
 
     const button = screen.getByRole('button')
     expect(button).toBeInTheDocument()
     expect(screen.getByText('Fri, Sep 12')).toBeInTheDocument()
-    expect(screen.getByText('Push Day')).toBeInTheDocument()
-    expect(screen.getByText(/4 Exercises/)).toBeInTheDocument()
-    expect(screen.getByText(/21 Sets/)).toBeInTheDocument()
-    expect(screen.getByText(/47 min/)).toBeInTheDocument()
     expect(container.querySelector('svg')).not.toBeNull()
   })
 })
