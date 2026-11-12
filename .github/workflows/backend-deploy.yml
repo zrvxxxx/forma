@@ -1,0 +1,63 @@
+name: Backend Deploy
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - 'services/api/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/frontend-deploy.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: ./services/api/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --dir ./services/api
+
+      - name: Run Linter
+        working-directory: ./services/api
+        run: pnpm lint
+
+      - name: Run Tests
+        working-directory: ./services/api
+        run: pnpm vitest run src
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with: 
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./services/api
+          file: ./services/api/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/api:latest
+
+      - name: Trigger Render Deploy via Webhook
+        run: |
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
