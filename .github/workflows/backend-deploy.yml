@@ -15,6 +15,7 @@ jobs:
 
     permissions:
       contents: read
+      packages: write
 
     steps:
       - name: Checkout code
@@ -52,7 +53,7 @@ jobs:
           context: ./services/api
           file: ./services/api/Dockerfile
           push: true
-          tags: ghcr.io/${{ github.repository }}/services/api:latest
+          tags: ghcr.io/${{ github.repository }}/api:latest
 
       - name: Trigger Render Deploy via Webhook
         run: |
