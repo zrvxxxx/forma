@@ -18,7 +18,7 @@ const ProfileSettings = () => {
 
       <div className={styles.card}>
         <span className={styles.avatar} aria-hidden="true">
-          AV
+          {user ? user[0].toUpperCase() : ''}
         </span>
         <div className={styles.field}>
           <label className={styles.fieldLabel} htmlFor="profile-name">
