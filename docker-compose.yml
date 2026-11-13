@@ -9,7 +9,9 @@ services:
     env_file: 
       - ./frontend/.env
   backend:
-    build: ./services/api
+    build: 
+      context: ./services/api
+      target: developments
     volumes:
       - ./services/api:/app
       - /app/node_modules
