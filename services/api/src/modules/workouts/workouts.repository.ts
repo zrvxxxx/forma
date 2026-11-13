@@ -19,7 +19,7 @@ export class WorkoutsRepository {
 
     if (cursor) {
       params.push(cursor.date, cursor.id)
-      cursorCondition = `AND (date, id) > ($3, $4)`
+      cursorCondition = `AND (w.performed_on, w.id) > ($3, $4)`
     }
 
     const query = `

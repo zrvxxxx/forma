@@ -16,7 +16,7 @@ const useWorkoutsQuery = () =>
     queryKey: ['workouts'],
     queryFn: getWorkouts,
     initialPageParam: null as null | string,
-    select: (data) => data.pages.flatMap((page) => page.workouts),
+    select: (data) => data.pages.flatMap((page) => page.workouts ?? []),
     getNextPageParam: (lastPage) => lastPage?.next_cursor ?? undefined,
   })
 

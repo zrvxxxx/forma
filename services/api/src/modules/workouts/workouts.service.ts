@@ -42,7 +42,7 @@ export class WorkoutsService {
       }
     }
 
-    return workouts
+    return { workouts }
   }
 
   async create(userId: string, data: CreateWorkout) {
