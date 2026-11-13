@@ -28,7 +28,7 @@ export class WorkoutsService {
       throw new Error()
     }
 
-    if (workouts.length > 0) {
+    if (workouts.length > 0 && workouts.length >= data.limit) {
       const lastWorkout = workouts[workouts.length - 1]
 
       const next_cursor = this.cursor.encodeCursor({
