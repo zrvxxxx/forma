@@ -12,6 +12,10 @@
       "types": "./src/*",
       "default": "./dist/*"
     },
+    "#cursor/*": {
+      "types": "./src/common/cursor/*",
+      "default": "./dist/common/cursor/*"
+    },
     "#pipes/*": {
       "types": "./src/common/pipes/*",
       "default": "./dist/common/pipes/*"

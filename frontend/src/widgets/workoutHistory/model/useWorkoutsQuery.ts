@@ -8,7 +8,7 @@ const getWorkouts = async ({ pageParam = 0 }) => {
     return undefined
   }
 
-  return data
+  return data.workouts
 }
 
 const useWorkoutsQuery = () =>
