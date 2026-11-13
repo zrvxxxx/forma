@@ -8,8 +8,8 @@ vi.mock('argon2', async (importOriginal) => {
   return {
     ...actual,
     hash: vi.fn((password: string) => Promise.resolve(`hashed:${password}`)),
-    verify: vi.fn(
-      (hash: string, password: string) => Promise.resolve(hash === `hashed:${password}`),
+    verify: vi.fn((hash: string, password: string) =>
+      Promise.resolve(hash === `hashed:${password}`),
     ),
   }
 })

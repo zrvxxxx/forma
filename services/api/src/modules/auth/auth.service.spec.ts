@@ -98,9 +98,9 @@ describe('AuthService', () => {
 
     usersServiceMock.findByName.mockResolvedValue(null)
 
-    await expect(
-      service.login({ login: 'Nobody', password: 'secret123' }),
-    ).rejects.toThrow(UserUnauthorizedException)
+    await expect(service.login({ login: 'Nobody', password: 'secret123' })).rejects.toThrow(
+      UserUnauthorizedException,
+    )
 
     expect(passwordServiceMock.verify).not.toHaveBeenCalled()
   })
@@ -118,8 +118,8 @@ describe('AuthService', () => {
     })
     passwordServiceMock.verify.mockResolvedValue(false)
 
-    await expect(
-      service.login({ login: 'Alice', password: 'wrong' }),
-    ).rejects.toThrow(UserUnauthorizedException)
+    await expect(service.login({ login: 'Alice', password: 'wrong' })).rejects.toThrow(
+      UserUnauthorizedException,
+    )
   })
 })

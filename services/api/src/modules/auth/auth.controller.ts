@@ -7,7 +7,6 @@ import { AuthService } from './auth.service.js'
 import { type Login, LoginSchema } from './dto/login.js'
 import { type Register, RegisterSchema } from './dto/register.js'
 
-
 @Controller('auth')
 export class AuthController {
   constructor(private readonly service: AuthService) {}

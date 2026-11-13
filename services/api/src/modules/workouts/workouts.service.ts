@@ -14,6 +14,8 @@ export class WorkoutsService {
       throw new Error()
     }
 
+    const lastWorkout = workouts[workouts.length - 1]
+
     return workouts
   }
 

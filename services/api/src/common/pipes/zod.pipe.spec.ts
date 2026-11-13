@@ -21,9 +21,7 @@ describe('ZodPipe', () => {
   it('throws BadRequestException when input is invalid', () => {
     const pipe = new ZodPipe(schema)
 
-    expect(() => pipe.transform({ name: 'Al', age: '-5' })).toThrow(
-      BadRequestException,
-    )
+    expect(() => pipe.transform({ name: 'Al', age: '-5' })).toThrow(BadRequestException)
   })
 
   it('includes validation issues in the exception message', () => {
