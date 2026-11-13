@@ -17,7 +17,7 @@ const useWorkoutsQuery = () =>
     queryFn: getWorkouts,
     initialPageParam: null as null | string,
     select: (data) => data.pages.flatMap((page) => page.workouts),
-    getNextPageParam: (lastPage) => lastPage.next_cursor ?? undefined,
+    getNextPageParam: (lastPage) => lastPage?.next_cursor ?? undefined,
   })
 
 export default useWorkoutsQuery

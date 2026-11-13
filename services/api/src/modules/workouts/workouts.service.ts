@@ -28,17 +28,21 @@ export class WorkoutsService {
       throw new Error()
     }
 
-    const lastWorkout = workouts[workouts.length - 1]
+    if (workouts.length > 0) {
+      const lastWorkout = workouts[workouts.length - 1]
 
-    const next_cursor = this.cursor.encodeCursor({
-      id: lastWorkout.id,
-      date: lastWorkout.date,
-    })
+      const next_cursor = this.cursor.encodeCursor({
+        id: lastWorkout.id,
+        date: lastWorkout.date,
+      })
 
-    return {
-      workouts,
-      next_cursor,
+      return {
+        workouts,
+        next_cursor,
+      }
     }
+
+    return workouts
   }
 
   async create(userId: string, data: CreateWorkout) {
