@@ -10,25 +10,34 @@ import { WorkoutsRepository } from './workouts.repository.js'
 export class WorkoutsService {
   constructor(
     private readonly repository: WorkoutsRepository,
-    private readonly cursor: Cursor
+    private readonly cursor: Cursor,
   ) {}
 
   async get(userId: string, data: GetWorkouts) {
-    const workouts = await this.repository.get(userId, data)
+    let cursor: null | { date: string; id: string } = null
+
+    if (data.cursor) {
+      cursor = this.cursor.decodeCursor(data.cursor) as { date: string; id: string }
+    }
+
+    const workouts = await this.repository.get(userId, {
+      limit: data.limit,
+      cursor: cursor as { date: string; id: string },
+    })
     if (!workouts) {
       throw new Error()
     }
 
     const lastWorkout = workouts[workouts.length - 1]
-    
-    const cursor = this.cursor.encodeCursor({ 
+
+    const next_cursor = this.cursor.encodeCursor({
       id: lastWorkout.id,
-      date: lastWorkout.date
+      date: lastWorkout.date,
     })
 
     return {
       workouts,
-      cursor
+      next_cursor,
     }
   }
 

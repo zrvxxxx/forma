@@ -14,7 +14,7 @@ const WorkoutHistory = () => {
   const { data, fetchNextPage, hasNextPage } = useWorkoutsQuery()
 
   const renderWorkouts = () => {
-    const workouts = data?.pages.flat()
+    const workouts = data?.flat()
     if (!workouts) {
       return null
     }

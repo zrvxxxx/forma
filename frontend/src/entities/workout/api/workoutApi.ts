@@ -1,8 +1,11 @@
 import api from '@/shared/api/api'
 
 const workoutApi = {
-  async get(limit = 20, offset = 0) {
-    return await api(`workouts?limit=${limit}&offset=${offset}`)
+  async get(cursor: string | null, limit = 20) {
+    const params = new URLSearchParams({ limit: String(limit) })
+    if (cursor) {params.set('cursor', cursor)}
+
+    return await api(`workouts?${params}`)
   },
 }
 
