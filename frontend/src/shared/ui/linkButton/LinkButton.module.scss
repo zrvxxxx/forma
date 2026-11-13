@@ -15,11 +15,6 @@
 
   @include m.transition(transform, border-color, color, background-color);
 
-  svg {
-    width: 15px;
-    height: 15px;
-  }
-
   @include m.hover {
     border-color: var(--color-accent);
     color: var(--color-accent);

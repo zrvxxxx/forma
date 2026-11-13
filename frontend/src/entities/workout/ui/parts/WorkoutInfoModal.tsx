@@ -5,6 +5,7 @@ import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '../../model/types'
 
 import styles from './WorkoutInfoModal.module.scss'
+import { CrossIcon, LinkButton } from '@/shared/ui'
 
 const WorkoutInfoModal = ({
   workout,
@@ -68,26 +69,9 @@ const WorkoutInfoModal = ({
               {allTime} min
             </span>
           </div>
-          <button
-            type="button"
-            className={styles.iconButton}
-            aria-label="Close"
-            onClick={setIsActive}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width={18}
-              height={18}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
+          <LinkButton onClick={setIsActive} width='40px' height='40px'>
+            <CrossIcon />
+          </LinkButton>
         </div>
 
         <div className={styles.detailBody}>
