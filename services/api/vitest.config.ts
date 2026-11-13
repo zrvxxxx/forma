@@ -1,6 +1,9 @@
-import tsconfigPaths from 'vite-tsconfig-paths';
-import { defineConfig } from 'vitest/config';
+import path from 'node:path'
 
+import tsconfigPaths from 'vite-tsconfig-paths'
+import { defineConfig } from 'vitest/config'
+
+const root = path.resolve(__dirname)
 export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
@@ -9,4 +12,11 @@ export default defineConfig({
     root: './',
     include: ['**/*.spec.ts'],
   },
-});
+  resolve: {
+    alias: {
+      '#cursor': path.resolve(root, './src/common/cursor'),
+      '#guards': path.resolve(root, './src/common/guards'),
+      '#pipes': path.resolve(root, './src/common/pipes'),
+    },
+  },
+})
