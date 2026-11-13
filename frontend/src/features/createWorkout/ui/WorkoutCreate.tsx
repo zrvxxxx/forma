@@ -82,6 +82,12 @@ const WorkoutCreate = () => {
 
       <WorkoutDate isActive={controls[0].isActive} setDate={setDate} />
 
+      {workout.exercises.length === 0 ? (
+        <div className={styles.emptyState}>
+          <span className={styles.emptyText}>Create your first exercise</span>
+        </div>
+      ) : null}
+
       <div className={styles.exercises}>{renderExercises()}</div>
 
       <WorkoutNotes

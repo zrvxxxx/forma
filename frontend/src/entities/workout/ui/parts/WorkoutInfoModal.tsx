@@ -1,11 +1,11 @@
 import { useState } from 'react'
 
 import type { Set } from '@/entities/set/model/types'
+import { CrossIcon, LinkButton } from '@/shared/ui'
 
 import type { Workout } from '../../model/types'
 
 import styles from './WorkoutInfoModal.module.scss'
-import { CrossIcon, LinkButton } from '@/shared/ui'
 
 const WorkoutInfoModal = ({
   workout,
