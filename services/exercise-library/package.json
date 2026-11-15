@@ -1,6 +1,7 @@
 {
   "name": "exercise-library",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.16.1",
   "description": "",
   "author": "",
   "private": true,
