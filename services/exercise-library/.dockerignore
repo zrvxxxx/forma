@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+.git
+.env*
+*.log
+*.tsbuildinfo
+Dockerfile
+.dockerignore
+docker-compose*.yml
+.prettierrc
+*.md
+vitest*.ts
+tests
+nest-cli.json
+oxlint.json
