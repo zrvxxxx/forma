@@ -69,7 +69,7 @@ const WorkoutInfoModal = ({
               {allTime} min
             </span>
           </div>
-          <LinkButton onClick={setIsActive} width='40px' height='40px'>
+          <LinkButton onClick={setIsActive} width='40px' height='40px' ariaLabel='Close'>
             <CrossIcon />
           </LinkButton>
         </div>
