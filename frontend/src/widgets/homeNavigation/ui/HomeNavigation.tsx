@@ -1,14 +1,22 @@
+'use client'
+
 import Link from 'next/link'
 
+import { useUser } from '@/app/_providers/UserProvider'
 import { PlusSvg } from '@/shared/ui'
 
 import styles from './HomeNavigation.module.scss'
 
 const HomeNavigation = () => {
+  const { user } = useUser()
+
   return (
     <nav className={styles.menu} aria-label="Main navigation">
       <Link
-        href={'/workouts/new'}
+        href={{
+          pathname: user ? '/workouts/new' : '/sign-in',
+          query: user ? null : { redirectTo: '/workouts/new' }
+        }}
         type="button"
         className={`spotlight-card spotlight-card--primary ${styles.item}`}
       >
@@ -19,7 +27,14 @@ const HomeNavigation = () => {
         <span className={`kbd-badge ${styles.kbd}`}>N</span>
       </Link>
 
-      <Link href={'/workouts'} type="button" className={`spotlight-card ${styles.item}`}>
+      <Link 
+        href={{
+          pathname: user ? '/workouts' : '/sign-in',
+          query: user ? null : { redirectTo: '/workouts' }
+        }}
+        type="button" 
+        className={`spotlight-card ${styles.item}`}
+      >
         <span className={styles.icon} aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
@@ -40,7 +55,14 @@ const HomeNavigation = () => {
         <span className={`kbd-badge ${styles.kbd}`}>H</span>
       </Link>
 
-      <Link href={'/settings'} type="button" className={`spotlight-card ${styles.item}`}>
+      <Link
+        href={{
+          pathname: user ? '/settings' : '/sign-in',
+          query: user ? null : { redirectTo: '/settings' }
+        }}
+        type="button"
+        className={`spotlight-card ${styles.item}`}
+      >
         <span className={styles.icon} aria-hidden="true">
           <svg
             viewBox="0 0 24 24"

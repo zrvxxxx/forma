@@ -12,7 +12,8 @@ const createExercise = (overrides: Partial<Exercise> = {}): Exercise => ({
   name: 'Bench Press',
   timeMode: 'base',
   restTime: '03:00',
-  sets: [{ id: 'set-1', repetitions: null, weight: null }],
+  isConfirmed: false,
+  sets: [{ id: 'set-1', repetitions: null, weight: null, isConfirmed: false }],
   ...overrides,
 })
 
@@ -135,20 +136,20 @@ describe('useWorkoutCreate', () => {
       createExercise({
         id: 'exercise-1',
         sets: [
-          { id: 'set-1', repetitions: null, weight: null, restTime: '05:00' },
-          { id: 'set-2', repetitions: null, weight: null },
+          { id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false },
+          { id: 'set-2', repetitions: null, weight: null, isConfirmed: false },
         ],
       }),
       second,
     ])
 
     act(() => {
-      result.current.addSetValues(10, 60, 0, 0)
+      result.current.addSetValues(10, 60, true, 0, 0)
     })
 
     expect(result.current.exercises[0].sets).toEqual([
-      { id: 'set-1', repetitions: 10, weight: 60 },
-      { id: 'set-2', repetitions: null, weight: null },
+      { id: 'set-1', repetitions: 10, weight: 60, isConfirmed: true, restTime: '05:00' },
+      { id: 'set-2', repetitions: null, weight: null, isConfirmed: false },
     ])
     expect(result.current.exercises[1]).toEqual(second)
   })
@@ -163,13 +164,14 @@ describe('useWorkoutCreate', () => {
     ])
 
     act(() => {
-      result.current.addSetValues(8, 40, 0, 0)
+      result.current.addSetValues(8, 40, true, 0, 0)
     })
 
     expect(result.current.exercises[0].sets[0]).toEqual({
       id: 'set-1',
       repetitions: 8,
       weight: 40,
+      isConfirmed: true,
       restTime: '05:00',
     })
   })

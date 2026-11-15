@@ -4,14 +4,24 @@ import { Pool } from 'pg'
 import { POSTGRES_POOL } from '../../core/database/postgres.provider.js'
 
 import { type CreateWorkout } from './dto/create-workout.js'
-import { GetWorkouts } from './dto/get-workouts.js'
 import { Workout } from './workouts.entity.js'
 
 @Injectable()
 export class WorkoutsRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}
 
-  async get(userId: string, { limit, offset }: GetWorkouts) {
+  async get(
+    userId: string,
+    { limit, cursor }: { limit: number; cursor: { date: string; id: string } },
+  ) {
+    const params = [userId, limit]
+    let cursorCondition = ''
+
+    if (cursor) {
+      params.push(cursor.date, cursor.id)
+      cursorCondition = `AND (w.performed_on, w.id) < ($3, $4)`
+    }
+
     const query = `
       SELECT 
         w.id AS id, 
@@ -39,11 +49,12 @@ export class WorkoutsRepository {
           ) FROM exercises e WHERE e.workout_id = w.id
         ), '[]'::json) AS exercises
       FROM workouts w 
-      WHERE w.owner_id = $1 
-      ORDER BY w.performed_on DESC, w.created_at DESC, w.id DESC
-      LIMIT $2 OFFSET $3;
+      WHERE w.owner_id = $1
+      ${cursorCondition}
+      ORDER BY w.performed_on DESC, w.id DESC
+      LIMIT $2;
     `
-    const { rows } = await this.db.query(query, [userId, limit, offset])
+    const { rows } = await this.db.query(query, params)
     return rows as Workout[] | []
   }
 

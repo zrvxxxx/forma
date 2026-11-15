@@ -6,7 +6,7 @@ import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
 import RestTimeAddModal from '@/entities/rest'
 import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
-import { PlusSvg, SecondButton } from '@/shared/ui'
+import { PlusSvg, SecondButton, Empty } from '@/shared/ui'
 
 import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
@@ -81,6 +81,10 @@ const WorkoutCreate = () => {
       <WorkoutControls controls={controls} />
 
       <WorkoutDate isActive={controls[0].isActive} setDate={setDate} />
+
+      {workout.exercises.length === 0 ? (
+        <Empty text='Create your first exercise' />
+      ) : null}
 
       <div className={styles.exercises}>{renderExercises()}</div>
 

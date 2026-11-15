@@ -1,4 +1,4 @@
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import type { UseFormSetError } from 'react-hook-form'
 
 import { useUser } from '@/app/_providers/UserProvider'
@@ -8,9 +8,12 @@ import login from '../api/login'
 import type { SignIn } from './SignInSchema'
 
 const useSignIn = (setError: UseFormSetError<SignIn>) => {
+  const searchParams = useSearchParams()
   const router = useRouter()
 
   const { setUser } = useUser()
+
+  const redirectTo = searchParams?.get('redirectTo') || '/'
 
   const onSubmit = async (data: SignIn) => {
     const response = await login(data)
@@ -23,7 +26,7 @@ const useSignIn = (setError: UseFormSetError<SignIn>) => {
 
     setUser(response.data.name)
 
-    router.push('/')
+    router.push(redirectTo)
   }
 
   return {

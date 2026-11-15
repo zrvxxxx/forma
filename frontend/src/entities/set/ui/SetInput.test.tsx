@@ -66,7 +66,7 @@ describe('SetInput', () => {
     await user.type(getSetInput(), '10!60')
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
 
-    expect(props.addSetValues).toHaveBeenCalledWith(10, 60, 2, 1)
+    expect(props.addSetValues).toHaveBeenCalledWith(10, 60, true, 2, 1)
     expect(screen.getByText('repetitions')).toBeInTheDocument()
     expect(screen.getByText('kg')).toBeInTheDocument()
     expect(screen.getByRole('button')).toBeInTheDocument()
@@ -80,7 +80,7 @@ describe('SetInput', () => {
     await user.type(getSetInput(), '12')
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
 
-    expect(props.addSetValues).toHaveBeenCalledWith(12, null, 0, 0)
+    expect(props.addSetValues).toHaveBeenCalledWith(12, null, true, 0, 0)
     expect(screen.getByText('repetitions')).toBeInTheDocument()
     expect(screen.queryByText('kg')).not.toBeInTheDocument()
   })
@@ -92,7 +92,7 @@ describe('SetInput', () => {
     await user.type(getSetInput(), '!50')
     await user.click(screen.getByRole('button', { name: 'Confirm set' }))
 
-    expect(props.addSetValues).toHaveBeenCalledWith(null, 50, 1, 3)
+    expect(props.addSetValues).toHaveBeenCalledWith(null, 50, true, 1, 3)
     expect(screen.getByText('kg')).toBeInTheDocument()
     expect(screen.queryByText('repetitions')).not.toBeInTheDocument()
   })

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 import WorkoutCard from '@/entities/workout'
+import { Empty } from '@/shared/ui'
 
 import useWorkoutsQuery from '../model/useWorkoutsQuery'
 
@@ -14,7 +15,7 @@ const WorkoutHistory = () => {
   const { data, fetchNextPage, hasNextPage } = useWorkoutsQuery()
 
   const renderWorkouts = () => {
-    const workouts = data?.pages.flat()
+    const workouts = data?.flat()
     if (!workouts) {
       return null
     }
@@ -65,6 +66,12 @@ const WorkoutHistory = () => {
 
   return (
     <>
+      {data?.flat().length === 0 ? (
+        <div className={styles.emptyWrapper}>
+          <Empty text='Create your first workout' />
+        </div>
+      ): null}
+
       {renderWorkouts()}
 
       <div ref={loaderRef} />

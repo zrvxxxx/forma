@@ -17,64 +17,19 @@
   @include m.flex-column(flex-start, stretch, 10px);
 }
 
-.workout {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-
+.pageWrapper {
+  min-height: 100vh;
   width: 100%;
-  padding: 14px 16px;
-
-  text-align: left;
 }
 
-.workoutText {
-  @include m.flex-column(flex-start, stretch, 3px);
-
-  min-width: 0;
+.empty {
+  overflow: hidden;
 }
 
-.workoutDate {
-  font-family: v.$font-mono;
-  font-size: v.$font-size-sm;
-  letter-spacing: 0.03em;
-
-  color: var(--color-text-muted);
-}
-
-.workoutName {
-  font-size: v.$font-size-lg;
-  font-weight: 500;
-}
-
-.workoutMeta {
+.emptyWrapper {
+  width: 100%;
   display: flex;
-  align-items: baseline;
-  gap: 7px;
-
-  font-family: v.$font-mono;
-  font-size: v.$font-size-sm;
-
-  color: var(--color-text-muted);
-}
-
-.workoutChevron {
-  flex: none;
-  margin-left: auto;
-
-  color: var(--color-text-muted);
-
-  @include m.transition(color, transform);
-
-  @include m.hover {
-    transform: translateX(1px);
-  }
-}
-
-.workout {
-  @include m.hover {
-    .workoutChevron {
-      color: var(--color-accent);
-    }
-  }
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
 }

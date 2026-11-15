@@ -7,7 +7,7 @@ const SettingsPage = () => {
     <main className="app-viewport">
       <div className="ambient-glow" aria-hidden="true" />
       <Container>
-        <Header title="Settings" />
+        <Header title="Settings" href='/' />
 
         <ProfileSettings />
 

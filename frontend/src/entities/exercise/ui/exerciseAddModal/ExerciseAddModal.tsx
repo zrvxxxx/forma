@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { Input, ErrorMessage, PrimaryButton, SwitchButton } from '@/shared/ui'
+import { Input, ErrorMessage, PrimaryButton, SwitchButton, LinkButton, CrossIcon } from '@/shared/ui'
 
 import {
   ExerciseAddModalSchema,
@@ -81,21 +81,9 @@ const ExerciseAddModal = ({
           <h3 id="new-exercise-title" className={styles.modalTitle}>
             New Exercise
           </h3>
-          <button type="button" className={styles.iconButton} aria-label="Close" onClick={onClose}>
-            <svg
-              viewBox="0 0 24 24"
-              width={18}
-              height={18}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
+          <LinkButton onClick={onClose} width='40px' height='40px'>
+            <CrossIcon />
+          </LinkButton>
         </div>
 
         <div className={styles.field}>

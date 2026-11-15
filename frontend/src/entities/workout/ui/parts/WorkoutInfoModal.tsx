@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import type { Set } from '@/entities/set/model/types'
+import { CrossIcon, LinkButton } from '@/shared/ui'
 
 import type { Workout } from '../../model/types'
 
@@ -22,10 +23,10 @@ const WorkoutInfoModal = ({
       }
 
       return (
-        <li className={styles.setItem}>
+        <li className={styles.setItem} key={i}>
           <span className={styles.setTag}>Set {i + 1}</span>
           <span className={styles.setValue}>
-            {set.weight} kg × {set.repetitions}
+            {set.weight && set.weight > 0 ? `${set.weight} kg × ` : `${set.repetitions} repetitions`}
           </span>
           <span className={styles.setRest}>{set?.restTime}</span>
         </li>
@@ -40,7 +41,7 @@ const WorkoutInfoModal = ({
       }
 
       return (
-        <li className={styles.exerciseItem}>
+        <li className={styles.exerciseItem} key={exercise.name}>
           <div className={styles.exerciseHead}>
             <span className={styles.exerciseName}>{exercise.name}</span>
             <span className={styles.exerciseSummary}>{exercise.sets.length} Sets</span>
@@ -61,33 +62,16 @@ const WorkoutInfoModal = ({
       >
         <div className={styles.detailHeader}>
           <div>
-            <h3 id="workout-detail-title" className={styles.detailTitle}>
-              Push Day
+            <h3 id="workout-date" className={styles.detailDate}>
+              {workout.date}
             </h3>
-            <span className={styles.detailDate}>
-              {workout.date} · {allTime} min
+            <span className={styles.detailTime}>
+              {allTime} min
             </span>
           </div>
-          <button
-            type="button"
-            className={styles.iconButton}
-            aria-label="Close"
-            onClick={setIsActive}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width={18}
-              height={18}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
+          <LinkButton onClick={setIsActive} width='40px' height='40px'>
+            <CrossIcon />
+          </LinkButton>
         </div>
 
         <div className={styles.detailBody}>
@@ -98,54 +82,6 @@ const WorkoutInfoModal = ({
 
             <ul className={styles.exerciseList}>
               {renderExercises()}
-
-              {/* <li className={styles.exerciseItem}> */}
-              {/*   <div className={styles.exerciseHead}> */}
-              {/*     <span className={styles.exerciseName}>Overhead Press</span> */}
-              {/*     <span className={styles.exerciseSummary}>3 sets</span> */}
-              {/*   </div> */}
-              {/*   <ul className={styles.setList}> */}
-              {/*     <li className={styles.setItem}> */}
-              {/*       <span className={styles.setTag}>Set 1</span> */}
-              {/*       <span className={styles.setValue}>50 kg × 8</span> */}
-              {/*       <span className={styles.setRest}>02:30</span> */}
-              {/*     </li> */}
-              {/*     <li className={styles.setItem}> */}
-              {/*       <span className={styles.setTag}>Set 2</span> */}
-              {/*       <span className={styles.setValue}>50 kg × 8</span> */}
-              {/*       <span className={styles.setRest}>03:00</span> */}
-              {/*     </li> */}
-              {/*     <li className={styles.setItem}> */}
-              {/*       <span className={styles.setTag}>Set 3</span> */}
-              {/*       <span className={styles.setValue}>50 kg × 7</span> */}
-              {/*       <span className={styles.setRest}>03:00</span> */}
-              {/*     </li> */}
-              {/*   </ul> */}
-              {/* </li> */}
-              {/**/}
-              {/* <li className={styles.exerciseItem}> */}
-              {/*   <div className={styles.exerciseHead}> */}
-              {/*     <span className={styles.exerciseName}>Triceps Pushdown</span> */}
-              {/*     <span className={styles.exerciseSummary}>3 sets</span> */}
-              {/*   </div> */}
-              {/*   <ul className={styles.setList}> */}
-              {/*     <li className={styles.setItem}> */}
-              {/*       <span className={styles.setTag}>Set 1</span> */}
-              {/*       <span className={styles.setValue}>30 kg × 12</span> */}
-              {/*       <span className={styles.setRest}>01:30</span> */}
-              {/*     </li> */}
-              {/*     <li className={styles.setItem}> */}
-              {/*       <span className={styles.setTag}>Set 2</span> */}
-              {/*       <span className={styles.setValue}>30 kg × 12</span> */}
-              {/*       <span className={styles.setRest}>02:00</span> */}
-              {/*     </li> */}
-              {/*     <li className={styles.setItem}> */}
-              {/*       <span className={styles.setTag}>Set 3</span> */}
-              {/*       <span className={styles.setValue}>32.5 kg × 10</span> */}
-              {/*       <span className={styles.setRest}>02:00</span> */}
-              {/*     </li> */}
-              {/*   </ul> */}
-              {/* </li> */}
             </ul>
           </section>
 

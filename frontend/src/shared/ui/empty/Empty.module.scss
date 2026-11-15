@@ -1,0 +1,17 @@
+.emptyState {
+  @include m.flex-column(center, center, 16px);
+
+  margin: 40px 0;
+  padding: 32px 24px;
+
+  border: 1px dashed var(--color-border);
+  border-radius: v.$radius-xl;
+
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.emptyText {
+  font-size: v.$font-size-2xl;
+  font-weight: 500;
+}

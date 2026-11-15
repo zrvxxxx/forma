@@ -13,12 +13,16 @@ const LinkButton = ({
   onClick,
   onMouseDown,
   ariaLabel = 'Confirm set',
+  width = '',
+  height = ''
 }: {
   children?: React.ReactNode
   href?: string
   onClick?: () => void
   onMouseDown?: () => void
   ariaLabel?: string
+  width?: string
+  height?: string
 }) => {
   const router = useRouter()
 
@@ -26,6 +30,7 @@ const LinkButton = ({
     return (
       <button
         type="button"
+        style={{ width: width, height: height }}
         className={styles.setConfirm}
         aria-label={ariaLabel}
         onMouseDown={onMouseDown}

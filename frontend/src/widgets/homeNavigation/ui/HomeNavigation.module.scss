@@ -20,13 +20,6 @@
   text-align: left;
 }
 
-.primary {
-  .icon {
-    color: var(--color-accent);
-    border-color: var(--color-accent-soft);
-  }
-}
-
 .icon {
   display: grid;
   place-items: center;

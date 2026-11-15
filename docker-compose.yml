@@ -8,13 +8,24 @@ services:
       - "3000:3000"
     env_file: 
       - ./frontend/.env
-  backend:
-    build: ./services/api
+  api:
+    build: 
+      context: ./services/api
+      target: developments
     volumes:
       - ./services/api:/app
       - /app/node_modules
     ports:
       - "3001:3000"
+    env_file:
+      - .env
+  exercise-library: 
+    build: ./services/exercise-library
+    volumes:
+      - ./services/exercise-library:/app
+      - /app/node_modules
+    ports:
+      - "3002:3000"
     env_file:
       - .env
   postgres:
