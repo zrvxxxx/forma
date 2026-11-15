@@ -1,4 +1,4 @@
-import HomePage from '@/pages/homePage'
+import HomePage from '@/_pages/homePage'
 
 const main = () => {
   return <HomePage />
