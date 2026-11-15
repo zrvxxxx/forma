@@ -57,3 +57,4 @@ services:
 volumes:
   pg_data:
   redis_data:
+  exercise_library_pg_data:
