@@ -33,6 +33,7 @@ const renderWithContext = (
     setIsModalActive: vi.fn(),
     confirmSet: vi.fn(),
     deleteSet: vi.fn(),
+    addSetValues: vi.fn(),
     ...overrides,
   }
 

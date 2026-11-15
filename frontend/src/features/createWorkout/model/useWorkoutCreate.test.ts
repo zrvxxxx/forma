@@ -103,7 +103,7 @@ describe('useWorkoutCreate', () => {
       createExercise({
         timeMode: 'custom',
         restTime: undefined,
-        sets: [{ id: 'set-1', repetitions: null, weight: null, restTime: '05:00' }],
+        sets: [{ id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false }],
       }),
     ])
 
@@ -159,7 +159,7 @@ describe('useWorkoutCreate', () => {
       createExercise({
         timeMode: 'custom',
         restTime: undefined,
-        sets: [{ id: 'set-1', repetitions: null, weight: null, restTime: '05:00' }],
+        sets: [{ id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false }],
       }),
     ])
 
@@ -182,8 +182,8 @@ describe('useWorkoutCreate', () => {
       createExercise({
         id: 'exercise-1',
         sets: [
-          { id: 'set-1', repetitions: null, weight: null },
-          { id: 'set-2', repetitions: null, weight: null },
+          { id: 'set-1', repetitions: null, weight: null, isConfirmed: false },
+          { id: 'set-2', repetitions: null, weight: null, isConfirmed: false },
         ],
       }),
       second,
@@ -213,7 +213,7 @@ describe('useWorkoutCreate', () => {
   it('setTime without a set index updates the exercise rest time only', () => {
     const { result } = renderUseWorkoutCreate([
       createExercise({
-        sets: [{ id: 'set-1', repetitions: null, weight: null }],
+        sets: [{ id: 'set-1', repetitions: null, weight: null, isConfirmed: false }],
       }),
     ])
     const initialSets = result.current.exercises[0].sets
@@ -232,8 +232,8 @@ describe('useWorkoutCreate', () => {
         timeMode: 'custom',
         restTime: '01:00',
         sets: [
-          { id: 'set-1', repetitions: null, weight: null, restTime: '03:00' },
-          { id: 'set-2', repetitions: null, weight: null, restTime: '04:00' },
+          { id: 'set-1', repetitions: null, weight: null, restTime: '03:00', isConfirmed: false },
+          { id: 'set-2', repetitions: null, weight: null, restTime: '04:00', isConfirmed: false },
         ],
       }),
     ])
