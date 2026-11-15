@@ -38,6 +38,14 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+  exercise-library-postgres:
+    image: postgres:16-alpine
+    volumes:
+      - exercise_library_pg_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    env_file: 
+      - ./services/exercise-library/.env
   redis:
     image: redis:8.10-alpine
     command: redis-server --requirepass ${REDIS_PASSWORD}
