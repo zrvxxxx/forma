@@ -1,4 +1,4 @@
-import SettingsPage from '@/views/settingsPage'
+import SettingsPage from '@/pages/settingsPage'
 
 export default function () {
   return <SettingsPage />

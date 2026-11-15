@@ -1,4 +1,4 @@
-import SignInPage from '@/views/signInPage'
+import SignInPage from '@/pages/signInPage'
 
 export default function () {
   return <SignInPage />

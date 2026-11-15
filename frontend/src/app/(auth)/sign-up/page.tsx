@@ -1,4 +1,4 @@
-import SignUpPage from '@/views/signUpPage'
+import SignUpPage from '@/pages/signUpPage'
 
 export default function () {
   return <SignUpPage />
