@@ -3,8 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/widgets/workoutHistory/model/useWorkoutsQuery', () => ({
   default: () => ({
-    data: {
-      pages: [
+    data: [
         [
           {
             id: 'w-1',
@@ -33,7 +32,6 @@ vi.mock('@/widgets/workoutHistory/model/useWorkoutsQuery', () => ({
           },
         ],
       ],
-    },
     fetchNextPage: vi.fn(),
     hasNextPage: false,
   }),

@@ -81,7 +81,7 @@ const ExerciseAddModal = ({
           <h3 id="new-exercise-title" className={styles.modalTitle}>
             New Exercise
           </h3>
-          <LinkButton onClick={onClose} width='40px' height='40px'>
+          <LinkButton onClick={onClose} width='40px' height='40px' ariaLabel='Close'>
             <CrossIcon />
           </LinkButton>
         </div>
