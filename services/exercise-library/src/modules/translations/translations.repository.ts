@@ -11,7 +11,7 @@ export class TranslationsRepository {
     const { rows } = await this.db.query(
       `
       SELECT 
-        e.slug
+        e.slug,
         t.name
       FROM exercise_types e
       LEFT JOIN exercise_type_translations t
