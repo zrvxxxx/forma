@@ -8,7 +8,7 @@ export class ExercisesClient {
   constructor(private readonly config: ConfigService) {}
 
   async get() {
-    const res = await fetch(`${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/exercises`)
+    const res = await fetch(`${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations`)
     if (!res.ok) {
       throw new Error()
     }

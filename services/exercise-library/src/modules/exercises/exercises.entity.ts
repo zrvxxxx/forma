@@ -1,3 +1,3 @@
 export interface Exercise {
-  slug: string
+  slug: string;
 }

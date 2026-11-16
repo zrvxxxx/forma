@@ -7,6 +7,20 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
+  "imports": {
+    "#/*": {
+      "types": "./src/*",
+      "default": "./dist/*"
+    },
+    "#pipes/*": {
+      "types": "./src/common/pipes/*",
+      "default": "./dist/common/pipes/*"
+    },
+    "#database/*": {
+      "types": "./src/core/database/*",
+      "default": "./dist/core/database/*"
+    }
+  },
   "scripts": {
     "build": "nest build",
     "deploy": "nest deploy",
@@ -30,7 +44,8 @@
     "@nestjs/platform-node": "^12.5.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
