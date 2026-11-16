@@ -27,7 +27,7 @@ services:
     ports:
       - "3002:3000"
     env_file:
-      - .env
+      - ./services/exercise-library/.env
   postgres:
     image: postgres:16-alpine
     volumes:
