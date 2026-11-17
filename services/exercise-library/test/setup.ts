@@ -3,7 +3,7 @@ import dotenvExpand from 'dotenv-expand'
 import { afterEach, vi } from 'vitest';
 
 const env = dotenv.config({
-  path: '../.env',
+  path: '.env',
   override: true,
 })
 dotenvExpand.expand(env)
