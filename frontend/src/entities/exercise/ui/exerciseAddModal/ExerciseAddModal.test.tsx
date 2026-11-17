@@ -1,19 +1,41 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import ExerciseAddModal from './ExerciseAddModal'
 
+vi.mock('../../model/useExercisesQuery', () => ({
+  default: vi.fn(() => ({
+    data: [
+      { slug: 'Bench Press', name: 'Bench Press' },
+      { slug: 'Plank', name: 'Plank' },
+      { slug: 'Squat', name: 'Squat' },
+    ],
+  })),
+}))
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+    },
+  },
+})
+
 const setup = (overrides: Partial<Parameters<typeof ExerciseAddModal>[0]> = {}) => {
   const setExercise = vi.fn()
   const onClose = vi.fn()
   const utils = render(
-    <ExerciseAddModal setExercise={setExercise} onClose={onClose} {...overrides} />,
+    <QueryClientProvider client={queryClient}>
+      <ExerciseAddModal setExercise={setExercise} onClose={onClose} {...overrides} />
+    </QueryClientProvider>,
   )
   return { setExercise, onClose, ...utils }
 }
 
 const getNameError = () => document.getElementById('exercise-name-error')
+const getNameInput = () => screen.getByRole('combobox')
 
 describe('ExerciseAddModal', () => {
   afterEach(() => {
@@ -27,7 +49,7 @@ describe('ExerciseAddModal', () => {
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveAttribute('aria-modal', 'true')
     expect(dialog).toHaveAccessibleName('New Exercise')
-    expect(screen.getByLabelText('Exercise name')).toBeInTheDocument()
+    expect(getNameInput()).toBeInTheDocument()
     expect(screen.getByRole('switch', { name: 'Custom rest after each set' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add exercise' })).toBeInTheDocument()
@@ -55,7 +77,6 @@ describe('ExerciseAddModal', () => {
     const user = userEvent.setup()
     const { setExercise, onClose } = setup()
 
-    await user.type(screen.getByLabelText('Exercise name'), 'a'.repeat(41))
     await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     await waitFor(() => expect(getNameError()).toBeInTheDocument())
@@ -67,25 +88,33 @@ describe('ExerciseAddModal', () => {
     const user = userEvent.setup()
     const { setExercise, onClose } = setup()
 
-    await user.type(screen.getByLabelText('Exercise name'), 'Bench Press')
+    await user.selectOptions(getNameInput(), 'Bench Press')
     await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     await waitFor(() => expect(setExercise).toHaveBeenCalledTimes(1))
-    expect(setExercise).toHaveBeenCalledWith({ name: 'Bench Press', timeMode: 'base' })
+    expect(setExercise).toHaveBeenCalledWith({
+      name: 'Bench Press',
+      slug: 'Bench Press',
+      timeMode: 'base',
+    })
     expect(onClose).toHaveBeenCalledTimes(1)
-    await waitFor(() => expect(screen.getByLabelText('Exercise name')).toHaveValue(''))
+    await waitFor(() => expect(getNameInput()).toHaveValue(''))
   })
 
   it('submits a custom timeMode exercise after the switch is toggled on', async () => {
     const user = userEvent.setup()
     const { setExercise } = setup()
 
-    await user.type(screen.getByLabelText('Exercise name'), 'Plank')
+    await user.selectOptions(getNameInput(), 'Plank')
     await user.click(screen.getByRole('switch', { name: 'Custom rest after each set' }))
     await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     await waitFor(() =>
-      expect(setExercise).toHaveBeenCalledWith({ name: 'Plank', timeMode: 'custom' }),
+      expect(setExercise).toHaveBeenCalledWith({
+        name: 'Plank',
+        slug: 'Plank',
+        timeMode: 'custom',
+      }),
     )
   })
 
@@ -94,13 +123,17 @@ describe('ExerciseAddModal', () => {
     const { setExercise } = setup()
     const toggle = screen.getByRole('switch', { name: 'Custom rest after each set' })
 
-    await user.type(screen.getByLabelText('Exercise name'), 'Squat')
+    await user.selectOptions(getNameInput(), 'Squat')
     await user.click(toggle)
     await user.click(toggle)
     await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     await waitFor(() =>
-      expect(setExercise).toHaveBeenCalledWith({ name: 'Squat', timeMode: 'base' }),
+      expect(setExercise).toHaveBeenCalledWith({
+        name: 'Squat',
+        slug: 'Squat',
+        timeMode: 'base',
+      }),
     )
   })
 

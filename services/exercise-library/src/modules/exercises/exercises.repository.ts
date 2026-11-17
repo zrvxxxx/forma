@@ -1,9 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Pool } from 'pg';
 
+import { POSTGRES_POOL } from '#database/postgres.provider.js';
+
 import { Exercise } from './exercises.entity.js';
 
-import { POSTGRES_POOL } from '#database/postgres.provider.js';
 
 @Injectable()
 export class ExercisesRepository {

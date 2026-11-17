@@ -1,8 +1,35 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import WorkoutCreate from './WorkoutCreate'
+
+vi.mock('../../../entities/exercise/model/useExercisesQuery', () => ({
+  default: vi.fn(() => ({
+    data: [
+      { slug: 'Bench Press', name: 'Bench Press' },
+      { slug: 'Deadlift', name: 'Deadlift' },
+    ],
+  })),
+}))
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+    },
+  },
+})
+
+const renderWorkoutCreate = () => {
+  const utils = render(
+    <QueryClientProvider client={queryClient}>
+      <WorkoutCreate />
+    </QueryClientProvider>,
+  )
+  return utils
+}
 
 type User = ReturnType<typeof userEvent.setup>
 
@@ -10,7 +37,7 @@ const addExercise = async (user: User, name: string, options: { customRest?: boo
   await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
   const dialog = screen.getByRole('dialog')
-  await user.type(within(dialog).getByLabelText('Exercise name'), name)
+  await user.selectOptions(within(dialog).getByRole('combobox'), name)
 
   if (options.customRest) {
     await user.click(within(dialog).getByRole('switch', { name: 'Custom rest after each set' }))
@@ -31,7 +58,7 @@ const getSetRow = (region: HTMLElement, setIndex = 0) => {
 
 describe('WorkoutCreate', () => {
   it('renders the empty state with add exercise and create workout controls', () => {
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     expect(screen.queryByRole('region')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add exercise' })).toBeInTheDocument()
@@ -40,7 +67,7 @@ describe('WorkoutCreate', () => {
 
   it('adds a base exercise with a default empty set and exercise rest time', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Bench Press')
 
@@ -55,7 +82,7 @@ describe('WorkoutCreate', () => {
 
   it('adds another set to the exercise', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
@@ -66,7 +93,7 @@ describe('WorkoutCreate', () => {
 
   it('confirms a set and switches it to the parsed view', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
@@ -85,7 +112,7 @@ describe('WorkoutCreate', () => {
 
   it('deletes a single set while keeping the exercise', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
@@ -100,7 +127,7 @@ describe('WorkoutCreate', () => {
 
   it('deletes the whole exercise', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
@@ -113,7 +140,7 @@ describe('WorkoutCreate', () => {
 
   it('hides the add set control after the exercise is confirmed', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
@@ -127,7 +154,7 @@ describe('WorkoutCreate', () => {
 
   it('updates the exercise rest time through the rest modal', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
@@ -147,7 +174,7 @@ describe('WorkoutCreate', () => {
 
   it('adds a custom rest exercise with a per-set rest timer', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Deadlift', { customRest: true })
 
@@ -160,7 +187,7 @@ describe('WorkoutCreate', () => {
 
   it('updates a set rest time through the set rest timer modal', async () => {
     const user = userEvent.setup()
-    render(<WorkoutCreate />)
+    renderWorkoutCreate()
 
     await addExercise(user, 'Deadlift', { customRest: true })
     const region = getRegion('Deadlift')

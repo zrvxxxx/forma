@@ -15,6 +15,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '#cursor': path.resolve(root, './src/common/cursor'),
+      '#exceptions': path.resolve(root, './src/common/exceptions'),
       '#guards': path.resolve(root, './src/common/guards'),
       '#pipes': path.resolve(root, './src/common/pipes'),
     },
