@@ -4,12 +4,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { Input, ErrorMessage, PrimaryButton, SwitchButton, LinkButton, CrossIcon } from '@/shared/ui'
+import { ErrorMessage, PrimaryButton, SwitchButton, LinkButton, CrossIcon } from '@/shared/ui'
 
 import {
   ExerciseAddModalSchema,
   type ExerciseAddModal as ExerciseAddModalType,
 } from '../../model/ExerciseAddModalSchema'
+import useExercisesQuery from '../../model/useExercisesQuery'
 
 import styles from './ExerciseAddModal.module.scss'
 
@@ -17,9 +18,11 @@ const ExerciseAddModal = ({
   setExercise,
   onClose,
 }: {
-  setExercise: (exercise: { name: string; timeMode: 'base' | 'custom' }) => void
+  setExercise: (exercise: { name: string; slug: string; timeMode: 'base' | 'custom' }) => void
   onClose: () => void
 }) => {
+  const { data } = useExercisesQuery()
+
   const overlayRef = useRef(null)
 
   const isSubmittedRef = useRef(false)
@@ -49,7 +52,8 @@ const ExerciseAddModal = ({
 
     if (isValid) {
       setExercise({
-        name: getValues().name,
+        slug: getValues().name,
+        name: data?.find((exercise: { slug: string; name: string }) => exercise.slug === getValues().name).name,
         timeMode: getValues().timeMode,
       })
       onClose?.()
@@ -81,7 +85,7 @@ const ExerciseAddModal = ({
           <h3 id="new-exercise-title" className={styles.modalTitle}>
             New Exercise
           </h3>
-          <LinkButton onClick={onClose} width='40px' height='40px' ariaLabel='Close'>
+          <LinkButton onClick={onClose} width="40px" height="40px" ariaLabel="Close">
             <CrossIcon />
           </LinkButton>
         </div>
@@ -90,13 +94,16 @@ const ExerciseAddModal = ({
           <label className={styles.fieldLabel} htmlFor="exercise-name">
             Exercise name
           </label>
-          <Input<ExerciseAddModalType>
-            id="exercise-name"
-            type="text"
-            placeholder="e.g. Pull Ups"
-            register={register}
-            name="name"
-          />
+          <select {...register('name')} className={styles.select}>
+            <option value="" disabled>
+              {'select exercise'}
+            </option>
+            {data?.map((exercise: { slug: string; name: string }) => (
+              <option key={exercise.slug} value={exercise.slug}>
+                {exercise.name}
+              </option>
+            ))}
+          </select>
           {nameError && isSubmittedRef.current ? (
             <ErrorMessage id="exercise-name-error" errorMessage={errors.name?.message} />
           ) : null}

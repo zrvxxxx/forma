@@ -144,7 +144,9 @@ describe('Workouts integration', () => {
     }),
     findByName: vi.fn((name: string) => {
       const user = users.get(name)
-      return Promise.resolve(user ? { id: user.id, name: user.name, password: user.password } : null)
+      return Promise.resolve(
+        user ? { id: user.id, name: user.name, password: user.password } : null,
+      )
     }),
     getById: vi.fn((id: string) => {
       const user = [...users.values()].find((u) => u.id === id)
@@ -220,9 +222,7 @@ describe('Workouts integration', () => {
           {
             name: 'Plank',
             timeMode: 'custom',
-            sets: [
-              { repetitions: 1, weight: null, restTime: '01:00' },
-            ],
+            sets: [{ repetitions: 1, weight: null, restTime: '01:00' }],
           },
         ],
       })

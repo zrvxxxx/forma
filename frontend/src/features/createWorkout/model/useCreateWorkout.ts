@@ -33,7 +33,7 @@ const useCreateWorkout = (
     exercises: workout.exercises.map((exercise) => {
       if (exercise.restTime) {
         return {
-          name: exercise.name,
+          slug: exercise.slug,
           timeMode: exercise.timeMode,
           restTime: exercise.restTime,
           sets: getSets(exercise.sets),
@@ -41,7 +41,7 @@ const useCreateWorkout = (
       }
 
       return {
-        name: exercise.name,
+        slug: exercise.slug,
         timeMode: exercise.timeMode,
         sets: getSets(exercise.sets),
       }

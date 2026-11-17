@@ -1,14 +1,16 @@
-import { Injectable } from "@nestjs/common";
-import { ConfigService } from "@nestjs/config";
+import { Injectable } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 
-import { ExerciseType } from "./exercises.entity.js";
+import { ExerciseType } from './exercises.entity.js'
 
 @Injectable()
 export class ExercisesClient {
   constructor(private readonly config: ConfigService) {}
 
   async get(lang = 'en') {
-    const res = await fetch(`${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`)
+    const res = await fetch(
+      `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`,
+    )
     if (!res.ok) {
       throw new Error()
     }
@@ -20,6 +22,6 @@ export class ExercisesClient {
 
   async getSlugs() {
     const exercises = await this.get()
-    return new Set(exercises.map(e => e.slug))
+    return new Set(exercises.map((e) => e.slug))
   }
 }

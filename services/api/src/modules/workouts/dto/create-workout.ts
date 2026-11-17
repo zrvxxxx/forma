@@ -39,7 +39,7 @@ const setSchema = z.object({
 
 const exerciseSchema = z
   .object({
-    name: z.string().trim().min(1).max(100),
+    slug: z.string().trim().min(1).max(50),
     timeMode: z.enum(['base', 'custom']),
     restTime: restTime.optional(),
     sets: z.array(setSchema).min(1).max(50),

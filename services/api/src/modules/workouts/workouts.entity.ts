@@ -8,7 +8,7 @@ export interface Workout {
 
 export interface Exercise {
   id: string
-  name: string
+  slug: string
   restType: string
   restTime: number | null
   sets: Set[]

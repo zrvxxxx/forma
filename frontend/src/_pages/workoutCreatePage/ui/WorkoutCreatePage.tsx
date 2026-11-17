@@ -6,7 +6,7 @@ const WorkoutCreatePage = () => {
     <main className="app-viewport">
       <div className="ambient-glow" aria-hidden="true" />
       <Container width="640px">
-        <Header title="New Workout" href='/' />
+        <Header title="New Workout" href="/" />
 
         <WorkoutCreate />
       </Container>

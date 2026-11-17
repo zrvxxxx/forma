@@ -16,9 +16,7 @@ const workout: Workout = {
       timeMode: 'base',
       restTime: '03:00',
       isConfirmed: false,
-      sets: [
-        { id: 'set-1', repetitions: 10, weight: 60, restTime: '03:00', isConfirmed: false },
-      ],
+      sets: [{ id: 'set-1', repetitions: 10, weight: 60, restTime: '03:00', isConfirmed: false }],
     },
   ],
 }

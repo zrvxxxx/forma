@@ -29,7 +29,7 @@ function createMockPool() {
   }
   const connect = vi.fn().mockResolvedValue(client)
   return {
-   pool: {
+    pool: {
       query: vi.fn(() => Promise.resolve({ rows: [] })),
       connect,
       end: vi.fn(),
@@ -142,7 +142,9 @@ describe('Auth integration', () => {
     }),
     findByName: vi.fn((name: string) => {
       const user = users.get(name)
-      return Promise.resolve(user ? { id: user.id, name: user.name, password: user.password } : null)
+      return Promise.resolve(
+        user ? { id: user.id, name: user.name, password: user.password } : null,
+      )
     }),
     getById: vi.fn((id: string) => {
       const user = [...users.values()].find((u) => u.id === id)
@@ -200,10 +202,7 @@ describe('Auth integration', () => {
   })
 
   it('rejects login with wrong password', async () => {
-    await agent
-      .post('/api/v1/auth/login')
-      .send({ login: 'Alice', password: 'wrong' })
-      .expect(401)
+    await agent.post('/api/v1/auth/login').send({ login: 'Alice', password: 'wrong' }).expect(401)
   })
 
   it('rejects login for unknown user', async () => {

@@ -15,7 +15,7 @@ const HomeNavigation = () => {
       <Link
         href={{
           pathname: user ? '/workouts/new' : '/sign-in',
-          query: user ? null : { redirectTo: '/workouts/new' }
+          query: user ? null : { redirectTo: '/workouts/new' },
         }}
         type="button"
         className={`spotlight-card spotlight-card--primary ${styles.item}`}
@@ -27,12 +27,12 @@ const HomeNavigation = () => {
         <span className={`kbd-badge ${styles.kbd}`}>N</span>
       </Link>
 
-      <Link 
+      <Link
         href={{
           pathname: user ? '/workouts' : '/sign-in',
-          query: user ? null : { redirectTo: '/workouts' }
+          query: user ? null : { redirectTo: '/workouts' },
         }}
-        type="button" 
+        type="button"
         className={`spotlight-card ${styles.item}`}
       >
         <span className={styles.icon} aria-hidden="true">
@@ -58,7 +58,7 @@ const HomeNavigation = () => {
       <Link
         href={{
           pathname: user ? '/settings' : '/sign-in',
-          query: user ? null : { redirectTo: '/settings' }
+          query: user ? null : { redirectTo: '/settings' },
         }}
         type="button"
         className={`spotlight-card ${styles.item}`}

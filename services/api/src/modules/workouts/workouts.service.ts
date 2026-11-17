@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common'
 
 import { Cursor } from '#cursor/cursor.service.js'
 
+import { ExercisesClient } from '../exercises/exercises.client.js'
+
 import { type CreateWorkout } from './dto/create-workout.js'
 import { GetWorkouts } from './dto/get-workouts.js'
 import { WorkoutsRepository } from './workouts.repository.js'
@@ -10,6 +12,7 @@ import { WorkoutsRepository } from './workouts.repository.js'
 export class WorkoutsService {
   constructor(
     private readonly repository: WorkoutsRepository,
+    private readonly exercises: ExercisesClient,
     private readonly cursor: Cursor,
   ) {}
 
@@ -28,6 +31,39 @@ export class WorkoutsService {
       throw new Error()
     }
 
+    const exerciseTranslations = await this.exercises.get()
+
+    const newWorkouts = workouts.map((workout) => {
+      return {
+        id: workout.id,
+        review: workout.review,
+        nextNote: workout.nextNote,
+        date: workout.date,
+        exercises: workout.exercises.map((exercise) => {
+          if (exercise.restType === 'base') {
+            return {
+              id: exercise.id,
+              name: (
+                exerciseTranslations.find((translation) => translation.slug === exercise.slug) as {
+                  slug: string
+                  name: string
+                }
+              ).name,
+              restTime: exercise.restTime,
+              restType: exercise.restType,
+              sets: exercise.sets,
+            }
+          }
+
+          return {
+            id: exercise.id,
+            restType: exercise.restType,
+            sets: exercise.sets,
+          }
+        }),
+      }
+    })
+
     if (workouts.length > 0 && workouts.length >= data.limit) {
       const lastWorkout = workouts[workouts.length - 1]
 
@@ -37,12 +73,12 @@ export class WorkoutsService {
       })
 
       return {
-        workouts,
+        workouts: newWorkouts,
         next_cursor,
       }
     }
 
-    return { workouts }
+    return { workouts: newWorkouts }
   }
 
   async create(userId: string, data: CreateWorkout) {

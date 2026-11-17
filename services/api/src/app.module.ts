@@ -15,14 +15,14 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
     ConfigModule.forRoot({
       isGlobal: true,
       validate: validateEnv,
-      cache: true
+      cache: true,
     }),
     CoreModule,
     CursorModule,
     AuthModule,
     UsersModule,
     WorkoutsModule,
-    ExercisesModule
+    ExercisesModule,
   ],
   controllers: [],
   providers: [],

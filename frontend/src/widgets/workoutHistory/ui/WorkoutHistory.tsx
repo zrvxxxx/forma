@@ -68,9 +68,9 @@ const WorkoutHistory = () => {
     <>
       {data?.flat().length === 0 ? (
         <div className={styles.emptyWrapper}>
-          <Empty text='Create your first workout' />
+          <Empty text="Create your first workout" />
         </div>
-      ): null}
+      ) : null}
 
       {renderWorkouts()}
 

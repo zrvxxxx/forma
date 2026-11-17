@@ -1,6 +1,6 @@
-import { Controller, Get, HttpCode } from "@nestjs/common";
+import { Controller, Get, HttpCode } from '@nestjs/common'
 
-import { ExercisesClient } from "./exercises.client.js";
+import { ExercisesClient } from './exercises.client.js'
 
 @Controller('exercises')
 export class ExercisesController {
@@ -13,7 +13,7 @@ export class ExercisesController {
 
     return {
       success: true,
-      data: exercises
+      data: exercises,
     }
   }
 }

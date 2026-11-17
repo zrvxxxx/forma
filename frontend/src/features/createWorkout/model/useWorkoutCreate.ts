@@ -107,7 +107,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
     })
   }, [])
 
-  const setExercise = useCallback((exercise: { name: string; timeMode: 'base' | 'custom' }) => {
+  const setExercise = useCallback((exercise: { name: string; slug: string; timeMode: 'base' | 'custom' }) => {
     setWorkout((prevWorkout) => {
       const newExercise =
         exercise.timeMode === 'base'

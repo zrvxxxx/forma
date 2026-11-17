@@ -14,7 +14,7 @@ const LinkButton = ({
   onMouseDown,
   ariaLabel = 'Confirm set',
   width = '',
-  height = ''
+  height = '',
 }: {
   children?: React.ReactNode
   href?: string

@@ -26,7 +26,9 @@ const WorkoutInfoModal = ({
         <li className={styles.setItem} key={i}>
           <span className={styles.setTag}>Set {i + 1}</span>
           <span className={styles.setValue}>
-            {set.weight && set.weight > 0 ? `${set.weight} kg × ` : `${set.repetitions} repetitions`}
+            {set.weight && set.weight > 0
+              ? `${set.weight} kg × `
+              : `${set.repetitions} repetitions`}
           </span>
           <span className={styles.setRest}>{set?.restTime}</span>
         </li>
@@ -65,11 +67,9 @@ const WorkoutInfoModal = ({
             <h3 id="workout-date" className={styles.detailDate}>
               {workout.date}
             </h3>
-            <span className={styles.detailTime}>
-              {allTime} min
-            </span>
+            <span className={styles.detailTime}>{allTime} min</span>
           </div>
-          <LinkButton onClick={setIsActive} width='40px' height='40px' ariaLabel='Close'>
+          <LinkButton onClick={setIsActive} width="40px" height="40px" ariaLabel="Close">
             <CrossIcon />
           </LinkButton>
         </div>
@@ -80,9 +80,7 @@ const WorkoutInfoModal = ({
               Exercises
             </h4>
 
-            <ul className={styles.exerciseList}>
-              {renderExercises()}
-            </ul>
+            <ul className={styles.exerciseList}>{renderExercises()}</ul>
           </section>
 
           {workout.nextNote ? (

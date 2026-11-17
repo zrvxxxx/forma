@@ -32,7 +32,7 @@ export class WorkoutsRepository {
           SELECT json_agg(
             json_build_object(
               'id', e.id, 
-              'name', e.name, 
+              'slug', e.slug, 
               'restType', e.rest_type, 
               'restTime', e.rest_time, 
               'sets', COALESCE((
@@ -79,10 +79,10 @@ export class WorkoutsRepository {
           rows: [exercise],
         } = await client.query<{ id: string }>(
           `
-        INSERT INTO exercises (workout_id, name, rest_type, rest_time, position)
+        INSERT INTO exercises (workout_id, slug, rest_type, rest_time, position)
         VALUES ($1, $2, $3, $4, $5) RETURNING id
       `,
-          [workout.id, ex.name, ex.timeMode, ex.restTime, i],
+          [workout.id, ex.slug, ex.timeMode, ex.restTime, i],
         )
 
         await client.query(

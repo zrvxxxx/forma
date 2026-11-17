@@ -103,7 +103,9 @@ describe('useWorkoutCreate', () => {
       createExercise({
         timeMode: 'custom',
         restTime: undefined,
-        sets: [{ id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false }],
+        sets: [
+          { id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false },
+        ],
       }),
     ])
 
@@ -159,7 +161,9 @@ describe('useWorkoutCreate', () => {
       createExercise({
         timeMode: 'custom',
         restTime: undefined,
-        sets: [{ id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false }],
+        sets: [
+          { id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false },
+        ],
       }),
     ])
 
