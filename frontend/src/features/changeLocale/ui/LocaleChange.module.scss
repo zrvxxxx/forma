@@ -1,0 +1,56 @@
+.section {
+  margin-bottom: 34px;
+}
+
+.card {
+  @include m.flex-column(flex-start, stretch, 18px);
+
+  padding: 20px 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background-color: var(--color-surface);
+}
+
+.row {
+  @include m.flex-between(center, nowrap, 16px);
+}
+
+.label {
+  font-size: v.$font-size-lg;
+  color: var(--color-text);
+}
+
+.select {
+  width: 160px;
+  padding: 10px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+  font-size: v.$font-size-lg;
+  cursor: pointer;
+
+  @include m.transition(border-color, box-shadow);
+
+  &:focus-visible {
+    outline: none;
+
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
+}
+
+@include bp.respond-to('sm') {
+  .card {
+    padding: 22px 20px;
+  }
+
+  .select {
+    width: 180px;
+  }
+}

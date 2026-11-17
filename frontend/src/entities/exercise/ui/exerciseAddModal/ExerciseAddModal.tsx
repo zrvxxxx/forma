@@ -53,7 +53,9 @@ const ExerciseAddModal = ({
     if (isValid) {
       setExercise({
         slug: getValues().name,
-        name: data?.find((exercise: { slug: string; name: string }) => exercise.slug === getValues().name).name,
+        name: data?.find(
+          (exercise: { slug: string; name: string }) => exercise.slug === getValues().name,
+        ).name,
         timeMode: getValues().timeMode,
       })
       onClose?.()

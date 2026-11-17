@@ -1,4 +1,5 @@
 import 'server-only'
+
 import { cookies } from 'next/headers'
 import { cache } from 'react'
 
@@ -8,19 +9,20 @@ export const getMe = cache(async () => {
     return null
   }
 
-  const res = await fetch(`${process.env.API_URL}/users/me`, {
-    headers: { Cookie: `connect.sid=${sid}` },
-    cache: 'no-store',
-  })
+  try {
+    const res = await fetch(`${process.env.API_URL}/users/me`, {
+      headers: { Cookie: `connect.sid=${sid}` },
+      cache: 'no-store',
+    })
 
-  if (res.status === 401) {
+    const { success, data } = await res.json()
+
+    if (!success) {
+      return null
+    }
+
+    return data.name
+  } catch {
     return null
   }
-  if (!res.ok) {
-    throw new Error('Не удалось получить пользователя')
-  }
-
-  const { data } = await res.json()
-
-  return data.name
 })

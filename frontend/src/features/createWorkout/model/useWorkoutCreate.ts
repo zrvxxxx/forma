@@ -107,40 +107,43 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
     })
   }, [])
 
-  const setExercise = useCallback((exercise: { name: string; slug: string; timeMode: 'base' | 'custom' }) => {
-    setWorkout((prevWorkout) => {
-      const newExercise =
-        exercise.timeMode === 'base'
-          ? {
-              ...exercise,
-              id: crypto.randomUUID(),
-              restTime: '03:00',
-              sets: [
-                { id: crypto.randomUUID(), repetitions: null, weight: null, isConfirmed: false },
-              ],
-              isConfirmed: false,
-            }
-          : {
-              ...exercise,
-              id: crypto.randomUUID(),
-              sets: [
-                {
-                  id: crypto.randomUUID(),
-                  repetitions: null,
-                  weight: null,
-                  restTime: '03:00',
-                  isConfirmed: false,
-                },
-              ],
-              isConfirmed: false,
-            }
+  const setExercise = useCallback(
+    (exercise: { name: string; slug: string; timeMode: 'base' | 'custom' }) => {
+      setWorkout((prevWorkout) => {
+        const newExercise =
+          exercise.timeMode === 'base'
+            ? {
+                ...exercise,
+                id: crypto.randomUUID(),
+                restTime: '03:00',
+                sets: [
+                  { id: crypto.randomUUID(), repetitions: null, weight: null, isConfirmed: false },
+                ],
+                isConfirmed: false,
+              }
+            : {
+                ...exercise,
+                id: crypto.randomUUID(),
+                sets: [
+                  {
+                    id: crypto.randomUUID(),
+                    repetitions: null,
+                    weight: null,
+                    restTime: '03:00',
+                    isConfirmed: false,
+                  },
+                ],
+                isConfirmed: false,
+              }
 
-      return {
-        ...prevWorkout,
-        exercises: [...prevWorkout.exercises, newExercise],
-      }
-    })
-  }, [])
+        return {
+          ...prevWorkout,
+          exercises: [...prevWorkout.exercises, newExercise],
+        }
+      })
+    },
+    [],
+  )
 
   const setExerciseConfirmed = useCallback((confirmed: boolean, exerciseIndex: number) => {
     setWorkout((prevWorkout) => {

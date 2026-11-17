@@ -1,3 +1,4 @@
+import { LocaleChange } from '@/features/changeLocale'
 import { Container, Header } from '@/shared/ui'
 import ProfileSettings from '@/widgets/profileSettings'
 import ThemeSettings from '@/widgets/themeSettings'
@@ -12,6 +13,8 @@ const SettingsPage = () => {
         <ProfileSettings />
 
         <ThemeSettings />
+
+        <LocaleChange />
       </Container>
     </main>
   )
