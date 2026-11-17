@@ -26,7 +26,7 @@ export class WorkoutsRepository {
       SELECT 
         w.id AS id, 
         w.review AS review, 
-        w.next_note AS nextNote, 
+        w.next_note AS "nextNote", 
         to_char(w.performed_on, 'YYYY-MM-DD') AS date, 
         COALESCE((
           SELECT json_agg(
