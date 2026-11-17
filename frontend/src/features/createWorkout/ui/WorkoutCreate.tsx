@@ -25,7 +25,6 @@ const WorkoutCreate = () => {
     nextNote: null,
     exercises: [],
   })
-  console.log(workout)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }

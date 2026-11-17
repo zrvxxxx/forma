@@ -12,6 +12,10 @@
       "types": "./src/*",
       "default": "./dist/*"
     },
+    "#exceptions/*": {
+      "types": "./src/common/exceptions/*",
+      "default": "./dist/common/exceptions/*"
+    },
     "#cursor/*": {
       "types": "./src/common/cursor/*",
       "default": "./dist/common/cursor/*"

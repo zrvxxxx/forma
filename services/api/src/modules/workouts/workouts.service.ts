@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { Injectable, InternalServerErrorException } from '@nestjs/common'
 
 import { Cursor } from '#cursor/cursor.service.js'
 
@@ -7,6 +7,8 @@ import { ExercisesClient } from '../exercises/exercises.client.js'
 import { type CreateWorkout } from './dto/create-workout.js'
 import { GetWorkouts } from './dto/get-workouts.js'
 import { WorkoutsRepository } from './workouts.repository.js'
+
+import { BadRequestExeption } from '#exceptions/bad-request.js'
 
 @Injectable()
 export class WorkoutsService {
@@ -28,7 +30,7 @@ export class WorkoutsService {
       cursor: cursor as { date: string; id: string },
     })
     if (!workouts) {
-      throw new Error()
+      throw new InternalServerErrorException()
     }
 
     const exerciseTranslations = await this.exercises.get()
@@ -85,7 +87,7 @@ export class WorkoutsService {
     const slugs = await this.exercises.getSlugs()
 
     if (!data.exercises.every(({ slug }) => slugs.has(slug))) {
-      throw new Error()
+      throw new BadRequestExeption(`Неизвестное упражнение`)
     }
 
     return await this.repository.create(userId, data)
