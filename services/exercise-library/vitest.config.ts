@@ -7,5 +7,6 @@ export default defineConfig({
     setupFiles: './test/setup.ts',
     root: './',
     include: ['**/*.spec.ts'],
+    exclude: ['test/integration/**'],
   },
 });
