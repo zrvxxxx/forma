@@ -20,7 +20,7 @@ export class ExercisesClient {
     return data as (ExerciseType & { name: string })[]
   }
 
-  async getSlugs() {
+  async getSlugs(): Promise<Set<string>> {
     const exercises = await this.get()
     return new Set(exercises.map((e) => e.slug))
   }

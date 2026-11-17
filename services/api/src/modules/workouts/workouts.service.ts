@@ -82,6 +82,12 @@ export class WorkoutsService {
   }
 
   async create(userId: string, data: CreateWorkout) {
+    const slugs = await this.exercises.getSlugs()
+
+    if (!data.exercises.every(({ slug }) => slugs.has(slug))) {
+      throw new Error()
+    }
+
     return await this.repository.create(userId, data)
   }
 }
