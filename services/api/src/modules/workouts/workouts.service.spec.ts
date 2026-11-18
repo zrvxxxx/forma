@@ -1,7 +1,6 @@
 import { InternalServerErrorException } from '@nestjs/common'
 import { describe, expect, it, vi } from 'vitest'
 
-
 import type { Cursor } from '#cursor/cursor.service.js'
 import { BadRequestExeption } from '#exceptions/bad-request.js'
 

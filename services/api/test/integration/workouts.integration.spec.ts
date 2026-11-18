@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common'
-import { ConfigService , ConfigModule } from '@nestjs/config'
+import { ConfigService, ConfigModule } from '@nestjs/config'
 import { Test } from '@nestjs/testing'
 import { RedisStore } from 'connect-redis'
 import session from 'express-session'

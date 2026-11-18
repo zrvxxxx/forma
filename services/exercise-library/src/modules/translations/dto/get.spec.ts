@@ -32,7 +32,9 @@ describe('GetSchema', () => {
 
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.issues.some((i) => i.path.join('.') === 'lang')).toBe(true);
+      expect(result.error.issues.some((i) => i.path.join('.') === 'lang')).toBe(
+        true,
+      );
     }
   });
 });

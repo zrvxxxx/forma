@@ -5,7 +5,6 @@ import { POSTGRES_POOL } from '#database/postgres.provider.js';
 
 import { Exercise } from './exercises.entity.js';
 
-
 @Injectable()
 export class ExercisesRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}

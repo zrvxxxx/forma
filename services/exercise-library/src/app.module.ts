@@ -10,7 +10,7 @@ import { TranslationsModule } from './modules/translations/translations.module.j
     ConfigModule.forRoot({ isGlobal: true }),
     CoreModule,
     ExercisesModule,
-    TranslationsModule
+    TranslationsModule,
   ],
   controllers: [],
   providers: [],

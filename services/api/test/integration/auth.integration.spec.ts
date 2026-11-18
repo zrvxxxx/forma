@@ -1,5 +1,5 @@
 import { INestApplication } from '@nestjs/common'
-import { ConfigService , ConfigModule } from '@nestjs/config'
+import { ConfigService, ConfigModule } from '@nestjs/config'
 import { Test } from '@nestjs/testing'
 import { RedisStore } from 'connect-redis'
 import session from 'express-session'
@@ -118,10 +118,7 @@ describe('Auth integration', () => {
       .send({ name: 'Alice', password: 'secret123', confirmPassword: 'secret123' })
       .expect(201)
 
-    await agent
-      .post('/api/v1/auth/login')
-      .send({ login: 'Alice', password: 'wrong' })
-      .expect(401)
+    await agent.post('/api/v1/auth/login').send({ login: 'Alice', password: 'wrong' }).expect(401)
   })
 
   it('rejects login for unknown user', async () => {

@@ -1,4 +1,4 @@
-import { BadRequestException } from "@nestjs/common";
+import { BadRequestException } from '@nestjs/common'
 
 export class BadRequestExeption extends BadRequestException {
   constructor(message: string) {

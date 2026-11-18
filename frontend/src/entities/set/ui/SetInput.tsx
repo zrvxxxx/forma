@@ -5,10 +5,7 @@ import { useForm } from 'react-hook-form'
 
 import parser from '@/shared/lib/parser'
 
-import {
-  createSetInputSchema,
-  type SetInput as SetInputType,
-} from '../model/SetInputSchema'
+import { createSetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
 import type { SetInputProps } from '../model/types'
 
 import Input from './parts/Input'

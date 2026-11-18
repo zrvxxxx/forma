@@ -38,23 +38,25 @@ const LocaleChange = () => {
     const secondLocales = LOCALES.filter((locale) => locale.locale !== getValues().locale)
 
     return [...firstLocale, ...secondLocales].map((locale) => (
-      <option value={locale?.locale} key={locale?.locale}>{locale?.name}</option>
+      <option value={locale?.locale} key={locale?.locale}>
+        {locale?.name}
+      </option>
     ))
   }
 
   return (
-          <select
-            {...register('locale')}
-            id="language-select"
-            className={styles.select}
-            defaultValue="ru"
-            onChange={(e) => {
-              setUserLocale(e.target.value as Locale)
-              query.invalidateQueries({ queryKey: ['exercises'] })
-            }}
-          >
-            {renderOptions()}
-          </select>
+    <select
+      {...register('locale')}
+      id="language-select"
+      className={styles.select}
+      defaultValue="ru"
+      onChange={(e) => {
+        setUserLocale(e.target.value as Locale)
+        query.invalidateQueries({ queryKey: ['exercises'] })
+      }}
+    >
+      {renderOptions()}
+    </select>
   )
 }
 

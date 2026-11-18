@@ -48,7 +48,9 @@ const WorkoutInfoModal = ({
         <li className={styles.exerciseItem} key={exercise.name}>
           <div className={styles.exerciseHead}>
             <span className={styles.exerciseName}>{exercise.name}</span>
-            <span className={styles.exerciseSummary}>{exercise.sets.length} {t('sets')}</span>
+            <span className={styles.exerciseSummary}>
+              {exercise.sets.length} {t('sets')}
+            </span>
           </div>
           <ul className={styles.setList}>{renderSets(exercise.sets)}</ul>
         </li>
@@ -69,7 +71,9 @@ const WorkoutInfoModal = ({
             <h3 id="workout-date" className={styles.detailDate}>
               {workout.date}
             </h3>
-            <span className={styles.detailTime}>{allTime} {t('min')}</span>
+            <span className={styles.detailTime}>
+              {allTime} {t('min')}
+            </span>
           </div>
           <LinkButton onClick={setIsActive} width="40px" height="40px" ariaLabel={t('close')}>
             <CrossIcon />

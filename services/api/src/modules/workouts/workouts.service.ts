@@ -9,7 +9,6 @@ import { type CreateWorkout } from './dto/create-workout.js'
 import { GetWorkouts } from './dto/get-workouts.js'
 import { WorkoutsRepository } from './workouts.repository.js'
 
-
 @Injectable()
 export class WorkoutsService {
   constructor(

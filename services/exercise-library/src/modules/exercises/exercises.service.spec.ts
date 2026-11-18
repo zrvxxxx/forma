@@ -17,7 +17,10 @@ describe('ExercisesService', () => {
       repositoryMock as unknown as ExercisesRepository,
     );
 
-    repositoryMock.get.mockResolvedValue([{ slug: 'squat' }, { slug: 'bench' }]);
+    repositoryMock.get.mockResolvedValue([
+      { slug: 'squat' },
+      { slug: 'bench' },
+    ]);
 
     const result = await service.get();
 
