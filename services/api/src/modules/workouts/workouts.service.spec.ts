@@ -44,13 +44,13 @@ describe('WorkoutsService', () => {
       repositoryMock.get.mockResolvedValue([{ id: '1', date: '2024-01-15', exercises: [] }])
       exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
-      const result = await service.get('user-1', { limit: 20 })
+      const result = await service.get('user-1', { limit: 20, lang: 'en' })
 
       expect(repositoryMock.get).toHaveBeenCalledWith('user-1', {
         limit: 20,
         cursor: null,
       })
-      expect(exercisesClientMock.get).toHaveBeenCalledWith()
+      expect(exercisesClientMock.get).toHaveBeenCalledWith('en')
       expect(result).toEqual({
         workouts: [{ id: '1', date: '2024-01-15', exercises: [] }],
       })

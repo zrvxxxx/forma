@@ -38,7 +38,7 @@ const LocaleChange = () => {
     const secondLocales = LOCALES.filter((locale) => locale.locale !== getValues().locale)
 
     return [...firstLocale, ...secondLocales].map((locale) => (
-      <option value={locale?.locale}>{locale?.name}</option>
+      <option value={locale?.locale} key={locale?.locale}>{locale?.name}</option>
     ))
   }
 

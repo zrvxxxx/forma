@@ -98,7 +98,7 @@ describe('WorkoutCreate', () => {
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
     await user.type(within(region).getByLabelText('New set, repetitions and weight'), '10!60')
-    await user.click(within(getSetRow(region)).getByRole('button', { name: 'Confirm set' }))
+    await user.click(within(getSetRow(region)).getByRole('button', { name: 'Confirm' }))
 
     expect(
       within(region).queryByLabelText('New set, repetitions and weight'),
@@ -144,7 +144,7 @@ describe('WorkoutCreate', () => {
 
     await addExercise(user, 'Bench Press')
     const region = getRegion('Bench Press')
-    await user.click(within(getExerciseHeader(region)).getByRole('button', { name: 'Confirm set' }))
+    await user.click(within(getExerciseHeader(region)).getByRole('button', { name: 'Confirm' }))
 
     expect(
       within(getExerciseHeader(region)).getByRole('button', { name: 'Edit set' }),

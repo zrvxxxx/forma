@@ -39,7 +39,7 @@ describe('ExerciseBlock', () => {
     setup()
 
     expect(screen.getByRole('button', { name: 'Delete exercise' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add Set' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Edit set' })).not.toBeInTheDocument()
   })
@@ -48,11 +48,11 @@ describe('ExerciseBlock', () => {
     const user = userEvent.setup()
     setup()
 
-    await user.click(screen.getByRole('button', { name: 'Confirm set' }))
+    await user.click(screen.getByRole('button', { name: 'Confirm' }))
 
     expect(screen.getByRole('button', { name: 'Edit set' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Delete exercise' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Confirm set' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Confirm' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Add Set' })).not.toBeInTheDocument()
   })
 
@@ -60,11 +60,11 @@ describe('ExerciseBlock', () => {
     const user = userEvent.setup()
     setup()
 
-    await user.click(screen.getByRole('button', { name: 'Confirm set' }))
+    await user.click(screen.getByRole('button', { name: 'Confirm' }))
     await user.click(screen.getByRole('button', { name: 'Edit set' }))
 
     expect(screen.getByRole('button', { name: 'Delete exercise' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add Set' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Edit set' })).not.toBeInTheDocument()
   })

@@ -60,7 +60,7 @@ describe('RestTimeAddModal', () => {
     expect(props.setTime).not.toHaveBeenCalled()
     expect(props.setIsModalActive).not.toHaveBeenCalled()
     expect(screen.getByRole('dialog')).toBeInTheDocument()
-    expect(screen.getByRole('alert')).toHaveTextContent('Значение должно быть от 0 до 59')
+    expect(screen.getByRole('alert')).toHaveTextContent('Value must be from 0 to 59')
   })
 
   it('rejects non-numeric values', async () => {
@@ -72,7 +72,7 @@ describe('RestTimeAddModal', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(props.setTime).not.toHaveBeenCalled()
-    expect(screen.getByRole('alert')).toHaveTextContent('Только цифры')
+    expect(screen.getByRole('alert')).toHaveTextContent('Only digits')
   })
 
   it('marks a touched invalid field but hides the error until the first save attempt', async () => {
