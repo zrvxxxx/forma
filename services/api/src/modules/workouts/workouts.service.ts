@@ -1,6 +1,7 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common'
 
 import { Cursor } from '#cursor/cursor.service.js'
+import { BadRequestExeption } from '#exceptions/bad-request.js'
 
 import { ExercisesClient } from '../exercises/exercises.client.js'
 
@@ -8,7 +9,6 @@ import { type CreateWorkout } from './dto/create-workout.js'
 import { GetWorkouts } from './dto/get-workouts.js'
 import { WorkoutsRepository } from './workouts.repository.js'
 
-import { BadRequestExeption } from '#exceptions/bad-request.js'
 
 @Injectable()
 export class WorkoutsService {
@@ -33,7 +33,7 @@ export class WorkoutsService {
       throw new InternalServerErrorException()
     }
 
-    const exerciseTranslations = await this.exercises.get()
+    const exerciseTranslations = await this.exercises.get(data.lang)
 
     const newWorkouts = workouts.map((workout) => {
       return {
