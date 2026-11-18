@@ -7,6 +7,7 @@ import { CrossIcon, LinkButton } from '@/shared/ui'
 import type { Workout } from '../../model/types'
 
 import styles from './WorkoutInfoModal.module.scss'
+import timeParser from '@/shared/lib/timeParser'
 
 const WorkoutInfoModal = ({
   workout,
@@ -59,6 +60,8 @@ const WorkoutInfoModal = ({
     })
   }
 
+  const { minutes, seconds } = timeParser(allTime)
+
   return (
     <div className={styles.modalOverlay} role="presentation">
       <div
@@ -73,7 +76,7 @@ const WorkoutInfoModal = ({
               {workout.date}
             </h3>
             <span className={styles.detailTime}>
-              {allTime} {t('sec')}
+              {`${Number(minutes) > 0 ? `${minutes} ${t('min')}` : ''} ${`${seconds} ${t('sec')}`}`}
             </span>
           </div>
           <LinkButton onClick={setIsActive} width="40px" height="40px" ariaLabel={t('close')}>
