@@ -114,9 +114,6 @@
     "history": "History"
   },
   "features": {
-    "changeLocale": {
-      "language": "Language"
-    },
     "signIn": {
       "title": "Sign in",
       "login": "Login",
@@ -168,6 +165,9 @@
     }
   },
   "widgets": {
+    "changeLocale": {
+      "language": "Language"
+    },
     "homeNavigation": {
       "newWorkout": "NEW WORKOUT",
       "history": "HISTORY",

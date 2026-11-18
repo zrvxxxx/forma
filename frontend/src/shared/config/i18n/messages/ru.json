@@ -114,9 +114,6 @@
     "history": "История"
   },
   "features": {
-    "changeLocale": {
-      "language": "Язык"
-    },
     "signIn": {
       "title": "Вход",
       "login": "Логин",
@@ -168,6 +165,9 @@
     }
   },
   "widgets": {
+    "changeLocale": {
+      "language": "Язык"
+    },
     "homeNavigation": {
       "newWorkout": "НОВАЯ ТРЕНИРОВКА",
       "history": "ИСТОРИЯ",

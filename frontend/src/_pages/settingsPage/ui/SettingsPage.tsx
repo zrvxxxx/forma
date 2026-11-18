@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 
-import { LocaleChange } from '@/features/changeLocale'
 import { Container, Header } from '@/shared/ui'
+import LocaleSettings from '@/widgets/localeSettings/ui/LocaleSettings'
 import ProfileSettings from '@/widgets/profileSettings'
 import ThemeSettings from '@/widgets/themeSettings'
 
@@ -18,7 +18,7 @@ const SettingsPage = () => {
 
         <ThemeSettings />
 
-        <LocaleChange />
+        <LocaleSettings />
       </Container>
     </main>
   )
