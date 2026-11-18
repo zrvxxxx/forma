@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 
 import { Container, Header } from '@/shared/ui'
-import LocaleSettings from '@/widgets/localeSettings/ui/LocaleSettings'
+import LocaleSettings from '@/widgets/localeSettings'
 import ProfileSettings from '@/widgets/profileSettings'
 import ThemeSettings from '@/widgets/themeSettings'
 
