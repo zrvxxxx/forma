@@ -19,7 +19,7 @@ const WorkoutCreateButton = ({
 
   const { onClick } = useCreateWorkout(workout, controls)
 
-  const check = () => {
+  const check = (() => {
     if (controls[0].isActive && !workout.date) {
       return t('enterDateOrRemoveFlag')
     } else if (controls[1].isActive && !workout.nextNote) {
@@ -45,19 +45,22 @@ const WorkoutCreateButton = ({
     }
 
     return null
-  }
+  })()
 
   return (
     <>
       {isButtonClicked ? (
-        <ErrorMessage id="workout-create-error" errorMessage={check() ?? undefined} />
+        <ErrorMessage id="workout-create-error" errorMessage={check ?? undefined} />
       ) : null}
       <PrimaryButton
         text={t('createWorkout')}
         width="100%"
+        disabled={isButtonClicked && check ? true : false}
         onClick={() => {
           setIsButtonClicked(true)
-          onClick()
+          if (!check) {
+            onClick()
+          }
         }}
       />
     </>

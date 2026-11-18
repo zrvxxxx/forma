@@ -225,6 +225,7 @@
     "workout": {
       "setTag": "Set {index}",
       "sets": "Sets",
+      "sec": "sec",
       "exercises": "Exercises",
       "repetitions": "repetitions",
       "kg": "kg",

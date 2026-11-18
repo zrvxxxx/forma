@@ -225,6 +225,7 @@
     "workout": {
       "setTag": "Подход {index}",
       "sets": "Подходы",
+      "sec": "сек",
       "repetitions": "повторений",
       "kg": "кг",
       "exercises": "Упражнения",

@@ -25,7 +25,7 @@ const WorkoutInfoModal = ({
       }
 
       return (
-        <li className={styles.setItem} key={i}>
+        <li className={styles.setItem} key={crypto.randomUUID()}>
           <span className={styles.setTag}>{t('setTag', { index: i + 1 })}</span>
           <span className={styles.setValue}>
             {set.weight && set.weight > 0
@@ -41,13 +41,14 @@ const WorkoutInfoModal = ({
   const renderExercises = () => {
     return workout.exercises.map((exercise) => {
       if (exercise.restTime) {
-        setAllTime((prev) => prev + Number(exercise.restTime))
+        setAllTime((prev) => prev + (Number(exercise.restTime) * exercise.sets.length))
       }
 
       return (
-        <li className={styles.exerciseItem} key={exercise.name}>
+        <li className={styles.exerciseItem} key={crypto.randomUUID()}>
           <div className={styles.exerciseHead}>
             <span className={styles.exerciseName}>{exercise.name}</span>
+            {exercise.restTime ? <span className={styles.exerciseSummary}>{exercise.restTime}</span> : null}
             <span className={styles.exerciseSummary}>
               {exercise.sets.length} {t('sets')}
             </span>
@@ -72,7 +73,7 @@ const WorkoutInfoModal = ({
               {workout.date}
             </h3>
             <span className={styles.detailTime}>
-              {allTime} {t('min')}
+              {allTime} {t('sec')}
             </span>
           </div>
           <LinkButton onClick={setIsActive} width="40px" height="40px" ariaLabel={t('close')}>
