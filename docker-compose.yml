@@ -18,7 +18,7 @@ services:
     ports:
       - "3001:3000"
     env_file:
-      - .env
+      - ./services/api/.env
   exercise-library: 
     build: ./services/exercise-library
     volumes:

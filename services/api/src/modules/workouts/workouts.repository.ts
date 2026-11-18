@@ -22,12 +22,15 @@ export class WorkoutsRepository {
       cursorCondition = `AND (w.performed_on, w.created_at) < ($3, $4)`
     }
 
+    console.log(cursor)
+    console.log(params)
+
     const query = `
       SELECT 
         w.id AS id, 
         w.review AS review, 
         w.next_note AS "nextNote", 
-        w.created_at as createdAt,
+        w.created_at as "createdAt",
         to_char(w.performed_on, 'YYYY-MM-DD') AS date, 
         COALESCE((
           SELECT json_agg(
@@ -56,6 +59,7 @@ export class WorkoutsRepository {
       LIMIT $2;
     `
     const { rows } = await this.db.query(query, params)
+    console.log(rows)
     return rows as Workout[] | []
   }
 

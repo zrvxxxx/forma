@@ -75,7 +75,7 @@ export class WorkoutsService {
       const lastWorkout = workouts[workouts.length - 1]
 
       const next_cursor = this.cursor.encodeCursor({
-        created_at: lastWorkout.createdAt,
+        createdAt: lastWorkout.createdAt,
         date: lastWorkout.date,
       })
 
