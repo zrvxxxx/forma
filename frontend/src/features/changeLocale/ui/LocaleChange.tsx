@@ -13,6 +13,7 @@ import {
 } from '../module/LocaleChangeSchema'
 
 import styles from './LocaleChange.module.scss'
+import { useQueryClient } from '@tanstack/react-query'
 
 const LOCALES: { locale: Locale; name: string }[] = [
   { locale: 'ru', name: 'Русский' },
@@ -20,6 +21,8 @@ const LOCALES: { locale: Locale; name: string }[] = [
 ]
 
 const LocaleChange = () => {
+  const query = useQueryClient()
+
   const locale = useLocale() as Locale
   const t = useTranslations('features.changeLocale')
 
@@ -52,7 +55,10 @@ const LocaleChange = () => {
             id="language-select"
             className={styles.select}
             defaultValue="ru"
-            onChange={(e) => setUserLocale(e.target.value as Locale)}
+            onChange={(e) => {
+              setUserLocale(e.target.value as Locale)
+              query.invalidateQueries({ queryKey: ['exercises'] })
+            }}
           >
             {renderOptions()}
           </select>
