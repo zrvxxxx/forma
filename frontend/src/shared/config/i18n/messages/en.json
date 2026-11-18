@@ -224,6 +224,8 @@
       "setTag": "Set {index}",
       "sets": "Sets",
       "exercises": "Exercises",
+      "repetitions": "repetitions",
+      "kg": "kg",
       "nextSession": "Next Session",
       "review": "Review",
       "close": "Close",
@@ -246,3 +248,4 @@
     }
   }
 }
+

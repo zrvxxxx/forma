@@ -125,7 +125,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
               aria-describedby={secondsError ? 'rest-time-error' : undefined}
               className={`${styles.timeInput} ${secondsError && isSubmittedRef.current ? styles.timeInputError : ''}`}
             />
-            <span className={styles.timeUnit}>{t('secAbbr')}</span>
+            <span className={styles.timeUnit}>{t('seconds')}</span>
           </label>
         </div>
 

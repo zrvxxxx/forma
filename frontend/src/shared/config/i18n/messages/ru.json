@@ -223,6 +223,8 @@
     "workout": {
       "setTag": "Подход {index}",
       "sets": "Подходы",
+      "repetitions": "повторений",
+      "kg": "кг",
       "exercises": "Упражнения",
       "nextSession": "Следующая сессия",
       "review": "Ревью",
