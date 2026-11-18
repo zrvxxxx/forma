@@ -2,6 +2,7 @@ export interface Workout {
   id: string
   review: string | null
   nextNote: string | null
+  createdAt: string
   date: string
   exercises: Exercise[]
 }

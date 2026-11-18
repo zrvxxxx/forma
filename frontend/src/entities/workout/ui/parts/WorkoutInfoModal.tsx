@@ -65,12 +65,14 @@ const WorkoutInfoModal = ({
         <li className={styles.exerciseItem} key={crypto.randomUUID()}>
           <div className={styles.exerciseHead}>
             <span className={styles.exerciseName}>{exercise.name}</span>
-            <span className={styles.exerciseSummary}>{
-              `${Number(time.minutes) > 0 ? `${time.minutes} ${t('min')}` : ''} ${`${time.seconds} ${t('sec')}`}`
-            }</span>
-            <span className={styles.exerciseSummary}>
-              {exercise.sets.length} {t('sets')}
-            </span>
+            <div className={styles.exerciseMeta}>
+              <span className={styles.exerciseSummary}>
+                {exercise.sets.length} {t('sets')}
+              </span>
+              <span className={styles.exerciseSummary}>{
+                `${Number(time.minutes) > 0 ? `${time.minutes} ${t('min')}` : ''} ${`${time.seconds} ${t('sec')}`}`
+              }</span>
+            </div>
           </div>
           <ul className={styles.setList}>{renderSets(exercise.sets)}</ul>
         </li>
@@ -81,9 +83,11 @@ const WorkoutInfoModal = ({
         <li className={styles.exerciseItem} key={crypto.randomUUID()}>
           <div className={styles.exerciseHead}>
             <span className={styles.exerciseName}>{exercise.name}</span>
-            <span className={styles.exerciseSummary}>
-              {exercise.sets.length} {t('sets')}
-            </span>
+            <div className={styles.exerciseMeta}>
+              <span className={styles.exerciseSummary}>
+                {exercise.sets.length} {t('sets')}
+              </span>
+            </div>
           </div>
           <ul className={styles.setList}>{renderSets(exercise.sets)}</ul>
         </li>

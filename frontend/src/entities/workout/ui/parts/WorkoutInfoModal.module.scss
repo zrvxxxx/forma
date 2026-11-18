@@ -84,9 +84,19 @@
 }
 
 .exerciseHead {
-  @include m.flex-between(center, nowrap, 12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 
   margin-bottom: 6px;
+}
+
+.exerciseMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
 }
 
 .exerciseName {

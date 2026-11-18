@@ -18,15 +18,15 @@ export class WorkoutsService {
   ) {}
 
   async get(userId: string, data: GetWorkouts) {
-    let cursor: null | { date: string; id: string } = null
+    let cursor: null | { date: string; createdAt: string } = null
 
     if (data.cursor) {
-      cursor = this.cursor.decodeCursor(data.cursor) as { date: string; id: string }
+      cursor = this.cursor.decodeCursor(data.cursor) as { date: string; createdAt: string }
     }
 
     const workouts = await this.repository.get(userId, {
       limit: data.limit,
-      cursor: cursor as { date: string; id: string },
+      cursor: cursor as { date: string; createdAt: string },
     })
     if (!workouts) {
       throw new InternalServerErrorException()
@@ -75,7 +75,7 @@ export class WorkoutsService {
       const lastWorkout = workouts[workouts.length - 1]
 
       const next_cursor = this.cursor.encodeCursor({
-        id: lastWorkout.id,
+        created_at: lastWorkout.createdAt,
         date: lastWorkout.date,
       })
 
