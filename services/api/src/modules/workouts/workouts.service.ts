@@ -58,6 +58,12 @@ export class WorkoutsService {
 
           return {
             id: exercise.id,
+            name: (
+              exerciseTranslations.find((translation) => translation.slug === exercise.slug) as {
+                slug: string
+                name: string
+              }
+            ).name,
             restType: exercise.restType,
             sets: exercise.sets,
           }
