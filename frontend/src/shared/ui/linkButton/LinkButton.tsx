@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 
 import ArrowLeftIcon from '../arrowLeftIcon/ArrowLeftIcon'
 
@@ -12,7 +13,7 @@ const LinkButton = ({
   href = '#',
   onClick,
   onMouseDown,
-  ariaLabel = 'Confirm set',
+  ariaLabel,
   width = '',
   height = '',
 }: {
@@ -24,6 +25,7 @@ const LinkButton = ({
   width?: string
   height?: string
 }) => {
+  const t = useTranslations('common')
   const router = useRouter()
 
   if (onClick || onMouseDown) {
@@ -32,7 +34,7 @@ const LinkButton = ({
         type="button"
         style={{ width: width, height: height }}
         className={styles.setConfirm}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ?? t('confirm')}
         onMouseDown={onMouseDown}
         onClick={onClick}
       >
@@ -44,7 +46,7 @@ const LinkButton = ({
   return (
     <Link
       href={href}
-      aria-label="Back"
+      aria-label={t('back')}
       className={styles.iconLink}
       onClick={(e) => {
         if (href === '#') {

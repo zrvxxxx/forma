@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import type { Set } from '@/entities/set/model/types'
@@ -14,6 +15,7 @@ const WorkoutInfoModal = ({
   workout: Workout
   setIsActive: () => void
 }) => {
+  const t = useTranslations('entities.workout')
   const [allTime, setAllTime] = useState(0)
 
   const renderSets = (sets: Set[]) => {
@@ -24,11 +26,11 @@ const WorkoutInfoModal = ({
 
       return (
         <li className={styles.setItem} key={i}>
-          <span className={styles.setTag}>Set {i + 1}</span>
+          <span className={styles.setTag}>{t('setTag', { index: i + 1 })}</span>
           <span className={styles.setValue}>
             {set.weight && set.weight > 0
-              ? `${set.weight} kg × `
-              : `${set.repetitions} repetitions`}
+              ? `${set.weight} ${t('kg')} × `
+              : `${set.repetitions} ${t('repetitions')}`}
           </span>
           <span className={styles.setRest}>{set?.restTime}</span>
         </li>
@@ -46,7 +48,7 @@ const WorkoutInfoModal = ({
         <li className={styles.exerciseItem} key={exercise.name}>
           <div className={styles.exerciseHead}>
             <span className={styles.exerciseName}>{exercise.name}</span>
-            <span className={styles.exerciseSummary}>{exercise.sets.length} Sets</span>
+            <span className={styles.exerciseSummary}>{exercise.sets.length} {t('sets')}</span>
           </div>
           <ul className={styles.setList}>{renderSets(exercise.sets)}</ul>
         </li>
@@ -67,9 +69,9 @@ const WorkoutInfoModal = ({
             <h3 id="workout-date" className={styles.detailDate}>
               {workout.date}
             </h3>
-            <span className={styles.detailTime}>{allTime} min</span>
+            <span className={styles.detailTime}>{allTime} {t('min')}</span>
           </div>
-          <LinkButton onClick={setIsActive} width="40px" height="40px" ariaLabel="Close">
+          <LinkButton onClick={setIsActive} width="40px" height="40px" ariaLabel={t('close')}>
             <CrossIcon />
           </LinkButton>
         </div>
@@ -77,7 +79,7 @@ const WorkoutInfoModal = ({
         <div className={styles.detailBody}>
           <section aria-labelledby="detail-exercises-title">
             <h4 id="detail-exercises-title" className={styles.detailSectionTitle}>
-              Exercises
+              {t('exercises')}
             </h4>
 
             <ul className={styles.exerciseList}>{renderExercises()}</ul>
@@ -86,7 +88,7 @@ const WorkoutInfoModal = ({
           {workout.nextNote ? (
             <section aria-labelledby="detail-next-title">
               <h4 id="detail-next-title" className={styles.detailSectionTitle}>
-                Next Session
+                {t('nextSession')}
               </h4>
               <p className={`${styles.note} ${styles.notePlan}`}>{workout.nextNote}</p>
             </section>
@@ -95,7 +97,7 @@ const WorkoutInfoModal = ({
           {workout.review ? (
             <section aria-labelledby="detail-review-title">
               <h4 id="detail-review-title" className={styles.detailSectionTitle}>
-                Review
+                {t('review')}
               </h4>
               <p className={styles.note}>{workout.review}</p>
             </section>

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import type { Workout } from '@/entities/workout/model/types'
@@ -12,32 +13,34 @@ const WorkoutCreateButton = ({
   workout: Workout
   controls: { onClick: () => void; label: string; isActive: boolean }[]
 }) => {
+  const t = useTranslations('features.createWorkout')
+
   const [isButtonClicked, setIsButtonClicked] = useState(false)
 
   const { onClick } = useCreateWorkout(workout, controls)
 
   const check = () => {
     if (controls[0].isActive && !workout.date) {
-      return 'введите свою дату или уберите флаг'
+      return t('enterDateOrRemoveFlag')
     } else if (controls[1].isActive && !workout.nextNote) {
-      return 'введите заметку для следующей тренировки или уберите флаг'
+      return t('enterNoteOrRemoveFlag')
     } else if (controls[2].isActive && !workout.review) {
-      return 'введите ревью или уберите флаг'
+      return t('enterReviewOrRemoveFlag')
     } else if (workout.exercises.length === 0) {
-      return 'должно быть хотя бы одно упражнение'
+      return t('atLeastOneExercise')
     }
 
     for (const exercise of workout.exercises) {
       if (exercise.sets.length === 0) {
-        return 'в каждом упранении должен быть хотя бы один подход'
+        return t('atLeastOneSetPerExercise')
       }
 
       if (exercise.sets.some((set) => !set.isConfirmed)) {
-        return 'подтвердите все существующие подходы'
+        return t('confirmAllSets')
       }
 
       if (!exercise.isConfirmed) {
-        return 'подтвердите все существующие упражнения'
+        return t('confirmAllExercises')
       }
     }
 
@@ -50,7 +53,7 @@ const WorkoutCreateButton = ({
         <ErrorMessage id="workout-create-error" errorMessage={check() ?? undefined} />
       ) : null}
       <PrimaryButton
-        text="Create workout"
+        text={t('createWorkout')}
         width="100%"
         onClick={() => {
           setIsButtonClicked(true)

@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import styles from './RestRow.module.scss'
 
 const RestRow = ({
@@ -11,6 +13,8 @@ const RestRow = ({
   state: 'confirmed' | 'unconfirmed'
   onClick: () => void
 }) => {
+  const t = useTranslations('entities.workout')
+
   if (timeMode === 'base') {
     return state === 'unconfirmed' ? (
       <button
@@ -32,7 +36,7 @@ const RestRow = ({
           <circle cx="12" cy="12" r="10" />
           <path d="M12 6v6l4 2" />
         </svg>
-        <span className={styles.restLabel}>Rest</span>
+        <span className={styles.restLabel}>{t('rest')}</span>
         <span className={styles.restValue}>{restTime}</span>
         <span className={styles.restCaret} aria-hidden="true">
           <svg
@@ -65,7 +69,7 @@ const RestRow = ({
           <circle cx="12" cy="12" r="10" />
           <path d="M12 6v6l4 2" />
         </svg>
-        <span className={styles.restLabel}>Rest</span>
+        <span className={styles.restLabel}>{t('rest')}</span>
         <span className={styles.restValue}>{restTime}</span>
         <span className={styles.restCaret} aria-hidden="true">
           <svg
@@ -101,8 +105,8 @@ const RestRow = ({
         <circle cx="12" cy="12" r="10" />
         <path d="M12 6v6l4 2" />
       </svg>
-      <span className={styles.restLabel}>Rest per set</span>
-      <span className={`${styles.restValue} ${styles.restBadge}`}>Custom</span>
+      <span className={styles.restLabel}>{t('restPerSet')}</span>
+      <span className={`${styles.restValue} ${styles.restBadge}`}>{t('custom')}</span>
     </div>
   )
 }

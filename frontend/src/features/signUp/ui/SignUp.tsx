@@ -1,23 +1,26 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 
 import { ErrorMessage, Input, Link, PrimaryButton } from '@/shared/ui'
 
-import { SignUpSchema, type SignUp as SignUpType } from '../model/SignUpSchema'
+import { createSignUpSchema, type SignUp as SignUpType } from '../model/SignUpSchema'
 import useSignUp from '../model/useSignUp'
 
 import styles from './SignUp.module.scss'
 
 const SignUp = () => {
+  const t = useTranslations('features.signUp')
+
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<SignUpType>({
-    resolver: zodResolver(SignUpSchema),
+    resolver: zodResolver(createSignUpSchema(t)),
     defaultValues: {
       name: '',
       password: '',
@@ -32,17 +35,17 @@ const SignUp = () => {
   const confirmPasswordErrorMessage = errors.confirmPassword?.message
 
   return (
-    <form className={styles.form} aria-label="Sign up" onSubmit={handleSubmit(onSubmit)}>
+    <form className={styles.form} aria-label={t('title')} onSubmit={handleSubmit(onSubmit)}>
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-name">
-          Name
+          {t('name')}
         </label>
         <Input<SignUpType>
           register={register}
           name="name"
           id="sign-up-name"
           type="text"
-          placeholder="e.g. egor"
+          placeholder={t('namePlaceholder')}
           autoComplete="username"
         />
         <ErrorMessage id="sign-up-name-error" errorMessage={nameErrorMessage} />
@@ -50,14 +53,14 @@ const SignUp = () => {
 
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-password">
-          Password
+          {t('password')}
         </label>
         <Input<SignUpType>
           register={register}
           name="password"
           id="sign-up-password"
           type="password"
-          placeholder="e.g. 1qaz2wsx"
+          placeholder={t('passwordPlaceholder')}
           autoComplete="new-password"
         />
         <ErrorMessage id="sign-up-password" errorMessage={passwordErrorMessage} />
@@ -65,14 +68,14 @@ const SignUp = () => {
 
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-up-confirm-password">
-          Confirm password
+          {t('confirmPassword')}
         </label>
         <Input<SignUpType>
           register={register}
           name="confirmPassword"
           id="sign-up-confirm-password"
           type="password"
-          placeholder="Repeat your password"
+          placeholder={t('confirmPasswordPlaceholder')}
           autoComplete="new-password"
         />
         <ErrorMessage
@@ -82,12 +85,12 @@ const SignUp = () => {
       </div>
 
       <PrimaryButton
-        text={isSubmitting ? 'Signing up...' : 'Sign up'}
+        text={isSubmitting ? t('signingUp') : t('signUpButton')}
         type="submit"
         disabled={isSubmitting}
       />
 
-      <Link href="/sign-in" text="Have account? Sign in" />
+      <Link href="/sign-in" text={t('haveAccount')} />
     </form>
   )
 }

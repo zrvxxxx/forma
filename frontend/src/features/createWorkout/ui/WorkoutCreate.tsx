@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
 
 import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
@@ -19,6 +20,8 @@ import WorkoutNotes from './parts/WorkoutNotes'
 import styles from './WorkoutCreate.module.scss'
 
 const WorkoutCreate = () => {
+  const t = useTranslations('features.createWorkout')
+
   const [workout, setWorkout] = useState<Workout>({
     date: null,
     review: null,
@@ -82,7 +85,7 @@ const WorkoutCreate = () => {
 
       <WorkoutDate isActive={controls[0].isActive} setDate={setDate} />
 
-      {workout.exercises.length === 0 ? <Empty text="Create your first exercise" /> : null}
+      {workout.exercises.length === 0 ? <Empty text={t('emptyExercise')} /> : null}
 
       <div className={styles.exercises}>{renderExercises()}</div>
 
@@ -92,7 +95,7 @@ const WorkoutCreate = () => {
         setWorkout={setWorkout}
       />
 
-      <SecondButton text="Add exercise" onClick={() => setIsExerciseAddModalActive(true)}>
+      <SecondButton text={t('addExercise')} onClick={() => setIsExerciseAddModalActive(true)}>
         <PlusSvg width={16} height={16} />
       </SecondButton>
 

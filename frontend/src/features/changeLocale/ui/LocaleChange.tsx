@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 
 import { setUserLocale } from '@/shared/config/i18n/actions'
@@ -21,6 +21,7 @@ const LOCALES: { locale: Locale; name: string }[] = [
 
 const LocaleChange = () => {
   const locale = useLocale() as Locale
+  const t = useTranslations('features.changeLocale')
 
   const { register, getValues } = useForm<LocaleChangeType>({
     resolver: zodResolver(LocaleChangeSchema),
@@ -44,7 +45,7 @@ const LocaleChange = () => {
       <div className={styles.card}>
         <div className={styles.row}>
           <label htmlFor="language-select" className={styles.label}>
-            Language
+            {t('language')}
           </label>
           <select
             {...register('locale')}

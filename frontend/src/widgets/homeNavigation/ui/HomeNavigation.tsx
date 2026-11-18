@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
 import { useUser } from '@/app/_providers/UserProvider'
 import { PlusSvg } from '@/shared/ui'
@@ -9,6 +10,7 @@ import styles from './HomeNavigation.module.scss'
 
 const HomeNavigation = () => {
   const { user } = useUser()
+  const t = useTranslations('widgets.homeNavigation')
 
   return (
     <nav className={styles.menu} aria-label="Main navigation">
@@ -23,7 +25,7 @@ const HomeNavigation = () => {
         <span className={styles.icon} aria-hidden="true">
           <PlusSvg />
         </span>
-        <span className={styles.label}>NEW WORKOUT</span>
+        <span className={styles.label}>{t('newWorkout')}</span>
         <span className={`kbd-badge ${styles.kbd}`}>N</span>
       </Link>
 
@@ -51,7 +53,7 @@ const HomeNavigation = () => {
             <path d="M12 7v5l4 2" />
           </svg>
         </span>
-        <span className={styles.label}>HISTORY</span>
+        <span className={styles.label}>{t('history')}</span>
         <span className={`kbd-badge ${styles.kbd}`}>H</span>
       </Link>
 
@@ -78,7 +80,7 @@ const HomeNavigation = () => {
             <circle cx="12" cy="12" r="3" />
           </svg>
         </span>
-        <span className={styles.label}>SETTINGS</span>
+        <span className={styles.label}>{t('settings')}</span>
         <span className={`kbd-badge ${styles.kbd}`}>S</span>
       </Link>
     </nav>

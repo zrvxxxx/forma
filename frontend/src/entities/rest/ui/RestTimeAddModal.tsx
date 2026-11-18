@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
 import { useRef } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -6,7 +7,7 @@ import parser from '@/shared/lib/parser'
 import { PrimaryButton, ErrorMessage } from '@/shared/ui'
 
 import {
-  RestTimeAddModalSchema,
+  createRestTimeAddModalSchema,
   type RestTimeAddModal as RestTimeAddModalType,
 } from '../model/RestTimeAddModalSchema'
 import type { RestTimeAddModalProps } from '../model/types'
@@ -14,6 +15,7 @@ import type { RestTimeAddModalProps } from '../model/types'
 import styles from './RestTimeAddModal.module.scss'
 
 const RestTimeAddModal = (props: RestTimeAddModalProps) => {
+  const t = useTranslations('entities.rest')
   const { initialTime, setTime, setIsModalActive } = props
 
   const isSubmittedRef = useRef(false)
@@ -27,7 +29,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
     formState: { errors },
   } = useForm<RestTimeAddModalType>({
     mode: 'onTouched',
-    resolver: zodResolver(RestTimeAddModalSchema),
+    resolver: zodResolver(createRestTimeAddModalSchema(t)),
     defaultValues: {
       minutes: parser(initialTime, ':').first,
       seconds: parser(initialTime, ':').second,
@@ -69,12 +71,12 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
       >
         <div className={styles.modalHeader}>
           <h3 id="rest-time-title" className={styles.modalTitle}>
-            Rest Time
+            {t('restTime')}
           </h3>
           <button
             type="button"
             className={styles.iconButton}
-            aria-label="Close"
+            aria-label={t('close')}
             onClick={() => setIsModalActive()}
           >
             <svg
@@ -101,12 +103,12 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
               inputMode="numeric"
               defaultValue={getValues().minutes}
               maxLength={2}
-              aria-label="Minutes"
+              aria-label={t('minutesAria')}
               aria-invalid={Boolean(minutesError)}
               aria-describedby={minutesError ? 'rest-time-error' : undefined}
               className={`${styles.timeInput} ${minutesError && isSubmittedRef.current ? styles.timeInputError : ''}`}
             />
-            <span className={styles.timeUnit}>Min</span>
+            <span className={styles.timeUnit}>{t('minutes')}</span>
           </label>
           <span className={styles.timeColon} aria-hidden="true">
             :
@@ -118,12 +120,12 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
               inputMode="numeric"
               defaultValue={getValues().seconds}
               maxLength={2}
-              aria-label="Seconds"
+              aria-label={t('secondsAria')}
               aria-invalid={Boolean(secondsError)}
               aria-describedby={secondsError ? 'rest-time-error' : undefined}
               className={`${styles.timeInput} ${secondsError && isSubmittedRef.current ? styles.timeInputError : ''}`}
             />
-            <span className={styles.timeUnit}>Sec</span>
+            <span className={styles.timeUnit}>{t('secAbbr')}</span>
           </label>
         </div>
 
@@ -132,7 +134,7 @@ const RestTimeAddModal = (props: RestTimeAddModalProps) => {
         ) : null}
 
         <div className={styles.modalActions}>
-          <PrimaryButton text="Save" onClick={save} />
+          <PrimaryButton text={t('save')} onClick={save} />
         </div>
       </div>
     </div>

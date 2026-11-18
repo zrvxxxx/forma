@@ -1,10 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
 import { memo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import parser from '@/shared/lib/parser'
 
-import { SetInputSchema, type SetInput as SetInputType } from '../model/SetInputSchema'
+import {
+  createSetInputSchema,
+  type SetInput as SetInputType,
+} from '../model/SetInputSchema'
 import type { SetInputProps } from '../model/types'
 
 import Input from './parts/Input'
@@ -22,6 +26,8 @@ const SetInput = (props: SetInputProps) => {
     deleteSet,
   } = props
 
+  const t = useTranslations('entities.set')
+
   const [formState, setFormState] = useState<'input' | 'parsedBlock'>('input')
 
   const [isClickingButton, setIsClickingButton] = useState(false)
@@ -36,7 +42,7 @@ const SetInput = (props: SetInputProps) => {
     formState: { errors },
   } = useForm<SetInputType>({
     mode: 'onTouched',
-    resolver: zodResolver(SetInputSchema),
+    resolver: zodResolver(createSetInputSchema(t)),
     defaultValues: {
       input: '',
     },
