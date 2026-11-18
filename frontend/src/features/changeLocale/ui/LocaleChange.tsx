@@ -14,17 +14,30 @@ import {
 
 import styles from './LocaleChange.module.scss'
 
+const LOCALES: { locale: Locale; name: string }[] = [
+  { locale: 'ru', name: 'Русский' },
+  { locale: 'en', name: 'English' },
+]
+
 const LocaleChange = () => {
+  const locale = useLocale() as Locale
+
   const { register, getValues } = useForm<LocaleChangeType>({
     resolver: zodResolver(LocaleChangeSchema),
-    defaultValues: async () => {
-      const locale = useLocale() as Locale
-
-      return {
-        locale,
-      }
+    defaultValues: {
+      locale,
     },
   })
+
+  const renderOptions = () => {
+    const firstLocale = [LOCALES.find((locale) => locale.locale === getValues().locale)]
+
+    const secondLocales = LOCALES.filter((locale) => locale.locale !== getValues().locale)
+
+    return [...firstLocale, ...secondLocales].map((locale) => (
+      <option value={locale?.locale}>{locale?.name}</option>
+    ))
+  }
 
   return (
     <section className={styles.section}>
@@ -38,10 +51,9 @@ const LocaleChange = () => {
             id="language-select"
             className={styles.select}
             defaultValue="ru"
-            onChange={() => setUserLocale(getValues().locale)}
+            onChange={(e) => setUserLocale(e.target.value as Locale)}
           >
-            <option value="ru">Русский</option>
-            <option value="en">English</option>
+            {renderOptions()}
           </select>
         </div>
       </div>
