@@ -165,11 +165,11 @@
     }
   },
   "widgets": {
-  "changeLocale": {
-    "title": "Язык",
-    "caption": "Выберите язык интерфейса.",
-    "language": "Язык"
-  },
+    "changeLocale": {
+      "title": "Язык",
+      "caption": "Выберите язык интерфейса.",
+      "language": "Язык"
+    },
     "homeNavigation": {
       "newWorkout": "НОВАЯ ТРЕНИРОВКА",
       "history": "ИСТОРИЯ",

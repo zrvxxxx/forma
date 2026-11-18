@@ -1,6 +1,5 @@
-import NotFound from "@/_pages/notFound";
+import NotFound from '@/_pages/notFound'
 
-export default function() {
+export default function () {
   return <NotFound />
 }
-

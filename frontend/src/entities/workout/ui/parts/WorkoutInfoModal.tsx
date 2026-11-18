@@ -1,13 +1,13 @@
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import type { Set } from '@/entities/set/model/types'
+import timeParser from '@/shared/lib/timeParser'
 import { CrossIcon, LinkButton } from '@/shared/ui'
 
 import type { Workout } from '../../model/types'
 
 import styles from './WorkoutInfoModal.module.scss'
-import timeParser from '@/shared/lib/timeParser'
 
 const WorkoutInfoModal = ({
   workout,
@@ -19,10 +19,27 @@ const WorkoutInfoModal = ({
   const t = useTranslations('entities.workout')
   const [allTime, setAllTime] = useState(0)
 
+  let allRestTime = 0
+
   const renderSets = (sets: Set[]) => {
     return sets.map((set, i) => {
       if (set.restTime) {
-        setAllTime((prev) => prev + Number(set.restTime))
+        const time = timeParser(set.restTime) as { minutes: string; seconds: string }
+        allRestTime += Number(set.restTime)
+
+        return (
+          <li className={styles.setItem} key={crypto.randomUUID()}>
+            <span className={styles.setTag}>{t('setTag', { index: i + 1 })}</span>
+            <span className={styles.setValue}>
+              {set.weight && set.weight > 0
+                ? `${set.weight} ${t('kg')} × `
+                : `${set.repetitions} ${t('repetitions')}`}
+            </span>
+            <span
+              className={styles.setRest}
+            >{`${Number(time.minutes) > 0 ? `${time.minutes} ${t('min')}` : ''} ${`${time.seconds} ${t('sec')}`}`}</span>
+          </li>
+        )
       }
 
       return (
@@ -33,23 +50,37 @@ const WorkoutInfoModal = ({
               ? `${set.weight} ${t('kg')} × `
               : `${set.repetitions} ${t('repetitions')}`}
           </span>
-          <span className={styles.setRest}>{set?.restTime}</span>
         </li>
       )
     })
   }
 
-  const renderExercises = () => {
-    return workout.exercises.map((exercise) => {
+  const renderExercises = useMemo(() => {
+    const render = workout.exercises.map((exercise) => {
       if (exercise.restTime) {
-        setAllTime((prev) => prev + (Number(exercise.restTime) * exercise.sets.length))
+        const time = timeParser(exercise.restTime) as { minutes: string; seconds: string }
+        allRestTime += Number(exercise.restTime)
+
+      return (
+        <li className={styles.exerciseItem} key={crypto.randomUUID()}>
+          <div className={styles.exerciseHead}>
+            <span className={styles.exerciseName}>{exercise.name}</span>
+            <span className={styles.exerciseSummary}>{
+              `${Number(time.minutes) > 0 ? `${time.minutes} ${t('min')}` : ''} ${`${time.seconds} ${t('sec')}`}`
+            }</span>
+            <span className={styles.exerciseSummary}>
+              {exercise.sets.length} {t('sets')}
+            </span>
+          </div>
+          <ul className={styles.setList}>{renderSets(exercise.sets)}</ul>
+        </li>
+      )
       }
 
       return (
         <li className={styles.exerciseItem} key={crypto.randomUUID()}>
           <div className={styles.exerciseHead}>
             <span className={styles.exerciseName}>{exercise.name}</span>
-            {exercise.restTime ? <span className={styles.exerciseSummary}>{exercise.restTime}</span> : null}
             <span className={styles.exerciseSummary}>
               {exercise.sets.length} {t('sets')}
             </span>
@@ -58,9 +89,13 @@ const WorkoutInfoModal = ({
         </li>
       )
     })
-  }
 
-  const { minutes, seconds } = timeParser(allTime)
+    setAllTime(allRestTime)
+
+    return render
+  }, [workout])
+
+  const { minutes, seconds } = timeParser(allTime) as { minutes: string; seconds: string }
 
   return (
     <div className={styles.modalOverlay} role="presentation">
@@ -90,7 +125,7 @@ const WorkoutInfoModal = ({
               {t('exercises')}
             </h4>
 
-            <ul className={styles.exerciseList}>{renderExercises()}</ul>
+            <ul className={styles.exerciseList}>{renderExercises}</ul>
           </section>
 
           {workout.nextNote ? (
