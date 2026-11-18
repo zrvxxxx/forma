@@ -2,6 +2,24 @@
   margin-bottom: 34px;
 }
 
+.sectionHead {
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-size: v.$font-size-sm;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.sectionCaption {
+  margin-top: 4px;
+  font-size: v.$font-size-md;
+  color: var(--color-text-muted);
+}
+
 .card {
   @include m.flex-column(flex-start, stretch, 18px);
 

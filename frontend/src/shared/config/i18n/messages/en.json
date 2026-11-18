@@ -165,9 +165,11 @@
     }
   },
   "widgets": {
-    "changeLocale": {
-      "language": "Language"
-    },
+  "changeLocale": {
+    "title": "Language",
+    "caption": "Choose the interface language.",
+    "language": "Language"
+  },
     "homeNavigation": {
       "newWorkout": "NEW WORKOUT",
       "history": "HISTORY",
