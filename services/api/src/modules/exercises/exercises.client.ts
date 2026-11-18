@@ -7,7 +7,7 @@ import { ExerciseType } from './exercises.entity.js'
 export class ExercisesClient {
   constructor(private readonly config: ConfigService) {}
 
-  async get(lang = 'en') {
+  async get(lang: 'en' | 'ru') {
     const res = await fetch(
       `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`,
     )
@@ -21,7 +21,7 @@ export class ExercisesClient {
   }
 
   async getSlugs(): Promise<Set<string>> {
-    const exercises = await this.get()
+    const exercises = await this.get('en')
     return new Set(exercises.map((e) => e.slug))
   }
 }

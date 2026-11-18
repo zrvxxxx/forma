@@ -1,8 +1,9 @@
 import api from '@/shared/api/api'
+import type { Locale } from '@/shared/config/i18n/config'
 
 const exerciseApi = {
-  async get() {
-    return await api(`exercises`)
+  async get(lang: Locale) {
+    return await api(`exercises?lang=${lang}`)
   },
 }
 
