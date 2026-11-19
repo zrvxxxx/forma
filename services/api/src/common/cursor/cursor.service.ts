@@ -1,7 +1,9 @@
 import crypto from 'crypto'
 
-import { BadRequestException, Injectable } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
+
+import { BadUserRequestException } from '#exceptions/bad-request.js'
 
 @Injectable()
 export class Cursor {
@@ -33,7 +35,7 @@ export class Cursor {
       const dec = Buffer.concat([decipher.update(enc), decipher.final()])
       return JSON.parse(dec.toString('utf8')) as unknown
     } catch {
-      throw new BadRequestException('невалидный курсор')
+      throw new BadUserRequestException('невалидный курсор')
     }
   }
 }

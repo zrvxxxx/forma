@@ -31,10 +31,7 @@ export class ExercisesClient {
   }
 
   async getSlugs(): Promise<Set<string>> {
-    const exercises = await this.get('en')
-    if (!exercises) {
-      throw new BadServiceGetawayExeption('сервис не отвечает')
-    }
+    const exercises = await this.get('en') as { name: string, slug: string }[]
 
     return new Set(exercises.map((e) => e.slug))
   }
