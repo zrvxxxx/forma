@@ -1,6 +1,6 @@
 import { BadRequestException } from '@nestjs/common'
 
-export class BadRequestExeption extends BadRequestException {
+export class BadUserRequestException extends BadRequestException {
   constructor(message: string) {
     super({
       success: false,

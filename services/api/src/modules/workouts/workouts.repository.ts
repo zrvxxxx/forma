@@ -22,9 +22,6 @@ export class WorkoutsRepository {
       cursorCondition = `AND (w.performed_on, w.created_at) < ($3, $4)`
     }
 
-    console.log(cursor)
-    console.log(params)
-
     const query = `
       SELECT 
         w.id AS id, 
@@ -59,7 +56,6 @@ export class WorkoutsRepository {
       LIMIT $2;
     `
     const { rows } = await this.db.query(query, params)
-    console.log(rows)
     return rows as Workout[] | []
   }
 

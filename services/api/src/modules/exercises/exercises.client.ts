@@ -1,5 +1,7 @@
-import { Injectable } from '@nestjs/common'
+import { HttpException, Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
+
+import { BadServiceGetawayExeption } from '#exceptions/bad-geteway.js'
 
 import { ExerciseType } from './exercises.entity.js'
 
@@ -8,20 +10,32 @@ export class ExercisesClient {
   constructor(private readonly config: ConfigService) {}
 
   async get(lang: 'en' | 'ru') {
-    const res = await fetch(
-      `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`,
-    )
-    if (!res.ok) {
-      throw new Error()
+    const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`
+
+    try {
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(5000)
+      })
+      if (!res.ok) {
+        throw new BadServiceGetawayExeption('сервис не отвечает')
+      } 
+
+      const { data } = await res.json()
+
+      return data as (ExerciseType & { name: string })[]
+    } catch (error) {
+      if (error instanceof HttpException) {
+        throw error
+      }
     }
-
-    const { data } = await res.json()
-
-    return data as (ExerciseType & { name: string })[]
   }
 
   async getSlugs(): Promise<Set<string>> {
     const exercises = await this.get('en')
+    if (!exercises) {
+      throw new BadServiceGetawayExeption('сервис не отвечает')
+    }
+
     return new Set(exercises.map((e) => e.slug))
   }
 }
