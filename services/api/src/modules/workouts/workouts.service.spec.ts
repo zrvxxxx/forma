@@ -138,6 +138,7 @@ describe('WorkoutsService', () => {
 
       expect(result.workouts[0].exercises[0]).toEqual({
         id: 'ex-1',
+        name: 'Squat',
         restType: 'custom',
         sets: [],
       })
@@ -146,7 +147,7 @@ describe('WorkoutsService', () => {
     it('returns next_cursor when workouts length reaches limit', async () => {
       const service = makeService()
 
-      const workouts = Array(20).fill({ id: 'last', date: '2024-01-15', exercises: [] })
+      const workouts = Array(20).fill({ id: 'last', date: '2024-01-15', createdAt: '2024-01-15T10:00:00Z', exercises: [] })
       repositoryMock.get.mockResolvedValue(workouts)
       exercisesClientMock.get.mockResolvedValue([])
       cursorMock.encodeCursor.mockReturnValue('encoded-cursor')
@@ -154,7 +155,7 @@ describe('WorkoutsService', () => {
       const result = await service.get('user-1', { limit: 20 })
 
       expect(cursorMock.encodeCursor).toHaveBeenCalledWith({
-        id: 'last',
+        createdAt: '2024-01-15T10:00:00Z',
         date: '2024-01-15',
       })
       expect(result).toEqual({

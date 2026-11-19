@@ -27,9 +27,9 @@ test('workout create page adds exercise and set', async ({ page }) => {
   await page.keyboard.type('10!60', { delay: 50 })
   await page.waitForTimeout(100)
 
-  await page.getByRole('button', { name: 'Confirm set' }).first().click()
+  await page.getByRole('button', { name: 'Confirm' }).first().click()
   await page.waitForTimeout(100)
-  await page.getByRole('button', { name: 'Confirm set' }).first().click()
+  await page.getByRole('button', { name: 'Confirm' }).first().click()
 
   await expect(page.getByText('repetitions')).toBeVisible()
   await expect(page.getByText('kg')).toBeVisible()
