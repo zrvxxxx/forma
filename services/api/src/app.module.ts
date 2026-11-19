@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
+import { APP_GUARD } from '@nestjs/core'
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
 
 import { CursorModule } from '#cursor/cursor.module.js'
 
@@ -12,6 +14,11 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
 
 @Module({
   imports: [
+    ThrottlerModule.forRoot({
+      throttlers: [
+        { ttl: 60_000, limit: 100 }
+      ]
+    }),
     ConfigModule.forRoot({
       isGlobal: true,
       validate: validateEnv,
@@ -25,6 +32,11 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
     ExercisesModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+  ]
 })
 export class AppModule {}

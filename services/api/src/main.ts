@@ -10,6 +10,7 @@ import { REDIS_CLIENT } from './core/database/redis.provider.js'
 async function bootstrap() {
   const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter())
 
+  app.useSecurityHeaders()
   app.enableCors()
   app.setGlobalPrefix('api/v1')
 

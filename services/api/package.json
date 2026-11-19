@@ -45,11 +45,12 @@
     "test:e2e": "vitest run --config ./vitest.config.integration.ts"
   },
   "dependencies": {
-    "@nestjs/common": "^12.0.1",
+    "@nestjs/common": "^12.5.1",
     "@nestjs/config": "^12.0.1",
-    "@nestjs/core": "^12.0.1",
-    "@nestjs/platform-express": "^12.0.1",
+    "@nestjs/core": "^12.5.1",
+    "@nestjs/platform-express": "^12.5.1",
     "@nestjs/platform-node": "^12.3.2",
+    "@nestjs/throttler": "^6.8.0",
     "argon2": "^0.45.1",
     "connect-redis": "^10.0.0",
     "express-session": "^1.19.0",
