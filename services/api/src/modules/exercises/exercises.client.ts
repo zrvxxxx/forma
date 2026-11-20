@@ -5,13 +5,24 @@ import { BadServerGetawayException } from '#exceptions/bad-geteway.js'
 import { GatewayServerTimeoutException } from '#exceptions/gateway-server-timeout.js'
 import { InternalServerErrorException } from '#exceptions/internal-server-error.js'
 
+import { CacheKeys } from '../../core/cache/cache-key.js'
+import { CacheService } from '../../core/cache/cache.service.js'
+
 import { ExerciseType } from './exercises.entity.js'
 
 @Injectable()
 export class ExercisesClient {
-  constructor(private readonly config: ConfigService) {}
+  constructor(
+    private readonly config: ConfigService,
+    private readonly cache: CacheService
+  ) {}
 
   async get(lang: 'en' | 'ru') {
+    const cachedValue = this.cache.get(CacheKeys.translations(lang))
+    if (cachedValue) {
+      return cachedValue as (ExerciseType & { name: string })[]
+    }
+
     const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`
 
     try {
@@ -28,6 +39,8 @@ export class ExercisesClient {
       }
 
       const { data } = await res.json()
+
+      this.cache.set(CacheKeys.translations(lang), data, 60_000_000)
 
       return data as (ExerciseType & { name: string })[]
     } catch (err) {
