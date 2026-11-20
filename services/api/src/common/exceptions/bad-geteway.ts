@@ -1,6 +1,6 @@
 import { BadGatewayException } from '@nestjs/common'
 
-export class BadServiceGetawayExeption extends BadGatewayException {
+export class BadServerGetawayException extends BadGatewayException {
   constructor(message: string) {
     super({
       success: false,

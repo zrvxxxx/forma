@@ -14,7 +14,7 @@ export const envSchema = z.object({
   REDIS_URL: z.url().refine((u) => /^rediss?:\/\//.test(u), 'Ожидается redis:// или rediss://'),
 
   SESSION_SECRET: z.string(),
-  CURSOR_KEY: z.string()
+  CURSOR_KEY: z.string(),
 })
 
 export type Env = z.infer<typeof envSchema>

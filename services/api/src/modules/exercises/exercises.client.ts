@@ -1,7 +1,9 @@
 import { HttpException, Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 
-import { BadServiceGetawayExeption } from '#exceptions/bad-geteway.js'
+import { BadServerGetawayException } from '#exceptions/bad-geteway.js'
+import { GatewayServerTimeoutException } from '#exceptions/gateway-server-timeout.js'
+import { InternalServerErrorException } from '#exceptions/internal-server-error.js'
 
 import { ExerciseType } from './exercises.entity.js'
 
@@ -15,24 +17,38 @@ export class ExercisesClient {
     try {
       const res = await fetch(url, {
         headers: { 'x-secret-key': this.config.getOrThrow('EXERCISE_LIBRARY_KEY') },
-        signal: AbortSignal.timeout(5000)
+        signal: AbortSignal.timeout(5000),
       })
       if (!res.ok) {
-        throw new BadServiceGetawayExeption('сервис не отвечает')
-      } 
+        if (res.status === 401 || res.status === 403) {
+          throw new InternalServerErrorException('Ошибка конфигурации сервиса')
+        }
+
+        throw new BadServerGetawayException('сервис не отвечает')
+      }
 
       const { data } = await res.json()
 
       return data as (ExerciseType & { name: string })[]
-    } catch (error) {
-      if (error instanceof HttpException) {
-        throw error
+    } catch (err) {
+      if (err instanceof HttpException) {
+        throw err
       }
+
+      if (err instanceof DOMException && err.name === 'TimeoutError') {
+        throw new GatewayServerTimeoutException('Превышено время ожидания сервиса упражнений')
+      }
+
+      if (err instanceof TypeError || err instanceof SyntaxError) {
+        throw new BadServerGetawayException('Сервис упражнений временно недоступен')
+      }
+
+      throw new InternalServerErrorException('Внутренняя ошибка сервера')
     }
   }
 
   async getSlugs(): Promise<Set<string>> {
-    const exercises = await this.get('en') as { name: string, slug: string }[]
+    const exercises = (await this.get('en')) as { name: string; slug: string }[]
 
     return new Set(exercises.map((e) => e.slug))
   }

@@ -32,7 +32,10 @@ export class WorkoutsService {
       throw new InternalServerErrorException()
     }
 
-    const exerciseTranslations = await this.exercises.get(data.lang) as { slug: string, name: string }[]
+    const exerciseTranslations = (await this.exercises.get(data.lang)) as {
+      slug: string
+      name: string
+    }[]
 
     const newWorkouts = workouts.map((workout) => {
       return {

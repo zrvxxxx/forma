@@ -15,9 +15,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
 @Module({
   imports: [
     ThrottlerModule.forRoot({
-      throttlers: [
-        { ttl: 60_000, limit: 100 }
-      ]
+      throttlers: [{ ttl: 60_000, limit: 100 }],
     }),
     ConfigModule.forRoot({
       isGlobal: true,
@@ -37,6 +35,6 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
     },
-  ]
+  ],
 })
 export class AppModule {}
