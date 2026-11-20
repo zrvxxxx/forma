@@ -5,6 +5,7 @@ export const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
 
   EXERCISE_LIBRARY_URL: z.string(),
+  EXERCISE_LIBRARY_KEY: z.string(),
 
   POSTGRES_URL: z
     .url()
@@ -13,9 +14,7 @@ export const envSchema = z.object({
   REDIS_URL: z.url().refine((u) => /^rediss?:\/\//.test(u), 'Ожидается redis:// или rediss://'),
 
   SESSION_SECRET: z.string(),
-  CURSOR_KEY: z.string(),
-
-  EXERCISES_SERVER_KEY: z.string()
+  CURSOR_KEY: z.string()
 })
 
 export type Env = z.infer<typeof envSchema>
