@@ -4,8 +4,10 @@ import { APP_GUARD } from '@nestjs/core'
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
 
 import { CursorModule } from '#cursor/cursor.module.js'
+import { GuardsModule } from '#guards/guards.module.js'
 
 import { validateEnv } from './config/env.js'
+import { CacheModule } from './core/cache/cache.module.js'
 import { CoreModule } from './core/core.module.js'
 import { AuthModule } from './modules/auth/auth.module.js'
 import { ExercisesModule } from './modules/exercises/exercises.module.js'
@@ -24,6 +26,8 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
     }),
     CoreModule,
     CursorModule,
+    CacheModule,
+    GuardsModule,
     AuthModule,
     UsersModule,
     WorkoutsModule,
