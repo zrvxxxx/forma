@@ -5,7 +5,7 @@ create table users (
   id            uuid primary key default gen_random_uuid(),
   name          citext not null unique
                 check (name = btrim(name) and char_length(name) between 1 and 50),
-  password_hash text not null,
+  password text not null,
   created_at    timestamptz not null default current_timestamp
 );
 
