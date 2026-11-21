@@ -24,7 +24,7 @@ const api = async (path: string, options?: RequestInit) => {
     return await response.json()
   } catch {
     return {
-      success: false
+      success: false,
     }
   }
 }

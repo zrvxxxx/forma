@@ -5,32 +5,25 @@ import type { Workout } from '@/entities/workout/model/types'
 
 import createWorkout from '../api/createWorkout'
 
-const useCreateWorkout = (
-  workout: Workout,
-  controls: { onClick: () => void; label: string; isActive: boolean }[],
-) => {
-  const router = useRouter()
-
-  const getSets = (sets: Set[]) => {
-    return sets.map((set) => {
-      if (set.restTime) {
-        return {
-          weight: set.weight,
-          repetitions: set.repetitions,
-          restTime: set.restTime,
-        }
-      }
-
+const getSets = (sets: Set[]) => {
+  return sets.map((set) => {
+    if (set.restTime) {
       return {
         weight: set.weight,
         repetitions: set.repetitions,
+        restTime: set.restTime,
       }
-    })
-  }
+    }
 
-  const body = {
-    ...workout,
-    exercises: workout.exercises.map((exercise) => {
+    return {
+      weight: set.weight,
+      repetitions: set.repetitions,
+    }
+  })
+}
+
+const getExercises = (workout: Workout) => {
+  return workout.exercises.map((exercise) => {
       if (exercise.restTime) {
         return {
           slug: exercise.slug,
@@ -45,7 +38,18 @@ const useCreateWorkout = (
         timeMode: exercise.timeMode,
         sets: getSets(exercise.sets),
       }
-    }),
+    })
+}
+
+const useCreateWorkout = (
+  workout: Workout,
+  controls: { onClick: () => void; label: string; isActive: boolean }[],
+) => {
+  const router = useRouter()
+
+  const body = {
+    ...workout,
+    exercises: getExercises(workout),
   }
 
   if (!controls[0].isActive) {

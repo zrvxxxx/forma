@@ -24,7 +24,7 @@ create index workouts_owner_performed_id_idx
 create table exercises (
   id         uuid primary key default gen_random_uuid(),
   workout_id uuid not null references workouts(id) on delete cascade,
-  name       varchar(100) not null,
+  slug       VARCHAR(50) not null check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
   rest_type  varchar(50) not null check (rest_type in ('base', 'custom')),
   rest_time  smallint check (rest_time is null or rest_time between 0 and 3599),
   position   smallint not null,
