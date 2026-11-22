@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
-import { APP_GUARD } from '@nestjs/core'
+import { APP_FILTER, APP_GUARD } from '@nestjs/core'
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
 
 import { CursorModule } from '#cursor/cursor.module.js'
 import { GuardsModule } from '#guards/guards.module.js'
 
+import { AllExceptionsFilter } from './common/filters/all-exceptions.js'
 import { validateEnv } from './config/env.js'
 import { CacheModule } from './core/cache/cache.module.js'
 import { CoreModule } from './core/core.module.js'
@@ -35,6 +36,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
   ],
   controllers: [],
   providers: [
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
