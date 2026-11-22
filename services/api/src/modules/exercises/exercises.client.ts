@@ -1,9 +1,5 @@
-import { HttpException, Injectable } from '@nestjs/common'
+import { BadGatewayException, GatewayTimeoutException, HttpException, Injectable, InternalServerErrorException } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-
-import { BadServerGetawayException } from '#exceptions/bad-geteway.js'
-import { GatewayServerTimeoutException } from '#exceptions/gateway-server-timeout.js'
-import { InternalServerErrorException } from '#exceptions/internal-server-error.js'
 
 import { CacheKeys } from '../../core/cache/cache-key.js'
 import { CacheService } from '../../core/cache/cache.service.js'
@@ -35,7 +31,7 @@ export class ExercisesClient {
           throw new InternalServerErrorException('Ошибка конфигурации сервиса')
         }
 
-        throw new BadServerGetawayException('сервис не отвечает')
+        throw new BadGatewayException('сервис не отвечает')
       }
 
       const { data } = await res.json()
@@ -49,11 +45,11 @@ export class ExercisesClient {
       }
 
       if (err instanceof DOMException && err.name === 'TimeoutError') {
-        throw new GatewayServerTimeoutException('Превышено время ожидания сервиса упражнений')
+        throw new GatewayTimeoutException('Превышено время ожидания сервиса упражнений')
       }
 
       if (err instanceof TypeError || err instanceof SyntaxError) {
-        throw new BadServerGetawayException('Сервис упражнений временно недоступен')
+        throw new BadGatewayException('Сервис упражнений временно недоступен')
       }
 
       throw new InternalServerErrorException('Внутренняя ошибка сервера')

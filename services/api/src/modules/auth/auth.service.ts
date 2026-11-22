@@ -1,9 +1,7 @@
-import { Injectable } from '@nestjs/common'
+import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common'
 
-import { UserUnauthorizedException } from '../../common/exceptions/user-unauthorized.js'
 import { UsersService } from '../users/users.service.js'
 
-import { UserAlreadyExistsException } from './auth.exception.js'
 import { Login } from './dto/login.js'
 import { Register } from './dto/register.js'
 import { PasswordService } from './password.service.js'
@@ -18,7 +16,7 @@ export class AuthService {
   async register({ name, password }: Register) {
     const isUserExist = await this.users.existsByName(name)
     if (isUserExist) {
-      throw new UserAlreadyExistsException('Пользователь с таким именем уже существует')
+      throw new ConflictException('Пользователь с таким именем уже существует')
     }
 
     const hashPassword = await this.password.hash(password)
@@ -32,12 +30,12 @@ export class AuthService {
   async login({ login, password }: Login) {
     const user = await this.users.findByName(login)
     if (!user) {
-      throw new UserUnauthorizedException()
+      throw new UnauthorizedException()
     }
 
     const isValid = await this.password.verify(user.password, password)
     if (!isValid) {
-      throw new UserUnauthorizedException()
+      throw new UnauthorizedException()
     }
 
     return {

@@ -1,8 +1,6 @@
-import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { Observable } from "rxjs";
-
-import { InvalidKeyException } from "../exceptions/invalid-key.js";
 
 @Injectable()
 export class ApiKeyGuard implements CanActivate {
@@ -13,7 +11,7 @@ export class ApiKeyGuard implements CanActivate {
     const secret = this.config.getOrThrow<string>('SECRET_SERVICE_KEY')
 
     if (req.headers['x-secret-key'] !== secret) {
-      throw new InvalidKeyException()
+      throw new UnauthorizedException()
     }
       
     return true
