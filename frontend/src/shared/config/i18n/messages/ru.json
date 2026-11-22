@@ -96,7 +96,7 @@
     "year1900To2100": "Год: от 1900 до 2100",
     "dateDoesNotExist": "Такой даты не существует",
     "invalidLoginOrPassword": "неверный логин или пароль",
-    "serverError": "Cервер не отвечает; Пожалуйста попробуйте ещё раз",
+    "SERVER_ERROR": "Cервер не отвечает; Пожалуйста попробуйте ещё раз",
     "userAlreadyExists": "пользователь с таким именем уже существует",
     "dayPlaceholder": "ДД",
     "monthPlaceholder": "ММ",

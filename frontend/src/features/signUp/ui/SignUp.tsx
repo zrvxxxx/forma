@@ -33,6 +33,7 @@ const SignUp = () => {
   const nameErrorMessage = errors.name?.message
   const passwordErrorMessage = errors.password?.message
   const confirmPasswordErrorMessage = errors.confirmPassword?.message
+  const serverError = errors.root?.server?.message
 
   return (
     <form className={styles.form} aria-label={t('title')} onSubmit={handleSubmit(onSubmit)}>
@@ -83,6 +84,8 @@ const SignUp = () => {
           errorMessage={confirmPasswordErrorMessage}
         />
       </div>
+
+      <ErrorMessage id='sign-up-server-error' errorMessage={serverError} />
 
       <PrimaryButton
         text={isSubmitting ? t('signingUp') : t('signUpButton')}

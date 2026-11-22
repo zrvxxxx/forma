@@ -1,6 +1,6 @@
 export class ApiError extends Error {
   readonly status: number
-  private readonly code: string
+  readonly code: string
 
   constructor(
     message: string,

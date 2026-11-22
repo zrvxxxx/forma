@@ -76,8 +76,8 @@ const useCreateWorkout = (
     onSuccess: () => {
       router.push('/')
     }, 
-    onError: () => {
-      setError(t('serverError'))
+    onError: (err: ApiError) => {
+      setError(t(`${t(err.code) ?? t('SERVER_ERROR')}`))
     }
   })
 
