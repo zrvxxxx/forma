@@ -1,3 +1,4 @@
+import { useMutation } from '@tanstack/react-query'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import type { UseFormSetError } from 'react-hook-form'
@@ -17,18 +18,22 @@ const useSignUp = (setError: UseFormSetError<SignUp>) => {
 
   const redirectTo = searchParams?.get('redirectTo') || '/'
 
-  const onSubmit = async (data: SignUp) => {
-    const response = await register(data)
+  const mutation = useMutation({
+    mutationFn: async (data: SignUp) => {
+      return await register(data)
+    },
+    onSuccess: (data) => {
+      setUser(data.name)
 
-    if (!response.success) {
+      router.push(redirectTo)
+    },
+    onError: () => {
       setError('name', { message: t('userAlreadyExists') })
-
-      return
     }
+  })
 
-    setUser(response.data.name)
-
-    router.push(redirectTo)
+  const onSubmit = async (data: SignUp) => {
+    return await mutation.mutateAsync(data)
   }
 
   return {
