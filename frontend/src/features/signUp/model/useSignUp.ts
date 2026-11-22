@@ -28,7 +28,7 @@ const useSignUp = (setError: UseFormSetError<SignUp>) => {
       router.push(redirectTo)
     },
     onError: () => {
-      setError('name', { message: t('userAlreadyExists') })
+      setError('name', { message: t('serverError') })
     }
   })
 

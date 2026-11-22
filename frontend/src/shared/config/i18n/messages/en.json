@@ -96,6 +96,7 @@
     "year1900To2100": "Year: from 1900 to 2100",
     "dateDoesNotExist": "Such a date does not exist",
     "invalidLoginOrPassword": "invalid login or password",
+    "serverError": "The server is not responding; please try again.",
     "userAlreadyExists": "user with this name already exists",
     "dayPlaceholder": "DD",
     "monthPlaceholder": "MM",

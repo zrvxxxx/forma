@@ -1,3 +1,4 @@
+import { useMutation } from '@tanstack/react-query'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import type { UseFormSetError } from 'react-hook-form'
@@ -17,18 +18,22 @@ const useSignIn = (setError: UseFormSetError<SignIn>) => {
 
   const redirectTo = searchParams?.get('redirectTo') || '/'
 
-  const onSubmit = async (data: SignIn) => {
-    const response = await login(data)
+  const mutation = useMutation({
+    mutationFn: async (data: SignIn) => {
+      return await login(data)
+    },
+    onSuccess: (data) => {
+      setUser(data.name)
 
-    if (!response.success) {
-      setError('root.server', { message: t('invalidLoginOrPassword') })
-
-      return
+      router.push(redirectTo)
+    },
+    onError: () => {
+      setError('root.server', { message: t('serverError') })
     }
+  })
 
-    setUser(response.data.name)
-
-    router.push(redirectTo)
+  const onSubmit = async (data: SignIn) => {
+    mutation.mutateAsync(data)
   }
 
   return {

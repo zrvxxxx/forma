@@ -1,7 +1,11 @@
+import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 
 import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
+import { ApiError } from '@/shared/lib/ApiError'
 
 import createWorkout from '../api/createWorkout'
 
@@ -46,6 +50,9 @@ const useCreateWorkout = (
   controls: { onClick: () => void; label: string; isActive: boolean }[],
 ) => {
   const router = useRouter()
+  const t = useTranslations('common')
+
+  const [error, setError] = useState<false | string>(false)
 
   const body = {
     ...workout,
@@ -58,16 +65,29 @@ const useCreateWorkout = (
     body.date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
   }
 
-  const onClick = async () => {
-    const { success } = await createWorkout(body)
-
-    if (success) {
+  const mutation = useMutation({
+    mutationFn: async () => {
+      const res = await createWorkout(body)
+      if (!res.success) {
+        throw new ApiError(res.message, res.code, res.status)
+      }
+      
+    },
+    onSuccess: () => {
       router.push('/')
+    }, 
+    onError: () => {
+      setError(t('serverError'))
     }
+  })
+
+  const onClick = async () => {
+    mutation.mutateAsync()
   }
 
   return {
     onClick,
+    error
   }
 }
 
