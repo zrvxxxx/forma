@@ -52,6 +52,7 @@ const useCreateWorkout = (
   const router = useRouter()
   const t = useTranslations('common')
 
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [error, setError] = useState<false | string>(false)
 
   const body = {
@@ -71,23 +72,33 @@ const useCreateWorkout = (
       if (!res.success) {
         throw new ApiError(res.message, res.code, res.status)
       }
-      
     },
     onSuccess: () => {
       router.push('/')
     }, 
     onError: (err: ApiError) => {
-      setError(t(`${t(err.code) ?? t('SERVER_ERROR')}`))
+      const message = (() => {
+        if (err.code && t.has(err.code)) {
+          return t(err.code);
+        }
+        return t('SERVER_ERROR');
+      })()
+      setError(message)
     }
   })
 
   const onClick = async () => {
-    mutation.mutateAsync()
+    setIsSubmitting(true)
+
+    await mutation.mutateAsync()
+
+    setIsSubmitting(false)
   }
 
   return {
     onClick,
-    error
+    error,
+    isSubmitting
   }
 }
 

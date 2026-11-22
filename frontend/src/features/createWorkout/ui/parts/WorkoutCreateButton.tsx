@@ -17,7 +17,7 @@ const WorkoutCreateButton = ({
 
   const [isButtonClicked, setIsButtonClicked] = useState(false)
 
-  const { error, onClick } = useCreateWorkout(workout, controls)
+  const { error, onClick, isSubmitting } = useCreateWorkout(workout, controls)
 
   const check = (() => {
     if (controls[0].isActive && !workout.date) {
@@ -53,7 +53,7 @@ const WorkoutCreateButton = ({
         <ErrorMessage id="workout-create-error" errorMessage={check ?? (error || undefined)} />
       ) : null}
       <PrimaryButton
-        text={t('createWorkout')}
+        text={isSubmitting ? t('creatingWorkout') : t('createWorkout')}
         width="100%"
         disabled={isButtonClicked && check ? true : false}
         onClick={() => {

@@ -34,12 +34,18 @@ const useSignIn = (setError: UseFormSetError<SignIn>) => {
       router.push(redirectTo)
     },
     onError: (err: ApiError) => {
-      setError('root.server', { message: t(`${t(err.code) ?? t('SERVER_ERROR')}`) })
+      const message = (() => {
+        if (err.code && t.has(err.code)) {
+          return t(err.code);
+        }
+        return t('SERVER_ERROR');
+      })()
+      setError('root.server', { message })
     }
   })
 
   const onSubmit = async (data: SignIn) => {
-    mutation.mutateAsync(data)
+    await mutation.mutateAsync(data)
   }
 
   return {
