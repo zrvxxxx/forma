@@ -8,6 +8,7 @@ import { ApiKeyGuard } from './common/guards/api-key.js';
 import { resolveReqId } from './common/utils/request-id.js';
 import { CoreModule } from './core/core.module.js';
 import { ExercisesModule } from './modules/exercises/exercises.module.js';
+import { HealthModule } from './modules/health/health.module.js';
 import { TranslationsModule } from './modules/translations/translations.module.js';
 
 @Module({
@@ -27,6 +28,7 @@ import { TranslationsModule } from './modules/translations/translations.module.j
         transport: process.env.NODE_ENV !== 'production' ? { target: 'pino-pretty' } : undefined,
       },
     }),
+    HealthModule,
     CoreModule,
     ExercisesModule,
     TranslationsModule,
