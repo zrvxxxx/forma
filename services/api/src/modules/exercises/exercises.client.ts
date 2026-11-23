@@ -6,6 +6,7 @@ import {
   InternalServerErrorException,
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
+import { ClsService } from 'nestjs-cls'
 
 import { CacheKeys } from '../../core/cache/cache-key.js'
 import { CacheService } from '../../core/cache/cache.service.js'
@@ -17,6 +18,7 @@ export class ExercisesClient {
   constructor(
     private readonly config: ConfigService,
     private readonly cache: CacheService,
+    private readonly cls: ClsService
   ) {}
 
   async get(lang: 'en' | 'ru') {
@@ -28,8 +30,12 @@ export class ExercisesClient {
     const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`
 
     try {
+      console.log(this.cls.getId())
       const res = await fetch(url, {
-        headers: { 'x-secret-key': this.config.getOrThrow('EXERCISE_LIBRARY_KEY') },
+        headers: { 
+          'x-secret-key': this.config.getOrThrow('EXERCISE_LIBRARY_KEY'),
+          'x-request-id': this.cls.getId(),
+        },
         signal: AbortSignal.timeout(5000),
       })
       if (!res.ok) {
