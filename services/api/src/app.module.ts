@@ -13,6 +13,7 @@ import { CacheModule } from './core/cache/cache.module.js'
 import { CoreModule } from './core/core.module.js'
 import { AuthModule } from './modules/auth/auth.module.js'
 import { ExercisesModule } from './modules/exercises/exercises.module.js'
+import { HealthModule } from './modules/health/health.module.js'
 import { UsersModule } from './modules/users/users.module.js'
 import { WorkoutsModule } from './modules/workouts/workouts.module.js'
 
@@ -38,6 +39,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
     }),
     CoreModule,
     CursorModule,
+    HealthModule,
     CacheModule,
     GuardsModule,
     AuthModule,
