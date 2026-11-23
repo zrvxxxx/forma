@@ -1,5 +1,6 @@
 import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus } from '@nestjs/common'
 import { HttpAdapterHost } from '@nestjs/core'
+import * as Sentry from '@sentry/nestjs';
 
 import { AppError } from '#exceptions/app.js'
 
@@ -11,7 +12,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const { httpAdapter } = this.httpAdapterHost
     const ctx = host.switchToHttp()
 
-    let status = HttpStatus.INTERNAL_SERVER_ERROR
+    let status: number = HttpStatus.INTERNAL_SERVER_ERROR
     let body: Record<string, unknown> = {
       code: 'INTERNAL_ERROR',
       message: 'Internal server error',
@@ -32,6 +33,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
         code: HttpStatus[status] ?? 'HTTP_ERROR',
         message: Array.isArray(raw) ? raw.join(', ') : raw,
       }
+    }
+
+    if (status >= 500) {
+      Sentry.captureException(exception);
     }
 
     httpAdapter.reply(
