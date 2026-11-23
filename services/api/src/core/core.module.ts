@@ -6,7 +6,7 @@ import { CacheModule } from './cache/cache.module.js'
 
 @Global()
 @Module({
-  providers: [CacheModule, DatabaseModule],
+  imports: [CacheModule, DatabaseModule],
   exports: [CacheModule, DatabaseModule],
 })
 export class CoreModule {}
