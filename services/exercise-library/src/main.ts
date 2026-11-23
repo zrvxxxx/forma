@@ -1,4 +1,4 @@
-import './instrument'
+import './instrument.js'
 
 import { NestFactory } from '@nestjs/core';
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
