@@ -38,6 +38,11 @@ services:
       - /app/node_modules
     ports:
       - "3002:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --header=\"x-secret-key: $$SECRET_SERVICE_KEY\" http://localhost:3000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     env_file:
       - ./services/exercise-library/.env
   postgres:
