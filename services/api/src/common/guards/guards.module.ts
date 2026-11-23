@@ -1,8 +1,7 @@
-import { Global, Module } from '@nestjs/common'
+import { Module } from '@nestjs/common'
 
 import { SessionAuthGuard } from './session-auth.js'
 
-@Global()
 @Module({
   providers: [SessionAuthGuard],
   exports: [SessionAuthGuard],

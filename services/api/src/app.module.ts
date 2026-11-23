@@ -5,9 +5,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
 import { ClsModule } from 'nestjs-cls'
 import { LoggerModule } from 'nestjs-pino'
 
-import { CursorModule } from '#cursor/cursor.module.js'
-import { GuardsModule } from '#guards/guards.module.js'
-
+import { CommonModule } from './common/common.module.js'
 import { AllExceptionsFilter } from './common/filters/all-exceptions.js'
 import { resolveReqId } from './common/utils/request-id.js'
 import { validateEnv } from './config/env.js'
@@ -50,10 +48,9 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
       cache: true,
     }),
     CoreModule,
-    CursorModule,
+    CommonModule,
     HealthModule,
     CacheModule,
-    GuardsModule,
     AuthModule,
     UsersModule,
     WorkoutsModule,
