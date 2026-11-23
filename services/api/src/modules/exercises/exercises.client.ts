@@ -30,7 +30,6 @@ export class ExercisesClient {
     const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`
 
     try {
-      console.log(this.cls.getId())
       const res = await fetch(url, {
         headers: { 
           'x-secret-key': this.config.getOrThrow('EXERCISE_LIBRARY_KEY'),
