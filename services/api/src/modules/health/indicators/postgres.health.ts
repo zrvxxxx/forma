@@ -1,8 +1,8 @@
-import { Injectable, Inject } from '@nestjs/common';
-import { HealthIndicatorService } from '@nestjs/terminus';
-import { Pool } from 'pg';
+import { Injectable, Inject } from '@nestjs/common'
+import { HealthIndicatorService } from '@nestjs/terminus'
+import { Pool } from 'pg'
 
-import { POSTGRES_POOL } from '#database/postgres.provider.js';
+import { POSTGRES_POOL } from '#database/postgres.provider.js'
 
 @Injectable()
 export class PostgresHealthIndicator {
@@ -12,13 +12,13 @@ export class PostgresHealthIndicator {
   ) {}
 
   async isHealthy(key: string) {
-    const indicator = this.healthIndicatorService.check(key);
+    const indicator = this.healthIndicatorService.check(key)
 
     try {
-      await this.pool.query('SELECT 1');
-      return indicator.up();
+      await this.pool.query('SELECT 1')
+      return indicator.up()
     } catch {
-      return indicator.down({ message: 'База не отвечает' });
+      return indicator.down({ message: 'База не отвечает' })
     }
   }
 }

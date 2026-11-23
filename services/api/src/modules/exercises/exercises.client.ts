@@ -1,4 +1,10 @@
-import { BadGatewayException, GatewayTimeoutException, HttpException, Injectable, InternalServerErrorException } from '@nestjs/common'
+import {
+  BadGatewayException,
+  GatewayTimeoutException,
+  HttpException,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 
 import { CacheKeys } from '../../core/cache/cache-key.js'
@@ -10,7 +16,7 @@ import { ExerciseType } from './exercises.entity.js'
 export class ExercisesClient {
   constructor(
     private readonly config: ConfigService,
-    private readonly cache: CacheService
+    private readonly cache: CacheService,
   ) {}
 
   async get(lang: 'en' | 'ru') {

@@ -1,15 +1,15 @@
-import { Controller, Get } from "@nestjs/common";
-import { HealthCheck, HealthCheckService } from "@nestjs/terminus";
+import { Controller, Get } from '@nestjs/common'
+import { HealthCheck, HealthCheckService } from '@nestjs/terminus'
 
-import { PostgresHealthIndicator } from "./indicators/postgres.health.js";
-import { RedisHealthIndicator } from "./indicators/redis.health.js";
+import { PostgresHealthIndicator } from './indicators/postgres.health.js'
+import { RedisHealthIndicator } from './indicators/redis.health.js'
 
 @Controller('health')
 export class HealthController {
   constructor(
     private health: HealthCheckService,
     private postgres: PostgresHealthIndicator,
-    private redis: RedisHealthIndicator
+    private redis: RedisHealthIndicator,
   ) {}
 
   @Get()
@@ -17,7 +17,7 @@ export class HealthController {
   check() {
     return this.health.check([
       () => this.postgres.isHealthy('postgres'),
-      () => this.redis.isHealthy('redis')
-    ]);
+      () => this.redis.isHealthy('redis'),
+    ])
   }
 }

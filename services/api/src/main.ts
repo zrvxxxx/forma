@@ -9,7 +9,9 @@ import { AppModule } from './app.module.js'
 import { REDIS_CLIENT } from './core/database/redis.provider.js'
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter(), { bufferLogs: true })
+  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter(), {
+    bufferLogs: true,
+  })
   app.useLogger(app.get(Logger))
 
   app.useSecurityHeaders()

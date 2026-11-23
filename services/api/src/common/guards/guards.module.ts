@@ -1,10 +1,10 @@
-import { Global, Module } from "@nestjs/common";
+import { Global, Module } from '@nestjs/common'
 
-import { SessionAuthGuard } from "./session-auth.js";
+import { SessionAuthGuard } from './session-auth.js'
 
 @Global()
 @Module({
   providers: [SessionAuthGuard],
-  exports: [SessionAuthGuard]
+  exports: [SessionAuthGuard],
 })
 export class GuardsModule {}

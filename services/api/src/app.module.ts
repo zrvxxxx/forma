@@ -2,12 +2,14 @@ import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { APP_FILTER, APP_GUARD } from '@nestjs/core'
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
+import { ClsModule } from 'nestjs-cls'
 import { LoggerModule } from 'nestjs-pino'
 
 import { CursorModule } from '#cursor/cursor.module.js'
 import { GuardsModule } from '#guards/guards.module.js'
 
 import { AllExceptionsFilter } from './common/filters/all-exceptions.js'
+import { resolveReqId } from './common/utils/request-id.js'
 import { validateEnv } from './config/env.js'
 import { CacheModule } from './core/cache/cache.module.js'
 import { CoreModule } from './core/core.module.js'
@@ -22,14 +24,24 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
     ThrottlerModule.forRoot({
       throttlers: [{ ttl: 60_000, limit: 100 }],
     }),
+    ClsModule.forRoot({
+      global: true,
+      middleware: {
+        mount: true,
+        generateId: true,
+        idGenerator: (req) => resolveReqId(req),
+      },
+    }),
     LoggerModule.forRoot({
       pinoHttp: {
+        genReqId: (req, res) => {
+          const id = resolveReqId(req)
+          res.setHeader('x-request-id', id)
+          return id
+        },
         level: process.env.NODE_ENV !== 'production' ? 'debug' : 'info',
         redact: ['req.headers.cookie', 'req.body.password'],
-        transport:
-          process.env.NODE_ENV !== 'production'
-            ? { target: 'pino-pretty' }
-            : undefined,
+        transport: process.env.NODE_ENV !== 'production' ? { target: 'pino-pretty' } : undefined,
       },
     }),
     ConfigModule.forRoot({
