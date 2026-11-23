@@ -3,12 +3,14 @@ import { NestFactory } from '@nestjs/core'
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node'
 import { RedisStore } from 'connect-redis'
 import session from 'express-session'
+import { Logger } from 'nestjs-pino'
 
 import { AppModule } from './app.module.js'
 import { REDIS_CLIENT } from './core/database/redis.provider.js'
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter())
+  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter(), { bufferLogs: true })
+  app.useLogger(app.get(Logger))
 
   app.useSecurityHeaders()
   app.enableCors()
