@@ -17,6 +17,11 @@ services:
       - /app/node_modules
     ports:
       - "3001:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     env_file:
       - ./services/api/.env
   exercise-library: 
