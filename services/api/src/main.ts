@@ -5,7 +5,6 @@ import { NestFactory } from '@nestjs/core'
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node'
 import { RedisStore } from 'connect-redis'
 import { csrfSync } from 'csrf-sync';
-import { NextFunction, Request, Response } from 'express'
 import session from 'express-session'
 import { Logger } from 'nestjs-pino'
 
@@ -37,14 +36,13 @@ async function bootstrap() {
 
   const { csrfSynchronisedProtection } = csrfSync({
     getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
+    skipCsrfProtection: (req) => {
+      const ignoredPaths = ['/api/v1/auth/login', '/api/v1/auth/register'];
+      return ignoredPaths.includes(req.path);
+    },
   });
 
-  app.use((req: Request, res: Response, next: NextFunction) => {
-    if (['api/v1/auth/login', 'api/v1/auth/register'].includes(req.path)) {
-      return next();
-    }
-    return csrfSynchronisedProtection(req, res, next);
-  });
+  app.use(csrfSynchronisedProtection)
 
   await app.listen(config.get('PORT') || 3000);
 }
