@@ -23,7 +23,10 @@ export const getMe = cache(async () => {
       return null
     }
 
-    return data
+    return {
+      user: data.user.name as string,
+      csrfToken: data.csrfToken as string
+    }
   } catch {
     return null
   }

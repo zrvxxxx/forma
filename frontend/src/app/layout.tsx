@@ -25,7 +25,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <QueryProvider>
           <NextIntlClientProvider messages={messages}>
             <ThemeProvider>
-              <UserProvider initialUser={data}>{children}</UserProvider>
+              <UserProvider initialData={data}>{children}</UserProvider>
             </ThemeProvider>
           </NextIntlClientProvider>
         </QueryProvider>

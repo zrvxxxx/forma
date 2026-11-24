@@ -13,16 +13,17 @@ const UserContext = createContext<UserContextType | null>(null)
 
 export function UserProvider({
   children,
-  initialUser,
+  initialData,
 }: {
   children: React.ReactNode
-  initialUser: string | null
+  initialData: { user: string, csrfToken: string } | null
 }) {
-  const [user, setUserState] = useState<string | null>(initialUser)
+  const [user, setUserState] = useState<string | null>(initialData?.user ?? null)
+  syncCsrfToken(initialData?.csrfToken ?? '')
 
   const setUser = (data: { user: string, csrfToken: string }) => {
     syncCsrfToken(data?.csrfToken ?? '')
-    setUserState(data?.user ?? null)
+    setUserState(data?.user)
   }
 
   return <UserContext.Provider value={{ user, setUser }}>{children}</UserContext.Provider>
