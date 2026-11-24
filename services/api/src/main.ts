@@ -4,7 +4,7 @@ import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node'
 import { RedisStore } from 'connect-redis'
-import { csrfSync } from 'csrf-sync';
+import { csrfSync } from 'csrf-sync'
 import session from 'express-session'
 import { Logger } from 'nestjs-pino'
 
@@ -36,11 +36,11 @@ async function bootstrap() {
       secret: config.getOrThrow('SESSION_SECRET'),
       resave: false,
       saveUninitialized: false,
-      cookie: { 
+      cookie: {
         httpOnly: true,
         maxAge: 1000 * 60 * 60 * 24,
-        secure: config.get('NODE_ENV') === 'production', 
-        sameSite: 'strict'
+        secure: config.get('NODE_ENV') === 'production',
+        sameSite: 'strict',
       },
     }),
   )
@@ -48,13 +48,15 @@ async function bootstrap() {
   const { csrfSynchronisedProtection } = csrfSync({
     getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
     skipCsrfProtection: (req) => {
-      const ignoredPaths = ['/api/v1/auth/login', '/api/v1/auth/register'];
-      return ignoredPaths.includes(req.path);
+      const ignoredPaths = ['/api/v1/auth/login', '/api/v1/auth/register']
+      return ignoredPaths.includes(req.path)
     },
-  });
+  })
 
   app.use(csrfSynchronisedProtection)
 
-  await app.listen(config.get('PORT') || 3000);
+  app.enableShutdownHooks()
+
+  await app.listen(config.get('PORT') || 3000)
 }
 await bootstrap()

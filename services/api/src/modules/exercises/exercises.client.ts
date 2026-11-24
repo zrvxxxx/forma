@@ -18,7 +18,7 @@ export class ExercisesClient {
   constructor(
     private readonly config: ConfigService,
     private readonly cache: CacheService,
-    private readonly cls: ClsService
+    private readonly cls: ClsService,
   ) {}
 
   async get(lang: 'en' | 'ru') {
@@ -31,7 +31,7 @@ export class ExercisesClient {
 
     try {
       const res = await fetch(url, {
-        headers: { 
+        headers: {
           'x-secret-key': this.config.getOrThrow('EXERCISE_LIBRARY_KEY'),
           'x-request-id': this.cls.getId(),
         },

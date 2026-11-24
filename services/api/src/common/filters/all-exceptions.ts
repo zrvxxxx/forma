@@ -1,6 +1,6 @@
 import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus } from '@nestjs/common'
 import { HttpAdapterHost } from '@nestjs/core'
-import * as Sentry from '@sentry/nestjs';
+import * as Sentry from '@sentry/nestjs'
 
 import { AppError } from '#exceptions/app.js'
 
@@ -36,7 +36,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
 
     if (status >= 500) {
-      Sentry.captureException(exception);
+      Sentry.captureException(exception)
     }
 
     httpAdapter.reply(

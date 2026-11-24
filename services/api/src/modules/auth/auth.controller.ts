@@ -47,7 +47,7 @@ export class AuthController {
         csrfToken,
       },
     }
-  } 
+  }
 
   @UseGuards(SessionAuthGuard)
   @HttpCode(200)
