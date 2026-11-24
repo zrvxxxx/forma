@@ -30,7 +30,12 @@ async function bootstrap() {
       secret: config.getOrThrow('SESSION_SECRET'),
       resave: false,
       saveUninitialized: false,
-      cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24, secure: true, sameSite: 'strict' },
+      cookie: { 
+        httpOnly: true,
+        maxAge: 1000 * 60 * 60 * 24,
+        secure: config.get('NODE_ENV') === 'production', 
+        sameSite: 'strict'
+      },
     }),
   )
 
