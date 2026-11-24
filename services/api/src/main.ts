@@ -18,11 +18,17 @@ async function bootstrap() {
   app.useLogger(app.get(Logger))
 
   app.useSecurityHeaders()
-  app.enableCors()
   app.setGlobalPrefix('api/v1')
 
   const config = app.get(ConfigService)
   const redisClient = app.get(REDIS_CLIENT)
+
+  app.enableCors({
+    origin: [config.getOrThrow('FRONTEND_URL')],
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true,
+    allowedHeaders: ['Content-Type'],
+  })
 
   app.use(
     session({
