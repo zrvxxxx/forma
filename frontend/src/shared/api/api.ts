@@ -2,10 +2,10 @@ interface CustomRequestInit extends Omit<RequestInit, 'body'> {
   body?: any
 }
 
-let currentCsrfToken = '';
+let csrfToken = '';
 
 export function syncCsrfToken(token: string | null) {
-  currentCsrfToken = token || '';
+  csrfToken = token || '';
 }
 
 const api = async (path: string, options?: RequestInit, timeout = 10000) => {
@@ -25,7 +25,7 @@ const api = async (path: string, options?: RequestInit, timeout = 10000) => {
   }
 
   if (isMutating) {
-    headers.set('x-csrf-token', currentCsrfToken)
+    headers.set('x-csrf-token', csrfToken)
   }
 
   if (options?.body !== undefined) {

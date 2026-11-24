@@ -40,7 +40,7 @@ async function bootstrap() {
   });
 
   app.use((req: Request, res: Response, next: NextFunction) => {
-    if (['/auth/login', '/auth/register'].includes(req.path)) {
+    if (['api/v1/auth/login', 'api/v1/auth/register'].includes(req.path)) {
       return next();
     }
     return csrfSynchronisedProtection(req, res, next);
