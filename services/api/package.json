@@ -63,6 +63,7 @@
     "@sentry/nestjs": "^11.16.0",
     "argon2": "^0.45.1",
     "connect-redis": "^10.0.0",
+    "csrf-sync": "^4.2.1",
     "express-session": "^1.19.0",
     "nestjs-cls": "^7.0.2",
     "nestjs-pino": "^5.3.2",

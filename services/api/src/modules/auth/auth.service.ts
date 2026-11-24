@@ -43,4 +43,8 @@ export class AuthService {
       name: user.name,
     }
   }
+
+  async getMe(userId: string) {
+    return await this.users.getById(userId)
+  }
 }

@@ -23,7 +23,7 @@ export const getMe = cache(async () => {
       return null
     }
 
-    return data.name
+    return data
   } catch {
     return null
   }

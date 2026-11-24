@@ -2,14 +2,30 @@ interface CustomRequestInit extends Omit<RequestInit, 'body'> {
   body?: any
 }
 
+let currentCsrfToken = '';
+
+export function syncCsrfToken(token: string | null) {
+  currentCsrfToken = token || '';
+}
+
 const api = async (path: string, options?: RequestInit, timeout = 10000) => {
+  const method = (options?.method || 'GET').toUpperCase()
+  const isMutating = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)
+
+  const headers = new Headers({
+    'Content-Type': 'application/json;charset=utf-8',
+    ...options?.headers,
+  })
+
   const config: CustomRequestInit = {
     method: options?.method ?? 'GET',
-    headers: {
-      'Content-Type': 'application/json;charset=utf-8',
-      ...options?.headers,
-    },
-    signal: AbortSignal.timeout(timeout)
+    headers,
+    signal: AbortSignal.timeout(timeout),
+    credentials: 'include'
+  }
+
+  if (isMutating) {
+    headers.set('x-csrf-token', currentCsrfToken)
   }
 
   if (options?.body !== undefined) {

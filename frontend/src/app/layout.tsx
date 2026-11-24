@@ -17,7 +17,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const locale = await getLocale()
   const messages = await getMessages()
 
-  const user = await getMe()
+  const data = await getMe()
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -25,7 +25,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <QueryProvider>
           <NextIntlClientProvider messages={messages}>
             <ThemeProvider>
-              <UserProvider initialUser={user}>{children}</UserProvider>
+              <UserProvider initialUser={data}>{children}</UserProvider>
             </ThemeProvider>
           </NextIntlClientProvider>
         </QueryProvider>

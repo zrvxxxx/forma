@@ -1,9 +1,11 @@
-import { Controller, HttpCode, Post, Req } from '@nestjs/common'
+import { Controller, Get, HttpCode, Post, Req, Session, UseGuards } from '@nestjs/common'
 
+import { SessionAuthGuard } from '#guards/session-auth.js'
 import { ZodBody } from '#pipes/zod.js'
 
 import { type AuthRequest } from './auth-request.js'
 import { AuthService } from './auth.service.js'
+import { CsrfToken } from './csrf-token.decorators.js'
 import { type Login, LoginSchema } from './dto/login.js'
 import { type Register, RegisterSchema } from './dto/register.js'
 
@@ -18,9 +20,14 @@ export class AuthController {
 
     req.session.userId = user.id
 
+    const csrfToken = req.csrfToken()
+
     return {
       success: true,
-      data: user,
+      data: {
+        user,
+        csrfToken,
+      },
     }
   }
 
@@ -31,9 +38,31 @@ export class AuthController {
 
     req.session.userId = user.id
 
+    const csrfToken = req.csrfToken()
+
     return {
       success: true,
-      data: user,
+      data: {
+        user,
+        csrfToken,
+      },
+    }
+  } 
+
+  @UseGuards(SessionAuthGuard)
+  @HttpCode(200)
+  @Get('me')
+  async me(@Session() session: Record<string, string>, @CsrfToken() csrfToken: string) {
+    const userId = session.userId
+
+    const user = await this.service.getMe(userId)
+
+    return {
+      success: true,
+      data: {
+        user,
+        csrfToken,
+      },
     }
   }
 }

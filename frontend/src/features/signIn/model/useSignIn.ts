@@ -29,7 +29,7 @@ const useSignIn = (setError: UseFormSetError<SignIn>) => {
       return res.data
     },
     onSuccess: (data) => {
-      setUser(data.name)
+      setUser(data)
 
       router.push(redirectTo)
     },
