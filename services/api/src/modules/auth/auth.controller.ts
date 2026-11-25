@@ -1,14 +1,13 @@
-import { Controller, Get, HttpCode, Post, Req, Session, UseGuards } from '@nestjs/common'
+import { Body, Controller, Get, HttpCode, Post, Req, Session, UseGuards } from '@nestjs/common'
 
 import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
-import { ZodBody } from '#pipes/zod.js'
 
 import { type AuthRequest } from './auth-request.js'
 import { AuthService } from './auth.service.js'
 import { CsrfToken } from './csrf-token.decorators.js'
-import { type Login, LoginSchema } from './dto/login.js'
-import { type Register, RegisterSchema } from './dto/register.js'
+import { type Login } from './dto/login.js'
+import { type Register } from './dto/register.js'
 
 @Controller('auth')
 export class AuthController {
@@ -17,7 +16,7 @@ export class AuthController {
   @Idempotent()
   @Post('register')
   @HttpCode(201)
-  async register(@ZodBody(RegisterSchema) dto: Register, @Req() req: AuthRequest) {
+  async register(@Body() dto: Register, @Req() req: AuthRequest) {
     const user = await this.service.register(dto)
 
     req.session.userId = user.id
@@ -35,7 +34,7 @@ export class AuthController {
 
   @Post('login')
   @HttpCode(200)
-  async login(@ZodBody(LoginSchema) dto: Login, @Req() req: AuthRequest) {
+  async login(@Body() dto: Login, @Req() req: AuthRequest) {
     const user = await this.service.login(dto)
 
     req.session.userId = user.id

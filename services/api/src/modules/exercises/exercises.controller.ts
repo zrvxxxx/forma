@@ -1,8 +1,6 @@
-import { Controller, Get, Header, HttpCode } from '@nestjs/common'
+import { Controller, Get, Header, HttpCode, Query } from '@nestjs/common'
 
-import { ZodQuery } from '#pipes/zod.js'
-
-import { type Get as GetType, GetSchema } from './dto/get.js'
+import { type Get as GetType } from './dto/get.js'
 import { ExercisesClient } from './exercises.client.js'
 
 @Controller('exercises')
@@ -12,7 +10,7 @@ export class ExercisesController {
   @Get()
   @Header('Cache-Control', 'public, max-age=3600')
   @HttpCode(200)
-  async get(@ZodQuery(GetSchema) query: GetType) {
+  async get(@Query() query: GetType) {
     const exercises = await this.client.get(query.lang)
 
     return {

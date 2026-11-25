@@ -1,11 +1,10 @@
-import { Controller, Get, HttpCode, Post, Session, UseGuards } from '@nestjs/common'
+import { Body, Controller, Get, HttpCode, Post, Query, Session, UseGuards } from '@nestjs/common'
 
 import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
-import { ZodBody, ZodQuery } from '#pipes/zod.js'
 
-import { type CreateWorkout, CreateWorkoutSchema } from './dto/create-workout.js'
-import { type GetWorkouts, GetWorkoutsSchema } from './dto/get-workouts.js'
+import { type CreateWorkout } from './dto/create-workout.js'
+import { type GetWorkouts } from './dto/get-workouts.js'
 import { WorkoutsService } from './workouts.service.js'
 
 @Controller('workouts')
@@ -16,7 +15,7 @@ export class WorkoutsController {
   @HttpCode(200)
   @Get()
   async get(
-    @ZodQuery(GetWorkoutsSchema) query: GetWorkouts,
+    @Query() query: GetWorkouts,
     @Session() session: Record<string, string>,
   ) {
     const userId = session.userId
@@ -34,7 +33,7 @@ export class WorkoutsController {
   @HttpCode(201)
   @Post()
   async create(
-    @ZodBody(CreateWorkoutSchema) dto: CreateWorkout,
+    @Body() dto: CreateWorkout,
     @Session() session: Record<string, any>,
   ) {
     await this.service.create(session.userId as string, dto)

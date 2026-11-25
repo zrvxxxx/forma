@@ -1,6 +1,7 @@
 import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus } from '@nestjs/common'
 import { HttpAdapterHost } from '@nestjs/core'
 import * as Sentry from '@sentry/nestjs'
+import { ZodValidationException } from 'nestjs-zod'
 
 import { AppError } from '#exceptions/app.js'
 
@@ -23,6 +24,20 @@ export class AllExceptionsFilter implements ExceptionFilter {
       body = {
         code: exception.code,
         message: exception.message,
+      }
+    } else if (exception instanceof ZodValidationException) {
+      status = HttpStatus.BAD_REQUEST
+      const zodError = exception.getZodError() as {
+        issues: { path: PropertyKey[]; message: string }[]
+      }
+
+      body = {
+        code: 'VALIDATION_ERROR',
+        message: 'Validation failed',
+        issues: zodError.issues.map((i) => ({
+          path: i.path.join('.'),
+          message: i.message,
+        })),
       }
     } else if (exception instanceof HttpException) {
       status = exception.getStatus()
