@@ -10,6 +10,7 @@ import { Logger } from 'nestjs-pino'
 
 import { AppModule } from './app.module.js'
 import { REDIS_CLIENT } from './core/database/redis.provider.js'
+import { setupSwagger } from './swagger.config.js'
 
 async function bootstrap() {
   const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter(), {
@@ -22,6 +23,10 @@ async function bootstrap() {
 
   const config = app.get(ConfigService)
   const redisClient = app.get(REDIS_CLIENT)
+
+  if (process.env.NODE_ENV !== 'production') {
+    setupSwagger(app);
+  }
 
   app.enableCors({
     origin: [config.getOrThrow('FRONTEND_URL')],
