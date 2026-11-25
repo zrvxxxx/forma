@@ -16,8 +16,8 @@ async function bootstrap() {
   const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter(), {
     bufferLogs: true,
   })
-  app.useLogger(app.get(Logger))
 
+  app.useLogger(app.get(Logger))
   app.setGlobalPrefix('api/v1')
 
   const config = app.get(ConfigService)

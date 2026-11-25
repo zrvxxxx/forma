@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
 export const LoginSchema = z.object({
@@ -9,4 +10,4 @@ export const LoginSchema = z.object({
   password: z.string().min(1).max(128),
 })
 
-export type Login = z.infer<typeof LoginSchema>
+export class Login extends createZodDto(LoginSchema) {}

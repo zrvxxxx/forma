@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import z from 'zod'
 
 const intParam = z.string().regex(/^\d+$/, 'Must be a number').transform(Number)
@@ -8,4 +9,4 @@ export const GetWorkoutsSchema = z.object({
   lang: z.enum(['en', 'ru']).default('en'),
 })
 
-export type GetWorkouts = z.infer<typeof GetWorkoutsSchema>
+export class GetWorkouts extends createZodDto(GetWorkoutsSchema) {}

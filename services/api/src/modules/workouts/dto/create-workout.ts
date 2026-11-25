@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
 const restTime = z
@@ -89,4 +90,4 @@ export const CreateWorkoutSchema = z.object({
   exercises: z.array(exerciseSchema).min(1).max(50),
 })
 
-export type CreateWorkout = z.output<typeof CreateWorkoutSchema>
+export class CreateWorkout extends createZodDto(CreateWorkoutSchema) {}
