@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { cleanupOpenApiDoc } from 'nestjs-zod';
 
 export function setupSwagger(app: INestApplication): void {
   const config = new DocumentBuilder()
@@ -10,7 +11,7 @@ export function setupSwagger(app: INestApplication): void {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('docs', app, document, { 
+  SwaggerModule.setup('docs', app, cleanupOpenApiDoc(document), { 
     useGlobalPrefix: true
   });
 }
