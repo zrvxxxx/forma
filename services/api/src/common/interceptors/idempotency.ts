@@ -22,7 +22,7 @@ export class IdempotencyInterceptor implements NestInterceptor {
     const key = request.headers['idempotency-key']
 
     if (!key) {
-      throw new BadRequestException('Заголовок Idempotency-Key обязателен для этого запроса');
+      throw new BadRequestException('Заголовок Idempotency-Key обязателен для этого запроса')
     }
 
     const redisKey = `idempotency:${key}`

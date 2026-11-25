@@ -14,10 +14,7 @@ export class WorkoutsController {
   @UseGuards(SessionAuthGuard)
   @HttpCode(200)
   @Get()
-  async get(
-    @Query() query: GetWorkouts,
-    @Session() session: Record<string, string>,
-  ) {
+  async get(@Query() query: GetWorkouts, @Session() session: Record<string, string>) {
     const userId = session.userId
 
     const workouts = await this.service.get(userId, query)
@@ -32,10 +29,7 @@ export class WorkoutsController {
   @UseGuards(SessionAuthGuard)
   @HttpCode(201)
   @Post()
-  async create(
-    @Body() dto: CreateWorkout,
-    @Session() session: Record<string, any>,
-  ) {
+  async create(@Body() dto: CreateWorkout, @Session() session: Record<string, any>) {
     await this.service.create(session.userId as string, dto)
 
     return {

@@ -19,6 +19,9 @@ export default defineConfig({
       '#exceptions': path.resolve(root, './src/common/exceptions'),
       '#guards': path.resolve(root, './src/common/guards'),
       '#pipes': path.resolve(root, './src/common/pipes'),
+      '#database': path.resolve(root, './src/core/database'),
+      '#decorators': path.resolve(root, './src/common/decorators'),
+      '#': path.resolve(root, './src'),
     },
   },
 })

@@ -24,11 +24,11 @@ async function bootstrap() {
   const redisClient = app.get(REDIS_CLIENT)
 
   if (process.env.NODE_ENV !== 'production') {
-    setupSwagger(app);
+    setupSwagger(app)
   } else {
     app.useSecurityHeaders()
   }
- 
+
   app.enableCors({
     origin: [config.getOrThrow('FRONTEND_URL')],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
