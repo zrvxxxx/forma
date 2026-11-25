@@ -4,7 +4,7 @@ import { DatabaseModule } from '#database/database.module.js';
 
 @Global()
 @Module({
-  providers: [DatabaseModule],
+  imports: [DatabaseModule],
   exports: [DatabaseModule],
 })
 export class CoreModule {}

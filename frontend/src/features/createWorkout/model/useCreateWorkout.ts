@@ -6,6 +6,7 @@ import { useState } from 'react'
 import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
 import { ApiError } from '@/shared/lib/ApiError'
+import useIdempotentKey from '@/shared/model/useIdempotentKey'
 
 import createWorkout from '../api/createWorkout'
 
@@ -52,6 +53,8 @@ const useCreateWorkout = (
   const router = useRouter()
   const t = useTranslations('common')
 
+  const key = useIdempotentKey()
+
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [error, setError] = useState<false | string>(false)
 
@@ -68,7 +71,7 @@ const useCreateWorkout = (
 
   const mutation = useMutation({
     mutationFn: async () => {
-      const res = await createWorkout(body)
+      const res = await createWorkout(body, key)
       if (!res.success) {
         throw new ApiError(res.message, res.code, res.status)
       }

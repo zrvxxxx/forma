@@ -5,6 +5,7 @@ import type { UseFormSetError } from 'react-hook-form'
 
 import { useUser } from '@/app/_providers/UserProvider'
 import { ApiError } from '@/shared/lib/ApiError'
+import useIdempotentKey from '@/shared/model/useIdempotentKey'
 
 import register from '../api/register'
 
@@ -16,12 +17,13 @@ const useSignUp = (setError: UseFormSetError<SignUp>) => {
   const router = useRouter()
 
   const { setUser } = useUser()
+  const key = useIdempotentKey()
 
   const redirectTo = searchParams?.get('redirectTo') || '/'
 
   const mutation = useMutation({
     mutationFn: async (data: SignUp) => {
-      const res = await register(data)
+      const res = await register(data, key)
       if (!res.success) {
         throw new ApiError(res.message, res.code, res.status)
       }
