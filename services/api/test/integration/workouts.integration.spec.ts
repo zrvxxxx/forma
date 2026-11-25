@@ -1,21 +1,49 @@
-import { INestApplication } from '@nestjs/common'
-import { ConfigService, ConfigModule } from '@nestjs/config'
+import { INestApplication, Global, Module } from '@nestjs/common'
+import { APP_PIPE } from '@nestjs/core'
+import { ZodValidationPipe } from 'nestjs-zod'
 import { Test } from '@nestjs/testing'
+import { ClsModule } from 'nestjs-cls'
+import { PinoLogger } from 'nestjs-pino'
 import { RedisStore } from 'connect-redis'
 import session from 'express-session'
+import { csrfSync } from 'csrf-sync'
 import { Pool } from 'pg'
 import { createClient } from 'redis'
 import * as supertest from 'supertest'
 import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
 
-import { CursorModule } from '../../src/common/cursor/cursor.module.js'
 import { CoreModule } from '../../src/core/core.module.js'
 import { POSTGRES_POOL } from '../../src/core/database/postgres.provider.js'
 import { REDIS_CLIENT } from '../../src/core/database/redis.provider.js'
+import { Cursor } from '../../src/common/cursor/cursor.service.js'
 import { AuthModule } from '../../src/modules/auth/auth.module.js'
 import { ExercisesModule } from '../../src/modules/exercises/exercises.module.js'
 import { UsersModule } from '../../src/modules/users/users.module.js'
 import { WorkoutsModule } from '../../src/modules/workouts/workouts.module.js'
+
+@Global()
+@Module({
+  providers: [
+    {
+      provide: PinoLogger,
+      useValue: {
+        info: () => {},
+        error: () => {},
+        warn: () => {},
+        debug: () => {},
+      },
+    },
+    {
+      provide: Cursor,
+      useValue: {
+        encodeCursor: () => null,
+        decodeCursor: () => null,
+      },
+    },
+  ],
+  exports: [PinoLogger, Cursor],
+})
+class MockLoggerModule {}
 
 describe('Workouts integration', () => {
   let app: INestApplication
@@ -26,21 +54,33 @@ describe('Workouts integration', () => {
   const registerAndLogin = async (name = 'Alice', password = 'secret123') => {
     await agent
       .post('/api/v1/auth/register')
+      .set('Idempotency-Key', 'register-w')
       .send({ name, password, confirmPassword: password })
       .expect(201)
-    await agent.post('/api/v1/auth/login').send({ login: name, password }).expect(200)
+    await agent
+      .post('/api/v1/auth/login')
+      .set('Idempotency-Key', 'login-w')
+      .send({ login: name, password })
+      .expect(200)
   }
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [
         ConfigModule.forRoot({ isGlobal: true }),
+        ClsModule.forRoot({ global: true }),
         CoreModule,
-        CursorModule,
+        MockLoggerModule,
         AuthModule,
         UsersModule,
         WorkoutsModule,
         ExercisesModule,
+      ],
+      providers: [
+        {
+          provide: APP_PIPE,
+          useClass: ZodValidationPipe,
+        },
       ],
     }).compile()
 
@@ -60,6 +100,15 @@ describe('Workouts integration', () => {
       }),
     )
 
+    const { csrfSynchronisedProtection } = csrfSync({
+      getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
+      skipCsrfProtection: (req) => {
+        const ignoredPaths = ['/api/v1/auth/login', '/api/v1/auth/register']
+        return ignoredPaths.includes(req.path)
+      },
+    })
+    app.use(csrfSynchronisedProtection)
+
     await app.init()
     agent = supertest.agent(app.getHttpServer())
     pool = app.get(POSTGRES_POOL)
@@ -72,13 +121,12 @@ describe('Workouts integration', () => {
 
   afterAll(async () => {
     await app.close()
-    await pool.end()
-    await redisClient.quit()
   })
 
   it('creates a workout with exercises and sets', async () => {
     const res = await agent
       .post('/api/v1/workouts')
+      .set('Idempotency-Key', 'workout-1')
       .send({
         date: '2026-09-12',
         review: 'Felt strong',
@@ -104,6 +152,7 @@ describe('Workouts integration', () => {
     const unauthAgent = supertest.agent(app.getHttpServer())
     await unauthAgent
       .post('/api/v1/workouts')
+      .set('Idempotency-Key', 'workout-2')
       .send({ date: '2026-09-12', exercises: [] })
       .expect(401)
   })
@@ -111,6 +160,7 @@ describe('Workouts integration', () => {
   it('gets workouts for the current user', async () => {
     await agent
       .post('/api/v1/workouts')
+      .set('Idempotency-Key', 'workout-3')
       .send({
         date: '2026-09-12',
         review: 'Felt strong',
@@ -159,6 +209,7 @@ describe('Workouts integration', () => {
   it('rejects invalid workout data', async () => {
     await agent
       .post('/api/v1/workouts')
+      .set('Idempotency-Key', 'workout-4')
       .send({
         date: 'not-a-date',
         exercises: [],
@@ -169,6 +220,7 @@ describe('Workouts integration', () => {
   it('rejects unknown exercise slug', async () => {
     await agent
       .post('/api/v1/workouts')
+      .set('Idempotency-Key', 'workout-5')
       .send({
         date: '2026-09-12',
         exercises: [

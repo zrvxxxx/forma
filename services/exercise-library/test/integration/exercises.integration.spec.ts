@@ -12,6 +12,8 @@ describe('Exercises integration', () => {
   let agent: ReturnType<typeof supertest.agent>;
   let pool: Pool;
 
+  const SECRET_SERVICE_KEY = 'zxc12345678';
+
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
@@ -27,11 +29,13 @@ describe('Exercises integration', () => {
 
   afterAll(async () => {
     await app.close();
-    await pool.end();
   });
 
   it('GET /exercises returns a list of exercises with slugs', async () => {
-    const res = await agent.get('/api/v1/exercises').expect(200);
+    const res = await agent
+      .get('/api/v1/exercises')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(200);
 
     expect(res.body.success).toBe(true);
     expect(Array.isArray(res.body.data)).toBe(true);
@@ -44,7 +48,10 @@ describe('Exercises integration', () => {
   });
 
   it('returns known exercise slugs', async () => {
-    const res = await agent.get('/api/v1/exercises').expect(200);
+    const res = await agent
+      .get('/api/v1/exercises')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(200);
 
     const slugs = res.body.data.map((e: { slug: string }) => e.slug);
 

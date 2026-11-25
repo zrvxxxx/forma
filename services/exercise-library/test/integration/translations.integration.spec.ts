@@ -12,6 +12,8 @@ describe('Translations integration', () => {
   let agent: ReturnType<typeof supertest.agent>;
   let pool: Pool;
 
+  const SECRET_SERVICE_KEY = 'zxc12345678';
+
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
@@ -27,11 +29,13 @@ describe('Translations integration', () => {
 
   afterAll(async () => {
     await app.close();
-    await pool.end();
   });
 
   it('GET /translations?lang=en returns exercises with English names', async () => {
-    const res = await agent.get('/api/v1/translations?lang=en').expect(200);
+    const res = await agent
+      .get('/api/v1/translations?lang=en')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(200);
 
     expect(res.body.success).toBe(true);
     expect(Array.isArray(res.body.data)).toBe(true);
@@ -45,7 +49,10 @@ describe('Translations integration', () => {
   });
 
   it('GET /translations?lang=ru returns exercises with Russian names', async () => {
-    const res = await agent.get('/api/v1/translations?lang=ru').expect(200);
+    const res = await agent
+      .get('/api/v1/translations?lang=ru')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(200);
 
     expect(res.body.success).toBe(true);
     expect(Array.isArray(res.body.data)).toBe(true);
@@ -59,9 +66,13 @@ describe('Translations integration', () => {
   });
 
   it('defaults lang to en when not provided', async () => {
-    const resEn = await agent.get('/api/v1/translations').expect(200);
+    const resEn = await agent
+      .get('/api/v1/translations')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(200);
     const resExplicit = await agent
       .get('/api/v1/translations?lang=en')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
       .expect(200);
 
     expect(resEn.body.data).toEqual(resExplicit.body.data);
@@ -73,11 +84,17 @@ describe('Translations integration', () => {
   });
 
   it('rejects invalid lang', async () => {
-    await agent.get('/api/v1/translations?lang=fr').expect(400);
+    await agent
+      .get('/api/v1/translations?lang=fr')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(400);
   });
 
   it('returns all expected exercises in English', async () => {
-    const res = await agent.get('/api/v1/translations?lang=en').expect(200);
+    const res = await agent
+      .get('/api/v1/translations?lang=en')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(200);
 
     const slugs = res.body.data.map((e: { slug: string }) => e.slug);
 
