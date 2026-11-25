@@ -31,6 +31,10 @@
     "#guards/*": {
       "types": "./src/common/guards/*",
       "default": "./dist/common/guards/*"
+    },
+    "#decorators/*": {
+      "types": "./src/common/decorators/*",
+      "default": "./dist/common/decorators/*"
     }
   },
   "scripts": {

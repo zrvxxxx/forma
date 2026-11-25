@@ -1,5 +1,6 @@
 import { Controller, Get, HttpCode, Post, Req, Session, UseGuards } from '@nestjs/common'
 
+import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
 import { ZodBody } from '#pipes/zod.js'
 
@@ -13,6 +14,7 @@ import { type Register, RegisterSchema } from './dto/register.js'
 export class AuthController {
   constructor(private readonly service: AuthService) {}
 
+  @Idempotent()
   @Post('register')
   @HttpCode(201)
   async register(@ZodBody(RegisterSchema) dto: Register, @Req() req: AuthRequest) {

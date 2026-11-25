@@ -1,5 +1,6 @@
 import { Controller, Get, HttpCode, Post, Session, UseGuards } from '@nestjs/common'
 
+import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
 import { ZodBody, ZodQuery } from '#pipes/zod.js'
 
@@ -28,6 +29,7 @@ export class WorkoutsController {
     }
   }
 
+  @Idempotent()
   @UseGuards(SessionAuthGuard)
   @HttpCode(201)
   @Post()
