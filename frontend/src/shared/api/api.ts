@@ -41,7 +41,7 @@ const api = async (path: string, options?: RequestInit, timeout = 10000) => {
         success: false,
         message: 'Сервер временно недоступен. Попробуйте позже.',
         code: 'SERVER_ERROR',
-        status: res.status
+        status: res?.status
       }
     }
 
@@ -51,7 +51,7 @@ const api = async (path: string, options?: RequestInit, timeout = 10000) => {
         success: false,
         message: data?.message,
         code: data?.code,
-        status: data?.status
+        status: res?.status
       }
     }
 
