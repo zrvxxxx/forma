@@ -140,6 +140,12 @@
       "confirmPasswordPlaceholder": "Repeat your password",
       "signUpButton": "Sign up",
       "signingUp": "Signing up...",
+      "nameMin3": "Name must be at least 3 characters long",
+      "nameMax32": "Name must be at most 32 characters long",
+      "nameSingleAlphabet": "Name must contain letters from a single alphabet only",
+      "passwordMin8": "Password must be at least 8 characters long",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "passwordMax128": "Password must be at most 128 characters long",
       "haveAccount": "Have account? Sign in",
       "userAlreadyExists": "user with this name already exists"
     },
