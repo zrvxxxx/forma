@@ -1,8 +1,6 @@
-import { Controller, Get, HttpCode } from '@nestjs/common';
+import { Controller, Get, HttpCode, Query } from '@nestjs/common';
 
-import { ZodQuery } from '#pipes/zod.js';
-
-import { type Get as GetType, GetSchema } from './dto/get.js';
+import { Get as GetType } from './dto/get.js';
 import { TranslationsService } from './translations.service.js';
 
 @Controller('translations')
@@ -11,7 +9,7 @@ export class TranslationsController {
 
   @Get()
   @HttpCode(200)
-  async get(@ZodQuery(GetSchema) query: GetType) {
+  async get(@Query() query: GetType) {
     const exercises = await this.service.get(query.lang);
 
     return {

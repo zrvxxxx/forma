@@ -4,6 +4,7 @@ import { NestFactory } from '@nestjs/core';
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
 
 import { AppModule } from './app.module.js';
+import { setupSwagger } from './swagger.config.js';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestNodeApplication>(
@@ -11,8 +12,13 @@ async function bootstrap() {
     new NodeAdapter(),
   );
 
-  app.useSecurityHeaders()
   app.setGlobalPrefix('api/v1');
+
+  if (process.env.NODE_ENV !== 'production') {
+    setupSwagger(app);
+  } else {
+    app.useSecurityHeaders()
+  }
 
   app.enableShutdownHooks()
 

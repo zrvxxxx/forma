@@ -1,8 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
+import { ZodValidationPipe } from 'nestjs-zod';
 
 import { ApiKeyGuard } from './common/guards/api-key.js';
 import { resolveReqId } from './common/utils/request-id.js';
@@ -35,6 +36,10 @@ import { TranslationsModule } from './modules/translations/translations.module.j
   ],
   controllers: [],
   providers: [
+    { 
+      provide: APP_PIPE,
+      useClass: ZodValidationPipe 
+    },
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
