@@ -6,8 +6,8 @@ import { SessionAuthGuard } from '#guards/session-auth.js'
 import { type AuthRequest } from './auth-request.js'
 import { AuthService } from './auth.service.js'
 import { CsrfToken } from './csrf-token.decorators.js'
-import { type Login } from './dto/login.js'
-import { type Register } from './dto/register.js'
+import { Login } from './dto/login.js'
+import { Register } from './dto/register.js'
 
 @Controller('auth')
 export class AuthController {

@@ -1,6 +1,6 @@
 import { Controller, Get, Header, HttpCode, Query } from '@nestjs/common'
 
-import { type Get as GetType } from './dto/get.js'
+import { Get as GetType } from './dto/get.js'
 import { ExercisesClient } from './exercises.client.js'
 
 @Controller('exercises')

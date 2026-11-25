@@ -3,8 +3,8 @@ import { Body, Controller, Get, HttpCode, Post, Query, Session, UseGuards } from
 import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
 
-import { type CreateWorkout } from './dto/create-workout.js'
-import { type GetWorkouts } from './dto/get-workouts.js'
+import { CreateWorkout } from './dto/create-workout.js'
+import { GetWorkouts } from './dto/get-workouts.js'
 import { WorkoutsService } from './workouts.service.js'
 
 @Controller('workouts')
