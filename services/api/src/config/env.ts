@@ -15,6 +15,8 @@ export const envSchema = z.object({
 
   SESSION_SECRET: z.string(),
   CURSOR_KEY: z.string(),
+   
+  FRONTEND_URL: z.string(),
 })
 
 export type Env = z.infer<typeof envSchema>

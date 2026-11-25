@@ -14,6 +14,8 @@ async function bootstrap() {
   app.useSecurityHeaders()
   app.setGlobalPrefix('api/v1');
 
+  app.enableShutdownHooks()
+
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
