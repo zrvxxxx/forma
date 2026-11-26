@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common'
+import { PinoLogger } from 'nestjs-pino'
 
 import { Cursor } from '#cursor/cursor.service.js'
 
@@ -14,6 +15,7 @@ export class WorkoutsService {
     private readonly repository: WorkoutsRepository,
     private readonly exercises: ExercisesClient,
     private readonly cursor: Cursor,
+    private readonly logger: PinoLogger
   ) {}
 
   async get(userId: string, data: GetWorkouts) {
@@ -97,6 +99,9 @@ export class WorkoutsService {
       throw new BadRequestException(`Неизвестное упражнение`)
     }
 
-    return await this.repository.create(userId, data)
+    const workout = await this.repository.create(userId, data)
+
+    this.logger.info({ userId, workoutId: workout.id }, 'Workout created')
+    return workout
   }
 }

@@ -1,3 +1,4 @@
+import { PinoLogger } from 'nestjs-pino'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { UsersService } from '../users/users.service.js'
@@ -15,6 +16,12 @@ const passwordServiceMock = {
   verify: vi.fn(),
 }
 
+const pinoMock = {
+  warn: vi.fn(),
+  error: vi.fn(),
+  info: vi.fn()
+}
+
 describe('AuthService', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -24,6 +31,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger
     )
 
     usersServiceMock.existsByName.mockResolvedValue(false)
@@ -49,6 +57,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger
     )
 
     usersServiceMock.existsByName.mockResolvedValue(true)
@@ -69,6 +78,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger
     )
 
     usersServiceMock.findByName.mockResolvedValue({
@@ -92,6 +102,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger
     )
 
     usersServiceMock.findByName.mockResolvedValue(null)
@@ -105,6 +116,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger
     )
 
     usersServiceMock.findByName.mockResolvedValue({

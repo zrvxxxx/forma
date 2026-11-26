@@ -1,4 +1,5 @@
 import { InternalServerErrorException } from '@nestjs/common'
+import { PinoLogger } from 'nestjs-pino'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { Cursor } from '#cursor/cursor.service.js'
@@ -23,11 +24,18 @@ const cursorMock = {
   decodeCursor: vi.fn(),
 }
 
+const pinoMock = {
+  warn: vi.fn(),
+  error: vi.fn(),
+  info: vi.fn()
+}
+
 const makeService = () =>
   new WorkoutsService(
     repositoryMock as unknown as WorkoutsRepository,
     exercisesClientMock as unknown as ExercisesClient,
     cursorMock as unknown as Cursor,
+    pinoMock as unknown as PinoLogger
   )
 
 describe('WorkoutsService', () => {
@@ -62,7 +70,7 @@ describe('WorkoutsService', () => {
       exercisesClientMock.get.mockResolvedValue([])
       cursorMock.decodeCursor.mockReturnValue({ date: '2024-01-10', id: '0' })
 
-      await service.get('user-1', { limit: 20, cursor: 'some-cursor' })
+      await service.get('user-1', { limit: 20, cursor: 'some-cursor' } as any)
 
       expect(cursorMock.decodeCursor).toHaveBeenCalledWith('some-cursor')
       expect(repositoryMock.get).toHaveBeenCalledWith('user-1', {
@@ -77,7 +85,7 @@ describe('WorkoutsService', () => {
       repositoryMock.get.mockResolvedValue(null)
       exercisesClientMock.get.mockResolvedValue([])
 
-      await expect(service.get('user-1', { limit: 20 })).rejects.toThrow(
+      await expect(service.get('user-1', { limit: 20 } as any)).rejects.toThrow(
         InternalServerErrorException,
       )
     })
@@ -102,7 +110,7 @@ describe('WorkoutsService', () => {
       ])
       exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
-      const result = await service.get('user-1', { limit: 20 })
+      const result = await service.get('user-1', { limit: 20 } as any)
 
       expect(result.workouts[0].exercises[0]).toEqual({
         id: 'ex-1',
@@ -133,7 +141,7 @@ describe('WorkoutsService', () => {
       ])
       exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
-      const result = await service.get('user-1', { limit: 20 })
+      const result = await service.get('user-1', { limit: 20 } as any)
 
       expect(result.workouts[0].exercises[0]).toEqual({
         id: 'ex-1',
@@ -156,7 +164,7 @@ describe('WorkoutsService', () => {
       exercisesClientMock.get.mockResolvedValue([])
       cursorMock.encodeCursor.mockReturnValue('encoded-cursor')
 
-      const result = await service.get('user-1', { limit: 20 })
+      const result = await service.get('user-1', { limit: 20 } as any)
 
       expect(cursorMock.encodeCursor).toHaveBeenCalledWith({
         createdAt: '2024-01-15T10:00:00Z',
@@ -174,7 +182,7 @@ describe('WorkoutsService', () => {
       repositoryMock.get.mockResolvedValue([{ id: '1', date: '2024-01-15', exercises: [] }])
       exercisesClientMock.get.mockResolvedValue([])
 
-      const result = await service.get('user-1', { limit: 20 })
+      const result = await service.get('user-1', { limit: 20 } as any)
 
       expect(cursorMock.encodeCursor).not.toHaveBeenCalled()
       expect(result).toEqual({
@@ -198,7 +206,7 @@ describe('WorkoutsService', () => {
           {
             slug: 'squat',
             timeMode: 'base',
-            restTime: '1:30',
+            restTime: '1:30' as any,
             sets: [{ repetitions: 10, weight: 60, restTime: undefined }],
           },
         ],
@@ -223,7 +231,7 @@ describe('WorkoutsService', () => {
             {
               slug: 'unknown',
               timeMode: 'base',
-              restTime: '1:30',
+              restTime: '1:30' as any,
               sets: [{ repetitions: 10, weight: 60, restTime: undefined }],
             },
           ],

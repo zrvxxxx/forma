@@ -105,6 +105,7 @@ export class WorkoutsRepository {
       }
 
       await client.query('COMMIT')
+      return { id: workout.id }
     } catch (err) {
       await client.query('ROLLBACK')
       throw err

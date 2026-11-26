@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { ClsService } from 'nestjs-cls'
+import { PinoLogger } from 'nestjs-pino'
 
 import { CacheKeys } from '../../core/cache/cache-key.js'
 import { CacheService } from '../../core/cache/cache.service.js'
@@ -19,6 +20,7 @@ export class ExercisesClient {
     private readonly config: ConfigService,
     private readonly cache: CacheService,
     private readonly cls: ClsService,
+    private readonly logger: PinoLogger,
   ) {}
 
   async get(lang: 'en' | 'ru') {
@@ -37,11 +39,20 @@ export class ExercisesClient {
         },
         signal: AbortSignal.timeout(5000),
       })
+
       if (!res.ok) {
         if (res.status === 401 || res.status === 403) {
+          this.logger.error(
+            { service: 'exercise-library', status: res.status, lang },
+            'External service auth failed',
+          )
           throw new InternalServerErrorException('Ошибка конфигурации сервиса')
         }
 
+        this.logger.error(
+          { service: 'exercise-library', status: res.status, lang },
+          'External service request failed',
+        )
         throw new BadGatewayException('сервис не отвечает')
       }
 
@@ -56,13 +67,29 @@ export class ExercisesClient {
       }
 
       if (err instanceof DOMException && err.name === 'TimeoutError') {
+        this.logger.error(
+          { service: 'exercise-library', timeoutMs: 5000, lang },
+          'External service timeout',
+        )
         throw new GatewayTimeoutException('Превышено время ожидания сервиса упражнений')
       }
 
       if (err instanceof TypeError || err instanceof SyntaxError) {
+        this.logger.error(
+          { err, service: 'exercise-library', lang },
+          'External service network or parse error',
+        )
         throw new BadGatewayException('Сервис упражнений временно недоступен')
       }
 
+      this.logger.error(
+        {
+          err,
+          operation: 'fetch_exercises',
+          lang,
+        },
+        'Internal error while fetching exercises',
+      )
       throw new InternalServerErrorException('Внутренняя ошибка сервера')
     }
   }
