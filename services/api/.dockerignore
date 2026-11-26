@@ -17,3 +17,4 @@ nest-cli.json
 oxlint.json
 eslint.config.mjs
 ./db
+test-results
