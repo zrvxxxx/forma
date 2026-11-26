@@ -73,15 +73,6 @@ describe('Auth integration', () => {
 
     const config = app.get(ConfigService)
 
-    const { csrfSynchronisedProtection } = csrfSync({
-      getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
-      skipCsrfProtection: (req) => {
-        const ignoredPaths = ['/api/v1/auth/login', '/api/v1/auth/register']
-        return ignoredPaths.includes(req.path)
-      },
-    })
-    app.use(csrfSynchronisedProtection)
-
     const redisClient = app.get(REDIS_CLIENT)
     app.use(
       session({
@@ -92,6 +83,13 @@ describe('Auth integration', () => {
         cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
       }),
     )
+
+    const { csrfSynchronisedProtection } = csrfSync({
+      getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
+      skipCsrfProtection: (req) =>
+        ['/api/v1/auth/login', '/api/v1/auth/register'].includes(req.path),
+    })
+    app.use(csrfSynchronisedProtection)
 
     await app.init()
     agent = supertest.agent(app.getHttpServer())

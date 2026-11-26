@@ -88,7 +88,6 @@ describe('Workouts integration', () => {
       .set('Idempotency-Key', key())
       .send({ login: name, password })
       .expect(200)
-    // токен берём ПОСЛЕ логина — сессия могла пересоздаться
     csrfToken = await fetchCsrf(agent)
   }
 
@@ -121,7 +120,6 @@ describe('Workouts integration', () => {
     const config = app.get(ConfigService)
     redisClient = app.get(REDIS_CLIENT)
 
-    // 1. СНАЧАЛА сессия
     app.use(
       session({
         store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
@@ -132,7 +130,6 @@ describe('Workouts integration', () => {
       }),
     )
 
-    // 2. ПОТОМ csrf
     const { csrfSynchronisedProtection, generateToken } = csrfSync({
       getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
       skipCsrfProtection: (req) => {
@@ -142,7 +139,6 @@ describe('Workouts integration', () => {
     })
     app.use(csrfSynchronisedProtection)
 
-    // тестовый эндпоинт для получения токена (GET не проверяется csrf)
     app
       .getHttpAdapter()
       .getInstance()
@@ -156,10 +152,9 @@ describe('Workouts integration', () => {
   })
 
   beforeEach(async () => {
-    // exercises НЕ чистим — там справочник (squat и т.д.)
     await pool.query('TRUNCATE sets, workouts, users CASCADE')
-    await redisClient.flushDb() // сбрасываем идемпотентность/кеш/сессии
-    agent = supertest.agent(app.getHttpServer()) // чистый cookie jar
+    await redisClient.flushDb()
+    agent = supertest.agent(app.getHttpServer())
     await registerAndLogin()
   })
 
