@@ -7,6 +7,7 @@ on:
     paths:
       - 'services/exercise-library/**'
       - 'docker-compose.yml'
+      - 'docker-compose.test.yml'
       - '.github/workflows/exercise-library-deploy.yml'
   pull_request:
     branches: [main]

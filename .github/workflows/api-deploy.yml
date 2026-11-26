@@ -7,6 +7,7 @@ on:
     paths:
       - 'services/api/**'
       - 'docker-compose.yml'
+      - 'docker-compose.test.yml'
       - '.github/workflows/api-deploy.yml'
   pull_request:
     branches: [main]
