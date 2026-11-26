@@ -40,19 +40,18 @@ services:
 
   exercise-library:
     build: ./services/exercise-library
-    command: sh -c "pnpm run migrate:up && pnpm start"
+    command: sh -c "touch .env && pnpm run migrate:up && pnpm run seed && pnpm start"
     ports:
       - "3002:3000"
     environment:
-      DATABASE_URL: postgresql://testuser:testpassword@exercise-library-postgres:5432/exercise_test
-      SECRET_KEY: "12345"
+      POSTGRES_URL: postgresql://testuser:testpassword@exercise-library-postgres:5432/exercise_test
+      SECRET_SERVICE_KEY: "12345"
       PORT: 3000
     depends_on:
       exercise-library-postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- --header=\"x-secret-key: 12345\" http://localhost:3000/api/v1/health"]
+      test: ["CMD-SHELL", "wget -qO- --header=\"x-secret-key: 12345\" http://localhost:3000/api/v1/health || exit 1"]
       interval: 5s
       timeout: 5s
       retries: 10
-

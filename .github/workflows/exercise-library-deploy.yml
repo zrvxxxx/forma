@@ -38,10 +38,29 @@ jobs:
           cache-dependency-path: ./pnpm-lock.yaml
 
       - name: Install dependencies
-        run: pnpm install
+        working-directory: ./services/exercise-library
+        run: pnpm install --frozen-lockfile --dir ./services/exercise-library
 
       - name: Run Linter
+        working-directory: ./services/exercise-library
         run: pnpm lint
+
+      - name: Run unit tests
+        working-directory: ./services/exercise-library
+        run: pnpm test
+
+      - name: Start test database for exercise-library
+        run: docker compose -f docker-compose.test.yml up exercise-library-postgres -d --wait
+
+      - name: Run integration tests
+        working-directory: ./services/exercise-library
+        env:
+          POSTGRES_URL: postgresql://testuser:testpassword@localhost:5433/exercise_test
+          SECRET_SERVICE_KEY: "12345"
+        run: |
+          pnpm migrate:up
+          pnpm seed
+          pnpm test:e2e
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v4
@@ -53,7 +72,7 @@ jobs:
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v7
         with:
-          file: ./Dockerfile
+          file: ./services/exercise-library/Dockerfile
           push: true
           tags: ghcr.io/${{ github.repository }}/exercise-library:latest
 
