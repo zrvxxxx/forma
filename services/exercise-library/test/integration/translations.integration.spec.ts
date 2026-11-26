@@ -1,16 +1,13 @@
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { Pool } from 'pg';
 import * as supertest from 'supertest';
 import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 
 import { AppModule } from '../../src/app.module.js';
-import { POSTGRES_POOL } from '../../src/core/database/postgres.provider.js';
 
 describe('Translations integration', () => {
   let app: INestApplication;
   let agent: ReturnType<typeof supertest.agent>;
-  let pool: Pool;
 
   const SECRET_SERVICE_KEY = 'zxc12345678';
 
@@ -24,7 +21,6 @@ describe('Translations integration', () => {
 
     await app.init();
     agent = supertest.agent(app.getHttpServer());
-    pool = app.get(POSTGRES_POOL);
   });
 
   afterAll(async () => {
