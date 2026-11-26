@@ -34,11 +34,32 @@ jobs:
           cache-dependency-path: ./services/api/pnpm-lock.yaml
 
       - name: Install dependencies
-        run: pnpm install --dir ./services/api
+        run: pnpm install --frozen-lockfile --dir ./services/api
 
       - name: Run Linter
         working-directory: ./services/api
         run: pnpm lint
+
+      - name: Run unit tests
+        working-directory: ./services/api
+        run: pnpm test
+
+      - name: Start dependencies & exercise-library
+        run: docker compose -f docker-compose.test.yml up -d --build --wait
+
+      - name: Run integration tests
+        working-directory: ./services/api
+        env:
+          REDIS_URL: redis://:12345@localhost:6379
+          POSTGRES_URL: postgresql://testuser:testpassword@localhost:5432/api_test
+          EXERCISE_LIBRARY_URL: http://localhost:3002
+          EXERCISE_LIBRARY_KEY: 12345,
+          SESSION_SECRET: 12345678,
+          CURSOR_KEY: /JejBFntwYkblIlEdGOpBhLEZEtBc3F3jVfipBKKjxs=,
+          FRONTEND_URL: http://test-frontend,
+        run: |
+          pnpm migrate:up
+          pnpm test:e2e
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v4
