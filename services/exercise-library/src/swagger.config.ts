@@ -11,8 +11,7 @@ export function setupSwagger(app: INestApplication): void {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('docs', app, cleanupOpenApiDoc(document), { 
-    useGlobalPrefix: true
+  SwaggerModule.setup('docs', app, cleanupOpenApiDoc(document), {
+    useGlobalPrefix: true,
   });
 }
-

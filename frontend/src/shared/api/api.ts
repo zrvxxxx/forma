@@ -2,10 +2,10 @@ interface CustomRequestInit extends Omit<RequestInit, 'body'> {
   body?: any
 }
 
-let csrfToken = '';
+let csrfToken = ''
 
 export function syncCsrfToken(token: string | null) {
-  csrfToken = token || '';
+  csrfToken = token || ''
 }
 
 const api = async (path: string, options?: RequestInit, timeout = 10000) => {
@@ -21,7 +21,7 @@ const api = async (path: string, options?: RequestInit, timeout = 10000) => {
     method: options?.method ?? 'GET',
     headers,
     signal: AbortSignal.timeout(timeout),
-    credentials: 'include'
+    credentials: 'include',
   }
 
   if (isMutating) {
@@ -41,7 +41,7 @@ const api = async (path: string, options?: RequestInit, timeout = 10000) => {
         success: false,
         message: 'Сервер временно недоступен. Попробуйте позже.',
         code: 'SERVER_ERROR',
-        status: res?.status
+        status: res?.status,
       }
     }
 
@@ -51,17 +51,15 @@ const api = async (path: string, options?: RequestInit, timeout = 10000) => {
         success: false,
         message: data?.message,
         code: data?.code,
-        status: res?.status
+        status: res?.status,
       }
     }
 
     return data
-  } catch(err: any) {
+  } catch (err: any) {
     return {
       success: false,
-      message: err?.name === 'AbortError' 
-        ? 'Запрос отменён' 
-        : 'Нет соединения с сервером',
+      message: err?.name === 'AbortError' ? 'Запрос отменён' : 'Нет соединения с сервером',
       code: err?.name === 'AbortError' ? 'ABORT_ERROR' : 'NETWORK_ERROR',
       status: 0,
     }

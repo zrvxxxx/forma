@@ -29,21 +29,21 @@ const getSets = (sets: Set[]) => {
 
 const getExercises = (workout: Workout) => {
   return workout.exercises.map((exercise) => {
-      if (exercise.restTime) {
-        return {
-          slug: exercise.slug,
-          timeMode: exercise.timeMode,
-          restTime: exercise.restTime,
-          sets: getSets(exercise.sets),
-        }
-      }
-
+    if (exercise.restTime) {
       return {
         slug: exercise.slug,
         timeMode: exercise.timeMode,
+        restTime: exercise.restTime,
         sets: getSets(exercise.sets),
       }
-    })
+    }
+
+    return {
+      slug: exercise.slug,
+      timeMode: exercise.timeMode,
+      sets: getSets(exercise.sets),
+    }
+  })
 }
 
 const useCreateWorkout = (
@@ -78,16 +78,16 @@ const useCreateWorkout = (
     },
     onSuccess: () => {
       router.push('/')
-    }, 
+    },
     onError: (err: ApiError) => {
       const message = (() => {
         if (err.code && t.has(err.code)) {
-          return t(err.code);
+          return t(err.code)
         }
-        return t('SERVER_ERROR');
+        return t('SERVER_ERROR')
       })()
       setError(message)
-    }
+    },
   })
 
   const onClick = async () => {
@@ -101,7 +101,7 @@ const useCreateWorkout = (
   return {
     onClick,
     error,
-    isSubmitting
+    isSubmitting,
   }
 }
 

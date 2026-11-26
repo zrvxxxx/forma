@@ -15,7 +15,7 @@ export class WorkoutsService {
     private readonly repository: WorkoutsRepository,
     private readonly exercises: ExercisesClient,
     private readonly cursor: Cursor,
-    private readonly logger: PinoLogger
+    private readonly logger: PinoLogger,
   ) {}
 
   async get(userId: string, data: GetWorkouts) {

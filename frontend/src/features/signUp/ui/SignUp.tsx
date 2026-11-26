@@ -85,7 +85,7 @@ const SignUp = () => {
         />
       </div>
 
-      <ErrorMessage id='sign-up-server-error' errorMessage={serverError} />
+      <ErrorMessage id="sign-up-server-error" errorMessage={serverError} />
 
       <PrimaryButton
         text={isSubmitting ? t('signingUp') : t('signUpButton')}

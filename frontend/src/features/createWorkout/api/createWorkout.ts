@@ -4,7 +4,7 @@ const createWorkout = async (data: any, key: string) => {
   return await api('workouts', {
     method: 'POST',
     headers: {
-      'idempotency-key': key
+      'idempotency-key': key,
     },
     body: JSON.stringify(data),
   })

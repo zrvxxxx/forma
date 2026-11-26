@@ -12,7 +12,7 @@ export const postgresProvider = {
     });
 
     await pool.query('SELECT NOW()');
-    logger.info('[POSTGRES_STARTED]')
+    logger.info('[POSTGRES_STARTED]');
 
     return pool;
   },

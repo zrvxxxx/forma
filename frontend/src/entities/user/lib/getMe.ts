@@ -25,7 +25,7 @@ export const getMe = cache(async () => {
 
     return {
       user: data.user.name as string,
-      csrfToken: data.csrfToken as string
+      csrfToken: data.csrfToken as string,
     }
   } catch {
     return null

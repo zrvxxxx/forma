@@ -26,7 +26,10 @@ import { TranslationsModule } from './modules/translations/translations.module.j
           return id;
         },
         level: process.env.NODE_ENV !== 'production' ? 'debug' : 'info',
-        transport: process.env.NODE_ENV !== 'production' ? { target: 'pino-pretty' } : undefined,
+        transport:
+          process.env.NODE_ENV !== 'production'
+            ? { target: 'pino-pretty' }
+            : undefined,
       },
     }),
     HealthModule,
@@ -36,9 +39,9 @@ import { TranslationsModule } from './modules/translations/translations.module.j
   ],
   controllers: [],
   providers: [
-    { 
+    {
       provide: APP_PIPE,
-      useClass: ZodValidationPipe 
+      useClass: ZodValidationPipe,
     },
     {
       provide: APP_GUARD,

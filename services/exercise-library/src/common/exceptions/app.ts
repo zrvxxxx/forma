@@ -4,6 +4,6 @@ export class AppError extends Error {
     message: string,
     readonly status = 400,
   ) {
-    super(message)
+    super(message);
   }
 }

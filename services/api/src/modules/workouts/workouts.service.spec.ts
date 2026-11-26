@@ -27,7 +27,7 @@ const cursorMock = {
 const pinoMock = {
   warn: vi.fn(),
   error: vi.fn(),
-  info: vi.fn()
+  info: vi.fn(),
 }
 
 const makeService = () =>
@@ -35,7 +35,7 @@ const makeService = () =>
     repositoryMock as unknown as WorkoutsRepository,
     exercisesClientMock as unknown as ExercisesClient,
     cursorMock as unknown as Cursor,
-    pinoMock as unknown as PinoLogger
+    pinoMock as unknown as PinoLogger,
   )
 
 describe('WorkoutsService', () => {

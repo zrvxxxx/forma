@@ -19,7 +19,7 @@ const passwordServiceMock = {
 const pinoMock = {
   warn: vi.fn(),
   error: vi.fn(),
-  info: vi.fn()
+  info: vi.fn(),
 }
 
 describe('AuthService', () => {
@@ -31,7 +31,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
-      pinoMock as unknown as PinoLogger
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.existsByName.mockResolvedValue(false)
@@ -57,7 +57,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
-      pinoMock as unknown as PinoLogger
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.existsByName.mockResolvedValue(true)
@@ -78,7 +78,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
-      pinoMock as unknown as PinoLogger
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.findByName.mockResolvedValue({
@@ -102,7 +102,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
-      pinoMock as unknown as PinoLogger
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.findByName.mockResolvedValue(null)
@@ -116,7 +116,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
-      pinoMock as unknown as PinoLogger
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.findByName.mockResolvedValue({

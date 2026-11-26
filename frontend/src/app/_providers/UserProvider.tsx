@@ -6,7 +6,7 @@ import { syncCsrfToken } from '@/shared/api/api'
 
 interface UserContextType {
   user: string | null
-  setUser: (data: { user: string, csrfToken: string }) => void
+  setUser: (data: { user: string; csrfToken: string }) => void
 }
 
 const UserContext = createContext<UserContextType | null>(null)
@@ -16,12 +16,12 @@ export function UserProvider({
   initialData,
 }: {
   children: React.ReactNode
-  initialData: { user: string, csrfToken: string } | null
+  initialData: { user: string; csrfToken: string } | null
 }) {
   const [user, setUserState] = useState<string | null>(initialData?.user ?? null)
   syncCsrfToken(initialData?.csrfToken ?? '')
 
-  const setUser = (data: { user: string, csrfToken: string }) => {
+  const setUser = (data: { user: string; csrfToken: string }) => {
     syncCsrfToken(data?.csrfToken ?? '')
     setUserState(data?.user)
   }

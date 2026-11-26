@@ -36,12 +36,12 @@ const useSignIn = (setError: UseFormSetError<SignIn>) => {
     onError: (err: ApiError) => {
       const message = (() => {
         if (err.code && t.has(err.code)) {
-          return t(err.code);
+          return t(err.code)
         }
-        return t('SERVER_ERROR');
+        return t('SERVER_ERROR')
       })()
       setError('root.server', { message })
-    }
+    },
   })
 
   const onSubmit = async (data: SignIn) => {

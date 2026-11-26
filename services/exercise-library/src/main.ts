@@ -1,4 +1,4 @@
-import './instrument.js'
+import './instrument.js';
 
 import { NestFactory } from '@nestjs/core';
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
@@ -17,10 +17,10 @@ async function bootstrap() {
   if (process.env.NODE_ENV !== 'production') {
     setupSwagger(app);
   } else {
-    app.useSecurityHeaders()
+    app.useSecurityHeaders();
   }
 
-  app.enableShutdownHooks()
+  app.enableShutdownHooks();
 
   await app.listen(process.env.PORT ?? 3000);
 }
