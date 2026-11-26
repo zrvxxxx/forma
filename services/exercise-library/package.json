@@ -43,7 +43,8 @@
     "migrate:up": "pnpm migrate up",
     "migrate:down": "pnpm migrate down",
     "migrate:create": "pnpm migrate create",
-    "seed": "tsx --env-file=.env ./db/seed.ts"
+    "seed": "tsx --env-file=.env ./db/seed.ts",
+    "seed:prod": "tsx ./db/seed.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

@@ -40,7 +40,7 @@ services:
 
   exercise-library:
     build: ./services/exercise-library
-    command: sh -c "touch .env && pnpm run migrate:up && pnpm run seed && pnpm start"
+    command: sh -c "pnpm run migrate:up && pnpm run seed:prod && pnpm start"
     ports:
       - "3002:3000"
     environment:
