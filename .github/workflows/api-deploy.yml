@@ -1,4 +1,4 @@
-name: Backend Deploy
+name: Api Deploy
 
 on: 
   push:
@@ -7,7 +7,7 @@ on:
     paths:
       - 'services/api/**'
       - 'docker-compose.yml'
-      - '.github/workflows/backend-deploy.yml'
+      - '.github/workflows/api-deploy.yml'
 
 jobs:
   deploy:
