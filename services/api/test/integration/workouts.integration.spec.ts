@@ -10,7 +10,8 @@ import session from 'express-session'
 import { csrfSync } from 'csrf-sync'
 import { Pool } from 'pg'
 import { createClient } from 'redis'
-import * as supertest from 'supertest'
+import { randomUUID } from 'node:crypto'
+import supertest from 'supertest'
 import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
 
 import { CursorModule } from '../../src/common/cursor/cursor.module.js'
@@ -29,19 +30,11 @@ import { WorkoutsModule } from '../../src/modules/workouts/workouts.module.js'
   providers: [
     {
       provide: PinoLogger,
-      useValue: {
-        info: () => {},
-        error: () => {},
-        warn: () => {},
-        debug: () => {},
-      },
+      useValue: { info: () => {}, error: () => {}, warn: () => {}, debug: () => {} },
     },
     {
       provide: Cursor,
-      useValue: {
-        encodeCursor: () => null,
-        decodeCursor: () => null,
-      },
+      useValue: { encodeCursor: () => null, decodeCursor: () => null },
     },
     {
       provide: POSTGRES_POOL,
@@ -57,18 +50,13 @@ import { WorkoutsModule } from '../../src/modules/workouts/workouts.module.js'
     {
       provide: REDIS_CLIENT,
       useFactory: async (configService: ConfigService) => {
-        const client = createClient({
-          url: configService.getOrThrow('REDIS_URL'),
-        })
+        const client = createClient({ url: configService.getOrThrow('REDIS_URL') })
         await client.connect()
         return client
       },
       inject: [ConfigService],
     },
-    {
-      provide: CacheService,
-      useClass: CacheService,
-    },
+    { provide: CacheService, useClass: CacheService },
   ],
   exports: [PinoLogger, Cursor, POSTGRES_POOL, REDIS_CLIENT, CacheService],
 })
@@ -79,19 +67,36 @@ describe('Workouts integration', () => {
   let agent: ReturnType<typeof supertest.agent>
   let pool: Pool
   let redisClient: ReturnType<typeof createClient>
+  let csrfToken: string
+
+  const key = () => randomUUID()
+
+  const fetchCsrf = async (a: ReturnType<typeof supertest.agent>) => {
+    const res = await a.get('/api/v1/__test/csrf-token').expect(200)
+    return res.body.token as string
+  }
 
   const registerAndLogin = async (name = 'workout_alice', password = 'secret123') => {
     await agent
       .post('/api/v1/auth/register')
-      .set('Idempotency-Key', 'register-w')
+      .set('Idempotency-Key', key())
       .send({ name, password, confirmPassword: password })
       .expect(201)
     await agent
       .post('/api/v1/auth/login')
-      .set('Idempotency-Key', 'login-w')
+      .set('Idempotency-Key', key())
       .send({ login: name, password })
       .expect(200)
+    // токен берём ПОСЛЕ логина — сессия могла пересоздаться
+    csrfToken = await fetchCsrf(agent)
   }
+
+  const createWorkout = (body: unknown, a = agent, token = csrfToken) =>
+    a
+      .post('/api/v1/workouts')
+      .set('Idempotency-Key', key())
+      .set('x-csrf-token', token)
+      .send(body as object)
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -106,12 +111,7 @@ describe('Workouts integration', () => {
         WorkoutsModule,
         ExercisesModule,
       ],
-      providers: [
-        {
-          provide: APP_PIPE,
-          useClass: ZodValidationPipe,
-        },
-      ],
+      providers: [{ provide: APP_PIPE, useClass: ZodValidationPipe }],
     }).compile()
 
     app = moduleRef.createNestApplication()
@@ -120,7 +120,19 @@ describe('Workouts integration', () => {
     const config = app.get(ConfigService)
     redisClient = app.get(REDIS_CLIENT)
 
-    const { csrfSynchronisedProtection } = csrfSync({
+    // 1. СНАЧАЛА сессия
+    app.use(
+      session({
+        store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
+        secret: config.getOrThrow('SESSION_SECRET'),
+        resave: false,
+        saveUninitialized: false,
+        cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
+      }),
+    )
+
+    // 2. ПОТОМ csrf
+    const { csrfSynchronisedProtection, generateToken } = csrfSync({
       getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
       skipCsrfProtection: (req) => {
         const ignoredPaths = ['/api/v1/auth/login', '/api/v1/auth/register']
@@ -129,15 +141,13 @@ describe('Workouts integration', () => {
     })
     app.use(csrfSynchronisedProtection)
 
-    app.use(
-      session({
-        store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
-        secret: config.getOrThrow('SESSION_SECRET'),
-        resave: false,
-        saveUninitialized: false,
-        cookie: { httpOnly: true, maxAge: 100 * 60 * 60 * 24 },
-      }),
-    )
+    // тестовый эндпоинт для получения токена (GET не проверяется csrf)
+    app
+      .getHttpAdapter()
+      .getInstance()
+      .get('/api/v1/__test/csrf-token', (req: any, res: any) => {
+        res.json({ token: generateToken(req) })
+      })
 
     await app.init()
     agent = supertest.agent(app.getHttpServer())
@@ -145,66 +155,60 @@ describe('Workouts integration', () => {
   })
 
   beforeEach(async () => {
-    await pool.query('TRUNCATE sets, exercises, workouts, users CASCADE')
+    // exercises НЕ чистим — там справочник (squat и т.д.)
+    await pool.query('TRUNCATE sets, workouts, users CASCADE')
+    await redisClient.flushDb() // сбрасываем идемпотентность/кеш/сессии
+    agent = supertest.agent(app.getHttpServer()) // чистый cookie jar
     await registerAndLogin()
   })
 
   afterAll(async () => {
     await app.close()
+    await pool.end()
+    await redisClient.quit()
   })
 
   it('creates a workout with exercises and sets', async () => {
-    const res = await agent
-      .post('/api/v1/workouts')
-      .set('Idempotency-Key', 'workout-1')
-      .send({
-        date: '2026-09-12',
-        review: 'Felt strong',
-        nextNote: 'Add weight',
-        exercises: [
-          {
-            slug: 'squat',
-            timeMode: 'base',
-            restTime: '03:00',
-            sets: [
-              { repetitions: 10, weight: 60 },
-              { repetitions: 8, weight: 65 },
-            ],
-          },
-        ],
-      })
-      .expect(201)
+    const res = await createWorkout({
+      date: '2026-09-12',
+      review: 'Felt strong',
+      nextNote: 'Add weight',
+      exercises: [
+        {
+          slug: 'squat',
+          timeMode: 'base',
+          restTime: '03:00',
+          sets: [
+            { repetitions: 10, weight: 60 },
+            { repetitions: 8, weight: 65 },
+          ],
+        },
+      ],
+    }).expect(201)
 
     expect(res.body.success).toBe(true)
   })
 
   it('rejects workout creation without authentication', async () => {
     const unauthAgent = supertest.agent(app.getHttpServer())
-    await unauthAgent
-      .post('/api/v1/workouts')
-      .set('Idempotency-Key', 'workout-2')
-      .send({ date: '2026-09-12', exercises: [] })
-      .expect(401)
+    const token = await fetchCsrf(unauthAgent)
+    await createWorkout({ date: '2026-09-12', exercises: [] }, unauthAgent, token).expect(401)
   })
 
   it('gets workouts for the current user', async () => {
-    await agent
-      .post('/api/v1/workouts')
-      .set('Idempotency-Key', 'workout-3')
-      .send({
-        date: '2026-09-12',
-        review: 'Felt strong',
-        nextNote: 'Add weight',
-        exercises: [
-          {
-            slug: 'squat',
-            timeMode: 'base',
-            restTime: '03:00',
-            sets: [{ repetitions: 10, weight: 60 }],
-          },
-        ],
-      })
-      .expect(201)
+    await createWorkout({
+      date: '2026-09-12',
+      review: 'Felt strong',
+      nextNote: 'Add weight',
+      exercises: [
+        {
+          slug: 'squat',
+          timeMode: 'base',
+          restTime: '03:00',
+          sets: [{ repetitions: 10, weight: 60 }],
+        },
+      ],
+    }).expect(201)
 
     const res = await agent.get('/api/v1/workouts').expect(200)
 
@@ -218,7 +222,6 @@ describe('Workouts integration', () => {
       date: '2026-09-12',
       review: 'Felt strong',
     })
-    expect(Array.isArray(workout.exercises)).toBe(true)
     expect(workout.exercises.length).toBeGreaterThan(0)
 
     const exercise = workout.exercises[0]
@@ -228,7 +231,6 @@ describe('Workouts integration', () => {
       restType: 'base',
       restTime: 180,
     })
-    expect(Array.isArray(exercise.sets)).toBe(true)
     expect(exercise.sets[0]).toMatchObject({
       id: expect.any(String),
       weight: 60,
@@ -237,31 +239,20 @@ describe('Workouts integration', () => {
   })
 
   it('rejects invalid workout data', async () => {
-    await agent
-      .post('/api/v1/workouts')
-      .set('Idempotency-Key', 'workout-4')
-      .send({
-        date: 'not-a-date',
-        exercises: [],
-      })
-      .expect(400)
+    await createWorkout({ date: 'not-a-date', exercises: [] }).expect(400)
   })
 
   it('rejects unknown exercise slug', async () => {
-    await agent
-      .post('/api/v1/workouts')
-      .set('Idempotency-Key', 'workout-5')
-      .send({
-        date: '2026-09-12',
-        exercises: [
-          {
-            slug: 'non-existent-exercise',
-            timeMode: 'base',
-            restTime: '01:00',
-            sets: [{ repetitions: 10, weight: 60 }],
-          },
-        ],
-      })
-      .expect(400)
+    await createWorkout({
+      date: '2026-09-12',
+      exercises: [
+        {
+          slug: 'non-existent-exercise',
+          timeMode: 'base',
+          restTime: '01:00',
+          sets: [{ repetitions: 10, weight: 60 }],
+        },
+      ],
+    }).expect(400)
   })
 })

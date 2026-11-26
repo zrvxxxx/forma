@@ -16,6 +16,7 @@ import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
 import { CursorModule } from '../../src/common/cursor/cursor.module.js'
 import { CoreModule } from '../../src/core/core.module.js'
 import { POSTGRES_POOL } from '../../src/core/database/postgres.provider.js'
+import { REDIS_CLIENT } from '../../src/core/database/redis.provider.js'
 import { Cursor } from '../../src/common/cursor/cursor.service.js'
 import { AuthModule } from '../../src/modules/auth/auth.module.js'
 import { UsersModule } from '../../src/modules/users/users.module.js'
@@ -82,7 +83,7 @@ describe('Auth integration', () => {
     })
     app.use(csrfSynchronisedProtection)
 
-    const redisClient = app.get(createClient)
+    const redisClient = app.get(REDIS_CLIENT)
     app.use(
       session({
         store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
