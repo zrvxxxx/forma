@@ -1,5 +1,6 @@
 import { INestApplication, Global, Module } from '@nestjs/common'
 import { APP_PIPE } from '@nestjs/core'
+import { ConfigService, ConfigModule } from '@nestjs/config'
 import { ZodValidationPipe } from 'nestjs-zod'
 import { Test } from '@nestjs/testing'
 import { ClsModule } from 'nestjs-cls'
@@ -15,12 +16,9 @@ import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
 import { CursorModule } from '../../src/common/cursor/cursor.module.js'
 import { CoreModule } from '../../src/core/core.module.js'
 import { POSTGRES_POOL } from '../../src/core/database/postgres.provider.js'
-import { REDIS_CLIENT } from '../../src/core/database/redis.provider.js'
 import { Cursor } from '../../src/common/cursor/cursor.service.js'
 import { AuthModule } from '../../src/modules/auth/auth.module.js'
-import { ExercisesModule } from '../../src/modules/exercises/exercises.module.js'
 import { UsersModule } from '../../src/modules/users/users.module.js'
-import { WorkoutsModule } from '../../src/modules/workouts/workouts.module.js'
 
 @Global()
 @Module({
@@ -50,7 +48,6 @@ describe('Auth integration', () => {
   let app: INestApplication
   let agent: ReturnType<typeof supertest.agent>
   let pool: Pool
-  let redisClient: ReturnType<typeof createClient>
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -59,10 +56,9 @@ describe('Auth integration', () => {
         ClsModule.forRoot({ global: true }),
         CoreModule,
         MockLoggerModule,
+        CursorModule,
         AuthModule,
         UsersModule,
-        WorkoutsModule,
-        ExercisesModule,
       ],
       providers: [
         {
@@ -76,17 +72,6 @@ describe('Auth integration', () => {
     app.setGlobalPrefix('api/v1')
 
     const config = app.get(ConfigService)
-    redisClient = app.get(REDIS_CLIENT)
-
-    app.use(
-      session({
-        store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
-        secret: config.getOrThrow('SESSION_SECRET'),
-        resave: false,
-        saveUninitialized: false,
-        cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
-      }),
-    )
 
     const { csrfSynchronisedProtection } = csrfSync({
       getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
@@ -96,6 +81,17 @@ describe('Auth integration', () => {
       },
     })
     app.use(csrfSynchronisedProtection)
+
+    const redisClient = app.get(createClient)
+    app.use(
+      session({
+        store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
+        secret: config.getOrThrow('SESSION_SECRET'),
+        resave: false,
+        saveUninitialized: false,
+        cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
+      }),
+    )
 
     await app.init()
     agent = supertest.agent(app.getHttpServer())
@@ -114,11 +110,11 @@ describe('Auth integration', () => {
     const res = await agent
       .post('/api/v1/auth/register')
       .set('Idempotency-Key', 'register-1')
-      .send({ name: 'Alice', password: 'secret123', confirmPassword: 'secret123' })
+      .send({ name: 'auth_alice', password: 'secret123', confirmPassword: 'secret123' })
       .expect(201)
 
     expect(res.body.success).toBe(true)
-    expect(res.body.data.user).toMatchObject({ name: 'Alice' })
+    expect(res.body.data.user).toMatchObject({ name: 'auth_alice' })
     expect(res.body.data.user.id).toBeDefined()
   })
 
@@ -126,13 +122,13 @@ describe('Auth integration', () => {
     await agent
       .post('/api/v1/auth/register')
       .set('Idempotency-Key', 'register-2')
-      .send({ name: 'Alice', password: 'secret123', confirmPassword: 'secret123' })
+      .send({ name: 'auth_alice', password: 'secret123', confirmPassword: 'secret123' })
       .expect(201)
 
     await agent
       .post('/api/v1/auth/register')
       .set('Idempotency-Key', 'register-3')
-      .send({ name: 'Alice', password: 'secret123', confirmPassword: 'secret123' })
+      .send({ name: 'auth_alice', password: 'secret123', confirmPassword: 'secret123' })
       .expect(409)
   })
 
@@ -148,30 +144,30 @@ describe('Auth integration', () => {
     await agent
       .post('/api/v1/auth/register')
       .set('Idempotency-Key', 'register-5')
-      .send({ name: 'Alice', password: 'secret123', confirmPassword: 'secret123' })
+      .send({ name: 'auth_alice', password: 'secret123', confirmPassword: 'secret123' })
       .expect(201)
 
     const res = await agent
       .post('/api/v1/auth/login')
       .set('Idempotency-Key', 'login-1')
-      .send({ login: 'Alice', password: 'secret123' })
+      .send({ login: 'auth_alice', password: 'secret123' })
       .expect(200)
 
     expect(res.body.success).toBe(true)
-    expect(res.body.data.user).toMatchObject({ name: 'Alice' })
+    expect(res.body.data.user).toMatchObject({ name: 'auth_alice' })
   })
 
   it('rejects login with wrong password', async () => {
     await agent
       .post('/api/v1/auth/register')
       .set('Idempotency-Key', 'register-6')
-      .send({ name: 'Alice', password: 'secret123', confirmPassword: 'secret123' })
+      .send({ name: 'auth_alice', password: 'secret123', confirmPassword: 'secret123' })
       .expect(201)
 
     await agent
       .post('/api/v1/auth/login')
       .set('Idempotency-Key', 'login-2')
-      .send({ login: 'Alice', password: 'wrong' })
+      .send({ login: 'auth_alice', password: 'wrong' })
       .expect(401)
   })
 
@@ -183,7 +179,7 @@ describe('Auth integration', () => {
       .expect(401)
   })
 
-  it('returns 401 for unauthenticated access to /users/me', async () => {
+  it('returns 401 for unauthenticated access to /auth/me', async () => {
     const unauthAgent = supertest.agent(app.getHttpServer())
     await unauthAgent.get('/api/v1/auth/me').expect(401)
   })
@@ -192,17 +188,17 @@ describe('Auth integration', () => {
     await agent
       .post('/api/v1/auth/register')
       .set('Idempotency-Key', 'register-7')
-      .send({ name: 'Alice', password: 'secret123', confirmPassword: 'secret123' })
+      .send({ name: 'auth_alice', password: 'secret123', confirmPassword: 'secret123' })
       .expect(201)
 
     await agent
       .post('/api/v1/auth/login')
       .set('Idempotency-Key', 'login-4')
-      .send({ login: 'Alice', password: 'secret123' })
+      .send({ login: 'auth_alice', password: 'secret123' })
 
     const res = await agent.get('/api/v1/auth/me').expect(200)
 
     expect(res.body.success).toBe(true)
-    expect(res.body.data.user).toMatchObject({ name: 'Alice' })
+    expect(res.body.data.user).toMatchObject({ name: 'auth_alice' })
   })
 })

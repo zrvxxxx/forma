@@ -1,5 +1,6 @@
 import { INestApplication, Global, Module } from '@nestjs/common'
 import { APP_PIPE } from '@nestjs/core'
+import { ConfigService, ConfigModule } from '@nestjs/config'
 import { ZodValidationPipe } from 'nestjs-zod'
 import { Test } from '@nestjs/testing'
 import { ClsModule } from 'nestjs-cls'
@@ -12,7 +13,9 @@ import { createClient } from 'redis'
 import * as supertest from 'supertest'
 import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
 
-import { CoreModule } from '../../src/core/core.module.js'
+import { CursorModule } from '../../src/common/cursor/cursor.module.js'
+import { CacheModule } from '../../src/core/cache/cache.module.js'
+import { CacheService } from '../../src/core/cache/cache.service.js'
 import { POSTGRES_POOL } from '../../src/core/database/postgres.provider.js'
 import { REDIS_CLIENT } from '../../src/core/database/redis.provider.js'
 import { Cursor } from '../../src/common/cursor/cursor.service.js'
@@ -40,8 +43,34 @@ import { WorkoutsModule } from '../../src/modules/workouts/workouts.module.js'
         decodeCursor: () => null,
       },
     },
+    {
+      provide: POSTGRES_POOL,
+      useFactory: async (configService: ConfigService) => {
+        const pgPool = new Pool({
+          connectionString: configService.getOrThrow<string>('POSTGRES_URL'),
+        })
+        await pgPool.query('SELECT NOW()')
+        return pgPool
+      },
+      inject: [ConfigService],
+    },
+    {
+      provide: REDIS_CLIENT,
+      useFactory: async (configService: ConfigService) => {
+        const client = createClient({
+          url: configService.getOrThrow('REDIS_URL'),
+        })
+        await client.connect()
+        return client
+      },
+      inject: [ConfigService],
+    },
+    {
+      provide: CacheService,
+      useClass: CacheService,
+    },
   ],
-  exports: [PinoLogger, Cursor],
+  exports: [PinoLogger, Cursor, POSTGRES_POOL, REDIS_CLIENT, CacheService],
 })
 class MockLoggerModule {}
 
@@ -51,7 +80,7 @@ describe('Workouts integration', () => {
   let pool: Pool
   let redisClient: ReturnType<typeof createClient>
 
-  const registerAndLogin = async (name = 'Alice', password = 'secret123') => {
+  const registerAndLogin = async (name = 'workout_alice', password = 'secret123') => {
     await agent
       .post('/api/v1/auth/register')
       .set('Idempotency-Key', 'register-w')
@@ -69,8 +98,9 @@ describe('Workouts integration', () => {
       imports: [
         ConfigModule.forRoot({ isGlobal: true }),
         ClsModule.forRoot({ global: true }),
-        CoreModule,
+        CacheModule,
         MockLoggerModule,
+        CursorModule,
         AuthModule,
         UsersModule,
         WorkoutsModule,
@@ -90,16 +120,6 @@ describe('Workouts integration', () => {
     const config = app.get(ConfigService)
     redisClient = app.get(REDIS_CLIENT)
 
-    app.use(
-      session({
-        store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
-        secret: config.getOrThrow('SESSION_SECRET'),
-        resave: false,
-        saveUninitialized: false,
-        cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
-      }),
-    )
-
     const { csrfSynchronisedProtection } = csrfSync({
       getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
       skipCsrfProtection: (req) => {
@@ -108,6 +128,16 @@ describe('Workouts integration', () => {
       },
     })
     app.use(csrfSynchronisedProtection)
+
+    app.use(
+      session({
+        store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
+        secret: config.getOrThrow('SESSION_SECRET'),
+        resave: false,
+        saveUninitialized: false,
+        cookie: { httpOnly: true, maxAge: 100 * 60 * 60 * 24 },
+      }),
+    )
 
     await app.init()
     agent = supertest.agent(app.getHttpServer())
