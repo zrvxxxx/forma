@@ -41,7 +41,7 @@ services:
   api:
     build: 
       context: ./services/api
-    command: sh -c "pnpm run migrate:prod:up && pnpm start"
+    command: sh -c "pnpm run migrate:prod:up && node dist/main.js"
     ports:
       - "3001:3000"
     depends_on:
@@ -68,7 +68,7 @@ services:
 
   exercise-library:
     build: ./services/exercise-library
-    command: sh -c "pnpm run migrate:prod:up && pnpm run seed:prod && pnpm start"
+    command: sh -c "pnpm run migrate:prod:up && pnpm run seed:prod && node dist/main.js"
     ports:
       - "3002:3000"
     environment:
