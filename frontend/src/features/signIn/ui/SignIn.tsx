@@ -1,16 +1,19 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 
 import { ErrorMessage, Input, Link, PrimaryButton } from '@/shared/ui'
 
-import { SignInSchema, type SignIn as SignInType } from '../model/SignInSchema'
+import { createSignInSchema, type SignIn as SignInType } from '../model/SignInSchema'
 import useSignIn from '../model/useSignIn'
 
 import styles from './SignIn.module.scss'
 
 const SignIn = () => {
+  const t = useTranslations('features.signIn')
+
   const {
     register,
     handleSubmit,
@@ -18,7 +21,7 @@ const SignIn = () => {
     clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<SignInType>({
-    resolver: zodResolver(SignInSchema),
+    resolver: zodResolver(createSignInSchema(t)),
     defaultValues: {
       login: '',
       password: '',
@@ -34,7 +37,7 @@ const SignIn = () => {
   return (
     <form
       className={styles.form}
-      aria-label="Sign in"
+      aria-label={t('title')}
       onSubmit={handleSubmit(onSubmit)}
       onChange={() => {
         if (serverErrorMessage) {
@@ -44,14 +47,14 @@ const SignIn = () => {
     >
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-in-login">
-          Login
+          {t('login')}
         </label>
         <Input
           register={register}
           name="login"
           id="sign-in-login"
           type="text"
-          placeholder="e.g. egor"
+          placeholder={t('loginPlaceholder')}
           autoComplete="username"
         />
         <ErrorMessage id="sign-in-login-error" errorMessage={loginErrorMessage} />
@@ -59,14 +62,14 @@ const SignIn = () => {
 
       <div className={styles.field}>
         <label className={styles.fieldLabel} htmlFor="sign-in-password">
-          Password
+          {t('password')}
         </label>
         <Input
           register={register}
           name="password"
           id="sign-in-password"
           type="password"
-          placeholder="e.g. 1qaz2wsx"
+          placeholder={t('passwordPlaceholder')}
           autoComplete="current-password"
         />
         <ErrorMessage id="sign-in-password-error" errorMessage={passwordErrorMessage} />
@@ -74,12 +77,12 @@ const SignIn = () => {
       </div>
 
       <PrimaryButton
-        text={isSubmitting ? 'Signing in...' : 'Sign in'}
+        text={isSubmitting ? t('signingIn') : t('signInButton')}
         type="submit"
         disabled={isSubmitting}
       />
 
-      <Link href="/sign-up" text="No account? Sign up" />
+      <Link href="/sign-up" text={t('noAccount')} />
     </form>
   )
 }

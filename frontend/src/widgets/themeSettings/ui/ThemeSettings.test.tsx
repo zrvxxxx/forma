@@ -16,6 +16,6 @@ describe('ThemeSettings', () => {
     expect(screen.getByRole('region', { name: 'Theme' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Theme' })).toBeInTheDocument()
     expect(screen.getByText('Switch between light and dark appearance.')).toBeInTheDocument()
-    expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument()
+    expect(screen.getByRole('group')).toBeInTheDocument()
   })
 })

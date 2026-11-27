@@ -1,264 +1,254 @@
-import { INestApplication } from '@nestjs/common'
-import { ConfigModule } from '@nestjs/config'
+import { randomUUID } from 'node:crypto'
+
+import { INestApplication, Global, Module } from '@nestjs/common'
+import { ConfigService, ConfigModule } from '@nestjs/config'
+import { APP_PIPE } from '@nestjs/core'
 import { Test } from '@nestjs/testing'
 import { RedisStore } from 'connect-redis'
+import { csrfSync } from 'csrf-sync'
 import session from 'express-session'
-import * as supertest from 'supertest'
-import { describe, expect, it, vi, beforeAll, afterAll } from 'vitest'
+import { ClsModule } from 'nestjs-cls'
+import { PinoLogger } from 'nestjs-pino'
+import { ZodValidationPipe } from 'nestjs-zod'
+import { Pool } from 'pg'
+import { createClient } from 'redis'
+import supertest from 'supertest'
+import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
 
 import { CursorModule } from '../../src/common/cursor/cursor.module.js'
-import { CoreModule } from '../../src/core/core.module.js'
+import { Cursor } from '../../src/common/cursor/cursor.service.js'
+import { CacheModule } from '../../src/core/cache/cache.module.js'
+import { CacheService } from '../../src/core/cache/cache.service.js'
 import { POSTGRES_POOL } from '../../src/core/database/postgres.provider.js'
 import { REDIS_CLIENT } from '../../src/core/database/redis.provider.js'
 import { AuthModule } from '../../src/modules/auth/auth.module.js'
+import { ExercisesModule } from '../../src/modules/exercises/exercises.module.js'
 import { UsersModule } from '../../src/modules/users/users.module.js'
-import { UsersRepository } from '../../src/modules/users/users.repository.js'
-import type { Register } from '../../src/modules/users/users.types.js'
-import type { CreateWorkout } from '../../src/modules/workouts/dto/create-workout.js'
 import { WorkoutsModule } from '../../src/modules/workouts/workouts.module.js'
-import { WorkoutsRepository } from '../../src/modules/workouts/workouts.repository.js'
 
-process.env.POSTGRES_URL = 'postgresql://test:test@localhost:5432/test'
-process.env.REDIS_URL = 'redis://localhost:6379'
-process.env.SESSION_SECRET = 'test-secret-key'
-process.env.CURSOR_KEY = Buffer.alloc(32).toString('base64')
-
-function createMockPool() {
-  const client = {
-    query: vi.fn(() => Promise.resolve({ rows: [] })),
-    release: vi.fn(),
-  }
-  const connect = vi.fn().mockResolvedValue(client)
-  return {
-    pool: {
-      query: vi.fn(() => Promise.resolve({ rows: [] })),
-      connect,
-      end: vi.fn(),
+@Global()
+@Module({
+  providers: [
+    {
+      provide: PinoLogger,
+      useValue: { info: () => {}, error: () => {}, warn: () => {}, debug: () => {} },
     },
-  }
-}
-
-function createMockRedis() {
-  const store = new Map<string, string>()
-  const client = {
-    connect: vi.fn().mockResolvedValue(undefined),
-    get: vi.fn((key: string, ..._rest: unknown[]) => {
-      const callback = _rest[_rest.length - 1]
-      const data = store.get(key) ?? null
-      if (typeof callback === 'function') {
-        callback(null, data)
-      }
-      return Promise.resolve(data)
-    }),
-    set: vi.fn((key: string, value: unknown, ..._rest: unknown[]) => {
-      const callback = _rest[_rest.length - 1]
-      if (typeof callback === 'function') {
-        callback()
-      }
-      store.set(key, String(value))
-      return Promise.resolve('OK')
-    }),
-    del: vi.fn((key: string, ..._rest: unknown[]) => {
-      const callback = _rest[_rest.length - 1]
-      if (typeof callback === 'function') {
-        callback()
-      }
-      store.delete(key)
-      return Promise.resolve(1)
-    }),
-    exists: vi.fn((key: string, ..._rest: unknown[]) => {
-      const callback = _rest[_rest.length - 1]
-      const n = store.has(key) ? 1 : 0
-      if (typeof callback === 'function') {
-        callback(null, n)
-      }
-      return Promise.resolve(n)
-    }),
-    expire: vi.fn(),
-    on: vi.fn(),
-  }
-  return new Proxy(client, {
-    get: (target, prop) => {
-      if (prop in target) {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-        return (target as Record<string, unknown>)[prop as string]
-      }
-      return vi.fn().mockResolvedValue(undefined)
+    {
+      provide: Cursor,
+      useValue: { encodeCursor: () => null, decodeCursor: () => null },
     },
-  })
-}
-
-async function createTestApp(usersRepo: UsersRepository, workoutsRepo: WorkoutsRepository) {
-  const { pool } = createMockPool()
-  const redisClient = createMockRedis()
-
-  const moduleRef = await Test.createTestingModule({
-    imports: [
-      ConfigModule.forRoot({ isGlobal: true }),
-      CoreModule,
-      CursorModule,
-      AuthModule,
-      UsersModule,
-      WorkoutsModule,
-    ],
-  })
-    .overrideProvider(POSTGRES_POOL)
-    .useValue(pool)
-    .overrideProvider(REDIS_CLIENT)
-    .useValue(redisClient)
-    .overrideProvider(UsersRepository)
-    .useValue(usersRepo)
-    .overrideProvider(WorkoutsRepository)
-    .useValue(workoutsRepo)
-    .compile()
-
-  const app = moduleRef.createNestApplication()
-  app.setGlobalPrefix('api/v1')
-  app.use(
-    session({
-      store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
-      secret: process.env.SESSION_SECRET!,
-      resave: false,
-      saveUninitialized: false,
-      cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
-    }),
-  )
-  await app.init()
-
-  return app
-}
+    {
+      provide: POSTGRES_POOL,
+      useFactory: async (configService: ConfigService) => {
+        const pgPool = new Pool({
+          connectionString: configService.getOrThrow<string>('POSTGRES_URL'),
+        })
+        await pgPool.query('SELECT NOW()')
+        return pgPool
+      },
+      inject: [ConfigService],
+    },
+    {
+      provide: REDIS_CLIENT,
+      useFactory: async (configService: ConfigService) => {
+        const client = createClient({ url: configService.getOrThrow('REDIS_URL') })
+        await client.connect()
+        return client
+      },
+      inject: [ConfigService],
+    },
+    { provide: CacheService, useClass: CacheService },
+  ],
+  exports: [PinoLogger, Cursor, POSTGRES_POOL, REDIS_CLIENT, CacheService],
+})
+class MockLoggerModule {}
 
 describe('Workouts integration', () => {
   let app: INestApplication
   let agent: ReturnType<typeof supertest.agent>
+  let pool: Pool
+  let redisClient: ReturnType<typeof createClient>
+  let csrfToken: string
 
-  const users = new Map<string, { id: string; name: string; password: string }>()
-  const createdWorkouts: CreateWorkout[] = []
+  const key = () => randomUUID()
 
-  const usersRepo = {
-    existsByName: vi.fn((name: string) => Promise.resolve(users.has(name))),
-    create: vi.fn((data: Register) => {
-      const id = crypto.randomUUID()
-      users.set(data.name, { id, name: data.name, password: data.password })
-      return Promise.resolve({ id, name: data.name })
-    }),
-    findByName: vi.fn((name: string) => {
-      const user = users.get(name)
-      return Promise.resolve(user ? { id: user.id, name: user.name, password: user.password } : null)
-    }),
-    getById: vi.fn((id: string) => {
-      const user = [...users.values()].find((u) => u.id === id)
-      return Promise.resolve(user ? { name: user.name } : null)
-    }),
-  } as unknown as UsersRepository
+  const fetchCsrf = async (a: ReturnType<typeof supertest.agent>) => {
+    const res = await a.get('/api/v1/__test/csrf-token').expect(200)
+    return res.body.token as string
+  }
 
-  const workoutsRepo = {
-    get: vi.fn((_userId: string, _data: any) => {
-      return Promise.resolve(
-        createdWorkouts.map((w, i) => ({
-          id: `w-${i}`,
-          date: w.date,
-          review: w.review,
-          nextNote: w.nextNote,
-          exercises: w.exercises.map((e, ei) => ({
-            id: `e-${i}-${ei}`,
-            name: e.name,
-            restType: e.timeMode,
-            restTime: e.restTime ?? null,
-            sets: e.sets.map((s, si) => ({
-              id: `s-${i}-${ei}-${si}`,
-              weight: s.weight ?? 0,
-              repetitions: s.repetitions,
-              restTime: s.restTime ?? null,
-            })),
-          })),
-        })),
-      )
-    }),
-    create: vi.fn((_userId: string, data: CreateWorkout) => {
-      createdWorkouts.push(data)
-      return Promise.resolve(undefined)
-    }),
-  } as unknown as WorkoutsRepository
+  const registerAndLogin = async (name = 'workout_alice', password = 'secret123') => {
+    await agent
+      .post('/api/v1/auth/register')
+      .set('Idempotency-Key', key())
+      .send({ name, password, confirmPassword: password })
+      .expect(201)
+    await agent
+      .post('/api/v1/auth/login')
+      .set('Idempotency-Key', key())
+      .send({ login: name, password })
+      .expect(200)
+    csrfToken = await fetchCsrf(agent)
+  }
+
+  const createWorkout = (body: unknown, a = agent, token = csrfToken) =>
+    a
+      .post('/api/v1/workouts')
+      .set('Idempotency-Key', key())
+      .set('x-csrf-token', token)
+      .send(body as object)
 
   beforeAll(async () => {
-    app = await createTestApp(usersRepo, workoutsRepo)
-    agent = supertest.agent(app.getHttpServer())
+    const moduleRef = await Test.createTestingModule({
+      imports: [
+        ConfigModule.forRoot({ isGlobal: true }),
+        ClsModule.forRoot({ global: true }),
+        CacheModule,
+        MockLoggerModule,
+        CursorModule,
+        AuthModule,
+        UsersModule,
+        WorkoutsModule,
+        ExercisesModule,
+      ],
+      providers: [{ provide: APP_PIPE, useClass: ZodValidationPipe }],
+    }).compile()
 
-    await agent.post('/api/v1/auth/register').send({
-      name: 'Alice',
-      password: 'secret123',
-      confirmPassword: 'secret123',
+    app = moduleRef.createNestApplication()
+    app.setGlobalPrefix('api/v1')
+
+    const config = app.get(ConfigService)
+    redisClient = app.get(REDIS_CLIENT)
+
+    app.use(
+      session({
+        store: new RedisStore({ client: redisClient, prefix: 'sess:' }),
+        secret: config.getOrThrow('SESSION_SECRET'),
+        resave: false,
+        saveUninitialized: false,
+        cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 },
+      }),
+    )
+
+    const { csrfSynchronisedProtection, generateToken } = csrfSync({
+      getTokenFromRequest: (req) => req.headers['x-csrf-token'] as string,
+      skipCsrfProtection: (req) => {
+        const ignoredPaths = ['/api/v1/auth/login', '/api/v1/auth/register']
+        return ignoredPaths.includes(req.path)
+      },
     })
-    await agent.post('/api/v1/auth/login').send({
-      login: 'Alice',
-      password: 'secret123',
-    })
+    app.use(csrfSynchronisedProtection)
+
+    app
+      .getHttpAdapter()
+      .getInstance()
+      .get('/api/v1/__test/csrf-token', (req: any, res: any) => {
+        res.json({ token: generateToken(req) })
+      })
+
+    await app.init()
+    agent = supertest.agent(app.getHttpServer())
+    pool = app.get(POSTGRES_POOL)
+  })
+
+  beforeEach(async () => {
+    await pool.query('TRUNCATE sets, workouts, users CASCADE')
+    await redisClient.flushDb()
+    agent = supertest.agent(app.getHttpServer())
+    await registerAndLogin()
   })
 
   afterAll(async () => {
     await app.close()
+    await pool.end()
+    await redisClient.quit()
   })
 
   it('creates a workout with exercises and sets', async () => {
-    const res = await agent
-      .post('/api/v1/workouts')
-      .send({
-        date: '2026-09-12',
-        review: 'Felt strong',
-        nextNote: 'Add weight',
-        exercises: [
-          {
-            name: 'Bench Press',
-            timeMode: 'base',
-            restTime: '03:00',
-            sets: [
-              { repetitions: 10, weight: 60 },
-              { repetitions: 8, weight: 65 },
-            ],
-          },
-          {
-            name: 'Plank',
-            timeMode: 'custom',
-            sets: [
-              { repetitions: 1, weight: null, restTime: '01:00' },
-            ],
-          },
-        ],
-      })
-      .expect(201)
+    const res = await createWorkout({
+      date: '2026-09-12',
+      review: 'Felt strong',
+      nextNote: 'Add weight',
+      exercises: [
+        {
+          slug: 'squat',
+          timeMode: 'base',
+          restTime: '03:00',
+          sets: [
+            { repetitions: 10, weight: 60 },
+            { repetitions: 8, weight: 65 },
+          ],
+        },
+      ],
+    }).expect(201)
 
     expect(res.body.success).toBe(true)
   })
 
   it('rejects workout creation without authentication', async () => {
     const unauthAgent = supertest.agent(app.getHttpServer())
-    await unauthAgent
-      .post('/api/v1/workouts')
-      .send({ date: '2026-09-12', exercises: [] })
-      .expect(401)
+    const token = await fetchCsrf(unauthAgent)
+    await createWorkout({ date: '2026-09-12', exercises: [] }, unauthAgent, token).expect(401)
   })
 
   it('gets workouts for the current user', async () => {
+    await createWorkout({
+      date: '2026-09-12',
+      review: 'Felt strong',
+      nextNote: 'Add weight',
+      exercises: [
+        {
+          slug: 'squat',
+          timeMode: 'base',
+          restTime: '03:00',
+          sets: [{ repetitions: 10, weight: 60 }],
+        },
+      ],
+    }).expect(201)
+
     const res = await agent.get('/api/v1/workouts').expect(200)
 
     expect(res.body.success).toBe(true)
     expect(Array.isArray(res.body.data.workouts)).toBe(true)
     expect(res.body.data.workouts.length).toBeGreaterThan(0)
-    expect(res.body.data.workouts[0]).toMatchObject({
+
+    const workout = res.body.data.workouts[0]
+    expect(workout).toMatchObject({
       id: expect.any(String),
       date: '2026-09-12',
       review: 'Felt strong',
     })
+    expect(workout.exercises.length).toBeGreaterThan(0)
+
+    const exercise = workout.exercises[0]
+    expect(exercise).toMatchObject({
+      id: expect.any(String),
+      name: 'Squat',
+      restType: 'base',
+      restTime: 180,
+    })
+    expect(exercise.sets[0]).toMatchObject({
+      id: expect.any(String),
+      weight: 60,
+      repetitions: 10,
+    })
   })
 
   it('rejects invalid workout data', async () => {
-    await agent
-      .post('/api/v1/workouts')
-      .send({
-        date: 'not-a-date',
-        exercises: [],
-      })
-      .expect(400)
+    await createWorkout({ date: 'not-a-date', exercises: [] }).expect(400)
+  })
+
+  it('rejects unknown exercise slug', async () => {
+    await createWorkout({
+      date: '2026-09-12',
+      exercises: [
+        {
+          slug: 'non-existent-exercise',
+          timeMode: 'base',
+          restTime: '01:00',
+          sets: [{ repetitions: 10, weight: 60 }],
+        },
+      ],
+    }).expect(400)
   })
 })

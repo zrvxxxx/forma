@@ -1,0 +1,119 @@
+name: Exercise Library Deploy
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - 'services/exercise-library/**'
+      - 'docker-compose.yml'
+      - 'docker-compose.test.yml'
+      - '.github/workflows/exercise-library-deploy.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'services/exercise-library/**'
+
+jobs:
+  test: 
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Checkout code
+        uses: actions/checkout@v7
+        
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: ./services/exercise-library/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: ./services/exercise-library
+        run: pnpm install --frozen-lockfile
+
+      - name: Run Linter
+        working-directory: ./services/exercise-library
+        run: pnpm lint
+
+      - name: Run unit tests
+        working-directory: ./services/exercise-library
+        run: pnpm test
+
+      - name: Start test database for exercise-library
+        run: docker compose -f docker-compose.test.yml up exercise-library-postgres -d --wait
+
+      - name: Run integration tests
+        working-directory: ./services/exercise-library
+        env:
+          POSTGRES_URL: postgresql://testuser:testpassword@localhost:5433/exercise_test
+          SECRET_SERVICE_KEY: "12345"
+        run: |
+          pnpm migrate:up
+          pnpm seed:prod
+          pnpm test:e2e
+
+  migrate: 
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: ./services/exercise-library/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --dir ./services/exercise-library
+
+      - name: Apply prod migrations to Neon
+        working-directory: ./services/exercise-library
+        env:
+          POSTGRES_URL: ${{ secrets.EXERCISE_LIBRARY_PROD_POSTGRES_URL }}
+        run: |
+          pnpm migrate:up
+          pnpm seed:prod
+
+  deploy:
+    needs: migrate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with: 
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./services/exercise-library
+          file: ./services/exercise-library/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/exercise-library:latest
+
+      - name: Trigger Render Deploy via Webhook
+        run: |
+          curl -X POST "${{ secrets.RENDER_EXERCISE_LIBRARY_DEPLOY_HOOK_URL }}"

@@ -12,27 +12,28 @@ export class WorkoutsRepository {
 
   async get(
     userId: string,
-    { limit, cursor }: { limit: number; cursor: { date: string; id: string } },
+    { limit, cursor }: { limit: number; cursor: { date: string; createdAt: string } },
   ) {
     const params = [userId, limit]
     let cursorCondition = ''
 
     if (cursor) {
-      params.push(cursor.date, cursor.id)
-      cursorCondition = `AND (w.performed_on, w.id) < ($3, $4)`
+      params.push(cursor.date, cursor.createdAt)
+      cursorCondition = `AND (w.performed_on, w.created_at) < ($3, $4)`
     }
 
     const query = `
       SELECT 
         w.id AS id, 
         w.review AS review, 
-        w.next_note AS nextNote, 
+        w.next_note AS "nextNote", 
+        w.created_at as "createdAt",
         to_char(w.performed_on, 'YYYY-MM-DD') AS date, 
         COALESCE((
           SELECT json_agg(
             json_build_object(
               'id', e.id, 
-              'name', e.name, 
+              'slug', e.slug, 
               'restType', e.rest_type, 
               'restTime', e.rest_time, 
               'sets', COALESCE((
@@ -51,7 +52,7 @@ export class WorkoutsRepository {
       FROM workouts w 
       WHERE w.owner_id = $1
       ${cursorCondition}
-      ORDER BY w.performed_on DESC, w.id DESC
+      ORDER BY w.performed_on DESC, w.created_at DESC
       LIMIT $2;
     `
     const { rows } = await this.db.query(query, params)
@@ -79,10 +80,10 @@ export class WorkoutsRepository {
           rows: [exercise],
         } = await client.query<{ id: string }>(
           `
-        INSERT INTO exercises (workout_id, name, rest_type, rest_time, position)
+        INSERT INTO exercises (workout_id, slug, rest_type, rest_time, position)
         VALUES ($1, $2, $3, $4, $5) RETURNING id
       `,
-          [workout.id, ex.name, ex.timeMode, ex.restTime, i],
+          [workout.id, ex.slug, ex.timeMode, ex.restTime, i],
         )
 
         await client.query(
@@ -104,6 +105,7 @@ export class WorkoutsRepository {
       }
 
       await client.query('COMMIT')
+      return { id: workout.id }
     } catch (err) {
       await client.query('ROLLBACK')
       throw err

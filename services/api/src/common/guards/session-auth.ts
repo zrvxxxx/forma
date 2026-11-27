@@ -1,12 +1,11 @@
-import { CanActivate, ExecutionContext } from '@nestjs/common'
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common'
 
-import { UserUnauthorizedException } from '../exceptions/user-unauthorized.js'
-
+@Injectable()
 export class SessionAuthGuard implements CanActivate {
   canActivate(ctx: ExecutionContext): boolean {
     const req: { session: { userId?: string } } = ctx.switchToHttp().getRequest()
     if (!req.session?.userId) {
-      throw new UserUnauthorizedException('сессия отсутствует')
+      throw new UnauthorizedException('сессия отсутствует')
     }
     return true
   }

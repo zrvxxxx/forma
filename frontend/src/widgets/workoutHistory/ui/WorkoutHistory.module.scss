@@ -17,15 +17,6 @@
   @include m.flex-column(flex-start, stretch, 10px);
 }
 
-.pageWrapper {
-  min-height: 100vh;
-  width: 100%;
-}
-
-.empty {
-  overflow: hidden;
-}
-
 .emptyWrapper {
   width: 100%;
   display: flex;

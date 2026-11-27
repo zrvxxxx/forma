@@ -1,20 +1,33 @@
 import 'server-only'
+
 import { cookies } from 'next/headers'
 import { cache } from 'react'
 
+import userApi from '../api/userApi'
+
 export const getMe = cache(async () => {
-  const sid = (await cookies()).get('connect.sid')?.value 
-  if (!sid) {return null}
+  const sid = (await cookies()).get('connect.sid')?.value
+  if (!sid) {
+    return null
+  }
 
-  const res = await fetch(`${process.env.API_URL}/users/me`, {
-    headers: { Cookie: `connect.sid=${sid}` },
-    cache: 'no-store',
-  })
+  try {
+    const res = await userApi.me({
+      headers: { Cookie: `connect.sid=${sid}` },
+      cache: 'no-store',
+    })
 
-  if (res.status === 401) {return null}
-  if (!res.ok) {throw new Error('Не удалось получить пользователя')}
+    const { success, data } = await res.json()
 
-  const { data } = await res.json()
-  
-  return data.name
+    if (!success) {
+      return null
+    }
+
+    return {
+      user: data.user.name as string,
+      csrfToken: data.csrfToken as string,
+    }
+  } catch {
+    return null
+  }
 })

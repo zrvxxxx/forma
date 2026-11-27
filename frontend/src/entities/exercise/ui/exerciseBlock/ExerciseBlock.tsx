@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { memo, useState } from 'react'
 
 import { SecondButton, PlusSvg } from '@/shared/ui'
@@ -23,6 +24,8 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
     setExerciseConfirmed,
     deleteExercise,
   } = props
+
+  const t = useTranslations('common')
 
   const [blockState, setBlockState] = useState<'confirmed' | 'unconfirmed'>('unconfirmed')
 
@@ -54,7 +57,7 @@ const ExerciseBlock = (props: ExerciseBlockProps) => {
         {renderSets(sets, index)}
 
         {blockState === 'unconfirmed' ? (
-          <SecondButton text="Add Set" onClick={() => addSet(index)}>
+          <SecondButton text={t('addSet')} onClick={() => addSet(index)}>
             <PlusSvg width={16} height={16} />
           </SecondButton>
         ) : null}

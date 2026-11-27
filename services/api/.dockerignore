@@ -11,6 +11,9 @@ docker-compose*.yml
 .prettierrc
 *.md
 vitest*.ts
+test
 tests
 nest-cli.json
 oxlint.json
+eslint.config.mjs
+test-results

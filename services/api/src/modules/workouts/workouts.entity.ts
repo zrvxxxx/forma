@@ -2,13 +2,14 @@ export interface Workout {
   id: string
   review: string | null
   nextNote: string | null
+  createdAt: string
   date: string
   exercises: Exercise[]
 }
 
 export interface Exercise {
   id: string
-  name: string
+  slug: string
   restType: string
   restTime: number | null
   sets: Set[]

@@ -1,9 +1,11 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
+import { useLocale } from 'next-intl'
 
 import workoutApi from '@/entities/workout/api/workoutApi'
+import type { Locale } from '@/shared/config/i18n/config'
 
-const getWorkouts = async ({ pageParam }: { pageParam: string | null }) => {
-  const { success, data } = await workoutApi.get(pageParam)
+const getWorkouts = async (pageParam: string | null, locale: Locale) => {
+  const { success, data } = await workoutApi.get(pageParam, locale)
   if (!success) {
     return undefined
   }
@@ -11,13 +13,16 @@ const getWorkouts = async ({ pageParam }: { pageParam: string | null }) => {
   return data
 }
 
-const useWorkoutsQuery = () =>
-  useInfiniteQuery({
+const useWorkoutsQuery = () => {
+  const locale = useLocale() as Locale
+
+  return useInfiniteQuery({
     queryKey: ['workouts'],
-    queryFn: getWorkouts,
+    queryFn: ({ pageParam }: { pageParam: string | null }) => getWorkouts(pageParam, locale),
     initialPageParam: null as null | string,
     select: (data) => data.pages.flatMap((page) => page.workouts ?? []),
     getNextPageParam: (lastPage) => lastPage?.next_cursor ?? undefined,
   })
+}
 
 export default useWorkoutsQuery

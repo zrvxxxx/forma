@@ -1,15 +1,17 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
 import { useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { Input, ErrorMessage, PrimaryButton, SwitchButton, LinkButton, CrossIcon } from '@/shared/ui'
+import { ErrorMessage, PrimaryButton, SwitchButton, LinkButton, CrossIcon } from '@/shared/ui'
 
 import {
-  ExerciseAddModalSchema,
+  createExerciseAddModalSchema,
   type ExerciseAddModal as ExerciseAddModalType,
 } from '../../model/ExerciseAddModalSchema'
+import useExercisesQuery from '../../model/useExercisesQuery'
 
 import styles from './ExerciseAddModal.module.scss'
 
@@ -17,9 +19,12 @@ const ExerciseAddModal = ({
   setExercise,
   onClose,
 }: {
-  setExercise: (exercise: { name: string; timeMode: 'base' | 'custom' }) => void
+  setExercise: (exercise: { name: string; slug: string; timeMode: 'base' | 'custom' }) => void
   onClose: () => void
 }) => {
+  const t = useTranslations('entities.exercise')
+  const { data } = useExercisesQuery()
+
   const overlayRef = useRef(null)
 
   const isSubmittedRef = useRef(false)
@@ -33,7 +38,7 @@ const ExerciseAddModal = ({
     formState: { errors },
   } = useForm<ExerciseAddModalType>({
     mode: 'onTouched',
-    resolver: zodResolver(ExerciseAddModalSchema),
+    resolver: zodResolver(createExerciseAddModalSchema(t)),
     defaultValues: {
       name: '',
       timeMode: 'base',
@@ -49,7 +54,10 @@ const ExerciseAddModal = ({
 
     if (isValid) {
       setExercise({
-        name: getValues().name,
+        slug: getValues().name,
+        name: data?.find(
+          (exercise: { slug: string; name: string }) => exercise.slug === getValues().name,
+        ).name,
         timeMode: getValues().timeMode,
       })
       onClose?.()
@@ -79,31 +87,34 @@ const ExerciseAddModal = ({
       >
         <div className={styles.modalHeader}>
           <h3 id="new-exercise-title" className={styles.modalTitle}>
-            New Exercise
+            {t('newExercise')}
           </h3>
-          <LinkButton onClick={onClose} width='40px' height='40px' ariaLabel='Close'>
+          <LinkButton onClick={onClose} width="40px" height="40px" ariaLabel={t('close')}>
             <CrossIcon />
           </LinkButton>
         </div>
 
         <div className={styles.field}>
           <label className={styles.fieldLabel} htmlFor="exercise-name">
-            Exercise name
+            {t('exerciseName')}
           </label>
-          <Input<ExerciseAddModalType>
-            id="exercise-name"
-            type="text"
-            placeholder="e.g. Pull Ups"
-            register={register}
-            name="name"
-          />
+          <select {...register('name')} className={styles.select}>
+            <option value="" disabled>
+              {t('selectExercise')}
+            </option>
+            {data?.map((exercise: { slug: string; name: string }) => (
+              <option key={exercise.slug} value={exercise.slug}>
+                {exercise.name}
+              </option>
+            ))}
+          </select>
           {nameError && isSubmittedRef.current ? (
             <ErrorMessage id="exercise-name-error" errorMessage={errors.name?.message} />
           ) : null}
         </div>
 
         <div className={styles.toggleRow}>
-          <span className={styles.toggleLabel}>Custom rest after each set</span>
+          <span className={styles.toggleLabel}>{t('customRestAfterEachSet')}</span>
           <Controller
             name="timeMode"
             control={control}
@@ -111,7 +122,7 @@ const ExerciseAddModal = ({
               <SwitchButton
                 isActive={getValues().timeMode === 'custom'}
                 ref={ref}
-                ariaLabel="Custom rest after each set"
+                ariaLabel={t('customRestAfterEachSet')}
                 onClick={() => onChange(getValues().timeMode === 'base' ? 'custom' : 'base')}
               />
             )}
@@ -119,7 +130,7 @@ const ExerciseAddModal = ({
         </div>
 
         <div className={styles.modalActions}>
-          <PrimaryButton text="Add exercise" padding="10px 16px" onClick={addExercise} />
+          <PrimaryButton text={t('addExercise')} padding="10px 16px" onClick={addExercise} />
         </div>
       </div>
     </div>

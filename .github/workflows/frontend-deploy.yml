@@ -7,15 +7,16 @@ on:
     paths:
       - 'frontend/**'
       - 'docker-compose.yml'
+      - 'docker-compose.test.yml'
       - '.github/workflows/frontend-deploy.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/**'
 
 jobs:
-  deploy:
+  test: 
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -30,7 +31,7 @@ jobs:
         with:
           node-version: 22
           cache: 'pnpm'
-          cache-dependency-path: frontend/pnpm-lock.yaml
+          cache-dependency-path: ./frontend/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --dir frontend
@@ -41,7 +42,36 @@ jobs:
 
       - name: Run Tests
         working-directory: ./frontend
-        run: pnpm vitest
+        run: pnpm vitest run
+
+      - name: Start dependencies & exercise-library
+        run: docker compose -f docker-compose.test.yml up -d --build --wait
+
+      - name: Install Playwright Browsers
+        working-directory: ./frontend
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run integration tests
+        working-directory: ./frontend
+        env:
+          API_URL: http://localhost:3001/api/v1
+        run: |
+          pnpm test
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - name: Install Vercel CLI
         run: npm install -g vercel

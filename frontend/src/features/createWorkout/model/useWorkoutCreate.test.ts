@@ -10,6 +10,7 @@ import useWorkoutCreate from './useWorkoutCreate'
 const createExercise = (overrides: Partial<Exercise> = {}): Exercise => ({
   id: 'exercise-1',
   name: 'Bench Press',
+  slug: 'bench-press',
   timeMode: 'base',
   restTime: '03:00',
   isConfirmed: false,
@@ -36,7 +37,7 @@ describe('useWorkoutCreate', () => {
     const { result } = renderUseWorkoutCreate()
 
     act(() => {
-      result.current.setExercise({ name: 'Bench Press', timeMode: 'base' })
+      result.current.setExercise({ name: 'Bench Press', slug: 'bench-press', timeMode: 'base' })
     })
 
     expect(result.current.exercises).toHaveLength(1)
@@ -52,7 +53,7 @@ describe('useWorkoutCreate', () => {
     const { result } = renderUseWorkoutCreate()
 
     act(() => {
-      result.current.setExercise({ name: 'Plank', timeMode: 'custom' })
+      result.current.setExercise({ name: 'Plank', slug: 'plank', timeMode: 'custom' })
     })
 
     const [exercise] = result.current.exercises
@@ -69,10 +70,10 @@ describe('useWorkoutCreate', () => {
     const { result } = renderUseWorkoutCreate([createExercise()])
 
     act(() => {
-      result.current.setExercise({ name: 'Squat', timeMode: 'base' })
+      result.current.setExercise({ name: 'Squat', slug: 'squat', timeMode: 'base' })
     })
     act(() => {
-      result.current.setExercise({ name: 'Plank', timeMode: 'custom' })
+      result.current.setExercise({ name: 'Plank', slug: 'plank', timeMode: 'custom' })
     })
 
     expect(result.current.exercises.map((exercise) => exercise.name)).toEqual([
@@ -103,7 +104,9 @@ describe('useWorkoutCreate', () => {
       createExercise({
         timeMode: 'custom',
         restTime: undefined,
-        sets: [{ id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false }],
+        sets: [
+          { id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false },
+        ],
       }),
     ])
 
@@ -159,7 +162,9 @@ describe('useWorkoutCreate', () => {
       createExercise({
         timeMode: 'custom',
         restTime: undefined,
-        sets: [{ id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false }],
+        sets: [
+          { id: 'set-1', repetitions: null, weight: null, restTime: '05:00', isConfirmed: false },
+        ],
       }),
     ])
 

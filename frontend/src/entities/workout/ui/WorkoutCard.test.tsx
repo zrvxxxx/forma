@@ -13,12 +13,11 @@ const workout: Workout = {
     {
       id: 'ex-1',
       name: 'Push Day',
+      slug: 'push-day',
       timeMode: 'base',
       restTime: '03:00',
       isConfirmed: false,
-      sets: [
-        { id: 'set-1', repetitions: 10, weight: 60, restTime: '03:00', isConfirmed: false },
-      ],
+      sets: [{ id: 'set-1', repetitions: 10, weight: 60, restTime: '03:00', isConfirmed: false }],
     },
   ],
 }

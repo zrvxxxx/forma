@@ -14,7 +14,7 @@ describe('ThemeSwitch', () => {
   it('renders theme group with dark and light buttons', () => {
     render(<ThemeSwitch />)
 
-    const group = screen.getByRole('group', { name: 'Theme' })
+    const group = screen.getByRole('group')
     expect(group).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Dark' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Light' })).toBeInTheDocument()

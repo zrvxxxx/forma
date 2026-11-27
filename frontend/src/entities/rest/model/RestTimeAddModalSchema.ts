@@ -1,15 +1,17 @@
 import { z } from 'zod'
 
-const timeUnit = z
-  .string()
-  .regex(/^\d+$/, 'Только цифры')
-  .refine((v) => Number(v) >= 0 && Number(v) <= 59, {
-    message: 'Значение должно быть от 0 до 59',
+export const createRestTimeAddModalSchema = (t: (key: string) => string) => {
+  const timeUnit = z
+    .string()
+    .regex(/^\d+$/, t('onlyDigits'))
+    .refine((v) => Number(v) >= 0 && Number(v) <= 59, {
+      message: t('valueFrom0To59'),
+    })
+
+  return z.object({
+    minutes: timeUnit,
+    seconds: timeUnit,
   })
+}
 
-export const RestTimeAddModalSchema = z.object({
-  minutes: timeUnit,
-  seconds: timeUnit,
-})
-
-export type RestTimeAddModal = z.infer<typeof RestTimeAddModalSchema>
+export type RestTimeAddModal = z.infer<ReturnType<typeof createRestTimeAddModalSchema>>

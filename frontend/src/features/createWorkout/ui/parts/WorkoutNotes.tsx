@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 
 import type { Workout } from '@/entities/workout/model/types'
@@ -16,14 +17,16 @@ const WorkoutNotes = ({
   isWorkoutReviewActive: boolean
   setWorkout: React.Dispatch<React.SetStateAction<Workout>>
 }) => {
+  const t = useTranslations('features.createWorkout')
+
   const { setReview, setNextNote } = useWorkoutNotes(setWorkout)
 
   const nextWorkoutNote = isNextWorkoutActive ? (
     <div className={styles.noteField} key={'nextWorkout'}>
-      <span className={styles.noteLabel}>{'Notes for next workout'}</span>
+      <span className={styles.noteLabel}>{t('notesForNextWorkout')}</span>
       <NoteTextarea
-        placeholder={'Add a note for your next workout'}
-        ariaLabel={'Notes for next workout'}
+        placeholder={t('addNoteForNextWorkout')}
+        ariaLabel={t('notesForNextWorkout')}
         setText={setNextNote}
       />
     </div>
@@ -31,10 +34,10 @@ const WorkoutNotes = ({
 
   const workoutReviewNote = isWorkoutReviewActive ? (
     <div className={styles.noteField} key={'review'}>
-      <span className={styles.noteLabel}>{'Review notes'}</span>
+      <span className={styles.noteLabel}>{t('reviewNotes')}</span>
       <NoteTextarea
-        placeholder={'Add your review of this workout'}
-        ariaLabel={'Review notes'}
+        placeholder={t('addYourReview')}
+        ariaLabel={t('reviewNotes')}
         setText={setReview}
       />
     </div>

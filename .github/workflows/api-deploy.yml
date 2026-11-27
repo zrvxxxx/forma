@@ -1,0 +1,122 @@
+name: Api Deploy
+
+on: 
+  push:
+    branches:
+      - main
+    paths:
+      - 'services/api/**'
+      - 'docker-compose.yml'
+      - 'docker-compose.test.yml'
+      - '.github/workflows/api-deploy.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'services/api/**'
+
+jobs:
+  test: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: ./services/api/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --dir ./services/api
+
+      - name: Run Linter
+        working-directory: ./services/api
+        run: pnpm lint
+
+      - name: Run unit tests
+        working-directory: ./services/api
+        run: pnpm test
+
+      - name: Start dependencies & exercise-library
+        run: docker compose -f docker-compose.test.yml up -d --build --wait
+
+      - name: Run integration tests
+        working-directory: ./services/api
+        env:
+          REDIS_URL: redis://:12345@localhost:6379
+          POSTGRES_URL: postgresql://testuser:testpassword@localhost:5432/api_test
+          EXERCISE_LIBRARY_URL: http://localhost:3002
+          EXERCISE_LIBRARY_KEY: 12345
+          SESSION_SECRET: 12345678
+          CURSOR_KEY: /JejBFntwYkblIlEdGOpBhLEZEtBc3F3jVfipBKKjxs=
+          FRONTEND_URL: http://test-frontend
+        run: |
+          pnpm migrate:up
+          pnpm test:e2e
+
+  migrate:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.16.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: ./services/api/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --dir ./services/api
+
+      - name: Apply prod migrations to Neon
+        working-directory: ./services/api
+        env:
+          POSTGRES_URL: ${{ secrets.API_PROD_POSTGRES_URL }}
+        run: pnpm migrate:up
+  
+  deploy:
+    needs: migrate
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with: 
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./services/api
+          file: ./services/api/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/api:latest
+
+      - name: Trigger Render Deploy via Webhook
+        run: |
+          curl -f -X POST "${{ secrets.RENDER_API_DEPLOY_HOOK_URL }}"

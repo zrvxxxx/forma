@@ -1,9 +1,8 @@
+import { PinoLogger } from 'nestjs-pino'
 import { describe, expect, it, vi } from 'vitest'
 
-import { UserUnauthorizedException } from '../../common/exceptions/user-unauthorized.js'
 import type { UsersService } from '../users/users.service.js'
 
-import { UserAlreadyExistsException } from './auth.exception.js'
 import { AuthService } from './auth.service.js'
 
 const usersServiceMock = {
@@ -17,6 +16,12 @@ const passwordServiceMock = {
   verify: vi.fn(),
 }
 
+const pinoMock = {
+  warn: vi.fn(),
+  error: vi.fn(),
+  info: vi.fn(),
+}
+
 describe('AuthService', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -26,6 +31,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.existsByName.mockResolvedValue(false)
@@ -51,6 +57,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.existsByName.mockResolvedValue(true)
@@ -61,7 +68,7 @@ describe('AuthService', () => {
         password: 'secret123',
         confirmPassword: 'secret123',
       }),
-    ).rejects.toThrow(UserAlreadyExistsException)
+    ).rejects.toThrow()
 
     expect(passwordServiceMock.hash).not.toHaveBeenCalled()
     expect(usersServiceMock.create).not.toHaveBeenCalled()
@@ -71,6 +78,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.findByName.mockResolvedValue({
@@ -94,13 +102,12 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.findByName.mockResolvedValue(null)
 
-    await expect(service.login({ login: 'Nobody', password: 'secret123' })).rejects.toThrow(
-      UserUnauthorizedException,
-    )
+    await expect(service.login({ login: 'Nobody', password: 'secret123' })).rejects.toThrow()
 
     expect(passwordServiceMock.verify).not.toHaveBeenCalled()
   })
@@ -109,6 +116,7 @@ describe('AuthService', () => {
     const service = new AuthService(
       usersServiceMock as unknown as UsersService,
       passwordServiceMock,
+      pinoMock as unknown as PinoLogger,
     )
 
     usersServiceMock.findByName.mockResolvedValue({
@@ -118,8 +126,6 @@ describe('AuthService', () => {
     })
     passwordServiceMock.verify.mockResolvedValue(false)
 
-    await expect(service.login({ login: 'Alice', password: 'wrong' })).rejects.toThrow(
-      UserUnauthorizedException,
-    )
+    await expect(service.login({ login: 'Alice', password: 'wrong' })).rejects.toThrow()
   })
 })

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 
 import WorkoutCard from '@/entities/workout'
@@ -10,6 +11,7 @@ import useWorkoutsQuery from '../model/useWorkoutsQuery'
 import styles from './WorkoutHistory.module.scss'
 
 const WorkoutHistory = () => {
+  const t = useTranslations('widgets.workoutHistory')
   const loaderRef = useRef(null)
 
   const { data, fetchNextPage, hasNextPage } = useWorkoutsQuery()
@@ -68,9 +70,9 @@ const WorkoutHistory = () => {
     <>
       {data?.flat().length === 0 ? (
         <div className={styles.emptyWrapper}>
-          <Empty text='Create your first workout' />
+          <Empty text={t('emptyWorkout')} />
         </div>
-      ): null}
+      ) : null}
 
       {renderWorkouts()}
 

@@ -1,9 +1,8 @@
-import { Injectable } from '@nestjs/common'
+import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common'
+import { PinoLogger } from 'nestjs-pino'
 
-import { UserUnauthorizedException } from '../../common/exceptions/user-unauthorized.js'
 import { UsersService } from '../users/users.service.js'
 
-import { UserAlreadyExistsException } from './auth.exception.js'
 import { Login } from './dto/login.js'
 import { Register } from './dto/register.js'
 import { PasswordService } from './password.service.js'
@@ -13,36 +12,51 @@ export class AuthService {
   constructor(
     private readonly users: UsersService,
     private readonly password: PasswordService,
+    private readonly logger: PinoLogger,
   ) {}
 
   async register({ name, password }: Register) {
     const isUserExist = await this.users.existsByName(name)
     if (isUserExist) {
-      throw new UserAlreadyExistsException('Пользователь с таким именем уже существует')
+      this.logger.warn({ reason: 'username_taken', username: name }, 'Registration conflict')
+      throw new ConflictException('Пользователь с таким именем уже существует')
     }
 
     const hashPassword = await this.password.hash(password)
 
-    return await this.users.create({
+    const newUser = await this.users.create({
       name,
       password: hashPassword,
     })
+
+    this.logger.info({ userId: newUser.id }, 'User registered')
+    return newUser
   }
 
   async login({ login, password }: Login) {
     const user = await this.users.findByName(login)
     if (!user) {
-      throw new UserUnauthorizedException()
+      this.logger.warn({ reason: 'user_not_found', login }, 'Login failed')
+      throw new UnauthorizedException()
     }
 
     const isValid = await this.password.verify(user.password, password)
     if (!isValid) {
-      throw new UserUnauthorizedException()
+      this.logger.warn(
+        { reason: 'invalid_password', userId: user.id, username: user.name },
+        'Login failed',
+      )
+      throw new UnauthorizedException()
     }
 
+    this.logger.info({ userId: user.id, username: user.name }, 'User logged in')
     return {
       id: user.id,
       name: user.name,
     }
+  }
+
+  async getMe(userId: string) {
+    return await this.users.getById(userId)
   }
 }

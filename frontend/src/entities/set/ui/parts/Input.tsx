@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { LinkButton, DeleteButton, ErrorIcon, ConfirmIcon } from '@/shared/ui'
 
 import { useSetInputContext } from '../SetInputContext'
@@ -6,6 +8,8 @@ import styles from './Input.module.scss'
 import RestTimer from './RestTimer'
 
 const Input = () => {
+  const t = useTranslations('entities.set')
+
   const {
     error,
     timeMode,
@@ -19,7 +23,7 @@ const Input = () => {
 
   const controlBlock = (
     <>
-      <DeleteButton ariaLabel="Delete set" onClick={deleteSet} />
+      <DeleteButton ariaLabel={t('deleteSet')} onClick={deleteSet} />
       {error && !isClickingButton && isSubmitted ? (
         <ErrorIcon />
       ) : (
@@ -37,8 +41,8 @@ const Input = () => {
           {...register('input')}
           className={styles.setInput}
           type="text"
-          placeholder="reps!weight"
-          aria-label="New set, repetitions and weight"
+          placeholder={t('repsWeightPlaceholder')}
+          aria-label={t('newSetAria')}
           aria-invalid={Boolean(error)}
         />
 

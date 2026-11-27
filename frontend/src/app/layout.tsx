@@ -1,4 +1,6 @@
 import { Roboto } from 'next/font/google'
+import { NextIntlClientProvider } from 'next-intl'
+import { getLocale, getMessages } from 'next-intl/server'
 
 import { getMe } from '@/entities/user/lib/getMe'
 import { ThemeProvider } from '@/features/themeSwitch'
@@ -12,15 +14,20 @@ const roboto = Roboto({
 })
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const user = await getMe()
+  const locale = await getLocale()
+  const messages = await getMessages()
+
+  const data = await getMe()
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body className={roboto.className}>
         <QueryProvider>
-          <ThemeProvider>
-            <UserProvider initialUser={user}>{children}</UserProvider>
-          </ThemeProvider>
+          <NextIntlClientProvider messages={messages}>
+            <ThemeProvider>
+              <UserProvider initialData={data}>{children}</UserProvider>
+            </ThemeProvider>
+          </NextIntlClientProvider>
         </QueryProvider>
       </body>
     </html>

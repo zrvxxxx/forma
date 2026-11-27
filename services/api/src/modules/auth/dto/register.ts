@@ -1,3 +1,4 @@
+import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
 const SCRIPT_GROUPS: string[][] = [
@@ -42,4 +43,4 @@ export const RegisterSchema = z
     path: ['confirmPassword'],
   })
 
-export type Register = z.infer<typeof RegisterSchema>
+export class Register extends createZodDto(RegisterSchema) {}

@@ -31,17 +31,17 @@ describe('SetInput', () => {
 
     expect(getSetInput()).toHaveAttribute('placeholder', 'reps!weight')
     expect(screen.getByRole('button', { name: 'Delete set' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument()
   })
 
   it('blocks confirmation of an invalid set and focuses the input', async () => {
     const user = userEvent.setup()
     const props = setup()
 
-    await user.click(screen.getByRole('button', { name: 'Confirm set' }))
+    await user.click(screen.getByRole('button', { name: 'Confirm' }))
 
     expect(props.addSetValues).not.toHaveBeenCalled()
-    expect(screen.queryByRole('button', { name: 'Confirm set' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Confirm' })).not.toBeInTheDocument()
     expect(getSetInput()).toHaveAttribute('aria-invalid', 'true')
     expect(getSetInput()).toHaveFocus()
     expect(getSetInput()).toBeInTheDocument()
@@ -51,12 +51,12 @@ describe('SetInput', () => {
     const user = userEvent.setup()
     setup()
 
-    await user.click(screen.getByRole('button', { name: 'Confirm set' }))
+    await user.click(screen.getByRole('button', { name: 'Confirm' }))
     await user.type(getSetInput(), '10!60')
     await user.tab()
 
     expect(getSetInput()).toHaveAttribute('aria-invalid', 'false')
-    expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument()
   })
 
   it('confirms a set with repetitions and weight and switches to the parsed view', async () => {
@@ -64,7 +64,7 @@ describe('SetInput', () => {
     const props = setup({ index: 2, exerciseIndex: 1 })
 
     await user.type(getSetInput(), '10!60')
-    await user.click(screen.getByRole('button', { name: 'Confirm set' }))
+    await user.click(screen.getByRole('button', { name: 'Confirm' }))
 
     expect(props.addSetValues).toHaveBeenCalledWith(10, 60, true, 2, 1)
     expect(screen.getByText('repetitions')).toBeInTheDocument()
@@ -78,7 +78,7 @@ describe('SetInput', () => {
     const props = setup({ index: 0, exerciseIndex: 0 })
 
     await user.type(getSetInput(), '12')
-    await user.click(screen.getByRole('button', { name: 'Confirm set' }))
+    await user.click(screen.getByRole('button', { name: 'Confirm' }))
 
     expect(props.addSetValues).toHaveBeenCalledWith(12, null, true, 0, 0)
     expect(screen.getByText('repetitions')).toBeInTheDocument()
@@ -90,7 +90,7 @@ describe('SetInput', () => {
     const props = setup({ index: 1, exerciseIndex: 3 })
 
     await user.type(getSetInput(), '!50')
-    await user.click(screen.getByRole('button', { name: 'Confirm set' }))
+    await user.click(screen.getByRole('button', { name: 'Confirm' }))
 
     expect(props.addSetValues).toHaveBeenCalledWith(null, 50, true, 1, 3)
     expect(screen.getByText('kg')).toBeInTheDocument()
@@ -102,12 +102,12 @@ describe('SetInput', () => {
     setup()
 
     await user.type(getSetInput(), '10!60')
-    await user.click(screen.getByRole('button', { name: 'Confirm set' }))
+    await user.click(screen.getByRole('button', { name: 'Confirm' }))
     await user.click(screen.getByRole('button'))
 
     expect(getSetInput()).toBeInTheDocument()
     expect(screen.queryAllByRole('button').some((b) => !b.hasAttribute('aria-label'))).toBe(false)
-    expect(screen.getByRole('button', { name: 'Confirm set' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Delete set' })).toBeInTheDocument()
   })
 

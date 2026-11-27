@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { EditIcon, LinkButton } from '@/shared/ui'
 
 import { useSetInputContext } from '../SetInputContext'
@@ -6,6 +8,8 @@ import styles from './ParsedBlock.module.scss'
 import RestTimer from './RestTimer'
 
 const ParsedBlock = () => {
+  const t = useTranslations('entities.set')
+
   const { repetitions, weight, timeMode, setFormState, addSetValues } = useSetInputContext()
 
   return (
@@ -15,7 +19,7 @@ const ParsedBlock = () => {
           {repetitions ? (
             <>
               <span className={styles.setNum}>{repetitions}</span>
-              <span className={styles.setLabel}>repetitions</span>
+              <span className={styles.setLabel}>{t('repetitions')}</span>
             </>
           ) : null}
           {repetitions && weight ? (
@@ -26,7 +30,7 @@ const ParsedBlock = () => {
           {weight ? (
             <>
               <span className={styles.setNum}>{weight}</span>
-              <span className={styles.setLabel}>kg</span>
+              <span className={styles.setLabel}>{t('kg')}</span>
             </>
           ) : null}
         </span>
@@ -36,7 +40,7 @@ const ParsedBlock = () => {
             addSetValues(Number(repetitions), Number(weight), false)
             setFormState('input')
           }}
-          ariaLabel="Edit set"
+          ariaLabel={t('editSet')}
         >
           <EditIcon />
         </LinkButton>

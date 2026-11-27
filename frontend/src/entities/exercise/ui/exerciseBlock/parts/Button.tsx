@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl'
+
 import { ConfirmIcon, DeleteButton, EditIcon, LinkButton } from '@/shared/ui'
 
 const Button = ({
@@ -11,9 +13,11 @@ const Button = ({
   setExerciseConfirmed: (confirmed: boolean) => void
   deleteExercise: () => void
 }) => {
+  const t = useTranslations('common')
+
   return blockState === 'unconfirmed' ? (
     <>
-      <DeleteButton ariaLabel="Delete exercise" onClick={deleteExercise} />
+      <DeleteButton ariaLabel={t('deleteExercise')} onClick={deleteExercise} />
       <LinkButton
         onClick={() => {
           setExerciseConfirmed(true)
@@ -29,7 +33,7 @@ const Button = ({
         setExerciseConfirmed(false)
         setBlockState('unconfirmed')
       }}
-      ariaLabel="Edit set"
+      ariaLabel={t('editSet')}
     >
       <EditIcon />
     </LinkButton>

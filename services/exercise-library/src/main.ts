@@ -1,14 +1,27 @@
-import { NestFactory } from '@nestjs/core'
-import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node'
+import './instrument.js';
 
-import { AppModule } from './app.module.js'
+import { NestFactory } from '@nestjs/core';
+import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
+
+import { AppModule } from './app.module.js';
+import { setupSwagger } from './swagger.config.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter())
+  const app = await NestFactory.create<NestNodeApplication>(
+    AppModule,
+    new NodeAdapter(),
+  );
 
-  app.enableCors()
-  app.setGlobalPrefix('api/v1')
+  app.setGlobalPrefix('api/v1');
 
-  await app.listen(process.env.PORT ?? 3000)
+  if (process.env.NODE_ENV !== 'production') {
+    setupSwagger(app);
+  } else {
+    app.useSecurityHeaders();
+  }
+
+  app.enableShutdownHooks();
+
+  await app.listen(process.env.PORT ?? 3000);
 }
-await bootstrap()
+await bootstrap();

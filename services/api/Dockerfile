@@ -10,7 +10,6 @@ FROM base AS developments
 CMD [ "pnpm", "start:dev" ]
 
 FROM base AS builder
-RUN CI=true pnpm i --frozen-lockfile
 COPY . .
 RUN pnpm run build
 
@@ -21,6 +20,7 @@ ENV NODE_ENV=production
 COPY package.json pnpm*.yaml ./
 RUN CI=true pnpm i --prod --frozen-lockfile && pnpm store prune
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/db ./db
 USER node
 EXPOSE 3000
 CMD ["node", "dist/main.js"]

@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 
@@ -7,6 +8,7 @@ import styles from './ThemeSwitch.module.scss'
 
 const ThemeSwitch = () => {
   const { theme, setTheme } = useTheme()
+  const t = useTranslations('features.themeSwitch')
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -18,14 +20,14 @@ const ThemeSwitch = () => {
   }
 
   return (
-    <div className={styles.segmented} role="group" aria-label="Theme">
+    <div className={styles.segmented} role="group" aria-label={t('dark')}>
       <button
         type="button"
         className={`${styles.segment} ${theme === 'dark' ? styles.segmentActive : ''}`}
         aria-pressed="true"
         onClick={() => setTheme('dark')}
       >
-        Dark
+        {t('dark')}
       </button>
       <button
         type="button"
@@ -33,7 +35,7 @@ const ThemeSwitch = () => {
         aria-pressed="false"
         onClick={() => setTheme('light')}
       >
-        Light
+        {t('light')}
       </button>
     </div>
   )

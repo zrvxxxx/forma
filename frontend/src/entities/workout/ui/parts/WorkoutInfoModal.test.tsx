@@ -9,10 +9,13 @@ import WorkoutInfoModal from './WorkoutInfoModal'
 
 const setAllTime = vi.fn()
 
-vi.mock('react', () => ({
-  ...vi.importActual('react'),
-  useState: (initial: unknown) => [initial, setAllTime],
-}))
+vi.mock('react', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    useState: (initial: unknown) => [initial, setAllTime],
+  }
+})
 
 const workout: Workout = {
   date: 'Fri, Sep 12',
@@ -23,12 +26,12 @@ const workout: Workout = {
       id: 'ex-1',
       name: 'Bench Press',
       timeMode: 'base',
-      restTime: '03:00',
+      restTime: '180',
       isConfirmed: false,
       sets: [
-        { id: 'set-1', repetitions: 10, weight: 80, restTime: '03:00', isConfirmed: false },
-        { id: 'set-2', repetitions: 8, weight: 80, restTime: '03:00', isConfirmed: false },
-        { id: 'set-3', repetitions: 6, weight: 85, restTime: '03:00', isConfirmed: false },
+        { id: 'set-1', repetitions: 10, weight: 80, restTime: '180', isConfirmed: false },
+        { id: 'set-2', repetitions: 8, weight: 80, restTime: '180', isConfirmed: false },
+        { id: 'set-3', repetitions: 6, weight: 85, restTime: '180', isConfirmed: false },
       ],
     },
   ] as Exercise[],

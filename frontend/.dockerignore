@@ -15,3 +15,4 @@ vitest*.ts
 playwright*.ts
 eslint*.mjs
 tests
+test-results
