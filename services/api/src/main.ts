@@ -13,7 +13,7 @@ import { REDIS_CLIENT } from './core/database/redis.provider.js'
 import { setupSwagger } from './swagger.config.js'
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter(), {
+  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter({ trustProxy: true }), {
     bufferLogs: true,
   })
 
@@ -46,7 +46,7 @@ async function bootstrap() {
         httpOnly: true,
         maxAge: 1000 * 60 * 60 * 24,
         secure: config.get('NODE_ENV') === 'production',
-        sameSite: 'strict',
+        sameSite: 'none',
       },
     }),
   )
