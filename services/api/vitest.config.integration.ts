@@ -12,8 +12,7 @@ export default defineConfig({
     setupFiles: './test/setup.ts',
     root: './',
     include: ['test/integration/**/*.spec.ts'],
-    pool: 'forks',
-    forks: 1,
+    pool: 'forks'
   },
   resolve: {
     alias: {
