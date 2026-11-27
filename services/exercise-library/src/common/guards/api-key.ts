@@ -18,7 +18,7 @@ export class ApiKeyGuard implements CanActivate {
     const secret = this.config.getOrThrow<string>('SECRET_SERVICE_KEY');
 
     if (req.headers['x-secret-key'] !== secret) {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException('secret key is missing');
     }
 
     return true;

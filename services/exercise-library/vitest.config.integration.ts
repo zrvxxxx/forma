@@ -5,7 +5,6 @@ import { defineConfig } from 'vitest/config'
 
 const root = path.resolve(__dirname)
 
-
 export default defineConfig({
   plugins: [tsconfigPaths()],
   test: {
