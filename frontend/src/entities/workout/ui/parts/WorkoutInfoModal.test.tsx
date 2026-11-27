@@ -10,7 +10,7 @@ import WorkoutInfoModal from './WorkoutInfoModal'
 const setAllTime = vi.fn()
 
 vi.mock('react', async (importOriginal) => {
-  const actual = await importOriginal()
+  const actual = await importOriginal() as Record<string, any>
   return {
     ...actual,
     useState: (initial: unknown) => [initial, setAllTime],
