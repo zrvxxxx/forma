@@ -1,0 +1,38 @@
+name: Neon Databases Nightly Backup
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install PostgreSQL 16 client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-16
+
+      - name: Create backup directory
+        run: mkdir -p backups
+
+      - name: Dump API database
+        env:
+          POSTGRES_URL: ${{ secrets.API_PROD_POSTGRES_URL }}
+        run: |
+          pg_dump "$POSTGRES_URL" -Fc --no-owner --no-acl -f backups/api_$(date +%Y-%m-%d_%H-%M).dump
+
+      - name: Dump Exercise Library database
+        env:
+          POSTGRES_URL: ${{ secrets.EXERCISE_LIBRARY_PROD_POSTGRES_URL }}
+        run: |
+          pg_dump "$POSTGRES_URL" -Fc --no-owner --no-acl -f backups/exercise_library_$(date +%Y-%m-%d_%H-%M).dump
+
+      - name: Upload backups to GitHub Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-backups-${{ github.run_number }}
+          path: backups/*.dump
+          retention-days: 14
