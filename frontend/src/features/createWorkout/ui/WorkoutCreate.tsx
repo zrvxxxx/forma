@@ -18,6 +18,7 @@ import WorkoutCreateButton from './parts/WorkoutCreateButton'
 import WorkoutDate from './parts/WorkoutDate'
 import WorkoutNotes from './parts/WorkoutNotes'
 import styles from './WorkoutCreate.module.scss'
+import WorkoutName from './parts/WorkoutName'
 
 const WorkoutCreate = () => {
   const t = useTranslations('features.createWorkout')
@@ -82,6 +83,8 @@ const WorkoutCreate = () => {
   return (
     <>
       <WorkoutControls controls={controls} />
+
+      {getControls('workoutName')?.isActive ? <WorkoutName /> : null}
 
       {getControls('workoutDate')?.isActive ? <WorkoutDate setDate={setDate} /> : null}
 
