@@ -20,7 +20,7 @@ const WorkoutCreateButton = ({
 
   const [isButtonClicked, setIsButtonClicked] = useState(false)
 
-  const { error, onClick, isSubmitting } = useCreateWorkout(workout, controls)
+  const { error, onClick, isSubmitting } = useCreateWorkout(workout, controls, getControls)
 
   const check = (() => {
     if (getControls('workoutDate')?.isActive && !workout.date) {

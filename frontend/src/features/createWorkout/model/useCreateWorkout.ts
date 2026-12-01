@@ -10,6 +10,8 @@ import useIdempotentKey from '@/shared/model/useIdempotentKey'
 
 import createWorkout from '../api/createWorkout'
 
+import type { Controls, SlugTypes } from './useWorkoutControls'
+
 const getSets = (sets: Set[]) => {
   return sets.map((set) => {
     if (set.restTime) {
@@ -49,6 +51,7 @@ const getExercises = (workout: Workout) => {
 const useCreateWorkout = (
   workout: Workout,
   controls: { onClick: () => void; slug: string; isActive: boolean }[],
+  getControls: (slug: SlugTypes) => Controls | null
 ) => {
   const router = useRouter()
   const t = useTranslations('common')
@@ -60,6 +63,8 @@ const useCreateWorkout = (
 
   const body = {
     ...workout,
+    review: getControls('review')?.isActive ? workout.review : null,
+    nextNote: getControls('nextWorkout')?.isActive ? workout.nextNote : null, 
     exercises: getExercises(workout),
   }
 
@@ -78,6 +83,7 @@ const useCreateWorkout = (
     },
     onSuccess: () => {
       router.push('/')
+      setIsSubmitting(false)
     },
     onError: (err: ApiError) => {
       const message = (() => {
@@ -87,6 +93,7 @@ const useCreateWorkout = (
         return t('SERVER_ERROR')
       })()
       setError(message)
+      setIsSubmitting(false)
     },
   })
 

@@ -9,6 +9,7 @@ export interface Controls {
 export type SlugTypes = (typeof INITIAL_CONTROLS)[number]['slug']
 
 const INITIAL_CONTROLS: { slug: string; isActive: boolean }[] = [
+  { slug: 'workoutName', isActive: false },
   { slug: 'workoutDate', isActive: false },
   { slug: 'nextWorkout', isActive: false },
   { slug: 'review', isActive: false },
