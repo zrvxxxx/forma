@@ -5,7 +5,7 @@ interface CustomRequestInit extends Omit<RequestInit, 'body'> {
 let csrfToken = ''
 
 export function syncCsrfToken(token: string | null) {
-  csrfToken = token || ''
+  csrfToken = token ?? ''
 }
 
 const api = async (path: string, options?: RequestInit, timeout = 10000) => {

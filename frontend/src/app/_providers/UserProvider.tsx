@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
 import { syncCsrfToken } from '@/shared/api/api'
 
@@ -19,12 +19,17 @@ export function UserProvider({
   initialData: { user: string; csrfToken: string } | null
 }) {
   const [user, setUserState] = useState<string | null>(initialData?.user ?? null)
-  syncCsrfToken(initialData?.csrfToken ?? '')
 
-  const setUser = (data: { user: string; csrfToken: string }) => {
-    syncCsrfToken(data?.csrfToken ?? '')
+  useEffect(() => {
+    if (initialData?.csrfToken) {
+      syncCsrfToken(initialData.csrfToken)
+    }
+  }, [initialData])
+
+  const setUser = useCallback((data: { user: string; csrfToken: string }) => {
+    syncCsrfToken(data.csrfToken)
     setUserState(data?.user)
-  }
+  }, [])
 
   return <UserContext.Provider value={{ user, setUser }}>{children}</UserContext.Provider>
 }
