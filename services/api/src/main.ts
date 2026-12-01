@@ -13,9 +13,13 @@ import { REDIS_CLIENT } from './core/database/redis.provider.js'
 import { setupSwagger } from './swagger.config.js'
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestNodeApplication>(AppModule, new NodeAdapter({ trustProxy: true }), {
-    bufferLogs: true,
-  })
+  const app = await NestFactory.create<NestNodeApplication>(
+    AppModule,
+    new NodeAdapter({ trustProxy: true }),
+    {
+      bufferLogs: true,
+    },
+  )
 
   app.useLogger(app.get(Logger))
   app.setGlobalPrefix('api/v1')
