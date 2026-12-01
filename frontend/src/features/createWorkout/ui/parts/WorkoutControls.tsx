@@ -7,13 +7,12 @@ import styles from './WorkoutControls.module.scss'
 const WorkoutControls = ({
   controls,
 }: {
-  controls: { label: string; isActive: boolean; onClick: () => void }[]
+  controls: { slug: string, isActive: boolean; onClick: () => void }[]
 }) => {
   const t = useTranslations('features.createWorkout')
 
-  const translatedControls = controls.map((c, i) => {
-    const key = i === 0 ? 'setWorkoutDate' : i === 1 ? 'markForNextWorkout' : 'reviewWorkout'
-    return { ...c, label: t(key) }
+  const translatedControls = controls.map((c) => {
+    return { ...c, label: t(c.slug) }
   })
 
   return (

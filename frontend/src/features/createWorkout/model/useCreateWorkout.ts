@@ -48,7 +48,7 @@ const getExercises = (workout: Workout) => {
 
 const useCreateWorkout = (
   workout: Workout,
-  controls: { onClick: () => void; label: string; isActive: boolean }[],
+  controls: { onClick: () => void; slug: string; isActive: boolean }[],
 ) => {
   const router = useRouter()
   const t = useTranslations('common')

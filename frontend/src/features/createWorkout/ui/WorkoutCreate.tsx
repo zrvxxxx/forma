@@ -99,7 +99,7 @@ const WorkoutCreate = () => {
         <PlusSvg width={16} height={16} />
       </SecondButton>
 
-      <WorkoutCreateButton workout={workout} controls={controls} />
+      <WorkoutCreateButton workout={workout} getControls={getControls} controls={controls} />
 
       {isRestTimeModalActive ? (
         <RestTimeAddModal
