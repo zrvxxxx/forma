@@ -12,13 +12,7 @@ import {
 
 import styles from './WorkoutDate.module.scss'
 
-const WorkoutDate = ({
-  isActive,
-  setDate,
-}: {
-  isActive: boolean
-  setDate: (date: string | null) => void
-}) => {
+const WorkoutDate = ({ setDate }: { setDate: (date: string | null) => void }) => {
   const t = useTranslations('entities.workout')
 
   const [state, setState] = useState(false)
@@ -69,10 +63,6 @@ const WorkoutDate = ({
   ) : (
     <ErrorIcon />
   )
-
-  if (!isActive) {
-    return null
-  }
 
   return state ? (
     <fieldset className={styles.root}>

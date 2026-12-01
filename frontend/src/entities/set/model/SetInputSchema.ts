@@ -17,18 +17,20 @@ export const createSetInputSchema = (t: (key: string) => string) =>
       .superRefine((val, ctx) => {
         const { first: repsStr, second: weightStr } = parser(val)
 
-        if (!/^\d+$/.test(repsStr)) {
-          ctx.addIssue({
-            code: 'custom',
-            message: t('invalidRepetitions'),
-          })
-        } else {
-          const reps = Number(repsStr)
-          if (reps < 1 || reps > 32767) {
+        if (repsStr !== '') {
+          if (!/^\d+$/.test(repsStr)) {
             ctx.addIssue({
               code: 'custom',
-              message: t('repetitionsRange'),
+              message: t('invalidRepetitions'),
             })
+          } else {
+            const reps = Number(repsStr)
+            if (reps < 1 || reps > 32767) {
+              ctx.addIssue({
+                code: 'custom',
+                message: t('repetitionsRange'),
+              })
+            }
           }
         }
 

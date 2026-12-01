@@ -45,7 +45,7 @@ const useWorkoutControls = () => {
 
   return {
     controls,
-    getControls
+    getControls,
   }
 }
 

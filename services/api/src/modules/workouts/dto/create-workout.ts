@@ -25,18 +25,22 @@ const optionalText = z
   .nullish()
   .transform((s) => (s ? s : null))
 
-const setSchema = z.object({
-  repetitions: z.number().int().min(1).max(32767),
-  weight: z
-    .number()
-    .min(0)
-    .max(99999.99)
-    .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-9, {
-      message: 'Не больше 2 знаков после запятой',
-    })
-    .nullable(),
-  restTime: restTime.optional(),
-})
+const setSchema = z
+  .object({
+    repetitions: z.number().int().min(1).max(32767).nullable(),
+    weight: z
+      .number()
+      .min(0)
+      .max(99999.99)
+      .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-9, {
+        message: 'Не больше 2 знаков после запятой',
+      })
+      .nullable(),
+    restTime: restTime.optional(),
+  })
+  .refine((data) => data.repetitions !== null || data.weight !== null, {
+    message: 'Нужно указать повторения или вес',
+  })
 
 const exerciseSchema = z
   .object({

@@ -7,7 +7,7 @@ import styles from './WorkoutControls.module.scss'
 const WorkoutControls = ({
   controls,
 }: {
-  controls: { slug: string, isActive: boolean; onClick: () => void }[]
+  controls: { slug: string; isActive: boolean; onClick: () => void }[]
 }) => {
   const t = useTranslations('features.createWorkout')
 

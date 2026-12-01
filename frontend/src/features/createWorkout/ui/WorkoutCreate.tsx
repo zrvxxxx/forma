@@ -83,7 +83,7 @@ const WorkoutCreate = () => {
     <>
       <WorkoutControls controls={controls} />
 
-      <WorkoutDate isActive={getControls('workoutDate')?.isActive as boolean} setDate={setDate} />
+      {getControls('workoutDate')?.isActive ? <WorkoutDate setDate={setDate} /> : null}
 
       {workout.exercises.length === 0 ? <Empty text={t('emptyExercise')} /> : null}
 
