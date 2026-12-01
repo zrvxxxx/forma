@@ -24,11 +24,13 @@ const WorkoutCreate = () => {
   const t = useTranslations('features.createWorkout')
 
   const [workout, setWorkout] = useState<Workout>({
+    name: null,
     date: null,
     review: null,
     nextNote: null,
     exercises: [],
   })
+  console.log(workout)
 
   const [isRestTimeModalActive, setIsRestTimeModalActive] = useState<
     false | { time: string; setIndex?: number; exerciseIndex: number }
@@ -45,6 +47,7 @@ const WorkoutCreate = () => {
     deleteExercise,
     setTime,
     setDate,
+    setName
   } = useWorkoutCreate(setWorkout)
 
   const { controls, getControls } = useWorkoutControls()
@@ -84,7 +87,7 @@ const WorkoutCreate = () => {
     <>
       <WorkoutControls controls={controls} />
 
-      {getControls('workoutName')?.isActive ? <WorkoutName /> : null}
+      {getControls('workoutName')?.isActive ? <WorkoutName setName={setName} /> : null}
 
       {getControls('workoutDate')?.isActive ? <WorkoutDate setDate={setDate} /> : null}
 

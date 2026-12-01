@@ -10,7 +10,7 @@ import { createWorkoutNameSchema } from '../../model/WorkoutNameSchema'
 
 import styles from './WorkoutName.module.scss'
 
-const WorkoutName = () => {
+const WorkoutName = ({ setName }: { setName: (name: string | null) => void }) => {
   const [state, setState] = useState(false)
 
   const isSubmittedRef = useRef(false)
@@ -36,6 +36,7 @@ const WorkoutName = () => {
     const isValid = await trigger()
 
     if (isValid) {
+      setName(getValues().name)
       setState(true)
     }
   }
@@ -56,7 +57,10 @@ const WorkoutName = () => {
         <span className={styles.value}>{getValues().name}</span>
         <div className={styles.confirm}>
           <LinkButton
-            onClick={() => setState(false)}
+            onClick={() => {
+              setName(null)
+              setState(false)
+            }}
           >
             <EditIcon />
           </LinkButton>

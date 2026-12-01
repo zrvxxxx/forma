@@ -23,7 +23,9 @@ const WorkoutCreateButton = ({
   const { error, onClick, isSubmitting } = useCreateWorkout(workout, controls, getControls)
 
   const check = (() => {
-    if (getControls('workoutDate')?.isActive && !workout.date) {
+    if (getControls('workoutName')?.isActive && !workout.name) {
+      return 'имя'
+    } else if (getControls('workoutDate')?.isActive && !workout.date) {
       return t('enterDateOrRemoveFlag')
     } else if (getControls('nextWorkout')?.isActive && !workout.nextNote) {
       return t('enterNoteOrRemoveFlag')

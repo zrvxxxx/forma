@@ -63,6 +63,7 @@ const useCreateWorkout = (
 
   const body = {
     ...workout,
+    name: getControls('workoutName')?.isActive ? workout.name : null,
     review: getControls('review')?.isActive ? workout.review : null,
     nextNote: getControls('nextWorkout')?.isActive ? workout.nextNote : null,
     exercises: getExercises(workout),
