@@ -6,7 +6,7 @@ import { ClsModule } from 'nestjs-cls'
 import { LoggerModule } from 'nestjs-pino'
 import { ZodValidationPipe } from 'nestjs-zod'
 
-import { StripNullBytesPipe } from '#pipes/strip-null-bytes.js'
+import { RejectNullBytesPipe } from '#pipes/reject-null-bytes.js'
 
 import { CommonModule } from './common/common.module.js'
 import { validateEnv } from './common/config/env.js'
@@ -61,7 +61,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
   ],
   controllers: [],
   providers: [
-    { provide: APP_PIPE, useClass: StripNullBytesPipe },
+    { provide: APP_PIPE, useClass: RejectNullBytesPipe },
     { provide: APP_PIPE, useClass: ZodValidationPipe },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
