@@ -1,6 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -11,6 +12,8 @@ import { createWorkoutNameSchema } from '../../model/WorkoutNameSchema'
 import styles from './WorkoutName.module.scss'
 
 const WorkoutName = ({ setName }: { setName: (name: string | null) => void }) => {
+  const t = useTranslations('features.createWorkout')
+
   const [state, setState] = useState(false)
 
   const isSubmittedRef = useRef(false)
@@ -22,7 +25,7 @@ const WorkoutName = ({ setName }: { setName: (name: string | null) => void }) =>
     formState: { errors }
   } = useForm({
     mode: 'onTouched',
-    resolver: zodResolver(createWorkoutNameSchema),
+    resolver: zodResolver(createWorkoutNameSchema(t)),
     defaultValues: {
       name: ''
     }
@@ -74,7 +77,7 @@ const WorkoutName = ({ setName }: { setName: (name: string | null) => void }) =>
           {...register('name')}
           className={`${styles.input} ${error ? styles.inputError : ''}`}
           type="text"
-          placeholder="Название тренировки"
+          placeholder={t('workoutName')}
         />
         <div className={styles.confirm}>{controls}</div>
       </div>
