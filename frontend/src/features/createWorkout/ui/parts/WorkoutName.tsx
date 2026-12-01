@@ -1,18 +1,49 @@
 'use client'
 
-import { useState } from 'react'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useRef, useState } from 'react'
+import { useForm } from 'react-hook-form'
 
-import { LinkButton, ErrorIcon, ConfirmIcon, EditIcon } from '@/shared/ui'
+import { LinkButton, ErrorIcon, ConfirmIcon, EditIcon, ErrorMessage } from '@/shared/ui'
+
+import { createWorkoutNameSchema } from '../../model/WorkoutNameSchema'
 
 import styles from './WorkoutName.module.scss'
 
 const WorkoutName = () => {
   const [state, setState] = useState(false)
-  const [value, setValue] = useState('')
-  const [error, setError] = useState(false)
+
+  const isSubmittedRef = useRef(false)
+
+  const {
+    register,
+    getValues,
+    trigger,
+    formState: { errors }
+  } = useForm({
+    mode: 'onTouched',
+    resolver: zodResolver(createWorkoutNameSchema),
+    defaultValues: {
+      name: ''
+    }
+  })
+
+  const onClick = async () => {
+    if (!isSubmittedRef.current) {
+      isSubmittedRef.current = true
+    }
+
+    const isValid = await trigger()
+
+    if (isValid) {
+      setState(true)
+    }
+  }
+
+  const error = isSubmittedRef.current ? errors.name?.message : undefined
 
   const controls = !error ? (
-    <LinkButton onClick={() => setState(true)}>
+    <LinkButton onClick={onClick}>
       <ConfirmIcon />
     </LinkButton>
   ) : (
@@ -22,13 +53,10 @@ const WorkoutName = () => {
   return state ? (
     <fieldset className={styles.root}>
       <div className={styles.fields}>
-        <span className={styles.value}>{value}</span>
+        <span className={styles.value}>{getValues().name}</span>
         <div className={styles.confirm}>
           <LinkButton
-            onClick={() => {
-              setState(false)
-              setError(false)
-            }}
+            onClick={() => setState(false)}
           >
             <EditIcon />
           </LinkButton>
@@ -39,17 +67,15 @@ const WorkoutName = () => {
     <fieldset className={styles.root}>
       <div className={styles.fields}>
         <input
+          {...register('name')}
           className={`${styles.input} ${error ? styles.inputError : ''}`}
           type="text"
           placeholder="Название тренировки"
-          value={value}
-          onChange={(e) => {
-            setValue(e.target.value)
-            setError(false)
-          }}
         />
         <div className={styles.confirm}>{controls}</div>
       </div>
+
+      <ErrorMessage errorMessage={error} id='workout-name-error' />
     </fieldset>
   )
 }
