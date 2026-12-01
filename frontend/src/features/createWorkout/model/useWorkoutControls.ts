@@ -1,14 +1,14 @@
 import { useCallback, useState } from 'react'
 
-const INITIAL_CONTROLS: { label: string; isActive: boolean }[] = [
-  { label: 'Set workout date', isActive: false },
-  { label: 'Mark for next workout', isActive: false },
-  { label: 'Review workout', isActive: false },
+const INITIAL_CONTROLS: { slug: string; label: string; isActive: boolean }[] = [
+  { slug: 'workoutDate', label: 'Set workout date', isActive: false },
+  { slug: 'nextWorkout', label: 'Mark for next workout', isActive: false },
+  { slug: 'review', label: 'Review workout', isActive: false },
 ]
 
 const useWorkoutControls = () => {
   const [workoutControls, setWorkoutControls] =
-    useState<{ label: string; isActive: boolean }[]>(INITIAL_CONTROLS)
+    useState<{ slug: string; label: string; isActive: boolean }[]>(INITIAL_CONTROLS)
 
   const setControle = useCallback((index: number) => {
     setWorkoutControls((prev) =>
@@ -30,8 +30,13 @@ const useWorkoutControls = () => {
     onClick: () => setControle(i),
   }))
 
+  const getControls = (slug: (typeof INITIAL_CONTROLS)[number]['slug']) => {
+    return controls.find((c) => c.slug === slug) ?? null
+  }
+
   return {
     controls,
+    getControls
   }
 }
 

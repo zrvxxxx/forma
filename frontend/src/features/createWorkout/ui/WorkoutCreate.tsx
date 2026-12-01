@@ -46,7 +46,7 @@ const WorkoutCreate = () => {
     setDate,
   } = useWorkoutCreate(setWorkout)
 
-  const { controls } = useWorkoutControls()
+  const { controls, getControls } = useWorkoutControls()
 
   const renderSets = useCallback(
     (sets: Set[], exerciseIndex: number) => (
@@ -83,15 +83,15 @@ const WorkoutCreate = () => {
     <>
       <WorkoutControls controls={controls} />
 
-      <WorkoutDate isActive={controls[0].isActive} setDate={setDate} />
+      <WorkoutDate isActive={getControls('workoutDate')?.isActive as boolean} setDate={setDate} />
 
       {workout.exercises.length === 0 ? <Empty text={t('emptyExercise')} /> : null}
 
       <div className={styles.exercises}>{renderExercises()}</div>
 
       <WorkoutNotes
-        isNextWorkoutActive={controls[1].isActive}
-        isWorkoutReviewActive={controls[2].isActive}
+        isNextWorkoutActive={getControls('nextWorkout')?.isActive as boolean}
+        isWorkoutReviewActive={getControls('review')?.isActive as boolean}
         setWorkout={setWorkout}
       />
 
