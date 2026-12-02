@@ -24,7 +24,7 @@ describe('WorkoutsController', () => {
   it('create creates a workout for the session user', async () => {
     const controller = makeController()
     const dto = {
-      name: null,
+      name: 'Leg day',
       date: '2024-01-15',
       review: null,
       nextNote: null,
@@ -34,6 +34,10 @@ describe('WorkoutsController', () => {
     const result = await controller.create(dto, { userId: 'user-1' })
 
     expect(serviceMock.create).toHaveBeenCalledWith('user-1', dto)
+    expect(serviceMock.create).toHaveBeenCalledWith(
+      'user-1',
+      expect.objectContaining({ name: 'Leg day' }),
+    )
     expect(result).toEqual({ success: true })
   })
 })

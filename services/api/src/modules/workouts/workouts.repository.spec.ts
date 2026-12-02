@@ -41,6 +41,7 @@ describe('WorkoutsRepository', () => {
 
       expect(result).toEqual([{ id: 'w-1' }])
       const [sql, params] = query.mock.calls[0] as [string, unknown[]]
+      expect(sql).toContain('w.name AS name')
       expect(params).toEqual(['user-1', 20])
       expect(sql).not.toContain('AND (w.performed_on, w.created_at) < ($3, $4)')
     })
@@ -81,6 +82,26 @@ describe('WorkoutsRepository', () => {
 
       const setsCall = client.query.mock.calls[3]
       expect(setsCall[1]).toEqual(['e-1', 'base', [60, 70], [10, 8], [null, null], [0, 1]])
+
+      const workoutCall = client.query.mock.calls[1]
+      expect(workoutCall[1]).toEqual(['user-1', 'Leg day', null, null, '2024-01-15'])
+    })
+
+    it('inserts a null workout name', async () => {
+      const client = makeClient()
+      client.query
+        .mockResolvedValueOnce({})
+        .mockResolvedValueOnce({ rows: [{ id: 'w-1' }] })
+        .mockResolvedValueOnce({ rows: [{ id: 'e-1' }] })
+        .mockResolvedValueOnce({})
+        .mockResolvedValueOnce({})
+      const connect = vi.fn().mockResolvedValue(client)
+      const repository = makeRepository({ connect })
+
+      await repository.create('user-1', { ...createWorkout, name: null })
+
+      const workoutCall = client.query.mock.calls[1]
+      expect(workoutCall[1]).toEqual(['user-1', null, null, null, '2024-01-15'])
     })
 
     it('rolls back and releases the client when a query fails', async () => {

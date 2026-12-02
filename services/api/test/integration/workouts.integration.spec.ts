@@ -98,6 +98,22 @@ describe('Workouts integration', () => {
       .set('x-csrf-token', token)
       .send(body as object)
 
+  const workoutBody = (overrides: Record<string, unknown> = {}) => ({
+    name: null,
+    date: '2026-09-12',
+    review: null,
+    nextNote: null,
+    exercises: [
+      {
+        slug: 'squat',
+        timeMode: 'base',
+        restTime: '03:00',
+        sets: [{ repetitions: 10, weight: 60 }],
+      },
+    ],
+    ...overrides,
+  })
+
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [
@@ -257,5 +273,48 @@ describe('Workouts integration', () => {
         },
       ],
     }).expect(400)
+  })
+
+  it('creates and returns a workout name', async () => {
+    await createWorkout(workoutBody({ name: 'Leg day' })).expect(201)
+
+    const res = await agent.get('/api/v1/workouts').expect(200)
+
+    expect(res.body.data.workouts[0].name).toBe('Leg day')
+  })
+
+  it('stores a null workout name', async () => {
+    await createWorkout(workoutBody({ name: null })).expect(201)
+
+    const res = await agent.get('/api/v1/workouts').expect(200)
+
+    expect(res.body.data.workouts[0].name).toBeNull()
+  })
+
+  it('trims the workout name', async () => {
+    await createWorkout(workoutBody({ name: '  Leg day  ' })).expect(201)
+
+    const res = await agent.get('/api/v1/workouts').expect(200)
+
+    expect(res.body.data.workouts[0].name).toBe('Leg day')
+  })
+
+  it('rejects an empty workout name', async () => {
+    await createWorkout(workoutBody({ name: '' })).expect(400)
+  })
+
+  it('rejects a whitespace-only workout name', async () => {
+    await createWorkout(workoutBody({ name: '   ' })).expect(400)
+  })
+
+  it('rejects a workout name longer than 40 characters', async () => {
+    await createWorkout(workoutBody({ name: 'a'.repeat(41) })).expect(400)
+  })
+
+  it('rejects a missing workout name', async () => {
+    const body = workoutBody()
+    delete (body as Record<string, unknown>).name
+
+    await createWorkout(body).expect(400)
   })
 })

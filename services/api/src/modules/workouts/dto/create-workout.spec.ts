@@ -414,4 +414,75 @@ describe('CreateWorkoutSchema', () => {
       expect(result.data.nextNote).toBe('world')
     }
   })
+
+  describe('name', () => {
+    it('accepts null', () => {
+      const result = CreateWorkoutSchema.safeParse({ ...validWorkout, name: null })
+
+      expect(result.success).toBe(true)
+      if (result.success) {
+        expect(result.data.name).toBeNull()
+      }
+    })
+
+    it('accepts a non-empty name', () => {
+      const result = CreateWorkoutSchema.safeParse({ ...validWorkout, name: 'Leg day' })
+
+      expect(result.success).toBe(true)
+      if (result.success) {
+        expect(result.data.name).toBe('Leg day')
+      }
+    })
+
+    it('trims surrounding whitespace', () => {
+      const result = CreateWorkoutSchema.safeParse({ ...validWorkout, name: '  Leg day  ' })
+
+      expect(result.success).toBe(true)
+      if (result.success) {
+        expect(result.data.name).toBe('Leg day')
+      }
+    })
+
+    it('accepts a name of exactly 40 characters', () => {
+      const result = CreateWorkoutSchema.safeParse({ ...validWorkout, name: 'a'.repeat(40) })
+
+      expect(result.success).toBe(true)
+    })
+
+    it('rejects an empty name', () => {
+      const result = CreateWorkoutSchema.safeParse({ ...validWorkout, name: '' })
+
+      expect(result.success).toBe(false)
+      if (!result.success) {
+        expect(result.error.issues.some((i) => i.path.join('.') === 'name')).toBe(true)
+      }
+    })
+
+    it('rejects a whitespace-only name', () => {
+      const result = CreateWorkoutSchema.safeParse({ ...validWorkout, name: '   ' })
+
+      expect(result.success).toBe(false)
+      if (!result.success) {
+        expect(result.error.issues.some((i) => i.path.join('.') === 'name')).toBe(true)
+      }
+    })
+
+    it('rejects a name longer than 40 characters', () => {
+      const result = CreateWorkoutSchema.safeParse({ ...validWorkout, name: 'a'.repeat(41) })
+
+      expect(result.success).toBe(false)
+      if (!result.success) {
+        expect(result.error.issues.some((i) => i.path.join('.') === 'name')).toBe(true)
+      }
+    })
+
+    it('rejects a non-string name', () => {
+      const result = CreateWorkoutSchema.safeParse({ ...validWorkout, name: 123 as never })
+
+      expect(result.success).toBe(false)
+      if (!result.success) {
+        expect(result.error.issues.some((i) => i.path.join('.') === 'name')).toBe(true)
+      }
+    })
+  })
 })
