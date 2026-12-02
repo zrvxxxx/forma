@@ -25,26 +25,28 @@ const WorkoutCard = (props: WorkoutCardProps) => {
         <span className={styles.workoutText}>
           <span className={styles.workoutDate}>{workout.date}</span>
         </span>
-        {workout?.name ?
-        <span className={styles.workoutName}>
-          <span className={styles.workoutNameLabel}>Название тренировки</span>
-          <span className={styles.workoutNameValue}>{workout.name}</span>
-        </span> : null
-        }
-        <svg
-          className={styles.workoutChevron}
-          viewBox="0 0 24 24"
-          width={18}
-          height={18}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m9 18 6-6-6-6" />
-        </svg>
+        <span className={styles.workoutRight}>
+          {workout?.name ?
+          <span className={styles.workoutName}>
+            <span className={styles.workoutNameLabel}>Название тренировки</span>
+            <span className={styles.workoutNameValue}>{workout.name}</span>
+          </span> : null
+          }
+          <svg
+            className={styles.workoutChevron}
+            viewBox="0 0 24 24"
+            width={18}
+            height={18}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </span>
       </button>
     </>
   )

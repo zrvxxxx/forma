@@ -13,6 +13,7 @@
   @include m.flex-column(flex-start, stretch, 3px);
 
   min-width: 0;
+  flex: 1;
 }
 
 .workoutDate {
@@ -24,6 +25,14 @@
   @include m.flex-column(flex-start, stretch, 3px);
 
   min-width: 0;
+}
+
+.workoutRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-left: auto;
 }
 
 .workoutNameLabel {
@@ -39,7 +48,6 @@
 
 .workoutChevron {
   flex: none;
-  margin-left: auto;
 
   color: var(--color-text-muted);
 
