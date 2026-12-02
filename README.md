@@ -1,127 +1,143 @@
-## 1. Что это за проект
+<div align="center">
 
-`forma` — приложение для создания тренировок и отслеживания прогресса.
+# 🏋️ forma
 
-Основные возможности, которые уже видны в коде:
+**Приложение для создания тренировок и отслеживания прогресса**
 
-- регистрация и вход по логину/паролю;
-- создание тренировки: дата, упражнения, подходы (вес/повторения), время отдыха;
-- режимы отдыха на упражнении (`base`) и на каждом подходе (`custom`);
-- заметка «на следующую тренировку» и отзыв о тренировке;
-- история тренировок с бесконечной подгрузкой по курсору и группировкой по месяцам;
-- справочник упражнений с переводами (en/ru) в отдельном сервисе;
-- светлая/тёмная тема, смена языка (en/ru), настройки профиля.
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![NestJS](https://img.shields.io/badge/NestJS-12-E0234E?logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-8-DC382D?logo=redis&logoColor=white)
+![Expo](https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 
-Репозиторий состоит из трёх независимых частей:
+</div>
+
+---
+
+## 📑 Содержание
+
+1. [О проекте](#-о-проекте)
+2. [Возможности](#-возможности)
+3. [Структура репозитория](#-структура-репозитория)
+4. [Технологический стек](#-технологический-стек)
+5. [Архитектура](#-архитектура)
+6. [Взаимодействие сервисов](#-взаимодействие-сервисов)
+7. [Frontend](#-frontend)
+8. [Сервис API](#-сервис-api)
+9. [Сервис exercise-library](#-сервис-exercise-library)
+10. [Mobile](#-mobile)
+11. [Инфраструктура и CI/CD](#-инфраструктура-и-cicd)
+12. [Быстрый старт](#-быстрый-старт)
+13. [Переменные окружения](#-переменные-окружения)
+14. [Пользовательские сценарии](#-пользовательские-сценарии)
+15. [Известные особенности и план улучшений](#-известные-особенности-и-план-улучшений)
+16. [Карта ключевых файлов](#-карта-ключевых-файлов)
+
+---
+
+## 🎯 О проекте
+
+`forma` — приложение для планирования тренировок и отслеживания прогресса. Пользователь фиксирует упражнения, подходы (вес и повторения), время отдыха, оставляет заметки и просматривает историю.
+
+Проект состоит из независимых частей: веб-клиента, мобильного клиента (пока заготовка) и двух backend-сервисов, каждый со своей базой данных.
+
+## ✨ Возможности
+
+- 🔐 Регистрация и вход по логину и паролю
+- 📝 Создание тренировки: дата, упражнения, подходы (вес / повторения), время отдыха
+- ⏱️ Два режима отдыха: на упражнение (`base`) или на каждый подход (`custom`)
+- 💬 Заметка «на следующую тренировку» и отзыв о тренировке
+- 📜 История тренировок: бесконечная подгрузка по курсору и группировка по месяцам
+- 📚 Справочник упражнений с переводами (en/ru) в отдельном сервисе
+- 🌗 Светлая и тёмная темы, смена языка (en/ru), настройки профиля
+
+## 📁 Структура репозитория
 
 ```text
 /
 ├── frontend/                 # Next.js веб-приложение
-├── mobile/                   # Expo/React Native приложение (пока заготовка)
+├── mobile/                   # Expo / React Native (пока заготовка)
 ├── services/
 │   ├── api/                  # основной backend API (NestJS)
-│   └── exercise-library/     # справочник упражнений (NestJS, отдельный сервис и БД)
+│   └── exercise-library/     # справочник упражнений (NestJS, своя БД)
 ├── docker-compose.yml        # dev-инфраструктура
 ├── docker-compose.test.yml   # окружение для интеграционных тестов в CI
 ├── .github/workflows/        # CI/CD
-├── AGENTS.md                 # правила для агентов/разработки
-├── opencode.jsonc            # конфиг opencode (MCP context7, playwright)
-├── renovate.json             # Renovate, baseBranches: dev
-└── README.ts                 # этот файл
+├── AGENTS.md                 # правила для агентов / разработки
+├── opencode.jsonc            # конфиг opencode (MCP: context7, playwright)
+└── renovate.json             # Renovate, baseBranches: dev
 ```
 
-Каждый проект (`frontend`, `mobile`, `services/api`, `services/exercise-library`) — самостоятельный:
+Каждый проект (`frontend`, `mobile`, `services/api`, `services/exercise-library`) самостоятелен:
 
-- свой `package.json`;
-- свой `pnpm-lock.yaml`;
-- свой `pnpm-workspace.yaml` (только настройки `allowBuilds`, это **не** workspace-монорепа);
+- свой `package.json` и `pnpm-lock.yaml`;
+- свой `pnpm-workspace.yaml` (только настройки `allowBuilds`, это **не** монорепа на workspace);
 - свои скрипты, зависимости и конфигурация.
 
-Пакетный менеджер — **pnpm**. В `packageManager` проектов указан `pnpm@12.16.1`, CI использует `12.16.1` (в корневом `AGENTS.md` при этом написано `12.3.4`).
+Пакетный менеджер — **pnpm** (`pnpm@12.16.1`).
 
 ---
 
-## 2. Технологический стек
+## 🧰 Технологический стек
 
-### 2.1 frontend (веб)
+### Frontend
 
 | Категория | Технологии |
 |---|---|
-| Фреймворк | Next.js `16.3.4`, App Router, React Compiler (`reactCompiler: true`) |
+| Фреймворк | Next.js `16.3.4`, App Router, React Compiler |
 | UI | React `19.2.8`, Server Components по умолчанию |
-| Язык | TypeScript `5`, strict, `verbatimModuleSyntax`, `erasableSyntaxOnly`, `noUnusedLocals/Parameters` |
-| Стили | SCSS Modules (`sass`), CSS Custom Properties, mobile-first |
+| Язык | TypeScript 5, strict, `verbatimModuleSyntax`, `erasableSyntaxOnly` |
+| Стили | SCSS Modules, CSS Custom Properties, mobile-first |
 | Server state | TanStack Query `5.107.1` |
-| Формы | React Hook Form `7.88.0` + `@hookform/resolvers` |
-| Валидация | Zod `4.6.2` |
+| Формы и валидация | React Hook Form `7.88.0` + Zod `4.6.2` |
 | i18n | `next-intl` `4.15.1` (ru/en, cookie `NEXT_LOCALE`) |
-| Тема | `next-themes` `0.4.6`, атрибут `data-theme`, темы light/dark, по умолчанию dark |
+| Тема | `next-themes` (атрибут `data-theme`, по умолчанию dark) |
 | Архитектура | Feature-Sliced Design (FSD) |
-| Тесты | Vitest `5` + Testing Library + jsdom; Playwright `1.63` для e2e |
-| Линт/формат | ESLint 9 (`eslint-config-next`), Prettier 3.9.6 |
+| Тесты | Vitest 5 + Testing Library + jsdom, Playwright для e2e |
+| Линт / формат | ESLint 9, Prettier 3 |
 
-Особенности:
-
-- rewrites в `next.config.ts`: `/api/v1/:path*` → `${process.env.API_URL}/:path*`;
-- SCSS-переменные/миксины/брейкпоинты автоматически подключаются во все SCSS через `sassOptions.additionalData`;
-- alias `@/*` → `./src/*`;
-- Zustand в `AGENTS.md` заявлен, но в `package.json` **не установлен** и не используется.
-
-### 2.2 services/api (основной backend)
+### services/api
 
 | Категория | Технологии |
 |---|---|
-| Фреймворк | NestJS `12.x`, `@nestjs/platform-node` (`NodeAdapter`, `trustProxy: true`) |
-| Язык | TypeScript `6`, ESM (`type: module`), импорты с `.js` |
-| Валидация | Zod 4 + `nestjs-zod` (`ZodValidationPipe`, `createZodDto`) |
-| БД | PostgreSQL 16, драйвер `pg` (`Pool`), миграции `node-pg-migrate` (SQL) |
-| Кэш/сессии | Redis 6/8 (`redis`), `express-session` + `connect-redis` |
-| Аутентификация | сессии в Redis, cookie `connect.sid`, CSRF (`csrf-sync`) |
-| Пароли | Argon2id (`argon2`) |
-| HTTP-защита | `@nestjs/throttler` (100 req / 60 s), security headers в prod |
-| Логирование | `nestjs-pino` + `pino-http`, request-id (`x-request-id`), redact cookie/password |
-| Ошибки | глобальный `AllExceptionsFilter`, Sentry (`@sentry/nestjs`) / GlitchTip |
-| Health | `@nestjs/terminus` (Postgres + Redis) |
-| Документация | Swagger (`@nestjs/swagger`) в non-production на `/api/v1/docs` |
-| Тесты | Vitest (unit + integration), Supertest |
-| Модули/алиасы | `#database/*`, `#exceptions/*`, `#cursor/*`, `#pipes/*`, `#guards/*`, `#decorators/*` |
-
-### 2.3 services/exercise-library (справочник упражнений)
-
-| Категория | Технологии |
-|---|---|
-| Фреймворк | NestJS `12.x`, `@nestjs/platform-node` (`NodeAdapter`) |
-| Язык | TypeScript `6`, ESM |
+| Фреймворк | NestJS 12, `NodeAdapter` (`trustProxy: true`) |
+| Язык | TypeScript 6, ESM (импорты с `.js`) |
 | Валидация | Zod 4 + `nestjs-zod` |
-| БД | отдельный PostgreSQL 16, драйвер `pg`, миграции `node-pg-migrate` |
-| Защита | глобальный `ApiKeyGuard` по заголовку `x-secret-key` + Throttler |
-| Логирование | `nestjs-pino`, request-id |
+| БД | PostgreSQL 16, `pg` (Pool), миграции `node-pg-migrate` |
+| Кэш и сессии | Redis, `express-session` + `connect-redis` |
+| Безопасность | Argon2id, CSRF (`csrf-sync`), `@nestjs/throttler` (100 req / 60 с), security headers в prod |
+| Логирование | `nestjs-pino`, `x-request-id`, redact cookie/password |
 | Ошибки | `AllExceptionsFilter`, Sentry / GlitchTip |
-| Health | Terminus (только Postgres) |
-| Документация | Swagger в non-production на `/api/v1/docs` |
-| Сиды | `db/seed.ts` + `db/seeds/001_seed.sql` |
+| Health | `@nestjs/terminus` (Postgres + Redis) |
+| Документация | Swagger на `/api/v1/docs` (не в production) |
 | Тесты | Vitest (unit + integration), Supertest |
 
-Redis в exercise-library **не используется**.
+### services/exercise-library
 
-### 2.4 mobile
+| Категория | Технологии |
+|---|---|
+| Фреймворк | NestJS 12, TypeScript 6, ESM |
+| Валидация | Zod 4 + `nestjs-zod` |
+| БД | Отдельный PostgreSQL 16, `pg`, `node-pg-migrate` |
+| Защита | Глобальный `ApiKeyGuard` (`x-secret-key`) + Throttler |
+| Прочее | `nestjs-pino`, Sentry / GlitchTip, Terminus (Postgres), Swagger, сиды |
+| Тесты | Vitest (unit + integration), Supertest |
 
-Фактически это чистый Expo-стартер, бизнес-кода ещё нет:
+> Redis в exercise-library **не используется**.
 
-- Expo `~57.0.22`, React Native `0.86.3`, Expo Router `~57.0.21`, React `19.2.3`;
-- TypeScript `~6.0.3`, strict, alias `@/*` → `./src/*`;
-- в `tsconfig` есть `./src/*`, но каталога `src/` в репозитории **нет**;
-- есть только `assets/`, `scripts/reset-project.js`, конфиги и `app.json`;
-- `app.json`: `scheme: mobile`, typed routes, react compiler;
-- в `AGENTS.md` заявлены FSD, TanStack Query, Zustand, React Hook Form, Zod, но в `package.json` **нет** `@tanstack/react-query`, `zustand` и т.п. (есть только `@hookform/resolvers`, `react-hook-form`, `zod`);
-- установлены `vitest`, `@testing-library/react-native`, но скрипта `test` нет.
+### Mobile
+
+Expo `~57.0.22`, React Native `0.86.3`, Expo Router `~57.0.21`, React `19.2.3`, TypeScript `~6.0.3`.
 
 ---
 
-## 3. Высокоуровневая архитектура
+## 🏗 Архитектура
 
-Проект построен как набор независимых сервисов. Браузер общается только с Next.js;
-Next.js проксирует API-запросы к основному API; API ходит в exercise-library по HTTP с секретным ключом.
+Браузер общается только с Next.js. Next.js проксирует API-запросы на основной API, а API обращается к exercise-library по HTTP с секретным ключом.
 
 ```mermaid
 flowchart LR
@@ -138,7 +154,7 @@ flowchart LR
   subgraph Data["Данные"]
     PG[("PostgreSQL forma_db :5432")]
     R[("Redis :6379")]
-    ELPG[("PostgreSQL exercise_test :5433")]
+    ELPG[("PostgreSQL exercise-library :5433")]
   end
 
   Web -->|"браузер: /api/v1/* (rewrite)"| API
@@ -150,37 +166,19 @@ flowchart LR
   EL -->|"pg Pool"| ELPG
 ```
 
-Принципы, которые видны в коде:
+**Принципы:**
 
-- **database per service**: у API своя БД, у exercise-library своя; общих таблиц нет;
-- **никаких прямых зависимостей между БД сервисов** — только HTTP;
-- exercise-library не знает про тренировки, API не хранит названия упражнений;
-- справочник упражнений — источник истины для `slug` и переводов `en/ru`;
-- API обогащает тренировки названиями упражнений, полученными из exercise-library.
+- **Database per service** — у каждого сервиса своя БД, общих таблиц нет;
+- сервисы общаются только по HTTP, без прямых обращений к чужим БД;
+- exercise-library не знает про тренировки, а API не хранит названия упражнений;
+- справочник — источник истины для `slug` и переводов `en/ru`;
+- API обогащает тренировки названиями упражнений из exercise-library.
 
 ---
 
-## 4. Как сервисы общаются
+## 🔄 Взаимодействие сервисов
 
-### 4.1 Общая схема HTTP-вызовов
-
-```mermaid
-flowchart TD
-  Browser["Браузер"] -->|"POST /api/v1/auth/*"| Next["Next.js rewrite"]
-  Browser -->|"GET/POST /api/v1/workouts"| Next
-  Browser -->|"GET /api/v1/exercises"| Next
-  Next -->|"API_URL"| API["API"]
-
-  API -->|"GET /api/v1/translations?lang"| EL["exercise-library"]
-  API -->|"GET/POST /api/v1/..."| API
-  API -->|"Проверка слагов"| EL
-
-  API -->|"users/me"| PG1[("API PostgreSQL")]
-  API -->|"sessions, idempotency"| Redis[("Redis")]
-  EL -->|"exercise_types, translations"| PG2[("EL PostgreSQL")]
-```
-
-### 4.2 Регистрация
+### Регистрация
 
 ```mermaid
 sequenceDiagram
@@ -189,7 +187,7 @@ sequenceDiagram
   participant N as Next.js
   participant A as API
   participant R as Redis
-  participant P as PostgreSQL (API)
+  participant P as PostgreSQL
 
   B->>N: форма регистрации (React Hook Form + Zod)
   N->>A: POST /api/v1/auth/register (Idempotency-Key)
@@ -200,13 +198,13 @@ sequenceDiagram
   else имя свободно
     A->>A: Argon2id hash(password)
     A->>P: INSERT INTO users
-    A->>R: создать сессию sess:<sid> (express-session)
-    A-->>N: 201 { success, data: { user, csrfToken } } + Set-Cookie connect.sid
+    A->>R: создать сессию sess:<sid>
+    A-->>N: 201 { user, csrfToken } + Set-Cookie connect.sid
     N-->>B: setUser + redirect
   end
 ```
 
-### 4.3 Вход и получение текущего пользователя
+### Вход и получение текущего пользователя
 
 ```mermaid
 sequenceDiagram
@@ -215,75 +213,70 @@ sequenceDiagram
   participant N as Next.js
   participant A as API
   participant R as Redis
-  participant P as PostgreSQL (API)
+  participant P as PostgreSQL
 
   B->>N: форма входа
   N->>A: POST /api/v1/auth/login
   A->>P: SELECT user by name
   A->>A: argon2.verify
   A->>R: сессия sess:<sid>
-  A-->>N: 200 { success, data: { user, csrfToken } } + cookie
+  A-->>N: 200 { user, csrfToken } + cookie
   N-->>B: setUser + redirect
 
   Note over N,A: При SSR layout вызывает getMe()
-  N->>N: читает cookie connect.sid
-  N->>A: GET /api/v1/auth/me (Cookie: connect.sid=...)
+  N->>A: GET /api/v1/auth/me (Cookie: connect.sid)
   A->>R: сессия
   A->>P: SELECT name FROM users
-  A-->>N: { success, data: { user, csrfToken } }
+  A-->>N: { user, csrfToken }
   N-->>B: UserProvider(initialData) + syncCsrfToken()
 ```
 
-### 4.4 Создание тренировки
+### Создание тренировки
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant C as Client (WorkoutCreate)
+  participant C as Client
   participant A as API
   participant R as Redis
   participant E as exercise-library
-  participant P as PostgreSQL (API)
+  participant P as PostgreSQL
 
   C->>A: POST /api/v1/workouts (x-csrf-token, Idempotency-Key)
-  A->>A: SessionAuthGuard (session.userId)
-  A->>A: csrf-sync проверка
+  A->>A: SessionAuthGuard + проверка CSRF
   A->>R: idempotency lock (NX EX 30)
-  A->>E: GET /api/v1/translations?lang=en (x-secret-key)
+  A->>E: GET /translations?lang=en (x-secret-key)
   E-->>A: [{ slug, name }]
   A->>A: проверить, что все slug известны
   A->>P: BEGIN
-  A->>P: INSERT workouts
-  A->>P: INSERT exercises (по позициям)
-  A->>P: INSERT sets (unnest-массивами)
+  A->>P: INSERT workouts → exercises → sets (unnest)
   A->>P: COMMIT
   A->>R: сохранить успешный ответ (EX 86400)
   A-->>C: 201 { success: true }
 ```
 
-### 4.5 История тренировок
+### История тренировок
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant C as Client (useInfiniteQuery)
   participant A as API
-  participant P as PostgreSQL (API)
+  participant P as PostgreSQL
   participant E as exercise-library
 
   C->>A: GET /api/v1/workouts?limit=20&cursor=...&lang=ru
   A->>A: SessionAuthGuard + дешифровка cursor
   A->>P: SELECT workouts + json_agg(exercises + sets)
-  P-->>A: строки с nested JSON
-  A->>E: GET /api/v1/translations?lang=ru (или in-memory cache)
+  P-->>A: строки с вложенным JSON
+  A->>E: GET /translations?lang=ru (или in-memory кэш)
   E-->>A: [{ slug, name }]
   A->>A: подставить name вместо slug
   A->>A: закодировать next_cursor (AES-256-GCM)
   A-->>C: { success, data: { workouts, next_cursor? } }
-  C->>C: select: flatMap(pages), getNextPageParam = next_cursor
 ```
 
-### 4.6 Получение списка упражнений
+### Список упражнений
 
 ```mermaid
 sequenceDiagram
@@ -294,32 +287,21 @@ sequenceDiagram
 
   C->>A: GET /api/v1/exercises?lang=en
   A->>A: CacheService.get("translations:lang=en")
-  alt есть в памяти и не истекло
-    A-->>C: закэшированные данные
+  alt есть в кэше
+    A-->>C: данные из кэша
   else нет
-    A->>E: GET /api/v1/translations?lang=en (x-secret-key, x-request-id, timeout 5s)
+    A->>E: GET /translations?lang=en (x-secret-key, x-request-id, timeout 5s)
     E-->>A: { success, data: [{ slug, name }] }
     A->>A: CacheService.set(..., ~16.7 ч)
     A-->>C: { success, data: [...] }
   end
 ```
 
-### 4.7 Health-check
-
-```mermaid
-flowchart LR
-  Probe["Docker / Render healthcheck"] --> APIHealth["GET /api/v1/health"]
-  APIHealth --> PGCheck["Postgres: SELECT 1"]
-  APIHealth --> RedisCheck["Redis: PING"]
-  Probe --> ELHealth["GET /api/v1/health (x-secret-key)"]
-  ELHealth --> ELPGCheck["Postgres: SELECT 1"]
-```
-
 ---
 
-## 5. Frontend
+## 🖥 Frontend
 
-### 5.1 FSD-слои
+### Слои FSD
 
 ```mermaid
 flowchart TD
@@ -330,12 +312,11 @@ flowchart TD
   Entities --> Shared["src/shared — UI, api, lib, config, styles"]
 ```
 
-Каталог страниц называется `_pages` (с подчёркиванием), чтобы не конфликтовать с зарезервированным `pages` в Next.js.
-В `src/app` находятся только тонкие route-файлы, которые рендерят страницы из `src/_pages`.
+Каталог страниц называется `_pages`, чтобы не конфликтовать с зарезервированным `pages` в Next.js. В `src/app` лежат только тонкие route-файлы.
 
-### 5.2 Роутинг
+### Роутинг
 
-| URL | Файл `src/app` | Страница `src/_pages` |
+| URL | Файл в `src/app` | Страница в `src/_pages` |
 |---|---|---|
 | `/` | `page.tsx` | `homePage` |
 | `/settings` | `settings/page.tsx` | `settingsPage` |
@@ -345,141 +326,94 @@ flowchart TD
 | `/sign-up` | `(auth)/sign-up/page.tsx` | `signUpPage` |
 | `*` | `not-found.tsx` | `notFound` |
 
-Группа `(auth)` — route group, на URL не влияет.
+`(auth)` — route group, на URL не влияет.
 
-### 5.3 Провайдеры (layout)
+### Провайдеры
 
-`src/app/layout.tsx` (Server Component):
-
-1. `getLocale()` / `getMessages()` из next-intl;
-2. `getMe()` — серверный запрос в API за текущим пользователем и CSRF-токеном;
-3. дерево провайдеров:
+`src/app/layout.tsx` (Server Component) получает `getLocale()`, `getMessages()` и `getMe()`, затем строит дерево:
 
 ```text
 QueryProvider (TanStack Query)
-└── NextIntlClientProvider (next-intl)
-    └── ThemeProvider (next-themes, data-theme)
-        └── UserProvider (user + csrfToken в React Context)
+└── NextIntlClientProvider
+    └── ThemeProvider (next-themes)
+        └── UserProvider (user + csrfToken)
             └── {children}
 ```
 
-### 5.4 Слой API на фронтенде
+### Слой API
 
-Два разных пути:
-
-1. **Браузерные запросы** — `src/shared/api/api.ts`:
-   - всегда `fetch('/api/v1/...')`, то есть на тот же origin;
-   - Next.js rewrite проксирует на `API_URL`;
-   - `credentials: 'include'` — cookie сессии;
-   - для `POST/PUT/PATCH/DELETE` добавляет `x-csrf-token`;
+1. **Браузерные запросы** (`src/shared/api/api.ts`)
+   - всегда `fetch('/api/v1/...')` на тот же origin, дальше работает Next.js rewrite на `API_URL`;
+   - `credentials: 'include'` для cookie сессии;
+   - для `POST/PUT/PATCH/DELETE` добавляется `x-csrf-token`;
    - `AbortSignal.timeout(10000)`;
-   - возвращает `{ success, ... }` вместо throw;
-   - сетевые ошибки/таймауты/не-JSON превращаются в объект с `code` (`NETWORK_ERROR`, `ABORT_ERROR`, `SERVER_ERROR`).
+   - вместо `throw` возвращается `{ success, ... }`; сетевые ошибки, таймауты и не-JSON превращаются в объект с `code` (`NETWORK_ERROR`, `ABORT_ERROR`, `SERVER_ERROR`).
+2. **Серверный `getMe`** (`src/entities/user/lib/getMe.ts`)
+   - `import 'server-only'`, читает cookie `connect.sid`;
+   - обращается к `${API_URL}/auth/me` напрямую, обёрнут в React `cache()`.
 
-2. **Серверный запрос `getMe`** — `src/entities/user/lib/getMe.ts`:
-   - `import 'server-only'`;
-   - читает cookie `connect.sid` через `next/headers`;
-   - вызывает `${process.env.API_URL}/auth/me` напрямую, передавая `Cookie`;
-   - обёрнут в React `cache()`.
+`ApiError` (`message`, `code`, `status`) используется в мутациях `useSignIn`, `useSignUp`, `useCreateWorkout`: ответ `{ success: false }` превращается в ошибку и показывается пользователю в виде перевода по `code`.
 
-`src/shared/lib/ApiError.ts` — типизированная ошибка (`message`, `code`, `status`), используется в мутациях.
-Мутации (`useSignIn`, `useSignUp`, `useCreateWorkout`) преобразуют `{ success: false }` в `ApiError` и показывают перевод по `code`.
+### Аутентификация и CSRF на клиенте
 
-### 5.5 Аутентификация и CSRF на клиенте
+- сервер передаёт `user` и `csrfToken` в `UserProvider`;
+- `syncCsrfToken(...)` сохраняет токен в module-level переменную `shared/api/api.ts`, и каждая мутация отправляет `x-csrf-token` автоматически;
+- `useIdempotentKey()` генерирует стабильный `crypto.randomUUID()` на время жизни компонента (регистрация, создание тренировки);
+- ссылки навигации без пользователя ведут на `/sign-in?redirectTo=...`;
+- `middleware.ts` нет — реальная проверка сессии происходит на API.
 
-- Сервер получает `user` + `csrfToken` и кладёт их в `UserProvider`;
-- `UserProvider` вызывает `syncCsrfToken(...)`, который сохраняет токен в module-level переменную в `shared/api/api.ts`;
-- каждая мутация автоматически отправляет `x-csrf-token`;
-- `useIdempotentKey()` генерирует стабильный `crypto.randomUUID()` на время жизни компонента и отправляет его в `idempotency-key` (регистрация, создание тренировки);
-- ссылки навигации (`HomeNavigation`) при отсутствии пользователя ведут на `/sign-in?redirectTo=...`;
-- отдельного `middleware.ts` для защиты маршрутов нет — фактическая проверка сессии происходит на API.
+### Состояние
 
-### 5.6 Управление состоянием
-
-| Тип состояния | Инструмент |
+| Тип | Инструмент |
 |---|---|
 | Server state (API, кэш, мутации) | TanStack Query |
-| Глобальное клиентское состояние (текущий пользователь) | React Context (`UserProvider`) |
-| Локальное состояние компонентов/форм | `useState` + React Hook Form |
-| Zustand | заявлен в `AGENTS.md`, но не установлен/не используется |
-
-Запросы:
+| Текущий пользователь | React Context (`UserProvider`) |
+| Локальное состояние и формы | `useState` + React Hook Form |
 
 - `useExercisesQuery` — `useQuery(['exercises'])`, `staleTime` 1 час;
 - `useWorkoutsQuery` — `useInfiniteQuery(['workouts'])`, `getNextPageParam` из `next_cursor`;
 - при смене языка инвалидируется `['exercises']`.
 
-### 5.7 Сущности, фичи, виджеты
+### Сущности, фичи, виджеты
 
-**entities**
+| Слой | Содержимое |
+|---|---|
+| **entities** | `exercise` (типы, API, `useExercisesQuery`, модалка, блок), `set` (схема, `SetInput`, парсер `повторения!вес`, таймер отдыха), `rest` (модалка времени отдыха), `workout` (типы, API, карточка, модалка деталей), `user` (`userApi.me`, `getMe`) |
+| **features** | `signIn`, `signUp`, `createWorkout`, `changeLocale` (server action `setUserLocale`), `themeSwitch` |
+| **widgets** | `homeNavigation`, `workoutHistory` (IntersectionObserver + бесконечная подгрузка), `profileSettings`, `themeSettings`, `localeSettings` |
+| **shared** | `api`, `config/i18n`, `lib` (`ApiError`, парсеры), `model/useIdempotentKey`, `styles`, `ui` |
 
-- `exercise`: типы, API `GET /exercises`, `useExercisesQuery`, модалка добавления упражнения, блок упражнения;
-- `set`: типы, схема ввода подхода, `SetInput`, парсинг строки `повторения!вес`, таймер отдыха;
-- `rest`: типы, модалка ввода времени отдыха;
-- `workout`: типы, API `GET /workouts`, карточка тренировки, модалка с деталями;
-- `user`: `userApi.me`, серверный `getMe`.
+### Формы и валидация
 
-**features**
+- все формы: React Hook Form + `zodResolver`;
+- схемы создаются фабриками, принимающими `t` для локализованных сообщений: `createSignInSchema`, `createSignUpSchema`, `createWorkoutDateSchema`, `createExerciseAddModalSchema`, `createSetInputSchema`, `createRestTimeAddModalSchema`;
+- логин: 3–32 символа (на бэкенде до 50), один алфавит + цифры + `_`, NFKC-нормализация;
+- пароль: 8–128 символов;
+- подход вводится строкой `повторения!вес`, например `12!80`;
+- дата вводится тремя полями (день / месяц / год) и проверяется на реальность.
 
-- `signIn`: форма входа, схема Zod, `useSignIn` (mutation);
-- `signUp`: форма регистрации, схема Zod, `useSignUp` (mutation + idempotency key);
-- `createWorkout`: создание тренировки, управление упражнениями/подходами/датой/заметками, `useCreateWorkout`;
-- `changeLocale`: смена языка через server action `setUserLocale`;
-- `themeSwitch`: переключатель темы + `ThemeProvider`.
+### Стили и темы
 
-**widgets**
+- SCSS Modules для компонентов; глобальные `_reset.scss`, `_themes.scss`, `_utilities.scss`;
+- `_mixins.scss`, `_variables.scss`, `_breakpoints.scss` подключаются во все SCSS через `sassOptions.additionalData`;
+- тема через `data-theme="light" | "dark"` и CSS Custom Properties; по умолчанию `dark`, поддерживается системная тема;
+- mobile-first.
 
-- `homeNavigation` — главное меню;
-- `workoutHistory` — история с IntersectionObserver и бесконечной подгрузкой;
-- `profileSettings`, `themeSettings`, `localeSettings` — блоки страницы настроек.
+### i18n
 
-**shared**
-
-- `api` — единый fetch-клиент;
-- `config/i18n` — локали, сообщения, request config, server actions;
-- `lib` — `ApiError`, парсеры;
-- `model/useIdempotentKey`;
-- `styles` — reset, themes, mixins, variables, breakpoints, utilities;
-- `ui` — Container, Header, Input, кнопки, иконки, модальные части, Empty и т.д.
-
-### 5.8 Формы и валидация
-
-- все формы на React Hook Form + `zodResolver`;
-- схемы создаются фабриками, принимающими `t` для локализованных сообщений:
-  - `createSignInSchema`, `createSignUpSchema`, `createWorkoutDateSchema`,
-  - `createExerciseAddModalSchema`, `createSetInputSchema`, `createRestTimeAddModalSchema`;
-- логин: 3–32 символа для регистрации (на бэкенде до 50), один алфавит + цифры + `_`, NFKC-нормализация;
-- пароль: 8–128;
-- подход вводится строкой `повторения!вес` (например `12!80`), парсится `parser`;
-- дата тренировки вводится тремя полями (день/месяц/год) и проверяется на реальность даты.
-
-### 5.9 Стили и темы
-
-- SCSS Modules для компонентов;
-- глобальные стили: `_reset.scss`, `_themes.scss`, `_utilities.scss`;
-- тема через `data-theme="light" | "dark"` и CSS Custom Properties;
-- по умолчанию `dark`, поддержка системной темы (`enableSystem`);
-- в `next.config.ts` во все SCSS автоматически добавляются `_mixins.scss`, `_variables.scss`, `_breakpoints.scss`;
-- mobile-first подход.
-
-### 5.10 i18n
-
-- локали: `ru`, `en`; `defaultLocale = 'en'`;
-- текущая локаль хранится в cookie `NEXT_LOCALE`;
-- `request.ts` читает cookie и подгружает `messages/<locale>.json`;
-- `actions.ts` — server action `setUserLocale` пишет cookie на год;
+- локали `ru`, `en`, `defaultLocale = 'en'`;
+- локаль хранится в cookie `NEXT_LOCALE` (server action `setUserLocale`, срок — год);
+- `request.ts` подгружает `messages/<locale>.json`;
 - сообщения разложены по неймспейсам `common`, `pages`, `features`, `widgets`, `entities`;
-- URL не содержит префикса локали (не `/[locale]/...`).
+- в URL нет префикса локали.
 
-### 5.11 Тесты
+### Тесты
 
-- Unit/component: Vitest + jsdom + Testing Library; файлы рядом с кодом (`*.test.ts`, `*.test.tsx`);
+- Unit/component: Vitest + jsdom + Testing Library, файлы рядом с кодом;
 - `tests/setup.ts` мокает `next/navigation`, `next-intl`, `IntersectionObserver`;
-- E2E: Playwright, `tests/e2e/*.spec.ts` (`home`, `sign-in`, `sign-up`, `workout-create`);
-- `playwright.config.ts` поднимает `pnpm dev` на `http://localhost:3000`;
-- в CI запускается `pnpm vitest run` (отдельного скрипта `vitest` в `package.json` нет).
+- E2E: Playwright, `tests/e2e/*.spec.ts` (`home`, `sign-in`, `sign-up`, `workout-create`), `playwright.config.ts` поднимает `pnpm dev` на `http://localhost:3000`.
 
-### 5.12 Скрипты frontend
+### Скрипты
 
 ```bash
 pnpm dev         # next dev
@@ -489,52 +423,41 @@ pnpm lint        # eslint
 pnpm format      # prettier --write src
 pnpm test        # playwright test
 pnpm test:b      # playwright test --headed
+pnpm vitest run  # unit-тесты
 ```
 
-### 5.13 Переменные окружения frontend
-
-- `API_URL` — базовый URL API, включая `/api/v1` (используется и в rewrite, и в серверном `getMe`).
+Дополнительно: в `next.config.ts` настроен rewrite `/api/v1/:path*` → `${API_URL}/:path*`, alias `@/*` → `./src/*`.
 
 ---
 
-## 6. services/api
+## ⚙️ Сервис API
 
-### 6.1 Структура
+### Структура
 
 ```text
 services/api/
 ├── src/
-│   ├── main.ts                     # bootstrap, сессии, CSRF, CORS, prefix, swagger
-│   ├── app.module.ts               # глобальные модули, pipe, filter, guard
-│   ├── instrument.ts               # Sentry/GlitchTip
+│   ├── main.ts                 # bootstrap, сессии, CSRF, CORS, prefix, swagger
+│   ├── app.module.ts           # глобальные модули, pipe, filter, guard
+│   ├── instrument.ts           # Sentry / GlitchTip
 │   ├── swagger.config.ts
-│   ├── common/
-│   │   ├── config/env.ts           # Zod-валидация env
-│   │   ├── common.module.ts
-│   │   ├── cursor/                 # AES-256-GCM курсор
-│   │   ├── decorators/idempotent.ts
-│   │   ├── interceptor/idempotency.ts
-│   │   ├── guards/session-auth.ts
-│   │   ├── exceptions/app.ts
-│   │   ├── filters/all-exceptions.ts
-│   │   └── utils/request-id.ts
+│   ├── common/                 # config/env, cursor, decorators, interceptor,
+│   │                           # guards, exceptions, filters, utils
 │   ├── core/
-│   │   ├── core.module.ts
-│   │   ├── cache/                  # in-memory Map-кэш
-│   │   └── database/               # Postgres Pool + Redis client + shutdown
+│   │   ├── cache/              # in-memory Map-кэш
+│   │   └── database/           # Postgres Pool + Redis client + shutdown
 │   └── modules/
 │       ├── auth/
 │       ├── users/
 │       ├── workouts/
-│       ├── exercises/              # клиент exercise-library + прокси-эндпоинт
+│       ├── exercises/          # клиент exercise-library + прокси-эндпоинт
 │       └── health/
-├── db/migrations/                  # SQL-миграции
-├── test/integration/               # integration-тесты
-├── Dockerfile
-└── package.json
+├── db/migrations/              # SQL-миграции
+├── test/integration/
+└── Dockerfile
 ```
 
-### 6.2 Граф модулей
+### Граф модулей
 
 ```mermaid
 flowchart TD
@@ -559,121 +482,90 @@ flowchart TD
   Exercises -->|"HTTP"| EL["exercise-library"]
 ```
 
-### 6.3 Эндпоинты
+### Эндпоинты
 
 Все пути под глобальным префиксом `/api/v1`.
 
-| Метод | Путь | Guard / особенности | Описание |
+| Метод | Путь | Особенности | Описание |
 |---|---|---|---|
-| `POST` | `/auth/register` | `Idempotent`, CSRF исключён | регистрация, создаёт сессию, возвращает `user` + `csrfToken` |
-| `POST` | `/auth/login` | CSRF исключён | вход, создаёт сессию, возвращает `user` + `csrfToken` |
-| `GET` | `/auth/me` | `SessionAuthGuard` | текущий пользователь + CSRF-токен |
-| `GET` | `/workouts` | `SessionAuthGuard` | история тренировок, cursor-пагинация, `lang` |
-| `POST` | `/workouts` | `Idempotent`, `SessionAuthGuard`, CSRF | создание тренировки |
-| `GET` | `/exercises` | — | прокси-список упражнений из exercise-library |
+| `POST` | `/auth/register` | `Idempotent`, CSRF исключён | Регистрация, создаёт сессию |
+| `POST` | `/auth/login` | CSRF исключён | Вход, создаёт сессию |
+| `GET` | `/auth/me` | `SessionAuthGuard` | Текущий пользователь + CSRF-токен |
+| `GET` | `/workouts` | `SessionAuthGuard` | История, cursor-пагинация, `lang` |
+| `POST` | `/workouts` | `Idempotent`, `SessionAuthGuard`, CSRF | Создание тренировки |
+| `GET` | `/exercises` | — | Список упражнений из exercise-library |
 | `GET` | `/health` | — | Terminus: Postgres + Redis |
-| `GET` | `/docs` | non-production | Swagger UI |
+| `GET` | `/docs` | только non-production | Swagger UI |
 
-Формат успешного ответа — `{ success: true, data: ... }`.
-Формат ошибки — `{ statusCode, code, message, timestamp }`, для Zod — плюс `issues: [{ path, message }]`.
+Успешный ответ: `{ success: true, data: ... }`.
+Ошибка: `{ statusCode, code, message, timestamp }`, для Zod дополнительно `issues: [{ path, message }]`.
 
-### 6.4 Обработка запроса (middleware / pipeline)
+### Pipeline запроса
 
-1. `NodeAdapter({ trustProxy: true })`;
-2. `nestjs-pino` — request id (`x-request-id`) и логирование;
-3. CORS: `origin: [FRONTEND_URL]`, `credentials: true`, `allowedHeaders: ['Content-Type']`;
-4. `express-session`:
-   - store — Redis (`RedisStore`, prefix `sess:`),
-   - cookie `connect.sid`,
-   - `httpOnly`, `maxAge` 1 день, `secure` в production, `sameSite: 'none'`;
-5. `csrf-sync`:
-   - токен из заголовка `x-csrf-token`,
-   - исключения: `/api/v1/auth/login`, `/api/v1/auth/register`;
-6. глобальный `ZodValidationPipe`;
-7. глобальный `ThrottlerGuard` (100 запросов / 60 секунд);
-8. глобальный `AllExceptionsFilter`;
-9. в production — `app.useSecurityHeaders()`, в dev — Swagger;
-10. graceful shutdown: закрытие Redis (таймаут 3 с → `destroy()`) и `pg.Pool.end()`.
+1. `NodeAdapter({ trustProxy: true })`
+2. `nestjs-pino` — request id (`x-request-id`) и логирование
+3. CORS: `origin: [FRONTEND_URL]`, `credentials: true`
+4. `express-session`: Redis (prefix `sess:`), cookie `connect.sid`, `httpOnly`, `maxAge` 1 день, `secure` в production, `sameSite: 'none'`
+5. `csrf-sync`: токен из `x-csrf-token`, исключены `/auth/login` и `/auth/register`
+6. Глобальный `ZodValidationPipe`
+7. Глобальный `ThrottlerGuard` (100 запросов / 60 с)
+8. Глобальный `AllExceptionsFilter`
+9. В production — security headers, вне production — Swagger
+10. Graceful shutdown: закрытие Redis (таймаут 3 с → `destroy()`) и `pg.Pool.end()`
 
-### 6.5 Аутентификация и сессии
+### Аутентификация и сессии
 
-- пароли хешируются **Argon2id**: `memoryCost: 19456`, `timeCost: 2`, `parallelism: 1`;
-- в `users.password` хранится только хеш;
-- после регистрации/входа в сессию пишется `session.userId`;
-- `SessionAuthGuard` проверяет `req.session.userId`;
-- CSRF-токен генерируется `csrf-sync` и возвращается клиенту в `data.csrfToken`;
+- пароли — **Argon2id** (`memoryCost: 19456`, `timeCost: 2`, `parallelism: 1`), в БД хранится только хеш;
+- после входа в сессию пишется `session.userId`, который проверяет `SessionAuthGuard`;
+- CSRF-токен генерируется `csrf-sync` и возвращается в `data.csrfToken`;
 - сессии хранятся в Redis, поэтому перезапуск API не разлогинивает пользователей.
 
-> Важно: в `AGENTS.md` для API написано «JWT + HTTP-only cookies», но фактическая реализация — **серверные сессии** (`express-session` + Redis), без JWT.
+### Идемпотентность
 
-### 6.6 Идемпотентность
-
-`@Idempotent()` вешает `IdempotencyInterceptor`:
+`@Idempotent()` подключает `IdempotencyInterceptor`:
 
 - обязательный заголовок `Idempotency-Key` (иначе 400);
-- ключ Redis: `idempotency:<key>`;
-- первый запрос: `SET key IN_PROGRESS NX EX 30`;
-- повторный во время обработки: 409;
-- успешный ответ сохраняется на 86400 секунд и возвращается повторно;
+- ключ в Redis: `idempotency:<key>`;
+- первый запрос: `SET key IN_PROGRESS NX EX 30`; повторный во время обработки → 409;
+- успешный ответ сохраняется на 86400 секунд и возвращается при повторе;
 - при ошибке ключ удаляется.
 
-Применяется к:
+Применяется к `POST /auth/register` и `POST /workouts`.
 
-- `POST /auth/register`;
-- `POST /workouts`.
-
-`POST /auth/login` — без идемпотентности.
-
-### 6.7 Cursor-пагинация
-
-`Cursor` сервис:
+### Cursor-пагинация
 
 - ключ `CURSOR_KEY` — base64, ровно 32 байта;
-- шифрование AES-256-GCM, случайный IV (12 байт), auth tag;
-- формат: `base64url(iv + tag + ciphertext)`;
-- внутри JSON `{ date, createdAt }`;
-- невалидный/подделанный курсор → 400.
+- AES-256-GCM, случайный IV (12 байт) и auth tag; формат `base64url(iv + tag + ciphertext)`;
+- внутри JSON `{ date, createdAt }`; невалидный или подделанный курсор → 400;
+- сортировка `performed_on DESC, created_at DESC`, фильтр `(performed_on, created_at) < (cursor.date, cursor.createdAt)`.
 
-Репозиторий тренировок сортирует `performed_on DESC, created_at DESC` и фильтрует
-`(performed_on, created_at) < (cursor.date, cursor.createdAt)`.
-Индекс в миграции: `workouts (owner_id, performed_on, id)`.
+### Кэш
 
-### 6.8 Кэш
+`CacheService` — in-memory `Map` (не Redis): `get`, `set(key, data, ttlMs = 60_000)`, `del`. Используется для переводов упражнений, ключ `translations:lang=<en|ru>`, TTL из `ExercisesClient` — `60_000_000` мс (~16 ч 40 мин). Кэш живёт в памяти процесса и не разделяется между инстансами.
 
-`CacheService` — **in-memory** `Map` (не Redis):
+### Клиент exercise-library
 
-- `get`, `set(key, data, ttlMs = 60_000)`, `del`;
-- используется для переводов упражнений;
-- ключ: `translations:lang=<en|ru>`;
-- TTL при сохранении из `ExercisesClient`: `60_000_000` мс (~16 ч 40 мин);
-- кэш живёт в памяти процесса API и не шарится между инстансами.
-
-### 6.9 Клиент exercise-library (`ExercisesClient`)
-
-- URL: `EXERCISE_LIBRARY_URL + /api/v1/translations?lang=<lang>`;
-- заголовки: `x-secret-key: EXERCISE_LIBRARY_KEY`, `x-request-id` из CLS;
-- таймаут 5 секунд;
+- запрос: `EXERCISE_LIBRARY_URL + /api/v1/translations?lang=<lang>`;
+- заголовки: `x-secret-key`, `x-request-id` (из CLS); таймаут 5 секунд;
 - маппинг ошибок:
-  - 401/403 → 500 «Ошибка конфигурации сервиса»;
-  - прочие не-2xx → 502 «сервис не отвечает»;
-  - timeout → 504;
-  - network/parse → 502;
-  - остальное → 500;
-- `getSlugs()` берёт английские переводы и возвращает `Set<slug>`;
-- перед созданием тренировки все `slug` проверяются на принадлежность справочнику.
 
-### 6.10 Композиция данных в тренировках
+| Ситуация | Ответ API |
+|---|---|
+| 401 / 403 от сервиса | 500 «Ошибка конфигурации сервиса» |
+| Прочие не-2xx | 502 |
+| Timeout | 504 |
+| Network / parse | 502 |
+| Остальное | 500 |
 
-Фактически используется не «чистая API Composition», а комбинация:
+- `getSlugs()` возвращает `Set<slug>` по английским переводам; перед созданием тренировки все `slug` проверяются на принадлежность справочнику.
 
-- репозиторий `WorkoutsRepository.get` делает один SQL-запрос с `json_agg`/`json_build_object`
-  и подзапросами по `exercises` и `sets`;
-- `WorkoutsService.get` затем обогащает `slug` названиями из exercise-library;
-- `WorkoutsRepository.create` выполняет транзакцию: `INSERT workouts`, затем `INSERT exercises`,
-  затем `INSERT sets` через `unnest` массивов;
-- записи подходов в JSON: `id`, `weight`, `repetitions`, `restTime`.
+### Композиция данных в тренировках
 
-### 6.11 Схема БД API
+- `WorkoutsRepository.get` одним SQL-запросом с `json_agg` / `json_build_object` собирает упражнения и подходы;
+- `WorkoutsService.get` подставляет названия из exercise-library вместо `slug`;
+- `WorkoutsRepository.create` в транзакции вставляет `workouts`, затем `exercises`, затем `sets` (через `unnest` массивов).
+
+### Схема БД
 
 ```mermaid
 erDiagram
@@ -717,106 +609,65 @@ erDiagram
   }
 ```
 
-Ключевые ограничения:
+**Ключевые ограничения:**
 
-- `users.name` — `citext`, уникальный, обрезанный, 1–50 символов;
+- `users.name` — `citext`, уникальный, 1–50 символов;
 - `workouts.review` / `next_note` — до 500 символов, если заданы — не пустые;
 - `exercises.slug` — `^[a-z0-9]+(-[a-z0-9]+)*$`, до 50;
-- `exercises`: `base` требует `rest_time`, `custom` — запрещает;
-- `sets`: `custom` требует `rest_time`, `base` — запрещает;
+- `exercises`: `base` требует `rest_time`, `custom` его запрещает; в `sets` наоборот;
 - `sets` ссылается на `exercises (id, rest_type)` составным FK;
-- уникальность позиций: `(workout_id, position)` и `(exercise_id, position)`;
+- уникальные позиции: `(workout_id, position)` и `(exercise_id, position)`;
 - каскадное удаление: пользователь → тренировки → упражнения → подходы;
 - индекс `workouts_owner_performed_id_idx (owner_id, performed_on, id)`.
 
-### 6.12 Валидация DTO (Zod)
+### Валидация DTO (Zod)
 
-- `RegisterSchema`: `name` 3–50, один алфавит + цифры + `_`, NFKC; `password` 8–128; `confirmPassword` совпадает;
-- `LoginSchema`: `login` 1–50, NFKC; `password` 1–128;
-- `GetWorkoutsSchema`: `limit` 1–100 (по умолчанию 20), `cursor` 1–512, `lang` `en|ru` (по умолчанию `en`);
-- `CreateWorkoutSchema`:
-  - `date` строго `YYYY-MM-DD` и реально существующая;
-  - `review`, `nextNote` — до 500, trim, пустое → `null`;
-  - `exercises` 1–50;
-  - `slug` 1–50;
-  - `timeMode` `base|custom`;
-  - `sets` 1–50;
-  - `repetitions` 1–32767;
-  - `weight` 0–99999.99, до 2 знаков, nullable;
-  - время отдыха строкой `m:ss` (макс. 59:59) → секунды;
-  - `superRefine`: для `base` время задаётся у упражнения, для `custom` — у каждого подхода.
+| Схема | Правила |
+|---|---|
+| `RegisterSchema` | `name` 3–50, один алфавит + цифры + `_`, NFKC; `password` 8–128; `confirmPassword` совпадает |
+| `LoginSchema` | `login` 1–50, NFKC; `password` 1–128 |
+| `GetWorkoutsSchema` | `limit` 1–100 (по умолчанию 20), `cursor` 1–512, `lang` `en\|ru` (по умолчанию `en`) |
+| `CreateWorkoutSchema` | `date` в формате `YYYY-MM-DD` и существующая; `review`, `nextNote` до 500 (trim, пустое → `null`); `exercises` 1–50; `slug` 1–50; `timeMode` `base\|custom`; `sets` 1–50; `repetitions` 1–32767; `weight` 0–99999.99 (до 2 знаков, nullable); время отдыха строкой `m:ss` (до 59:59) → секунды |
 
-### 6.13 Ошибки и логирование
+Для `base` время отдыха задаётся у упражнения, для `custom` — у каждого подхода (`superRefine`).
+
+### Ошибки и логирование
 
 - `AllExceptionsFilter` обрабатывает `AppError`, `ZodValidationException`, `HttpException`;
-- 5xx отправляются в Sentry (`GLITCHTIP_DSN`), фильтр отбрасывает события без `in_app` фреймов;
-- `nestjs-pino`: уровень `debug` в dev, `info` в prod; redact `req.headers.cookie`, `req.body.password`;
-- `ClsModule` генерирует/пробрасывает request id, используется и при вызове exercise-library;
-- заголовок `x-request-id` возвращается клиенту.
+- 5xx уходят в Sentry (`GLITCHTIP_DSN`), события без `in_app` фреймов отбрасываются; без DSN Sentry выключен;
+- `nestjs-pino`: `debug` в dev, `info` в prod; redact `req.headers.cookie`, `req.body.password`;
+- `ClsModule` пробрасывает request id, в том числе при вызове exercise-library.
 
-### 6.14 Health, Swagger, безопасность
-
-- `/api/v1/health` проверяет Postgres (`SELECT 1`) и Redis (`PING`, проверка `isOpen`);
-- Swagger доступен только вне production, `/api/v1/docs`;
-- в production включаются security headers;
-- `Sentry.init` выключен, если не задан `GLITCHTIP_DSN`.
-
-### 6.15 Переменные окружения API
-
-| Переменная | Назначение |
-|---|---|
-| `NODE_ENV` | `development` / `production` / `test` |
-| `PORT` | порт (по умолчанию 3000) |
-| `POSTGRES_URL` | `postgresql://...` |
-| `REDIS_URL` | `redis://...` / `rediss://...` |
-| `SESSION_SECRET` | секрет сессий |
-| `CURSOR_KEY` | base64-ключ 32 байта для AES-256-GCM |
-| `EXERCISE_LIBRARY_URL` | URL exercise-library |
-| `EXERCISE_LIBRARY_KEY` | общий секрет (`x-secret-key`) |
-| `FRONTEND_URL` | origin для CORS |
-| `GLITCHTIP_DSN` | Sentry/GlitchTip DSN (опционально) |
-| `APP_VERSION` | release для Sentry (опционально) |
-
-Валидируются Zod-схемой `envSchema` при старте.
-
-### 6.16 Тесты и скрипты API
+### Скрипты
 
 ```bash
-pnpm start:dev     # nest start --watch
-pnpm start:prod    # node dist/main
-pnpm build         # nest build
-pnpm lint          # eslint
-pnpm test          # vitest run (unit)
+pnpm start:dev       # nest start --watch
+pnpm start:prod      # node dist/main
+pnpm build           # nest build
+pnpm lint            # eslint
+pnpm test            # vitest run (unit)
 pnpm test:watch
 pnpm test:cov
-pnpm test:e2e      # vitest run --config ./vitest.config.integration.ts
+pnpm test:e2e        # интеграционные тесты
 pnpm migrate:up
 pnpm migrate:down
 pnpm migrate:create
 pnpm migrate:prod:up
 ```
 
-Unit-тесты: сервисы, DTO, пароли.
-Интеграционные: `test/integration/auth.integration.spec.ts`, `workouts.integration.spec.ts`.
+Unit-тесты покрывают сервисы, DTO и пароли. Интеграционные: `auth.integration.spec.ts`, `workouts.integration.spec.ts`.
 
 ---
 
-## 7. services/exercise-library
+## 📚 Сервис exercise-library
 
-### 7.1 Структура
+### Структура
 
 ```text
 services/exercise-library/
 ├── src/
-│   ├── main.ts
-│   ├── app.module.ts
-│   ├── instrument.ts
-│   ├── swagger.config.ts
-│   ├── common/
-│   │   ├── guards/api-key.ts
-│   │   ├── exceptions/app.ts
-│   │   ├── filters/all-exceptions.ts
-│   │   └── utils/request-id.ts
+│   ├── main.ts / app.module.ts / instrument.ts / swagger.config.ts
+│   ├── common/                 # guards/api-key, exceptions, filters, utils
 │   ├── core/database/          # только Postgres
 │   └── modules/
 │       ├── exercises/
@@ -827,49 +678,27 @@ services/exercise-library/
 │   ├── seeds/001_seed.sql      # 9 упражнений + переводы
 │   └── seed.ts                 # запуск сидов
 ├── test/integration/
-├── Dockerfile
-└── package.json
-```
-
-### 7.2 Граф модулей
-
-```mermaid
-flowchart TD
-  App["AppModule"] --> Health["HealthModule"]
-  App --> Core["CoreModule (global)"]
-  App --> Exercises["ExercisesModule"]
-  App --> Translations["TranslationsModule"]
-  Core --> DB["DatabaseModule"]
-  DB --> Pg["POSTGRES_POOL"]
-
-  Exercises --> ExerciseRepo["ExercisesRepository"]
-  Translations --> TranslationsRepo["TranslationsRepository"]
+└── Dockerfile
 ```
 
 Глобальные провайдеры: `ZodValidationPipe`, `ThrottlerGuard`, `ApiKeyGuard`.
 
-### 7.3 Эндпоинты
+### Эндпоинты
 
-Все пути под `/api/v1`, все защищены `x-secret-key` (кроме health — тоже защищён, судя по guard).
+Все пути под `/api/v1` и защищены заголовком `x-secret-key`.
 
 | Метод | Путь | Описание |
 |---|---|---|
-| `GET` | `/exercises` | список `slug` из `exercise_types` |
-| `GET` | `/translations?lang=en\|ru` | список `{ slug, name }`; `lang` по умолчанию `en` |
+| `GET` | `/exercises` | Список `slug` из `exercise_types` |
+| `GET` | `/translations?lang=en\|ru` | Список `{ slug, name }`, `lang` по умолчанию `en` |
 | `GET` | `/health` | Terminus: Postgres |
 | `GET` | `/docs` | Swagger (non-production) |
 
-Формат ответа: `{ success: true, data: ... }`.
-Ошибки: аналогично API — `{ statusCode, code, message, timestamp }`.
+### Аутентификация сервис-сервис
 
-### 7.4 Аутентификация сервис-сервис
+`ApiKeyGuard` сравнивает `x-secret-key` с `SECRET_SERVICE_KEY`; при несовпадении — 401. API передаёт `EXERCISE_LIBRARY_KEY`. Healthcheck в docker-compose тоже передаёт ключ.
 
-- глобальный `ApiKeyGuard` сравнивает `x-secret-key` с `SECRET_SERVICE_KEY`;
-- при несовпадении — 401 `secret key is missing`;
-- API передаёт `EXERCISE_LIBRARY_KEY` в заголовке;
-- healthcheck в docker-compose также передаёт `x-secret-key`.
-
-### 7.5 Схема БД exercise-library
+### Схема БД
 
 ```mermaid
 erDiagram
@@ -886,43 +715,24 @@ erDiagram
   }
 ```
 
-- `slug` — `^[a-z0-9]+(-[a-z0-9]+)*$`, до 50;
-- `lang` — только `ru`/`en`;
+- `slug` — `^[a-z0-9]+(-[a-z0-9]+)*$`, до 50; `lang` — только `ru` / `en`;
 - `name` — `citext`, не пустой, короче 100;
 - PK `(exercise_type_slug, lang)`, уникальность `(lang, name)`;
-- каскадное обновление/удаление по slug.
+- каскадное обновление и удаление по slug.
 
-`TranslationsRepository` делает `LEFT JOIN`, поэтому упражнение без перевода для языка
-вернётся с `name = null`.
+### Сиды
 
-### 7.6 Сиды
+`db/seeds/001_seed.sql` создаёт 9 упражнений с переводами ru/en: `wide-pull-up`, `medium-pull-up`, `wide-push-up`, `medium-push-up`, `military-push-up`, `diamond-push-up`, `squat`, `forward-lean-dip`, `upright-dip`.
 
-`db/seeds/001_seed.sql` создаёт 9 упражнений и переводы на ru/en:
+Сиды идемпотентны (`ON CONFLICT DO NOTHING / DO UPDATE`).
 
-- `wide-pull-up`, `medium-pull-up`;
-- `wide-push-up`, `medium-push-up`, `military-push-up`, `diamond-push-up`;
-- `squat`;
-- `forward-lean-dip`, `upright-dip`.
-
-Сиды идемпотентны (`ON CONFLICT DO NOTHING` / `DO UPDATE`), запускаются `pnpm seed` (dev) и `pnpm seed:prod`.
-
-### 7.7 Переменные окружения exercise-library
-
-| Переменная | Назначение |
-|---|---|
-| `POSTGRES_URL` | подключение к отдельной БД |
-| `SECRET_SERVICE_KEY` | ожидаемый `x-secret-key` |
-| `PORT` | порт (по умолчанию 3000) |
-| `GLITCHTIP_DSN` | Sentry/GlitchTip (опционально) |
-| `APP_VERSION` | release (опционально) |
-
-### 7.8 Скрипты exercise-library
+### Скрипты
 
 ```bash
 pnpm start:dev
 pnpm start:prod
 pnpm build
-pnpm lint          # eslint --fix
+pnpm lint
 pnpm test
 pnpm test:e2e
 pnpm migrate:up
@@ -934,62 +744,48 @@ pnpm seed:prod
 
 ---
 
-## 8. mobile
+## 📱 Mobile
 
-Текущее состояние — стартовый шаблон Expo, без `src/` и бизнес-логики.
+Текущее состояние — стартовый шаблон Expo без бизнес-логики.
 
-Что уже настроено:
+**Настроено:**
 
 - Expo Router (`main: expo-router/entry`);
-- `app.json` с `scheme: mobile`, typed routes, React Compiler;
-- TypeScript strict, alias `@/*` → `./src/*` и `@/assets/*` → `./assets/*`;
+- `app.json`: `scheme: mobile`, typed routes, React Compiler;
+- TypeScript strict, alias `@/*` → `./src/*`, `@/assets/*` → `./assets/*`;
 - скрипты `start`, `android`, `ios`, `web`, `lint`, `format`;
-- `scripts/reset-project.js` — утилита сброса шаблона.
+- `scripts/reset-project.js` для сброса шаблона.
 
-Чего пока нет:
+**Пока отсутствует:** каталог `src/` и экраны, API-клиент и TanStack Query, Zustand, скрипт `test` (хотя `vitest` и `@testing-library/react-native` установлены).
 
-- каталога `src/` и экранов;
-- API-клиента и TanStack Query;
-- Zustand;
-- тестового скрипта (хотя vitest/testing-library установлены).
-
-`AGENTS.md` для mobile описывает целевую архитектуру (FSD, Expo Router в `src/app`,
-TanStack Query, Zustand, RHF, Zod), но код её пока не реализует.
+Целевая архитектура (FSD, Expo Router в `src/app`, TanStack Query, Zustand, RHF, Zod) описана в `AGENTS.md`.
 
 ---
 
-## 9. Инфраструктура
+## 🐳 Инфраструктура и CI/CD
 
-### 9.1 docker-compose.yml (dev)
+### docker-compose.yml (dev)
 
 | Сервис | Образ / сборка | Порты | Особенности |
 |---|---|---|---|
-| `frontend` | `./frontend` | `3000:3000` | volume `./frontend:/app`, `env_file ./frontend/.env` |
-| `api` | `./services/api`, target `developments` | `3001:3000` | healthcheck `/api/v1/health` |
+| `frontend` | `./frontend` | `3000:3000` | volume `./frontend:/app`, `env_file` |
+| `api` | `./services/api` (target `developments`) | `3001:3000` | healthcheck `/api/v1/health` |
 | `exercise-library` | `./services/exercise-library` | `3002:3000` | healthcheck с `x-secret-key` |
 | `postgres` | `postgres:16-alpine` | `5432:5432` | volume `pg_data` |
 | `exercise-library-postgres` | `postgres:16-alpine` | `5433:5432` | volume `exercise_library_pg_data` |
 | `redis` | `redis:8.10-alpine` | `6379:6379` | `--requirepass`, volume `redis_data` |
 | `autoheal` | `willfarrell/autoheal` | — | перезапуск unhealthy-контейнеров |
 
-Volumes: `pg_data`, `redis_data`, `exercise_library_pg_data`.
+Dockerfile’ы построены на `node:22-alpine` + `corepack enable pnpm`. У API и exercise-library multi-stage сборка `developments` → `builder` → `production`; production-образ запускается от пользователя `node` и содержит `dist` и `db`.
 
-Dockerfile’ы (frontend, api, exercise-library) собраны на `node:22-alpine` + `corepack enable pnpm`.
-API и exercise-library имеют multi-stage: `developments` → `builder` → `production`.
-Production-образ запускается от пользователя `node` и содержит `dist` и `db` (миграции/сиды).
-
-### 9.2 docker-compose.test.yml (CI)
-
-Отличия от dev:
+### docker-compose.test.yml (CI)
 
 - отдельные тестовые БД: `api_test` (5432), `exercise_test` (5433);
-- Redis без volume, пароль `12345`;
-- API собирается из `./services/api` и стартует: `pnpm run migrate:prod:up && node dist/main.js`;
-- exercise-library: `pnpm run migrate:prod:up && pnpm run seed:prod && node dist/main.js`;
-- проброшены тестовые env (`POSTGRES_URL`, `REDIS_URL`, `SESSION_SECRET`, `CURSOR_KEY`, `EXERCISE_LIBRARY_URL`, `EXERCISE_LIBRARY_KEY`, `FRONTEND_URL`);
-- healthcheck’и и `depends_on` с `condition: service_healthy`.
+- Redis без volume;
+- API стартует командой `pnpm run migrate:prod:up && node dist/main.js`, exercise-library — `migrate:prod:up && seed:prod && node dist/main.js`;
+- тестовые env прокидываются в контейнеры, `depends_on` с `condition: service_healthy`.
 
-### 9.3 CI/CD
+### CI/CD
 
 ```mermaid
 flowchart TD
@@ -997,24 +793,23 @@ flowchart TD
   Push --> A["api-deploy.yml"]
   Push --> E["exercise-library-deploy.yml"]
 
-  F --> F1["pnpm lint"]
-  F1 --> F2["pnpm vitest run"]
-  F2 --> F3["docker compose -f docker-compose.test.yml up --build --wait"]
-  F3 --> F4["Playwright chromium + pnpm test"]
-  F4 --> F5["Vercel: pull / build / deploy --prod"]
+  F --> F1["lint → vitest run"]
+  F1 --> F2["docker compose test up --wait"]
+  F2 --> F3["Playwright (chromium)"]
+  F3 --> F4["Vercel: pull / build / deploy --prod"]
 
-  A --> A1["pnpm lint + pnpm test"]
+  A --> A1["lint + unit-тесты"]
   A1 --> A2["docker compose test up --wait"]
   A2 --> A3["migrate:up + test:e2e"]
-  A3 --> A4["migrate:up на Neon (secret API_PROD_POSTGRES_URL)"]
-  A4 --> A5["build & push ghcr.io/<repo>/api:latest"]
+  A3 --> A4["migrate:up на Neon"]
+  A4 --> A5["build & push ghcr.io/…/api:latest"]
   A5 --> A6["Render deploy hook"]
 
-  E --> E1["pnpm lint + pnpm test"]
+  E --> E1["lint + unit-тесты"]
   E1 --> E2["exercise-library-postgres up --wait"]
   E2 --> E3["migrate:up + seed:prod + test:e2e"]
-  E3 --> E4["migrate:up + seed:prod на Neon"]
-  E4 --> E5["build & push ghcr.io/<repo>/exercise-library:latest"]
+  E3 --> E4["migrate + seed на Neon"]
+  E4 --> E5["build & push ghcr.io/…/exercise-library:latest"]
   E5 --> E6["Render deploy hook"]
 
   Cron["schedule: 0 3 * * *"] --> B1["pg_dump API DB"]
@@ -1023,35 +818,129 @@ flowchart TD
   B2 --> B3
 ```
 
-Ветка деплоя — `main`; Renovate настроен на `dev`.
+Ветка деплоя — `main`, Renovate настроен на `dev`.
 
-### 9.4 Схема деплоя
+### Схема деплоя
 
 ```mermaid
 flowchart LR
   GH["GitHub Actions"] -->|"build"| GHCR["GitHub Container Registry"]
-  GHCR -->|"image"| Render["Render"]
+  GHCR -->|"image"| Render["Render (API)"]
+  GHCR -->|"image"| RenderEL["Render (exercise-library)"]
   GH -->|"vercel build/deploy"| Vercel["Vercel (frontend)"]
   GH -->|"migrations"| Neon[("Neon PostgreSQL")]
-  Render -->|"runtime"| Neon
-  Render -->|"runtime"| RedisCloud[("Redis (внешний)")]
-  Render -->|"HTTP"| RenderEL["Render (exercise-library)"]
+  Render --> Neon
+  Render --> RedisCloud[("Redis (внешний)")]
+  Render -->|"HTTP"| RenderEL
   RenderEL --> NeonEL[("Neon PostgreSQL (exercise-library)")]
 ```
 
-Фактические платформы, которые видны в workflow:
-
-- **Vercel** — frontend;
-- **Render** — API и exercise-library (деплой по webhook);
-- **GitHub Container Registry (ghcr.io)** — Docker-образы;
-- **Neon** — production PostgreSQL для обоих сервисов;
-- **GitHub Actions Artifacts** — ночные бэкапы;
-- **GlitchTip/Sentry** — ошибки (через DSN, опционально);
-- **Swagger** — только вне production.
+| Платформа | Назначение |
+|---|---|
+| Vercel | frontend |
+| Render | API и exercise-library (деплой по webhook) |
+| GitHub Container Registry | Docker-образы |
+| Neon | production PostgreSQL для обоих сервисов |
+| GitHub Actions Artifacts | ночные бэкапы БД |
+| GlitchTip / Sentry | мониторинг ошибок (опционально, через DSN) |
 
 ---
 
-## 10. Основные пользовательские сценарии
+## 🚀 Быстрый старт
+
+### Требования
+
+- Node.js 22+
+- pnpm 12 (`corepack enable pnpm`)
+- Docker и Docker Compose
+
+Корневого `package.json` нет — команды запускаются из каталогов проектов.
+
+### Запуск
+
+```bash
+# 1. Инфраструктура
+docker compose up -d postgres exercise-library-postgres redis
+
+# 2. API
+cd services/api
+pnpm install
+cp .env.example .env       # если файла нет — заполните переменные вручную
+pnpm migrate:up
+pnpm start:dev
+
+# 3. exercise-library
+cd services/exercise-library
+pnpm install
+pnpm migrate:up
+pnpm seed
+pnpm start:dev
+
+# 4. frontend
+cd frontend
+pnpm install
+pnpm dev
+
+# 5. mobile (опционально)
+cd mobile
+pnpm install
+pnpm start
+```
+
+### Порты по умолчанию
+
+| Компонент | Порт |
+|---|---|
+| frontend | `3000` |
+| API | `3001` |
+| exercise-library | `3002` |
+| PostgreSQL (API) | `5432` |
+| PostgreSQL (exercise-library) | `5433` |
+| Redis | `6379` |
+
+Swagger (вне production): `/api/v1/docs` у каждого backend-сервиса.
+
+---
+
+## 🔧 Переменные окружения
+
+Все backend-переменные валидируются Zod-схемой при старте.
+
+### Frontend
+
+| Переменная | Назначение |
+|---|---|
+| `API_URL` | Базовый URL API, включая `/api/v1` (rewrite и серверный `getMe`) |
+
+### services/api
+
+| Переменная | Назначение |
+|---|---|
+| `NODE_ENV` | `development` / `production` / `test` |
+| `PORT` | Порт (по умолчанию 3000) |
+| `POSTGRES_URL` | `postgresql://...` |
+| `REDIS_URL` | `redis://...` / `rediss://...` |
+| `SESSION_SECRET` | Секрет сессий |
+| `CURSOR_KEY` | base64-ключ, 32 байта, для AES-256-GCM |
+| `EXERCISE_LIBRARY_URL` | URL exercise-library |
+| `EXERCISE_LIBRARY_KEY` | Общий секрет (`x-secret-key`) |
+| `FRONTEND_URL` | Origin для CORS |
+| `GLITCHTIP_DSN` | DSN Sentry / GlitchTip (опционально) |
+| `APP_VERSION` | Release для Sentry (опционально) |
+
+### services/exercise-library
+
+| Переменная | Назначение |
+|---|---|
+| `POSTGRES_URL` | Подключение к отдельной БД |
+| `SECRET_SERVICE_KEY` | Ожидаемое значение `x-secret-key` |
+| `PORT` | Порт (по умолчанию 3000) |
+| `GLITCHTIP_DSN` | DSN Sentry / GlitchTip (опционально) |
+| `APP_VERSION` | Release (опционально) |
+
+---
+
+## 🧭 Пользовательские сценарии
 
 ```mermaid
 flowchart TD
@@ -1062,7 +951,7 @@ flowchart TD
   SignIn -->|"нет аккаунта"| SignUp["/sign-up"]
   SignUp -->|"успех"| Actions
 
-  Actions --> New["/workouts/new — создание тренировки"]
+  Actions --> New["/workouts/new — создание"]
   Actions --> Hist["/workouts — история"]
   Actions --> Set["/settings — профиль, тема, язык"]
 
@@ -1070,109 +959,60 @@ flowchart TD
   Hist -->|"GET /workouts + cursor"| Hist
 ```
 
-Создание тренировки в UI:
+**Создание тренировки:**
 
-1. опционально включить дату → ввести день/месяц/год;
-2. добавить упражнение из модалки (поиск/выбор из `useExercisesQuery`);
-3. выбрать режим отдыха `base` (на упражнение) или `custom` (на подход);
-4. вводить подходы строкой `повторения!вес` и подтверждать;
-5. опционально включить заметку «на следующую тренировку» и отзыв;
-6. нажать «Создать тренировку» → `POST /workouts` с CSRF и idempotency key;
-7. при успехе — переход на `/`.
-
----
-
-## 11. Быстрый старт
-
-Корневого `package.json` нет, команды запускаются из каталогов проектов.
-
-```bash
-# инфраструктура
-docker compose up -d postgres exercise-library-postgres redis
-
-# API
-cd services/api
-pnpm install
-cp .env.example .env       # если есть; иначе заполнить переменные вручную
-pnpm migrate:up
-pnpm start:dev
-
-# exercise-library
-cd services/exercise-library
-pnpm install
-pnpm migrate:up
-pnpm seed
-pnpm start:dev
-
-# frontend
-cd frontend
-pnpm install
-pnpm dev
-
-# mobile
-cd mobile
-pnpm install
-pnpm start
-```
-
-Порты по умолчанию:
-
-- frontend — `3000`;
-- API — `3001`;
-- exercise-library — `3002`;
-- PostgreSQL API — `5432`;
-- PostgreSQL exercise-library — `5433`;
-- Redis — `6379`.
+1. При желании включить дату и ввести день / месяц / год.
+2. Добавить упражнение через модалку (выбор из `useExercisesQuery`).
+3. Выбрать режим отдыха: `base` (на упражнение) или `custom` (на подход).
+4. Вводить подходы строкой `повторения!вес` (например `12!80`) и подтверждать.
+5. При желании добавить заметку «на следующую тренировку» и отзыв.
+6. Нажать «Создать тренировку» — отправится `POST /workouts` с CSRF-токеном и idempotency key.
+7. При успехе произойдёт переход на `/`.
 
 ---
 
-## 12. Наблюдения и расхождения (для ручной правки)
+## 📝 Известные особенности и план улучшений
 
-Ниже — то, что видно по коду и стоит свериться с задумкой:
-
-1. **Аутентификация.** `services/api/AGENTS.md` говорит про JWT и HTTP-only cookies. Фактически используются серверные сессии (`express-session` + Redis) и cookie `connect.sid`. JWT в коде нет.
-2. **Zustand.** Заявлен в `frontend/AGENTS.md`, но не установлен и не используется; глобальное состояние — React Context.
-3. **Кэш.** `CacheService` — in-memory `Map`, а не Redis; при нескольких инстансах API кэш не общий.
-4. **CSRF.** `login` и `register` исключены из CSRF-проверки (`skipCsrfProtection`).
-5. **Идемпотентность.** `login` не идемпотентен; `register` и создание тренировки — идемпотентны.
-6. **CORS.** `allowedHeaders: ['Content-Type']`, при этом клиент отправляет `x-csrf-token` и `idempotency-key`; для браузерных запросов это не мешает, т.к. они идут на тот же origin через rewrite, но при прямых cross-origin вызовах может понадобиться расширить список.
-7. **Защита маршрутов.** В Next.js нет `middleware.ts`; доступность страниц опирается на `getMe` в layout и редиректы в навигации, а реальная авторизация — на API.
-8. **Композиция данных.** В `AGENTS.md` по умолчанию рекомендуется API Composition, но чтение тренировок реализовано SQL-запросом с `json_agg`; это задокументировано как фактическое поведение.
-9. **Курсор и индекс.** Сортировка идёт по `(performed_on, created_at)`, а индекс — `(owner_id, performed_on, id)`. Возможно, стоит выровнять.
-10. **Frontend CI.** Workflow вызывает `pnpm vitest run`, хотя отдельного скрипта `vitest` в `package.json` нет (команда работает через `pnpm exec`-механику/бинарь, но лучше добавить явный скрипт).
-11. **Версия pnpm.** В корневом `AGENTS.md` — `12.3.4`, в проектах/CI — `12.16.1`.
-12. **mobile.** Каталог фактически пустой стартер: `src/` нет, TanStack Query/Zustand не установлены, тестового скрипта нет.
-13. **.env.example.** В корне перечислены `POSTGRES_*` и опечатка `POSTGRES_PROTOKOL`, `POSTGRES_CONNECT`; реальные сервисы используют `POSTGRES_URL` и другие переменные из своих `.env`.
-14. **exercise-library lint.** Скрипт `lint` запускается с `--fix`, в отличие от API (`eslint`).
-15. **README.md.** В корне есть пустой `README.md`; он не изменялся, вся документация — в этом `README.ts`.
-16. **Переводы упражнений.** `TranslationsRepository` использует `LEFT JOIN`; при отсутствии перевода `name` может быть `null`, хотя типы ожидают `string`.
-17. **ExercisesClient.** Значение TTL `60_000_000` мс — примерно 16 часов 40 минут (а не 60 секунд, как значение по умолчанию у `CacheService`).
+| # | Область | Описание |
+|---|---|---|
+| 1 | Кэш | `CacheService` хранит данные в памяти процесса; при нескольких инстансах API кэш не общий (возможный переход на Redis) |
+| 2 | CSRF | `login` и `register` исключены из CSRF-проверки |
+| 3 | Идемпотентность | `login` не идемпотентен, `register` и создание тренировки — идемпотентны |
+| 4 | CORS | `allowedHeaders: ['Content-Type']`; для прямых cross-origin вызовов нужно добавить `x-csrf-token` и `idempotency-key` (через Next.js rewrite проблемы нет) |
+| 5 | Защита маршрутов | Нет `middleware.ts`: страницы опираются на `getMe` в layout, а авторизация — на API |
+| 6 | Индекс и курсор | Сортировка по `(performed_on, created_at)`, индекс — `(owner_id, performed_on, id)`; стоит выровнять |
+| 7 | Переводы | `TranslationsRepository` использует `LEFT JOIN`, поэтому `name` может быть `null`, хотя тип ожидает `string` |
+| 8 | Frontend CI | Используется `pnpm vitest run` без отдельного скрипта `vitest` в `package.json` |
+| 9 | Lint | В exercise-library `lint` запускается с `--fix`, в API — без |
+| 10 | Mobile | Нет `src/`, TanStack Query, Zustand и скрипта `test` |
+| 11 | Документация | Расхождения в `AGENTS.md`: упоминаются JWT (фактически сессии), Zustand (не используется) и pnpm `12.3.4` (в проектах и CI — `12.16.1`) |
+| 12 | `.env.example` | Корневой файл содержит устаревшие переменные (`POSTGRES_*`, `POSTGRES_PROTOKOL`, `POSTGRES_CONNECT`), сервисы используют `POSTGRES_URL` |
 
 ---
 
-## 13. Карта ключевых файлов
+## 🗺 Карта ключевых файлов
 
 | Что | Где |
 |---|---|
-| Next.js rewrite и SCSS-настройки | `frontend/next.config.ts` |
+| Rewrite и SCSS-настройки | `frontend/next.config.ts` |
 | Провайдеры и layout | `frontend/src/app/layout.tsx`, `frontend/src/app/_providers/*` |
 | Браузерный API-клиент | `frontend/src/shared/api/api.ts` |
 | Серверный `getMe` | `frontend/src/entities/user/lib/getMe.ts` |
 | TanStack Query хуки | `frontend/src/entities/exercise/model/useExercisesQuery.ts`, `frontend/src/widgets/workoutHistory/model/useWorkoutsQuery.ts` |
 | Создание тренировки (UI) | `frontend/src/features/createWorkout/ui/WorkoutCreate.tsx` |
-| Логика создания тренировки | `frontend/src/features/createWorkout/model/useWorkoutCreate.ts`, `useCreateWorkout.ts` |
+| Логика создания | `frontend/src/features/createWorkout/model/useWorkoutCreate.ts`, `useCreateWorkout.ts` |
 | i18n | `frontend/src/shared/config/i18n/*` |
 | Темы | `frontend/src/shared/styles/_themes.scss`, `frontend/src/features/themeSwitch/ui/ThemeProvider.tsx` |
 | Bootstrap API | `services/api/src/main.ts`, `services/api/src/app.module.ts` |
-| Сессии/CSRF | `services/api/src/main.ts`, `services/api/src/common/guards/session-auth.ts` |
+| Сессии / CSRF | `services/api/src/main.ts`, `services/api/src/common/guards/session-auth.ts` |
 | Идемпотентность | `services/api/src/common/interceptors/idempotency.ts` |
 | Курсор | `services/api/src/common/cursor/cursor.service.ts` |
 | Клиент exercise-library | `services/api/src/modules/exercises/exercises.client.ts` |
-| Тренировки (бизнес-логика) | `services/api/src/modules/workouts/workouts.service.ts` |
+| Тренировки (логика) | `services/api/src/modules/workouts/workouts.service.ts` |
 | Тренировки (SQL) | `services/api/src/modules/workouts/workouts.repository.ts` |
 | Схема БД API | `services/api/db/migrations/1795531516179_init.sql` |
 | Схема БД exercise-library | `services/exercise-library/db/migrations/1795529593444_init.sql` |
-| Сиды упражнений | `services/exercise-library/db/seeds/001_seed.sql` |
+| Сиды | `services/exercise-library/db/seeds/001_seed.sql` |
 | API-ключ exercise-library | `services/exercise-library/src/common/guards/api-key.ts` |
 | Dev-инфраструктура | `docker-compose.yml` |
 | Test-инфраструктура | `docker-compose.test.yml` |
