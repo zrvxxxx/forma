@@ -114,6 +114,7 @@ const WorkoutInfoModal = ({
             <h3 id="workout-date" className={styles.detailDate}>
               {workout.date}
             </h3>
+            {workout?.name ? <span className={styles.detailName}>{workout.name}</span> : null}
             <span className={styles.detailTime}>
               {`${Number(minutes) > 0 ? `${minutes} ${t('min')}` : ''} ${`${seconds} ${t('sec')}`}`}
             </span>

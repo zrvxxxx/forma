@@ -20,6 +20,23 @@
   font-weight: 500;
 }
 
+.workoutName {
+  @include m.flex-column(flex-start, stretch, 3px);
+
+  min-width: 0;
+}
+
+.workoutNameLabel {
+  font-size: v.$font-size-sm;
+
+  color: var(--color-text-muted);
+}
+
+.workoutNameValue {
+  font-size: v.$font-size-lg;
+  font-weight: 500;
+}
+
 .workoutChevron {
   flex: none;
   margin-left: auto;

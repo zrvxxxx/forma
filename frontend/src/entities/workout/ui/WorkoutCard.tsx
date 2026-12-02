@@ -25,6 +25,12 @@ const WorkoutCard = (props: WorkoutCardProps) => {
         <span className={styles.workoutText}>
           <span className={styles.workoutDate}>{workout.date}</span>
         </span>
+        {workout?.name ?
+        <span className={styles.workoutName}>
+          <span className={styles.workoutNameLabel}>Название тренировки</span>
+          <span className={styles.workoutNameValue}>{workout.name}</span>
+        </span> : null
+        }
         <svg
           className={styles.workoutChevron}
           viewBox="0 0 24 24"
