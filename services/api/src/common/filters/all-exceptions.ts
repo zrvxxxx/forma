@@ -1,10 +1,10 @@
 import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus } from '@nestjs/common'
 import { HttpAdapterHost } from '@nestjs/core'
 import * as Sentry from '@sentry/nestjs'
+import { PinoLogger } from 'nestjs-pino'
 import { ZodValidationException } from 'nestjs-zod'
 
 import { AppError } from '#exceptions/app.js'
-import { PinoLogger } from 'nestjs-pino'
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {

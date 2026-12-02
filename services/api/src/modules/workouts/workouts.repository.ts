@@ -25,6 +25,7 @@ export class WorkoutsRepository {
     const query = `
       SELECT 
         w.id AS id, 
+        w.name AS name,
         w.review AS review, 
         w.next_note AS "nextNote", 
         w.created_at as "createdAt",
@@ -69,7 +70,7 @@ export class WorkoutsRepository {
         rows: [workout],
       } = await client.query<{ id: string }>(
         `INSERT INTO workouts (owner_id, name, review, next_note, performed_on)
-      VALUES ($1, $2, $3, $4)
+      VALUES ($1, $2, $3, $4, $5)
       RETURNING id
     `,
         [userId, data.name, data.review, data.nextNote, data.date],
