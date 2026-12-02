@@ -12,7 +12,7 @@ const validWorkout: CreateWorkout = {
     {
       slug: 'squat',
       timeMode: 'base',
-      restTime: '1:30',
+      restTime: '1:30' as any,
       sets: [
         { repetitions: 10, weight: 60, restTime: undefined },
         { repetitions: 8, weight: 70, restTime: undefined },
@@ -28,8 +28,21 @@ describe('CreateWorkoutSchema', () => {
     expect(result.success).toBe(true)
     if (result.success) {
       expect(result.data).toMatchObject<CreateWorkout>({
+        name: null,
         date: '2024-01-15',
-        exercises: [{ slug: 'squat', timeMode: 'base', restTime: 90 }],
+        review: null,
+        nextNote: null,
+        exercises: [
+          {
+            slug: 'squat',
+            timeMode: 'base',
+            restTime: 90,
+            sets: [
+              { repetitions: 10, weight: 60, restTime: undefined },
+              { repetitions: 8, weight: 70, restTime: undefined },
+            ],
+          },
+        ],
       })
     }
   })

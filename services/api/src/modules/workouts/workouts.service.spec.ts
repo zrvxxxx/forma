@@ -199,6 +199,7 @@ describe('WorkoutsService', () => {
       repositoryMock.create.mockResolvedValue({ id: 'workout-1' })
 
       const result = await service.create('user-1', {
+        name: null,
         date: '2024-01-15',
         review: null,
         nextNote: null,
@@ -224,6 +225,7 @@ describe('WorkoutsService', () => {
 
       await expect(
         service.create('user-1', {
+          name: null,
           date: '2024-01-15',
           review: null,
           nextNote: null,

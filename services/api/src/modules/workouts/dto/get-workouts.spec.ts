@@ -8,11 +8,12 @@ describe('GetWorkoutsSchema', () => {
     const result = GetWorkoutsSchema.safeParse({
       limit: '10',
       cursor: 'abc',
+      lang: 'en',
     })
 
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data).toMatchObject<GetWorkouts>({ limit: 10, cursor: 'abc' })
+      expect(result.data).toMatchObject<GetWorkouts>({ limit: 10, cursor: 'abc', lang: 'en' })
     }
   })
 

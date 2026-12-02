@@ -166,6 +166,7 @@ describe('Workouts integration', () => {
 
   it('creates a workout with exercises and sets', async () => {
     const res = await createWorkout({
+      name: null,
       date: '2026-09-12',
       review: 'Felt strong',
       nextNote: 'Add weight',
@@ -188,11 +189,16 @@ describe('Workouts integration', () => {
   it('rejects workout creation without authentication', async () => {
     const unauthAgent = supertest.agent(app.getHttpServer())
     const token = await fetchCsrf(unauthAgent)
-    await createWorkout({ date: '2026-09-12', exercises: [] }, unauthAgent, token).expect(401)
+    await createWorkout(
+      { name: null, date: '2026-09-12', exercises: [] },
+      unauthAgent,
+      token,
+    ).expect(401)
   })
 
   it('gets workouts for the current user', async () => {
     await createWorkout({
+      name: null,
       date: '2026-09-12',
       review: 'Felt strong',
       nextNote: 'Add weight',
@@ -235,11 +241,12 @@ describe('Workouts integration', () => {
   })
 
   it('rejects invalid workout data', async () => {
-    await createWorkout({ date: 'not-a-date', exercises: [] }).expect(400)
+    await createWorkout({ name: null, date: 'not-a-date', exercises: [] }).expect(400)
   })
 
   it('rejects unknown exercise slug', async () => {
     await createWorkout({
+      name: null,
       date: '2026-09-12',
       exercises: [
         {
