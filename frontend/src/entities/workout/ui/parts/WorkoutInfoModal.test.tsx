@@ -18,6 +18,7 @@ vi.mock('react', async (importOriginal) => {
 })
 
 const workout: Workout = {
+  name: null,
   date: 'Fri, Sep 12',
   review: 'Felt strong today.',
   nextNote: 'Add 2.5 kg to bench press.',

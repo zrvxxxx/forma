@@ -4,6 +4,7 @@ import { CreateWorkoutSchema } from './create-workout.js'
 import type { CreateWorkout } from './create-workout.js'
 
 const validWorkout: CreateWorkout = {
+  name: null,
   date: '2024-01-15',
   review: null,
   nextNote: null,

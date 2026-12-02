@@ -7,26 +7,31 @@ vi.mock('@/widgets/workoutHistory/model/useWorkoutsQuery', () => ({
       [
         {
           id: 'w-1',
+          name: null,
           date: '2026-09-12',
           exercises: [],
         },
         {
           id: 'w-2',
+          name: null,
           date: '2026-09-10',
           exercises: [],
         },
         {
           id: 'w-3',
+          name: null,
           date: '2026-09-08',
           exercises: [],
         },
         {
           id: 'w-4',
+          name: null,
           date: '2026-08-30',
           exercises: [],
         },
         {
           id: 'w-5',
+          name: null,
           date: '2026-08-28',
           exercises: [],
         },

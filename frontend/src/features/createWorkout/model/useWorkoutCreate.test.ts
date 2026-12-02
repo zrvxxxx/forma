@@ -21,6 +21,7 @@ const createExercise = (overrides: Partial<Exercise> = {}): Exercise => ({
 const renderUseWorkoutCreate = (initialExercises: Exercise[] = []) => {
   return renderHook(() => {
     const [workout, setWorkout] = useState<Workout>({
+      name: '',
       date: '',
       review: '',
       nextNote: '',

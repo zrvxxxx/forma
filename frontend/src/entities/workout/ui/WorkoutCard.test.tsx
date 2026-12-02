@@ -6,6 +6,7 @@ import type { Workout } from '../model/types'
 import WorkoutCard from './WorkoutCard'
 
 const workout: Workout = {
+  name: null,
   date: 'Fri, Sep 12',
   review: null,
   nextNote: null,
