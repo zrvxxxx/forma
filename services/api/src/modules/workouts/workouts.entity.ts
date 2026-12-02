@@ -1,5 +1,6 @@
 export interface Workout {
   id: string
+  name: string,
   review: string | null
   nextNote: string | null
   createdAt: string

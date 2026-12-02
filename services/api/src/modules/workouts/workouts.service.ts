@@ -41,6 +41,7 @@ export class WorkoutsService {
     const newWorkouts = workouts.map((workout) => {
       return {
         id: workout.id,
+        name: workout.name,
         review: workout.review,
         nextNote: workout.nextNote,
         date: workout.date,
