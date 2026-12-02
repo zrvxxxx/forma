@@ -1,6 +1,13 @@
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
+const name = z
+  .string()
+  .trim()  
+  .min(1, 'Имя не может быть пустым')
+  .max(40, 'Максимум 40 символов')
+  .nullable()
+
 const restTime = z
   .string()
   .regex(/^[0-5]?\d:[0-5]\d$/, 'Формат м:сс, максимум 59:59')
@@ -88,6 +95,7 @@ const exerciseSchema = z
   })
 
 export const CreateWorkoutSchema = z.object({
+  name: name,
   date: isoDate,
   review: optionalText,
   nextNote: optionalText,
