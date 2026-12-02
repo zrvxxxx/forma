@@ -22,7 +22,7 @@
 }
 
 .workoutName {
-  @include m.flex-column(flex-start, stretch, 3px);
+  @include m.flex-column(flex-start, center, 3px);
 
   min-width: 0;
 }
