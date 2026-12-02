@@ -261,7 +261,8 @@
       "year1900To2100": "Year: from 1900 to 2100",
       "dateDoesNotExist": "Such a date does not exist",
       "restPerSet": "Rest per set",
-      "custom": "Custom"
+      "custom": "Custom",
+      "workoutName": "Workout name"
     }
   }
 }

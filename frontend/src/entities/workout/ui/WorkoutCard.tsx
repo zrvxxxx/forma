@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import type { WorkoutCardProps } from '../model/types'
@@ -10,6 +11,7 @@ import styles from './WorkoutCard.module.scss'
 const WorkoutCard = (props: WorkoutCardProps) => {
   const { workout } = props
 
+  const t = useTranslations('entities.workout')
   const [isModalActive, setIsModalActive] = useState(false)
 
   return (
@@ -29,7 +31,7 @@ const WorkoutCard = (props: WorkoutCardProps) => {
           <span className={styles.workoutName}>
             {workout?.name ? (
               <>
-                <span className={styles.workoutNameLabel}>Название тренировки</span>
+                <span className={styles.workoutNameLabel}>{t('workoutName')}</span>
                 <span className={styles.workoutNameValue}>{workout.name}</span>
               </>
             ) : (
