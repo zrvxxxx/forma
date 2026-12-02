@@ -50,7 +50,6 @@ const getExercises = (workout: Workout) => {
 
 const useCreateWorkout = (
   workout: Workout,
-  controls: { onClick: () => void; slug: string; isActive: boolean }[],
   getControls: (slug: SlugTypes) => Controls | null,
 ) => {
   const router = useRouter()
@@ -69,7 +68,8 @@ const useCreateWorkout = (
     exercises: getExercises(workout),
   }
 
-  if (!controls[0].isActive) {
+
+  if (!getControls('workoutDate')?.isActive) {
     const d = new Date()
 
     body.date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`

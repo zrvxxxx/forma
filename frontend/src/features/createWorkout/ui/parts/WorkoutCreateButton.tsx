@@ -9,18 +9,16 @@ import type { Controls, SlugTypes } from '../../model/useWorkoutControls'
 
 const WorkoutCreateButton = ({
   workout,
-  controls,
   getControls,
 }: {
   workout: Workout
-  controls: Controls[]
   getControls: (slug: SlugTypes) => Controls | null
 }) => {
   const t = useTranslations('features.createWorkout')
 
   const [isButtonClicked, setIsButtonClicked] = useState(false)
 
-  const { error, onClick, isSubmitting } = useCreateWorkout(workout, controls, getControls)
+  const { error, onClick, isSubmitting } = useCreateWorkout(workout, getControls)
 
   const check = (() => {
     if (getControls('workoutName')?.isActive && !workout.name) {
