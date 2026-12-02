@@ -59,7 +59,7 @@ const WorkoutInfoModal = ({
     const render = workout.exercises.map((exercise) => {
       if (exercise.restTime) {
         const time = timeParser(exercise.restTime) as { minutes: string; seconds: string }
-        allRestTime += Number(exercise.restTime)
+        allRestTime += Number(exercise.restTime) * exercise.sets.length
 
         return (
           <li className={styles.exerciseItem} key={crypto.randomUUID()}>
@@ -114,7 +114,6 @@ const WorkoutInfoModal = ({
             <h3 id="workout-date" className={styles.detailDate}>
               {workout.date}
             </h3>
-            {workout?.name ? <span className={styles.detailName}>{workout.name}</span> : null}
             <span className={styles.detailTime}>
               {`${Number(minutes) > 0 ? `${minutes} ${t('min')}` : ''} ${`${seconds} ${t('sec')}`}`}
             </span>
