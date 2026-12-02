@@ -10,7 +10,7 @@ on:
       - 'docker-compose.test.yml'
       - '.github/workflows/frontend-deploy.yml'
   pull_request:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - 'frontend/**'
 

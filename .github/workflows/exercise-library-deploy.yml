@@ -10,7 +10,7 @@ on:
       - 'docker-compose.test.yml'
       - '.github/workflows/exercise-library-deploy.yml'
   pull_request:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - 'services/exercise-library/**'
 
