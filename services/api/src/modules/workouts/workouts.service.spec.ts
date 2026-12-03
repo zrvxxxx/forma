@@ -180,6 +180,7 @@ describe('WorkoutsService', () => {
       const result = await service.get('user-1', { limit: 20 } as any)
 
       expect(cursorMock.encodeCursor).toHaveBeenCalledWith({
+        id: 'last',
         createdAt: '2024-01-15T10:00:00Z',
         date: '2024-01-15',
       })

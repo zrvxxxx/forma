@@ -52,12 +52,12 @@ describe('WorkoutsRepository', () => {
 
       await repository.get('user-1', {
         limit: 10,
-        cursor: { date: '2024-01-10', createdAt: '2024-01-10T10:00:00Z' },
+        cursor: { date: '2024-01-10', createdAt: '2024-01-10T10:00:00Z', id: 'w-1' },
       })
 
       const [sql, params] = query.mock.calls[0] as [string, unknown[]]
-      expect(params).toEqual(['user-1', 10, '2024-01-10', '2024-01-10T10:00:00Z'])
-      expect(sql).toContain('AND (w.performed_on, w.created_at) < ($3, $4)')
+      expect(params).toEqual(['user-1', 10, '2024-01-10', '2024-01-10T10:00:00Z', 'w-1'])
+      expect(sql).toContain('AND (w.performed_on, w.created_at, w.id) < ($3, $4, $5)')
     })
   })
 
