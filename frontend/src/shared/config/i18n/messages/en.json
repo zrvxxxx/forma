@@ -141,7 +141,7 @@
       "signUpButton": "Sign up",
       "signingUp": "Signing up...",
       "nameMin3": "Name must be at least 3 characters long",
-      "nameMax32": "Name must be at most 32 characters long",
+      "nameMax50": "Name must be at most 50 characters long",
       "nameSingleAlphabet": "Name must contain letters from a single alphabet only",
       "passwordMin8": "Password must be at least 8 characters long",
       "passwordsDoNotMatch": "Passwords do not match",
@@ -158,12 +158,16 @@
       "addExercise": "Add exercise",
       "createWorkout": "Create workout",
       "creatingWorkout": "Creating...",
-      "setWorkoutDate": "Set workout date",
-      "markForNextWorkout": "Mark for next workout",
-      "reviewWorkout": "Review workout",
+      "workoutName": "Specify workout name",
+      "nameMin1": "Name must be at least 1 character",
+      "nameMax40": "Name must be at most 40 characters",
+      "workoutDate": "Set workout date",
+      "nextWorkout": "Mark for next workout",
+      "review": "Review workout",
       "enterDateOrRemoveFlag": "enter your date or remove the flag",
       "enterNoteOrRemoveFlag": "enter a note for the next workout or remove the flag",
       "enterReviewOrRemoveFlag": "enter a review or remove the flag",
+      "enterNameOrRemoveFlag": "enter a name for the workout or remove the flag",
       "atLeastOneExercise": "there must be at least one exercise",
       "atLeastOneSetPerExercise": "each exercise must have at least one set",
       "confirmAllSets": "confirm all existing sets",
@@ -257,7 +261,8 @@
       "year1900To2100": "Year: from 1900 to 2100",
       "dateDoesNotExist": "Such a date does not exist",
       "restPerSet": "Rest per set",
-      "custom": "Custom"
+      "custom": "Custom",
+      "workoutName": "Workout name"
     }
   }
 }

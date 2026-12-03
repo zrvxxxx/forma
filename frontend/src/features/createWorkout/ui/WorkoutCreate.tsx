@@ -16,6 +16,7 @@ import SetsList from './parts/SetsList'
 import WorkoutControls from './parts/WorkoutControls'
 import WorkoutCreateButton from './parts/WorkoutCreateButton'
 import WorkoutDate from './parts/WorkoutDate'
+import WorkoutName from './parts/WorkoutName'
 import WorkoutNotes from './parts/WorkoutNotes'
 import styles from './WorkoutCreate.module.scss'
 
@@ -23,6 +24,7 @@ const WorkoutCreate = () => {
   const t = useTranslations('features.createWorkout')
 
   const [workout, setWorkout] = useState<Workout>({
+    name: null,
     date: null,
     review: null,
     nextNote: null,
@@ -44,9 +46,10 @@ const WorkoutCreate = () => {
     deleteExercise,
     setTime,
     setDate,
+    setName,
   } = useWorkoutCreate(setWorkout)
 
-  const { controls } = useWorkoutControls()
+  const { controls, getControls } = useWorkoutControls()
 
   const renderSets = useCallback(
     (sets: Set[], exerciseIndex: number) => (
@@ -83,15 +86,17 @@ const WorkoutCreate = () => {
     <>
       <WorkoutControls controls={controls} />
 
-      <WorkoutDate isActive={controls[0].isActive} setDate={setDate} />
+      {getControls('workoutName')?.isActive ? <WorkoutName setName={setName} /> : null}
+
+      {getControls('workoutDate')?.isActive ? <WorkoutDate setDate={setDate} /> : null}
 
       {workout.exercises.length === 0 ? <Empty text={t('emptyExercise')} /> : null}
 
       <div className={styles.exercises}>{renderExercises()}</div>
 
       <WorkoutNotes
-        isNextWorkoutActive={controls[1].isActive}
-        isWorkoutReviewActive={controls[2].isActive}
+        isNextWorkoutActive={getControls('nextWorkout')?.isActive as boolean}
+        isWorkoutReviewActive={getControls('review')?.isActive as boolean}
         setWorkout={setWorkout}
       />
 
@@ -99,7 +104,7 @@ const WorkoutCreate = () => {
         <PlusSvg width={16} height={16} />
       </SecondButton>
 
-      <WorkoutCreateButton workout={workout} controls={controls} />
+      <WorkoutCreateButton workout={workout} getControls={getControls} />
 
       {isRestTimeModalActive ? (
         <RestTimeAddModal

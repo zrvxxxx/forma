@@ -13,6 +13,7 @@
   @include m.flex-column(flex-start, stretch, 3px);
 
   min-width: 0;
+  flex: 1;
 }
 
 .workoutDate {
@@ -20,9 +21,37 @@
   font-weight: 500;
 }
 
+.workoutName {
+  @include m.flex-column(flex-start, center, 3px);
+
+  min-width: 0;
+}
+
+.workoutRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-left: auto;
+}
+
+.workoutNameLabel {
+  font-size: v.$font-size-sm;
+
+  color: var(--color-text-muted);
+}
+
+.workoutNameValue {
+  font-size: v.$font-size-lg;
+  font-weight: 500;
+}
+
+.workoutPlaceholder {
+  visibility: hidden;
+}
+
 .workoutChevron {
   flex: none;
-  margin-left: auto;
 
   color: var(--color-text-muted);
 

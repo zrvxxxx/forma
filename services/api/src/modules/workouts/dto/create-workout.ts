@@ -1,6 +1,13 @@
 import { createZodDto } from 'nestjs-zod'
 import { z } from 'zod'
 
+const name = z
+  .string()
+  .trim()
+  .min(1, 'Имя не может быть пустым')
+  .max(40, 'Максимум 40 символов')
+  .nullable()
+
 const restTime = z
   .string()
   .regex(/^[0-5]?\d:[0-5]\d$/, 'Формат м:сс, максимум 59:59')
@@ -25,18 +32,22 @@ const optionalText = z
   .nullish()
   .transform((s) => (s ? s : null))
 
-const setSchema = z.object({
-  repetitions: z.number().int().min(1).max(32767),
-  weight: z
-    .number()
-    .min(0)
-    .max(99999.99)
-    .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-9, {
-      message: 'Не больше 2 знаков после запятой',
-    })
-    .nullable(),
-  restTime: restTime.optional(),
-})
+const setSchema = z
+  .object({
+    repetitions: z.number().int().min(1).max(32767).nullable(),
+    weight: z
+      .number()
+      .min(0)
+      .max(99999.99)
+      .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-9, {
+        message: 'Не больше 2 знаков после запятой',
+      })
+      .nullable(),
+    restTime: restTime.optional(),
+  })
+  .refine((data) => data.repetitions !== null || data.weight !== null, {
+    message: 'Нужно указать повторения или вес',
+  })
 
 const exerciseSchema = z
   .object({
@@ -84,6 +95,7 @@ const exerciseSchema = z
   })
 
 export const CreateWorkoutSchema = z.object({
+  name: name,
   date: isoDate,
   review: optionalText,
   nextNote: optionalText,

@@ -1,13 +1,17 @@
 import { ExceptionFilter, Catch, ArgumentsHost, HttpException, HttpStatus } from '@nestjs/common'
 import { HttpAdapterHost } from '@nestjs/core'
 import * as Sentry from '@sentry/nestjs'
+import { PinoLogger } from 'nestjs-pino'
 import { ZodValidationException } from 'nestjs-zod'
 
 import { AppError } from '#exceptions/app.js'
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
-  constructor(private readonly httpAdapterHost: HttpAdapterHost) {}
+  constructor(
+    private readonly httpAdapterHost: HttpAdapterHost,
+    private readonly logger: PinoLogger,
+  ) {}
 
   catch(exception: unknown, host: ArgumentsHost) {
     const { httpAdapter } = this.httpAdapterHost
@@ -51,6 +55,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
 
     if (status >= 500) {
+      this.logger.error({ err: exception }, 'Exception')
       Sentry.captureException(exception)
     }
 

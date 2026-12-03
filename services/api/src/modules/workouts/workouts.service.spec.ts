@@ -63,6 +63,19 @@ describe('WorkoutsService', () => {
       expect(cursorMock.encodeCursor).not.toHaveBeenCalled()
     })
 
+    it('returns the workout name from the repository', async () => {
+      const service = makeService()
+
+      repositoryMock.get.mockResolvedValue([
+        { id: '1', name: 'Leg day', date: '2024-01-15', exercises: [] },
+      ])
+      exercisesClientMock.get.mockResolvedValue([])
+
+      const result = await service.get('user-1', { limit: 20, lang: 'en' })
+
+      expect(result.workouts[0].name).toBe('Leg day')
+    })
+
     it('decodes and passes cursor when provided', async () => {
       const service = makeService()
 
@@ -167,6 +180,7 @@ describe('WorkoutsService', () => {
       const result = await service.get('user-1', { limit: 20 } as any)
 
       expect(cursorMock.encodeCursor).toHaveBeenCalledWith({
+        id: 'last',
         createdAt: '2024-01-15T10:00:00Z',
         date: '2024-01-15',
       })
@@ -199,6 +213,7 @@ describe('WorkoutsService', () => {
       repositoryMock.create.mockResolvedValue({ id: 'workout-1' })
 
       const result = await service.create('user-1', {
+        name: null,
         date: '2024-01-15',
         review: null,
         nextNote: null,
@@ -217,6 +232,60 @@ describe('WorkoutsService', () => {
       expect(result).toEqual({ id: 'workout-1' })
     })
 
+    it('passes the workout name to the repository', async () => {
+      const service = makeService()
+
+      exercisesClientMock.getSlugs.mockResolvedValue(new Set(['squat']))
+      repositoryMock.create.mockResolvedValue({ id: 'workout-1' })
+
+      await service.create('user-1', {
+        name: 'Leg day',
+        date: '2024-01-15',
+        review: null,
+        nextNote: null,
+        exercises: [
+          {
+            slug: 'squat',
+            timeMode: 'base',
+            restTime: 90,
+            sets: [{ repetitions: 10, weight: 60, restTime: undefined }],
+          },
+        ],
+      })
+
+      expect(repositoryMock.create).toHaveBeenCalledWith(
+        'user-1',
+        expect.objectContaining({ name: 'Leg day' }),
+      )
+    })
+
+    it('passes a null name to the repository', async () => {
+      const service = makeService()
+
+      exercisesClientMock.getSlugs.mockResolvedValue(new Set(['squat']))
+      repositoryMock.create.mockResolvedValue({ id: 'workout-1' })
+
+      await service.create('user-1', {
+        name: null,
+        date: '2024-01-15',
+        review: null,
+        nextNote: null,
+        exercises: [
+          {
+            slug: 'squat',
+            timeMode: 'base',
+            restTime: 90,
+            sets: [{ repetitions: 10, weight: 60, restTime: undefined }],
+          },
+        ],
+      })
+
+      expect(repositoryMock.create).toHaveBeenCalledWith(
+        'user-1',
+        expect.objectContaining({ name: null }),
+      )
+    })
+
     it('throws BadRequestExeption when an unknown slug is used', async () => {
       const service = makeService()
 
@@ -224,6 +293,7 @@ describe('WorkoutsService', () => {
 
       await expect(
         service.create('user-1', {
+          name: null,
           date: '2024-01-15',
           review: null,
           nextNote: null,

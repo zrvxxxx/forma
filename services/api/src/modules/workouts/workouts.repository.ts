@@ -12,19 +12,20 @@ export class WorkoutsRepository {
 
   async get(
     userId: string,
-    { limit, cursor }: { limit: number; cursor: { date: string; createdAt: string } },
+    { limit, cursor }: { limit: number; cursor: { date: string; createdAt: string; id: string } },
   ) {
     const params = [userId, limit]
     let cursorCondition = ''
 
     if (cursor) {
-      params.push(cursor.date, cursor.createdAt)
-      cursorCondition = `AND (w.performed_on, w.created_at) < ($3, $4)`
+      params.push(cursor.date, cursor.createdAt, cursor.id)
+      cursorCondition = `AND (w.performed_on, w.created_at, w.id) < ($3, $4, $5)`
     }
 
     const query = `
       SELECT 
         w.id AS id, 
+        w.name AS name,
         w.review AS review, 
         w.next_note AS "nextNote", 
         w.created_at as "createdAt",
@@ -52,7 +53,7 @@ export class WorkoutsRepository {
       FROM workouts w 
       WHERE w.owner_id = $1
       ${cursorCondition}
-      ORDER BY w.performed_on DESC, w.created_at DESC
+      ORDER BY w.performed_on DESC, w.created_at DESC, w.id DESC
       LIMIT $2;
     `
     const { rows } = await this.db.query(query, params)
@@ -68,11 +69,11 @@ export class WorkoutsRepository {
       const {
         rows: [workout],
       } = await client.query<{ id: string }>(
-        `INSERT INTO workouts (owner_id, review, next_note, performed_on)
-      VALUES ($1, $2, $3, $4)
+        `INSERT INTO workouts (owner_id, name, review, next_note, performed_on)
+      VALUES ($1, $2, $3, $4, $5)
       RETURNING id
     `,
-        [userId, data.review, data.nextNote, data.date],
+        [userId, data.name, data.review, data.nextNote, data.date],
       )
 
       for (const [i, ex] of data.exercises.entries()) {

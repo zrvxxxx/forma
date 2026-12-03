@@ -5,26 +5,29 @@ import type { Workout } from '@/entities/workout/model/types'
 import { ErrorMessage, PrimaryButton } from '@/shared/ui'
 
 import useCreateWorkout from '../../model/useCreateWorkout'
+import type { Controls, SlugTypes } from '../../model/useWorkoutControls'
 
 const WorkoutCreateButton = ({
   workout,
-  controls,
+  getControls,
 }: {
   workout: Workout
-  controls: { onClick: () => void; label: string; isActive: boolean }[]
+  getControls: (slug: SlugTypes) => Controls | null
 }) => {
   const t = useTranslations('features.createWorkout')
 
   const [isButtonClicked, setIsButtonClicked] = useState(false)
 
-  const { error, onClick, isSubmitting } = useCreateWorkout(workout, controls)
+  const { error, onClick, isSubmitting } = useCreateWorkout(workout, getControls)
 
   const check = (() => {
-    if (controls[0].isActive && !workout.date) {
+    if (getControls('workoutName')?.isActive && !workout.name) {
+      return t('enterNameOrRemoveFlag')
+    } else if (getControls('workoutDate')?.isActive && !workout.date) {
       return t('enterDateOrRemoveFlag')
-    } else if (controls[1].isActive && !workout.nextNote) {
+    } else if (getControls('nextWorkout')?.isActive && !workout.nextNote) {
       return t('enterNoteOrRemoveFlag')
-    } else if (controls[2].isActive && !workout.review) {
+    } else if (getControls('review')?.isActive && !workout.review) {
       return t('enterReviewOrRemoveFlag')
     } else if (workout.exercises.length === 0) {
       return t('atLeastOneExercise')

@@ -10,6 +10,8 @@ import useIdempotentKey from '@/shared/model/useIdempotentKey'
 
 import createWorkout from '../api/createWorkout'
 
+import type { Controls, SlugTypes } from './useWorkoutControls'
+
 const getSets = (sets: Set[]) => {
   return sets.map((set) => {
     if (set.restTime) {
@@ -46,10 +48,7 @@ const getExercises = (workout: Workout) => {
   })
 }
 
-const useCreateWorkout = (
-  workout: Workout,
-  controls: { onClick: () => void; label: string; isActive: boolean }[],
-) => {
+const useCreateWorkout = (workout: Workout, getControls: (slug: SlugTypes) => Controls | null) => {
   const router = useRouter()
   const t = useTranslations('common')
 
@@ -60,10 +59,13 @@ const useCreateWorkout = (
 
   const body = {
     ...workout,
+    name: getControls('workoutName')?.isActive ? workout.name : null,
+    review: getControls('review')?.isActive ? workout.review : null,
+    nextNote: getControls('nextWorkout')?.isActive ? workout.nextNote : null,
     exercises: getExercises(workout),
   }
 
-  if (!controls[0].isActive) {
+  if (!getControls('workoutDate')?.isActive) {
     const d = new Date()
 
     body.date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -78,6 +80,7 @@ const useCreateWorkout = (
     },
     onSuccess: () => {
       router.push('/')
+      setIsSubmitting(false)
     },
     onError: (err: ApiError) => {
       const message = (() => {
@@ -87,6 +90,7 @@ const useCreateWorkout = (
         return t('SERVER_ERROR')
       })()
       setError(message)
+      setIsSubmitting(false)
     },
   })
 

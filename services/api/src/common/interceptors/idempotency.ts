@@ -8,7 +8,7 @@ import {
   BadRequestException,
 } from '@nestjs/common'
 import { type RedisClientType } from 'redis'
-import { Observable, of, throwError } from 'rxjs'
+import { defer, Observable, of } from 'rxjs'
 import { catchError, mergeMap } from 'rxjs/operators'
 
 import { REDIS_CLIENT } from '#database/redis.provider.js'
@@ -51,10 +51,12 @@ export class IdempotencyInterceptor implements NestInterceptor {
         })
         return responseBody
       }),
-      catchError((err: unknown) => {
-        this.redis.del(redisKey)
-        return throwError(() => err)
-      }),
+      catchError((err: unknown) =>
+        defer(async () => {
+          await this.redis.del(redisKey)
+          throw err
+        }),
+      ),
     )
   }
 }

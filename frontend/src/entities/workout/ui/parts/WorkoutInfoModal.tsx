@@ -59,7 +59,7 @@ const WorkoutInfoModal = ({
     const render = workout.exercises.map((exercise) => {
       if (exercise.restTime) {
         const time = timeParser(exercise.restTime) as { minutes: string; seconds: string }
-        allRestTime += Number(exercise.restTime)
+        allRestTime += Number(exercise.restTime) * exercise.sets.length
 
         return (
           <li className={styles.exerciseItem} key={crypto.randomUUID()}>
