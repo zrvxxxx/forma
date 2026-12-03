@@ -26,7 +26,7 @@ export const createSignUpSchema = (t: (key: string) => string) =>
       name: z
         .string()
         .min(3, t('nameMin3'))
-        .max(32, t('nameMax32'))
+        .max(50, t('nameMax50'))
         .transform((v) => v.normalize('NFKC'))
         .refine((v) => LOGIN_REGEXES.some((re) => re.test(v)), {
           message: t('nameSingleAlphabet'),
