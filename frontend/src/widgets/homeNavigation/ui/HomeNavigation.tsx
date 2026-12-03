@@ -26,7 +26,6 @@ const HomeNavigation = () => {
           <PlusSvg />
         </span>
         <span className={styles.label}>{t('newWorkout')}</span>
-        <span className={`kbd-badge ${styles.kbd}`}>N</span>
       </Link>
 
       <Link
@@ -54,7 +53,6 @@ const HomeNavigation = () => {
           </svg>
         </span>
         <span className={styles.label}>{t('history')}</span>
-        <span className={`kbd-badge ${styles.kbd}`}>H</span>
       </Link>
 
       <Link
@@ -81,7 +79,6 @@ const HomeNavigation = () => {
           </svg>
         </span>
         <span className={styles.label}>{t('settings')}</span>
-        <span className={`kbd-badge ${styles.kbd}`}>S</span>
       </Link>
     </nav>
   )
