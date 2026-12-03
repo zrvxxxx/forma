@@ -37,7 +37,7 @@ async function bootstrap() {
     origin: [config.getOrThrow('FRONTEND_URL')],
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
-    allowedHeaders: ['Content-Type'],
+    allowedHeaders: ['Content-Type', 'x-csrf-token', 'idempotency-key'],
   })
 
   app.use(
