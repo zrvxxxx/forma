@@ -22,7 +22,11 @@ export class WorkoutsService {
     let cursor: null | { date: string; createdAt: string; id: string } = null
 
     if (data.cursor) {
-      cursor = this.cursor.decodeCursor(data.cursor) as { date: string; createdAt: string; id: string }
+      cursor = this.cursor.decodeCursor(data.cursor) as {
+        date: string
+        createdAt: string
+        id: string
+      }
     }
 
     const workouts = await this.repository.get(userId, {

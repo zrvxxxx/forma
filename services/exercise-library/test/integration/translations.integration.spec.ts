@@ -9,7 +9,7 @@ describe('Translations integration', () => {
   let app: INestApplication;
   let agent: ReturnType<typeof supertest.agent>;
 
-  const SECRET_SERVICE_KEY = process?.env?.SECRET_SERVICE_KEY ?? '12345'
+  const SECRET_SERVICE_KEY = process?.env?.SECRET_SERVICE_KEY ?? '12345';
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({

@@ -46,7 +46,7 @@ const WorkoutCreate = () => {
     deleteExercise,
     setTime,
     setDate,
-    setName
+    setName,
   } = useWorkoutCreate(setWorkout)
 
   const { controls, getControls } = useWorkoutControls()

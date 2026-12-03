@@ -51,8 +51,8 @@ export class IdempotencyInterceptor implements NestInterceptor {
         })
         return responseBody
       }),
-      catchError((err: unknown) => {
-        this.redis.del(redisKey)
+      catchError(async (err: unknown) => {
+        await this.redis.del(redisKey)
         return throwError(() => err)
       }),
     )

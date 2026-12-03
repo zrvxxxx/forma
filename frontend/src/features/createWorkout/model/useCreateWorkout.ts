@@ -48,10 +48,7 @@ const getExercises = (workout: Workout) => {
   })
 }
 
-const useCreateWorkout = (
-  workout: Workout,
-  getControls: (slug: SlugTypes) => Controls | null,
-) => {
+const useCreateWorkout = (workout: Workout, getControls: (slug: SlugTypes) => Controls | null) => {
   const router = useRouter()
   const t = useTranslations('common')
 
@@ -67,7 +64,6 @@ const useCreateWorkout = (
     nextNote: getControls('nextWorkout')?.isActive ? workout.nextNote : null,
     exercises: getExercises(workout),
   }
-
 
   if (!getControls('workoutDate')?.isActive) {
     const d = new Date()

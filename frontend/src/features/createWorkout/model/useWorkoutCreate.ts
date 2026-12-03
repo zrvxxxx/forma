@@ -237,7 +237,7 @@ const useWorkoutCreate = (setWorkout: React.Dispatch<React.SetStateAction<Workou
     deleteExercise,
     setTime,
     setDate,
-    setName
+    setName,
   }
 }
 

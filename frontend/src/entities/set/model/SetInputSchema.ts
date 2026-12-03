@@ -54,5 +54,4 @@ export const createSetInputSchema = (t: (key: string) => string) =>
       }),
   })
 
-
 export type SetInput = z.infer<ReturnType<typeof createSetInputSchema>>

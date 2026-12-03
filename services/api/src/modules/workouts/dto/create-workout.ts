@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 const name = z
   .string()
-  .trim()  
+  .trim()
   .min(1, 'Имя не может быть пустым')
   .max(40, 'Максимум 40 символов')
   .nullable()

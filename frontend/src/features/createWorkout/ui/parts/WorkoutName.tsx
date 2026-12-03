@@ -22,13 +22,13 @@ const WorkoutName = ({ setName }: { setName: (name: string | null) => void }) =>
     register,
     getValues,
     trigger,
-    formState: { errors }
+    formState: { errors },
   } = useForm({
     mode: 'onTouched',
     resolver: zodResolver(createWorkoutNameSchema(t)),
     defaultValues: {
-      name: ''
-    }
+      name: '',
+    },
   })
 
   const onClick = async () => {
@@ -82,7 +82,7 @@ const WorkoutName = ({ setName }: { setName: (name: string | null) => void }) =>
         <div className={styles.confirm}>{controls}</div>
       </div>
 
-      <ErrorMessage errorMessage={error} id='workout-name-error' />
+      <ErrorMessage errorMessage={error} id="workout-name-error" />
     </fieldset>
   )
 }
