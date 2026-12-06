@@ -35,6 +35,10 @@ const PERIOD_DAYS: Record<StatsPeriod, number> = {
   year: 365,
 }
 
+const AXIS_PADDING_FACTOR = 1.8
+
+const getPaddedMax = (maxValue: number) => Math.max(1, Math.ceil(maxValue * AXIS_PADDING_FACTOR))
+
 const formatShortDate = (isoDate: string) => {
   const [, month, day] = isoDate.split('-')
   return `${day}.${month}`
@@ -89,6 +93,12 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const lastDate = data[data.length - 1].performedOn
   const periodStart = shiftDate(lastDate, -PERIOD_DAYS[period])
   const visibleData = data.filter((point) => point.performedOn >= periodStart)
+
+  const setsDomainMax = getPaddedMax(Math.max(...visibleData.map((point) => point.setsCount)))
+  const weightDomainMax = getPaddedMax(Math.max(...visibleData.map((point) => point.totalWeight)))
+  const qualityDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.averageQuality)),
+  )
 
   const periodLabels: Record<StatsPeriod, string> = {
     month: t('chart.periods.month'),
@@ -163,6 +173,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
               />
               <YAxis
                 yAxisId="sets"
+                domain={[0, setsDomainMax]}
                 allowDecimals={false}
                 width={44}
                 tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
@@ -170,12 +181,19 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 axisLine={false}
               />
               <YAxis
-                yAxisId="value"
+                yAxisId="weight"
                 orientation="right"
+                domain={[0, weightDomainMax]}
                 width={52}
                 tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
+              />
+              <YAxis
+                yAxisId="quality"
+                orientation="right"
+                domain={[0, qualityDomainMax]}
+                hide
               />
 
               <Tooltip
@@ -208,7 +226,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 activeDot={{ r: 5 }}
               />
               <Line
-                yAxisId="value"
+                yAxisId="weight"
                 type="monotone"
                 dataKey="totalWeight"
                 name={t('chart.series.weight')}
@@ -218,7 +236,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 activeDot={{ r: 5 }}
               />
               <Line
-                yAxisId="value"
+                yAxisId="quality"
                 type="monotone"
                 dataKey="averageQuality"
                 name={t('chart.series.quality')}
