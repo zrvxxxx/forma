@@ -35,9 +35,14 @@ const PERIOD_DAYS: Record<StatsPeriod, number> = {
   year: 365,
 }
 
-const AXIS_PADDING_FACTOR = 1.8
+const AXIS_PADDING_FACTORS = {
+  sets: 1.8,
+  weight: 1.35,
+  quality: 1.75,
+} as const
 
-const getPaddedMax = (maxValue: number) => Math.max(1, Math.ceil(maxValue * AXIS_PADDING_FACTOR))
+const getPaddedMax = (maxValue: number, factor: number, step = 1) =>
+  Math.max(step, Math.ceil((maxValue * factor) / step) * step)
 
 const formatShortDate = (isoDate: string) => {
   const [, month, day] = isoDate.split('-')
@@ -94,10 +99,18 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const periodStart = shiftDate(lastDate, -PERIOD_DAYS[period])
   const visibleData = data.filter((point) => point.performedOn >= periodStart)
 
-  const setsDomainMax = getPaddedMax(Math.max(...visibleData.map((point) => point.setsCount)))
-  const weightDomainMax = getPaddedMax(Math.max(...visibleData.map((point) => point.totalWeight)))
+  const setsDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.setsCount)),
+    AXIS_PADDING_FACTORS.sets,
+  )
+  const weightDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.totalWeight)),
+    AXIS_PADDING_FACTORS.weight,
+    5,
+  )
   const qualityDomainMax = getPaddedMax(
     Math.max(...visibleData.map((point) => point.averageQuality)),
+    AXIS_PADDING_FACTORS.quality,
   )
 
   const periodLabels: Record<StatsPeriod, string> = {
