@@ -191,6 +191,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 width={44}
                 tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
                 tickLine={false}
+                tickMargin={6}
                 axisLine={false}
               />
               <YAxis
@@ -198,7 +199,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 orientation="right"
                 domain={[0, weightDomainMax]}
                 width={52}
-                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                tick={{ fill: 'var(--color-text-muted)', fontSize: 12, dx: -48 }}
                 tickLine={false}
                 axisLine={false}
               />
