@@ -1,0 +1,118 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 22px 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background:
+    radial-gradient(circle at 88% -10%, var(--color-accent-spotlight), transparent 46%),
+    var(--color-surface);
+
+  box-shadow: 0 24px 60px -48px var(--color-accent-glow);
+
+  @include bp.respond-to('md') {
+    padding: 26px 24px;
+  }
+}
+
+.header {
+  @include m.flex-between(flex-start, wrap, 12px);
+}
+
+.title {
+  font-size: v.$font-size-2xl;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.caption {
+  margin-top: 4px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+}
+
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 7px 12px;
+
+  border: 1px solid var(--color-accent-soft);
+  border-radius: v.$radius-pill;
+
+  background-color: var(--color-accent-spotlight);
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  white-space: nowrap;
+}
+
+.streakDot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background-color: var(--color-success);
+  box-shadow: 0 0 10px var(--color-success);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  margin-top: 20px;
+}
+
+.metric {
+  @include m.flex-column(flex-start, stretch, 3px);
+
+  min-width: 0;
+  padding: 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+}
+
+.metricValue {
+  font-size: v.$font-size-2xl;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.metricLabel {
+  overflow: hidden;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 22px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+@include bp.respond-to('sm') {
+  .metricValue {
+    font-size: m.rem(24);
+  }
+}

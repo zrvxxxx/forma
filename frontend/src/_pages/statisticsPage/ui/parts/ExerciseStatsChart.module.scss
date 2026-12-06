@@ -1,0 +1,131 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 20px 16px 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background:
+    radial-gradient(circle at 10% -20%, var(--color-accent-spotlight), transparent 42%),
+    var(--color-surface);
+
+  @include bp.respond-to('md') {
+    padding: 24px 24px 16px;
+  }
+}
+
+.header {
+  @include m.flex-between(flex-start, wrap, 12px);
+}
+
+.title {
+  font-size: v.$font-size-2xl;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.caption {
+  margin-top: 4px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  margin-top: 18px;
+}
+
+.metric {
+  @include m.flex-column(flex-start, stretch, 3px);
+
+  min-width: 0;
+  padding: 10px 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+}
+
+.metricValue {
+  font-size: v.$font-size-lg;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.metricLabel {
+  overflow: hidden;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart {
+  width: 100%;
+  height: 300px;
+
+  margin-top: 18px;
+
+  @include bp.respond-to('md') {
+    height: 360px;
+  }
+}
+
+.placeholder {
+  @include m.flex-column(center, center, 10px);
+
+  min-height: 280px;
+
+  padding: 40px 24px;
+
+  text-align: center;
+}
+
+.placeholderIcon {
+  display: grid;
+  place-items: center;
+
+  width: 56px;
+  height: 56px;
+
+  border: 1px solid var(--color-accent-soft);
+  border-radius: 50%;
+
+  background-color: var(--color-accent-spotlight);
+
+  color: var(--color-accent);
+}
+
+.placeholderTitle {
+  margin-top: 4px;
+
+  font-size: v.$font-size-lg;
+  font-weight: 600;
+}
+
+.placeholderText {
+  max-width: 380px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-base;
+  line-height: 1.6;
+}
+
+@include bp.respond-to('sm') {
+  .metricValue {
+    font-size: m.rem(16);
+  }
+}

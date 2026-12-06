@@ -1,0 +1,9 @@
+.content {
+  @include m.flex-column(flex-start, stretch, 18px);
+
+  margin-top: 8px;
+
+  @include bp.respond-to('md') {
+    gap: 22px;
+  }
+}
