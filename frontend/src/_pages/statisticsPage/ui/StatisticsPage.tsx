@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { Container, Header } from '@/shared/ui'
@@ -12,13 +13,14 @@ import ExerciseStatsChart from './parts/ExerciseStatsChart'
 import styles from './StatisticsPage.module.scss'
 
 const StatisticsPage = () => {
+  const t = useTranslations('statistics')
   const [selectedSlug, setSelectedSlug] = useState<ExerciseSlug | ''>('')
 
   return (
     <main className="app-viewport">
       <div className="ambient-glow" aria-hidden="true" />
       <Container width="860px">
-        <Header title="Статистика" href="/" />
+        <Header title={t('title')} href="/" />
 
         <div className={styles.content}>
           <ActivityCalendarCard />

@@ -1,3 +1,7 @@
+'use client'
+
+import { useLocale, useTranslations } from 'next-intl'
+
 import { MOCK_EXERCISE_TYPES, type ExerciseSlug } from '../../model/mockData'
 
 import styles from './ExerciseSelect.module.scss'
@@ -8,28 +12,33 @@ interface ExerciseSelectProps {
 }
 
 const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
+  const t = useTranslations('statistics')
+  const locale = useLocale()
+
   return (
     <section className={styles.card}>
       <div className={styles.header}>
         <div>
-          <h2 className={styles.title}>Упражнение</h2>
-          <p className={styles.caption}>Выберите упражнение, чтобы увидеть динамику.</p>
+          <h2 className={styles.title}>{t('exercise.title')}</h2>
+          <p className={styles.caption}>{t('exercise.caption')}</p>
         </div>
 
-        <span className={styles.badge}>{MOCK_EXERCISE_TYPES.length} в библиотеке</span>
+        <span className={styles.badge}>
+          {t('exercise.libraryCount', { count: MOCK_EXERCISE_TYPES.length })}
+        </span>
       </div>
 
       <div className={styles.selectWrapper}>
         <select
           className={styles.select}
           value={value}
-          aria-label="Выбор упражнения"
+          aria-label={t('exercise.ariaLabel')}
           onChange={(event) => onChange(event.target.value as ExerciseSlug | '')}
         >
-          <option value="">Не выбрано</option>
+          <option value="">{t('exercise.notSelected')}</option>
           {MOCK_EXERCISE_TYPES.map((exercise) => (
             <option key={exercise.slug} value={exercise.slug}>
-              {exercise.nameRu}
+              {locale === 'en' ? exercise.nameEn : exercise.nameRu}
             </option>
           ))}
         </select>

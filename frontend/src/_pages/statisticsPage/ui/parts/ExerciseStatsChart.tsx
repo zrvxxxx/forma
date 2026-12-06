@@ -1,8 +1,12 @@
+'use client'
+
+import { useLocale, useTranslations } from 'next-intl'
+import { useState } from 'react'
 import {
-  Bar,
-  BarChart,
   CartesianGrid,
   Legend,
+  Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -21,12 +25,32 @@ interface ExerciseStatsChartProps {
   slug: ExerciseSlug | ''
 }
 
+type StatsPeriod = 'month' | 'halfYear' | 'year'
+
+const PERIODS: StatsPeriod[] = ['month', 'halfYear', 'year']
+
+const PERIOD_DAYS: Record<StatsPeriod, number> = {
+  month: 31,
+  halfYear: 183,
+  year: 365,
+}
+
 const formatShortDate = (isoDate: string) => {
   const [, month, day] = isoDate.split('-')
   return `${day}.${month}`
 }
 
+const shiftDate = (isoDate: string, days: number) => {
+  const date = new Date(`${isoDate}T00:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
 const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
+  const t = useTranslations('statistics')
+  const locale = useLocale()
+  const [period, setPeriod] = useState<StatsPeriod>('year')
+
   const exercise = MOCK_EXERCISE_TYPES.find((option) => option.slug === slug)
   const data = slug ? getExerciseChartData(slug) : []
 
@@ -51,10 +75,8 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
           </svg>
         </span>
 
-        <h2 className={styles.placeholderTitle}>Статистика упражнения</h2>
-        <p className={styles.placeholderText}>
-          Выберите упражнение выше — здесь появится график подходов, веса и качества.
-        </p>
+        <h2 className={styles.placeholderTitle}>{t('chart.emptyTitle')}</h2>
+        <p className={styles.placeholderText}>{t('chart.emptyText')}</p>
       </section>
     )
   }
@@ -64,126 +86,150 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const averageQuality = Math.round(
     data.reduce((sum, point) => sum + point.averageQuality, 0) / sessionsCount,
   )
+  const lastDate = data[data.length - 1].performedOn
+  const periodStart = shiftDate(lastDate, -PERIOD_DAYS[period])
+  const visibleData = data.filter((point) => point.performedOn >= periodStart)
+
+  const periodLabels: Record<StatsPeriod, string> = {
+    month: t('chart.periods.month'),
+    halfYear: t('chart.periods.halfYear'),
+    year: t('chart.periods.year'),
+  }
 
   return (
     <section className={styles.card}>
       <div className={styles.header}>
         <div>
-          <h2 className={styles.title}>{exercise.nameRu}</h2>
+          <h2 className={styles.title}>
+            {locale === 'en' ? exercise.nameEn : exercise.nameRu}
+          </h2>
           <p className={styles.caption}>
-            {sessionsCount} тренировок в истории · динамика подходов, веса и качества
+            {t('chart.caption', { count: sessionsCount })}
           </p>
+        </div>
+
+        <div className={styles.periods} role="group" aria-label={t('chart.periodLabel')}>
+          {PERIODS.map((value) => (
+            <button
+              key={value}
+              type="button"
+              className={`${styles.periodButton} ${
+                period === value ? styles.periodButtonActive : ''
+              }`}
+              aria-pressed={period === value}
+              onClick={() => setPeriod(value)}
+            >
+              {periodLabels[value]}
+            </button>
+          ))}
         </div>
       </div>
 
       <div className={styles.metrics}>
         <div className={styles.metric}>
           <span className={styles.metricValue}>{sessionsCount}</span>
-          <span className={styles.metricLabel}>тренировок</span>
+          <span className={styles.metricLabel}>{t('chart.metrics.sessions')}</span>
         </div>
         <div className={styles.metric}>
-          <span className={styles.metricValue}>{bestWeight} кг</span>
-          <span className={styles.metricLabel}>лучший вес</span>
+          <span className={styles.metricValue}>
+            {t('chart.metrics.weightValue', { value: bestWeight })}
+          </span>
+          <span className={styles.metricLabel}>{t('chart.metrics.bestWeight')}</span>
         </div>
         <div className={styles.metric}>
-          <span className={styles.metricValue}>{averageQuality}%</span>
-          <span className={styles.metricLabel}>среднее качество</span>
+          <span className={styles.metricValue}>
+            {t('chart.metrics.qualityValue', { value: averageQuality })}
+          </span>
+          <span className={styles.metricLabel}>{t('chart.metrics.averageQuality')}</span>
         </div>
       </div>
 
       <div className={styles.chart}>
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 16, right: 4, bottom: 0, left: -16 }}>
-            <defs>
-              <linearGradient id="statisticsSetsGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--color-accent)" stopOpacity={1} />
-                <stop offset="100%" stopColor="var(--color-accent)" stopOpacity={0.35} />
-              </linearGradient>
-              <linearGradient id="statisticsWeightGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--color-success)" stopOpacity={1} />
-                <stop offset="100%" stopColor="var(--color-success)" stopOpacity={0.3} />
-              </linearGradient>
-              <linearGradient id="statisticsQualityGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#60a5fa" stopOpacity={1} />
-                <stop offset="100%" stopColor="#60a5fa" stopOpacity={0.3} />
-              </linearGradient>
-            </defs>
+        {visibleData.length === 0 ? (
+          <p className={styles.noData}>{t('chart.noDataForPeriod')}</p>
+        ) : (
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={visibleData} margin={{ top: 16, right: 4, bottom: 0, left: -16 }}>
+              <CartesianGrid stroke="var(--color-grid)" vertical={false} />
+              <XAxis
+                dataKey="performedOn"
+                tickFormatter={(value) => formatShortDate(String(value))}
+                interval="preserveStartEnd"
+                minTickGap={16}
+                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                tickLine={false}
+                axisLine={{ stroke: 'var(--color-border)' }}
+                dy={8}
+              />
+              <YAxis
+                yAxisId="sets"
+                allowDecimals={false}
+                width={44}
+                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                tickLine={false}
+                axisLine={false}
+              />
+              <YAxis
+                yAxisId="value"
+                orientation="right"
+                width={52}
+                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                tickLine={false}
+                axisLine={false}
+              />
 
-            <CartesianGrid stroke="var(--color-grid)" vertical={false} />
-            <XAxis
-              dataKey="performedOn"
-              tickFormatter={(value) => formatShortDate(String(value))}
-              interval="preserveStartEnd"
-              minTickGap={16}
-              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
-              tickLine={false}
-              axisLine={{ stroke: 'var(--color-border)' }}
-              dy={8}
-            />
-            <YAxis
-              yAxisId="sets"
-              allowDecimals={false}
-              width={44}
-              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
-              tickLine={false}
-              axisLine={false}
-            />
-            <YAxis
-              yAxisId="value"
-              orientation="right"
-              width={52}
-              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
-              tickLine={false}
-              axisLine={false}
-            />
+              <Tooltip
+                cursor={{ stroke: 'var(--color-border-strong)', strokeDasharray: '4 4' }}
+                contentStyle={{
+                  background: 'var(--color-surface)',
+                  border: '1px solid var(--color-border)',
+                  borderRadius: 12,
+                  color: 'var(--color-text)',
+                  fontSize: 12,
+                }}
+                labelStyle={{ color: 'var(--color-text-muted)' }}
+                itemStyle={{ color: 'var(--color-text)' }}
+                labelFormatter={(value) => formatShortDate(String(value))}
+              />
+              <Legend
+                iconType="circle"
+                iconSize={8}
+                wrapperStyle={{ fontSize: 12, color: 'var(--color-text-muted)' }}
+              />
 
-            <Tooltip
-              cursor={{ fill: 'var(--color-accent-soft)' }}
-              contentStyle={{
-                background: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 12,
-                color: 'var(--color-text)',
-                fontSize: 12,
-              }}
-              labelStyle={{ color: 'var(--color-text-muted)' }}
-              itemStyle={{ color: 'var(--color-text)' }}
-              labelFormatter={(value) => formatShortDate(String(value))}
-            />
-            <Legend
-              iconType="circle"
-              iconSize={8}
-              wrapperStyle={{ fontSize: 12, color: 'var(--color-text-muted)' }}
-            />
-
-            <Bar
-              yAxisId="sets"
-              dataKey="setsCount"
-              name="Подходы"
-              fill="url(#statisticsSetsGradient)"
-              radius={[6, 6, 0, 0]}
-              maxBarSize={18}
-            />
-            <Bar
-              yAxisId="value"
-              dataKey="totalWeight"
-              name="Вес"
-              unit=" кг"
-              fill="url(#statisticsWeightGradient)"
-              radius={[6, 6, 0, 0]}
-              maxBarSize={18}
-            />
-            <Bar
-              yAxisId="value"
-              dataKey="averageQuality"
-              name="Качество"
-              unit=" %"
-              fill="url(#statisticsQualityGradient)"
-              radius={[6, 6, 0, 0]}
-              maxBarSize={18}
-            />
-          </BarChart>
-        </ResponsiveContainer>
+              <Line
+                yAxisId="sets"
+                type="monotone"
+                dataKey="setsCount"
+                name={t('chart.series.sets')}
+                stroke="var(--color-accent)"
+                strokeWidth={2.5}
+                dot={{ r: 3, fill: 'var(--color-accent)', strokeWidth: 0 }}
+                activeDot={{ r: 5 }}
+              />
+              <Line
+                yAxisId="value"
+                type="monotone"
+                dataKey="totalWeight"
+                name={t('chart.series.weight')}
+                stroke="var(--color-success)"
+                strokeWidth={2.5}
+                dot={{ r: 3, fill: 'var(--color-success)', strokeWidth: 0 }}
+                activeDot={{ r: 5 }}
+              />
+              <Line
+                yAxisId="value"
+                type="monotone"
+                dataKey="averageQuality"
+                name={t('chart.series.quality')}
+                stroke="#60a5fa"
+                strokeWidth={2.5}
+                dot={{ r: 3, fill: '#60a5fa', strokeWidth: 0 }}
+                activeDot={{ r: 5 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        )}
       </div>
     </section>
   )

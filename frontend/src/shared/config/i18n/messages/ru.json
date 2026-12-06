@@ -116,6 +116,56 @@
     "newWorkout": "Новая тренировка",
     "history": "История"
   },
+  "statistics": {
+    "title": "Статистика",
+    "activity": {
+      "title": "Активность",
+      "caption": "История тренировок за последний год.",
+      "activeDays": "{count, plural, one {# активный день} few {# активных дня} many {# активных дней} other {# активных дней}}",
+      "metrics": {
+        "totalWorkouts": "тренировок",
+        "daysWithLoad": "дней с нагрузкой",
+        "averagePerWeek": "в среднем за неделю"
+      },
+      "legend": {
+        "less": "Нет",
+        "more": "Была"
+      },
+      "months": ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+      "weekdays": ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
+    },
+    "exercise": {
+      "title": "Упражнение",
+      "caption": "Выберите упражнение, чтобы увидеть динамику.",
+      "libraryCount": "В библиотеке: {count}",
+      "notSelected": "Не выбрано",
+      "ariaLabel": "Выбор упражнения"
+    },
+    "chart": {
+      "emptyTitle": "Статистика упражнения",
+      "emptyText": "Выберите упражнение выше — здесь появится график подходов, веса и качества.",
+      "caption": "{count, plural, one {# тренировка} few {# тренировки} many {# тренировок} other {# тренировок}} в истории · динамика подходов, веса и качества",
+      "metrics": {
+        "sessions": "тренировок",
+        "bestWeight": "лучший вес",
+        "averageQuality": "среднее качество",
+        "weightValue": "{value} кг",
+        "qualityValue": "{value}%"
+      },
+      "series": {
+        "sets": "Подходы",
+        "weight": "Вес, кг",
+        "quality": "Качество, %"
+      },
+      "periods": {
+        "month": "Месяц",
+        "halfYear": "Полгода",
+        "year": "Год"
+      },
+      "periodLabel": "Период графика",
+      "noDataForPeriod": "Нет данных за выбранный период."
+    }
+  },
   "features": {
     "signIn": {
       "title": "Вход",

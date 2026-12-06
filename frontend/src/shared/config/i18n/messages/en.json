@@ -116,6 +116,56 @@
     "newWorkout": "New Workout",
     "history": "History"
   },
+  "statistics": {
+    "title": "Statistics",
+    "activity": {
+      "title": "Activity",
+      "caption": "Workout history over the last year.",
+      "activeDays": "{count, plural, one {# active day} other {# active days}}",
+      "metrics": {
+        "totalWorkouts": "workouts",
+        "daysWithLoad": "active days",
+        "averagePerWeek": "average per week"
+      },
+      "legend": {
+        "less": "None",
+        "more": "Workout"
+      },
+      "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    },
+    "exercise": {
+      "title": "Exercise",
+      "caption": "Choose an exercise to see its progress.",
+      "libraryCount": "Library: {count}",
+      "notSelected": "Not selected",
+      "ariaLabel": "Exercise selection"
+    },
+    "chart": {
+      "emptyTitle": "Exercise statistics",
+      "emptyText": "Choose an exercise above — the chart of sets, weight and quality will appear here.",
+      "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · sets, weight and quality dynamics",
+      "metrics": {
+        "sessions": "workouts",
+        "bestWeight": "best weight",
+        "averageQuality": "average quality",
+        "weightValue": "{value} kg",
+        "qualityValue": "{value}%"
+      },
+      "series": {
+        "sets": "Sets",
+        "weight": "Weight, kg",
+        "quality": "Quality, %"
+      },
+      "periods": {
+        "month": "Month",
+        "halfYear": "6 months",
+        "year": "Year"
+      },
+      "periodLabel": "Chart period",
+      "noDataForPeriod": "No data for the selected period."
+    }
+  },
   "features": {
     "signIn": {
       "title": "Sign in",

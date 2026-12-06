@@ -154,6 +154,11 @@ export const MOCK_ACTIVITY: Activity[] = [
   { date: '2026-12-06', count: 0, level: 0 },
 ]
 
+export const MOCK_ACTIVITY_LEVELS: Activity[] = MOCK_ACTIVITY.map((activity) => ({
+  ...activity,
+  level: activity.count > 0 ? 1 : 0,
+}))
+
 const makeSets = (
   prefix: string,
   restType: RestType,
