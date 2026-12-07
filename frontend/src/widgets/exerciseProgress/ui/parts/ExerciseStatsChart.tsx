@@ -17,7 +17,7 @@ import {
   MOCK_EXERCISE_TYPES,
   getExerciseChartData,
   type ExerciseSlug,
-} from '../../model/mockData'
+} from '@/_pages/statisticsPage/model/mockData'
 
 import styles from './ExerciseStatsChart.module.scss'
 

@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl'
 
-import { MOCK_EXERCISE_TYPES, type ExerciseSlug } from '../../model/mockData'
+import { MOCK_EXERCISE_TYPES, type ExerciseSlug } from '@/_pages/statisticsPage/model/mockData'
 
 import styles from './ExerciseSelect.module.scss'
 
