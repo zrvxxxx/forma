@@ -11,8 +11,7 @@ import styles from './ActivityCalendar.module.scss'
 const DARK_THEME = ['#1b1b1b', '#8b5cf6']
 const LIGHT_THEME = ['#ebedf0', '#8b5cf6']
 
-const ActivityCalendar = async () => {
-
+const ActivityCalendar = () => {
   const t = useTranslations('statistics')
   const { resolvedTheme } = useTheme()
 
