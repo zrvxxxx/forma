@@ -111,7 +111,16 @@ export class WorkoutsService {
     return workout
   }
 
-  async getUserExercises(userId: string) {
-    return await this.repository.getExercises(userId)
+  async getUserExercises(userId: string, lang: 'en' | 'ru') {
+    const exerciseTranslations = (await this.exercises.get(lang)) as {
+      slug: string
+      name: string
+    }[]
+
+    const exercises = await this.repository.getExercises(userId)
+
+    return exercises.map(exercise => {
+      return exerciseTranslations.find((e) => e.slug = exercise.slug)
+    })
   }
 }

@@ -14,11 +14,11 @@ export class UsersController {
   async getMyExercises(@Query() query: GetMyExercises, @Session() session: Record<string, string>) {
     const userId = session.userId
 
-    const exercises = await this.service.getExercises(userId)
-    console.log(exercises)
+    const exercises = await this.service.getExercises(userId, query.lang)
 
     return {
-      success: true
+      success: true,
+      data: exercises
     }
   }
 }

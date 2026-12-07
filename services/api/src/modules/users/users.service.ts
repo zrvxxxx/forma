@@ -28,7 +28,7 @@ export class UsersService {
     return await this.repository.findByName(name)
   }
 
-  async getExercises(userId: string) {
-    return await this.workouts.getUserExercises(userId)
+  async getExercises(userId: string, lang: 'en' | 'ru') {
+    return await this.workouts.getUserExercises(userId, lang)
   }
 }

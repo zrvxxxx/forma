@@ -125,6 +125,6 @@ export class WorkoutsRepository {
       ORDER BY e.slug
     `
     const { rows } = await this.db.query(query, [userId])
-    return rows as { slug: string }[]
+    return rows as { slug: string }[] || []
   }
 }
