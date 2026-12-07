@@ -110,4 +110,8 @@ export class WorkoutsService {
     this.logger.info({ userId, workoutId: workout.id }, 'Workout created')
     return workout
   }
+
+  async getUserExercises(userId: string) {
+    return await this.repository.getExercises(userId)
+  }
 }

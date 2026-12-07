@@ -114,4 +114,17 @@ export class WorkoutsRepository {
       client.release()
     }
   }
+
+  async getExercises(userId: string) {
+    const query = `
+      SELECT DISTINCT
+        e.slug
+      FROM exercises e
+      JOIN workouts w ON e.workout_id = w.id
+      WHERE w.owner_id = $1
+      ORDER BY e.slug
+    `
+    const { rows } = await this.db.query(query, [userId])
+    return rows as { slug: string }[]
+  }
 }
