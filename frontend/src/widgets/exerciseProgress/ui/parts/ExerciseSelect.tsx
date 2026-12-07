@@ -20,8 +20,6 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
 
   if (!data) {return null}
 
-  console.log(data)
-
   return (
     <section className={styles.card}>
       <div className={styles.header}>

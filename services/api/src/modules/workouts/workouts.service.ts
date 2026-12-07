@@ -120,7 +120,7 @@ export class WorkoutsService {
     const exercises = await this.repository.getExercises(userId)
 
     return exercises.map(exercise => {
-      return exerciseTranslations.find((e) => e.slug = exercise.slug)
+      return exerciseTranslations.find((e) => e.slug === exercise.slug)
     })
   }
 }
