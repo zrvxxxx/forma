@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common'
 
-import { WorkoutsService } from '../workouts/workouts.service.js'
+import { WorkoutsModule } from '../workouts/workouts.module.js'
 
 import { UsersController } from './users.controller.js'
 import { UsersRepository } from './users.repository.js'
 import { UsersService } from './users.service.js'
 
 @Module({
-  imports: [WorkoutsService],
+  imports: [WorkoutsModule],
   controllers: [UsersController],
   providers: [UsersService, UsersRepository],
   exports: [UsersService],
