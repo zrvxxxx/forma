@@ -134,7 +134,7 @@ export class WorkoutsRepository {
         to_char(performed_on, 'YYYY-MM-DD') AS date
         FROM workouts
       WHERE owner_id = $1
-      ORDER BY performed_on DESC
+      ORDER BY date DESC
     `
     const { rows } = await this.db.query(query, [userId])
     return rows as { date: string }[] | []
