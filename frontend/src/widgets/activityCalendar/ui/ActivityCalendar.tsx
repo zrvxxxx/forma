@@ -2,9 +2,12 @@
 
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
+import { useMemo } from 'react'
 import { ActivityCalendar as ActivityCalendarLib } from 'react-activity-calendar'
 
-import { MOCK_ACTIVITY, MOCK_ACTIVITY_LEVELS } from '@/_pages/statisticsPage/model/mockData'
+import { MOCK_ACTIVITY } from '@/_pages/statisticsPage/model/mockData'
+
+import useMyWorkoutDatesQuery from '../model/useMyWorkoutDatesQuery'
 
 import styles from './ActivityCalendar.module.scss'
 
@@ -15,11 +18,27 @@ const ActivityCalendar = () => {
   const t = useTranslations('statistics')
   const { resolvedTheme } = useTheme()
 
+  const { data } = useMyWorkoutDatesQuery()
+
+  const calendarData = useMemo(() => {
+    if (!data) {
+      return []
+    }
+
+    return data.map(({ date }) => ({
+      date,
+      count: 5,
+      level: 1
+    })) 
+  }, [data])
+
   const months = t.raw('activity.months') as string[]
   const weekdays = t.raw('activity.weekdays') as string[]
   const totalWorkouts = MOCK_ACTIVITY.reduce((sum, activity) => sum + activity.count, 0)
   const activeDays = MOCK_ACTIVITY.filter((activity) => activity.count > 0).length
   const averagePerWeek = Math.round(totalWorkouts / 52)
+
+  if (!data) {return null}
 
   return (
     <section className={styles.card}>
@@ -52,7 +71,7 @@ const ActivityCalendar = () => {
 
       <div className={styles.calendar}>
         <ActivityCalendarLib
-          data={MOCK_ACTIVITY_LEVELS}
+          data={calendarData}
           blockSize={11}
           blockMargin={3}
           blockRadius={3}

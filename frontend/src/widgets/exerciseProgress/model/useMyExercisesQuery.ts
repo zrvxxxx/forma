@@ -17,7 +17,7 @@ const useMyExercisesQuery = () => {
   const locale = useLocale() as Locale
 
   return useQuery({
-    queryKey: ['exercises', 'my'],
+    queryKey: ['exercises', 'me'],
     queryFn: () => getMyExercises(locale),
   })
 }

@@ -131,12 +131,12 @@ export class WorkoutsRepository {
   async getDates(userId: string) {
     const query = `
       SELECT DISTINCT 
-        performed_on AS "performedOn"
-      FROM workouts
+        to_char(performed_on, 'YYYY-MM-DD') AS date
+        FROM workouts
       WHERE owner_id = $1
       ORDER BY performed_on DESC
     `
     const { rows } = await this.db.query(query, [userId])
-    return rows as { performedOn: string }[] | []
+    return rows as { date: string }[] | []
   }
 }
