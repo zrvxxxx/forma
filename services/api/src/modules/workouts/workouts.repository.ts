@@ -127,4 +127,16 @@ export class WorkoutsRepository {
     const { rows } = await this.db.query(query, [userId])
     return rows as { slug: string }[] || []
   }
+
+  async getDates(userId: string) {
+    const query = `
+      SELECT DISTINCT 
+        performed_on AS "performedOn"
+      FROM workouts
+      WHERE owner_id = $1
+      ORDER BY performed_on DESC
+    `
+    const { rows } = await this.db.query(query, [userId])
+    return rows as { performedOn: string }[] | []
+  }
 }

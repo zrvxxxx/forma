@@ -1,4 +1,4 @@
-import { Controller, Get, Query, Session, UseGuards } from "@nestjs/common";
+import { Controller, Get, HttpCode, Query, Session, UseGuards } from "@nestjs/common";
 
 import { SessionAuthGuard } from "#guards/session-auth.js";
 
@@ -10,6 +10,7 @@ export class UsersController {
   constructor(private readonly service: UsersService) {}
 
   @UseGuards(SessionAuthGuard)
+  @HttpCode(200)
   @Get('me/exercises')
   async getMyExercises(@Query() query: GetMyExercises, @Session() session: Record<string, string>) {
     const userId = session.userId

@@ -123,4 +123,8 @@ export class WorkoutsService {
       return exerciseTranslations.find((e) => e.slug === exercise.slug)
     })
   }
+
+  async getDates(userId: string) {
+    return this.repository.getDates(userId)
+  }
 }

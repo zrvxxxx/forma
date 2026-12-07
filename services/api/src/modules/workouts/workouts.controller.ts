@@ -25,6 +25,20 @@ export class WorkoutsController {
     }
   }
 
+  @UseGuards(SessionAuthGuard)
+  @HttpCode(200)
+  @Get('dates')
+  async getMyDates(@Session() session: Record<string, string>) {
+    const userId = session.userId
+
+    const dates = await this.service.getDates(userId)
+
+    return {
+      success: true,
+      data: dates
+    }
+  }
+
   @Idempotent()
   @UseGuards(SessionAuthGuard)
   @HttpCode(201)
