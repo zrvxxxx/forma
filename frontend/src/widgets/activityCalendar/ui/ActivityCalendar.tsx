@@ -2,16 +2,16 @@
 
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
-import { ActivityCalendar } from 'react-activity-calendar'
+import { ActivityCalendar as ActivityCalendarLib } from 'react-activity-calendar'
 
-import { MOCK_ACTIVITY, MOCK_ACTIVITY_LEVELS } from '../../model/mockData'
+import { MOCK_ACTIVITY, MOCK_ACTIVITY_LEVELS } from '@/_pages/statisticsPage/model/mockData'
 
-import styles from './ActivityCalendarCard.module.scss'
+import styles from './ActivityCalendar.module.scss'
 
 const DARK_THEME = ['#1b1b1b', '#8b5cf6']
 const LIGHT_THEME = ['#ebedf0', '#8b5cf6']
 
-const ActivityCalendarCard = () => {
+const ActivityCalendar = () => {
   const t = useTranslations('statistics')
   const { resolvedTheme } = useTheme()
 
@@ -51,7 +51,7 @@ const ActivityCalendarCard = () => {
       </div>
 
       <div className={styles.calendar}>
-        <ActivityCalendar
+        <ActivityCalendarLib
           data={MOCK_ACTIVITY_LEVELS}
           blockSize={11}
           blockMargin={3}
@@ -78,4 +78,4 @@ const ActivityCalendarCard = () => {
   )
 }
 
-export default ActivityCalendarCard
+export default ActivityCalendar

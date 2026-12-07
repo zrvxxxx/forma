@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl'
 
 import { Container, Header } from '@/shared/ui'
+import ActivityCalendar from '@/widgets/activityCalendar'
 import ExerciseProgress from '@/widgets/exerciseProgress'
 
-import ActivityCalendarCard from './parts/ActivityCalendarCard'
 import styles from './StatisticsPage.module.scss'
 
 const StatisticsPage = () => {
@@ -16,7 +16,7 @@ const StatisticsPage = () => {
         <Header title={t('title')} href="/" />
 
         <div className={styles.content}>
-          <ActivityCalendarCard />
+          <ActivityCalendar />
           <ExerciseProgress />
         </div>
       </Container>
