@@ -8,38 +8,7 @@ export function syncCsrfToken(token: string | null) {
   csrfToken = token ?? ''
 }
 
-type QueryValue = string | number | boolean | null | undefined
-type QueryParams = string | Record<string, QueryValue | QueryValue[]>
-
-const buildQueryString = (query?: QueryParams): string => {
-  if (!query) {return ''}
-  if (typeof query === 'string') {return query.replace(/^\?/, '')}
-
-  const params = new URLSearchParams()
-
-  Object.entries(query).forEach(([key, value]) => {
-    if (value === undefined || value === null || value === '') {return}
-
-    if (Array.isArray(value)) {
-      value.forEach((item) => {
-        if (item !== undefined && item !== null && item !== '') {
-          params.append(key, String(item))
-        }
-      })
-    } else {
-      params.append(key, String(value))
-    }
-  })
-
-  return params.toString()
-}
-
-const api = async (
-  path: string,
-  options?: RequestInit,
-  query?: QueryParams,
-  timeout = 10000
-) => {
+const api = async (path: string, options?: RequestInit, timeout = 10000) => {
   const method = (options?.method || 'GET').toUpperCase()
   const isMutating = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)
 
@@ -63,11 +32,8 @@ const api = async (
     config.body = options.body
   }
 
-  const queryString = buildQueryString(query)
-  const url = `/api/v1/${path}${queryString ? `?${queryString}` : ''}`
-
   try {
-    const res = await fetch(url, config)
+    const res = await fetch(`/api/v1/${path}`, config)
     const contentType = res.headers.get('content-type') || ''
 
     if (!contentType.includes('application/json')) {

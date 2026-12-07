@@ -1,8 +1,10 @@
 'use client'
 
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 
-import { MOCK_EXERCISE_TYPES, type ExerciseSlug } from '@/_pages/statisticsPage/model/mockData'
+import { type ExerciseSlug } from '@/_pages/statisticsPage/model/mockData'
+
+import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
 import styles from './ExerciseSelect.module.scss'
 
@@ -13,7 +15,12 @@ interface ExerciseSelectProps {
 
 const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
   const t = useTranslations('statistics')
-  const locale = useLocale()
+
+  const { data } = useMyExercisesQuery()
+
+  if (!data) {return null}
+
+  console.log(data)
 
   return (
     <section className={styles.card}>
@@ -24,7 +31,7 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
         </div>
 
         <span className={styles.badge}>
-          {t('exercise.libraryCount', { count: MOCK_EXERCISE_TYPES.length })}
+          {t('exercise.libraryCount', { count: data.length })}
         </span>
       </div>
 
@@ -36,9 +43,9 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
           onChange={(event) => onChange(event.target.value as ExerciseSlug | '')}
         >
           <option value="">{t('exercise.notSelected')}</option>
-          {MOCK_EXERCISE_TYPES.map((exercise) => (
+          {data.map((exercise) => (
             <option key={exercise.slug} value={exercise.slug}>
-              {locale === 'en' ? exercise.nameEn : exercise.nameRu}
+              {exercise.name}
             </option>
           ))}
         </select>
