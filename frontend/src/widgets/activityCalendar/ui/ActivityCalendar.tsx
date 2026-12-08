@@ -73,6 +73,22 @@ const ActivityCalendar = () => {
         </span>
       </div>
 
+      <div className={styles.years}>
+        {years.map((year) => (
+          <button
+            key={year}
+            type="button"
+            className={`${styles.yearButton} ${
+              activeYear === year ? styles.yearButtonActive : ''
+            }`}
+            aria-pressed={activeYear === year}
+            onClick={() => setSelectedYear(year)}
+          >
+            {year}
+          </button>
+        ))}
+      </div>
+
       <div className={styles.metrics}>
         <div className={styles.metric}>
           <span className={styles.metricValue}>{totalWorkouts}</span>

@@ -65,6 +65,51 @@
   box-shadow: 0 0 10px var(--color-success);
 }
 
+.years {
+  display: flex;
+  gap: 2px;
+
+  width: fit-content;
+  margin-top: 16px;
+  padding: 3px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-pill;
+
+  background-color: var(--color-background);
+}
+
+.yearButton {
+  padding: 7px 11px;
+
+  border-radius: v.$radius-pill;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  @include m.transition(color, background-color);
+
+  @include m.hover {
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    box-shadow: v.$focus-ring;
+  }
+}
+
+.yearButtonActive {
+  background-color: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
