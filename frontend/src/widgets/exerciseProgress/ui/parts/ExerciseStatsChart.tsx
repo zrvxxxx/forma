@@ -35,6 +35,8 @@ const PERIOD_DAYS: Record<StatsPeriod, number> = {
   year: 365,
 }
 
+const MIN_STATS_DAYS = 5
+
 type SeriesKey = 'repetitions' | 'weight' | 'efficiency' | 'time'
 
 interface SeriesDefinition {
@@ -110,7 +112,10 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     [history],
   )
 
-  if (!exercise || data.length === 0) {
+  const sessionDays = new Set(data.map((point) => point.date)).size
+  const isEmpty = !exercise || data.length === 0
+
+  if (isEmpty || sessionDays < MIN_STATS_DAYS) {
     return (
       <section className={`${styles.card} ${styles.placeholder}`}>
         <span className={styles.placeholderIcon} aria-hidden="true">
@@ -131,8 +136,12 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
           </svg>
         </span>
 
-        <h2 className={styles.placeholderTitle}>{t('chart.emptyTitle')}</h2>
-        <p className={styles.placeholderText}>{t('chart.emptyText')}</p>
+        <h2 className={styles.placeholderTitle}>
+          {isEmpty ? t('chart.emptyTitle') : t('chart.notEnoughTitle')}
+        </h2>
+        <p className={styles.placeholderText}>
+          {isEmpty ? t('chart.emptyText') : t('chart.notEnoughText')}
+        </p>
       </section>
     )
   }
@@ -163,9 +172,11 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const seriesDescription = hoveredSeriesDefinition
     ? t(hoveredSeriesDefinition.descriptionKey)
     : t('chart.legendHint')
-  const lastDate = data[data.length - 1].date
-  const periodStart = shiftDate(lastDate, -PERIOD_DAYS[period])
-  const visibleData = data.filter((point) => point.date >= periodStart)
+  const today = new Date().toISOString().slice(0, 10)
+  const periodStart = shiftDate(today, -PERIOD_DAYS[period])
+  const visibleData = data.filter(
+    (point) => point.date >= periodStart && point.date <= today,
+  )
 
   const repetitionsDomainMax = getPaddedMax(
     Math.max(...visibleData.map((point) => point.totalRepetitions)),

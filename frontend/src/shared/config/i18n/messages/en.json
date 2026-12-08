@@ -157,6 +157,8 @@
     "chart": {
       "emptyTitle": "Exercise statistics",
       "emptyText": "Choose an exercise above — the chart of repetitions, average weight, efficiency and time will appear here.",
+      "notEnoughTitle": "Not enough data",
+      "notEnoughText": "To show statistics, complete the exercise on at least 5 different days.",
       "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · repetitions, average weight, efficiency and time dynamics",
       "metrics": {
         "sessions": "workouts",

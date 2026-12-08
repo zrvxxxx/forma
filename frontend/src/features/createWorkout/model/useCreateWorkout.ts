@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -51,6 +51,7 @@ const getExercises = (workout: Workout) => {
 const useCreateWorkout = (workout: Workout, getControls: (slug: SlugTypes) => Controls | null) => {
   const router = useRouter()
   const t = useTranslations('common')
+  const queryClient = useQueryClient()
 
   const key = useIdempotentKey()
 
@@ -81,6 +82,8 @@ const useCreateWorkout = (workout: Workout, getControls: (slug: SlugTypes) => Co
     onSuccess: () => {
       router.push('/')
       setIsSubmitting(false)
+      queryClient.invalidateQueries({ queryKey: ['exercises', 'me'] })
+      workout.exercises.forEach(e => queryClient.invalidateQueries({ queryKey: ['exercise', 'me', e.slug] }))
     },
     onError: (err: ApiError) => {
       const message = (() => {

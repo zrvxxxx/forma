@@ -14,8 +14,10 @@ const getMyExerciseHistory = async (exerciseSlug: string) => {
 }
 
 const useMyExerciseHistoryQuery = (exerciseSlug: string) => useQuery({
-  queryKey: ['exercise', 'my', exerciseSlug],
-  queryFn: exerciseSlug ? () => getMyExerciseHistory(exerciseSlug) : skipToken
+  queryKey: ['exercise', 'me', exerciseSlug],
+  queryFn: exerciseSlug ? () => getMyExerciseHistory(exerciseSlug) : skipToken,
+  staleTime: 1000 * 60 * 30, 
+  gcTime: 1000 * 60 * 60,
 })
 
 export default useMyExerciseHistoryQuery
