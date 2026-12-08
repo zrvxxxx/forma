@@ -1,17 +1,8 @@
-import { skipToken, useQuery } from "@tanstack/react-query";
+import { skipToken, useQuery } from '@tanstack/react-query'
 
-import exerciseApi from "@/entities/exercise/api/exerciseApi";
+import exerciseApi from '@/entities/exercise/api/exerciseApi'
 
-interface Data {
-  date: string;
-  restType: string;
-  restTime: number | null;
-  sets: {
-    weight: number | null;
-    repetitions: number | null;
-    restTime: number | null;
-  }[];
-}
+import type { ExerciseHistorySession } from './exerciseChartData'
 
 const getMyExerciseHistory = async (exerciseSlug: string) => {
   const { success, data } = await exerciseApi.getHistory(exerciseSlug)
@@ -19,7 +10,7 @@ const getMyExerciseHistory = async (exerciseSlug: string) => {
     return undefined
   }
 
-  return data as Data
+  return data as ExerciseHistorySession[]
 }
 
 const useMyExerciseHistoryQuery = (exerciseSlug: string) => useQuery({

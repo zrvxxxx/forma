@@ -1,6 +1,6 @@
 'use client'
 
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import {
   CartesianGrid,
@@ -13,17 +13,16 @@ import {
 } from 'recharts'
 
 import {
-  MOCK_DIAMOND_PUSH_UP_SESSIONS,
-  MOCK_EXERCISE_TYPES,
   getExerciseChartData,
-  normalizeDiamondPushUpSessions,
-  type ExerciseSlug,
-} from '@/_pages/statisticsPage/model/mockData'
+  normalizeExerciseHistorySessions,
+} from '../../model/exerciseChartData'
+import useMyExerciseHistoryQuery from '../../model/useMyExerciseHistoryQuery'
+import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
 import styles from './ExerciseStatsChart.module.scss'
 
 interface ExerciseStatsChartProps {
-  slug: ExerciseSlug | ''
+  slug: string
 }
 
 type StatsPeriod = 'month' | 'halfYear' | 'year'
@@ -95,18 +94,16 @@ const shiftDate = (isoDate: string, days: number) => {
 
 const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const t = useTranslations('statistics')
-  const locale = useLocale()
+  const { data: exercises } = useMyExercisesQuery()
+  const { data: history } = useMyExerciseHistoryQuery(slug)
   const [period, setPeriod] = useState<StatsPeriod>('year')
   const [hiddenSeries, setHiddenSeries] = useState<Set<SeriesKey>>(() => new Set())
   const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
 
-  const exercise = MOCK_EXERCISE_TYPES.find((option) => option.slug === slug)
+  const exercise = exercises?.find((option) => option.slug === slug)
   const data = useMemo(
-    () =>
-      slug === 'diamond-push-up'
-        ? getExerciseChartData(normalizeDiamondPushUpSessions(MOCK_DIAMOND_PUSH_UP_SESSIONS))
-        : [],
-    [slug],
+    () => getExerciseChartData(normalizeExerciseHistorySessions(history ?? [])),
+    [history],
   )
 
   if (!exercise || data.length === 0) {
@@ -192,7 +189,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     <section className={styles.card}>
       <div className={styles.header}>
         <div>
-          <h2 className={styles.title}>{locale === 'en' ? exercise.nameEn : exercise.nameRu}</h2>
+          <h2 className={styles.title}>{exercise.name}</h2>
           <p className={styles.caption}>{t('chart.caption', { count: sessionsCount })}</p>
         </div>
 

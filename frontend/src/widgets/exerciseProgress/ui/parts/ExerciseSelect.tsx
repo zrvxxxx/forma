@@ -2,15 +2,13 @@
 
 import { useTranslations } from 'next-intl'
 
-import { type ExerciseSlug } from '@/_pages/statisticsPage/model/mockData'
-
 import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
 import styles from './ExerciseSelect.module.scss'
 
 interface ExerciseSelectProps {
-  value: ExerciseSlug | ''
-  onChange: (value: ExerciseSlug | '') => void
+  value: string
+  onChange: (value: string) => void
 }
 
 const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
@@ -38,7 +36,7 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
           className={styles.select}
           value={value}
           aria-label={t('exercise.ariaLabel')}
-          onChange={(event) => onChange(event.target.value as ExerciseSlug | '')}
+          onChange={(event) => onChange(event.target.value)}
         >
           <option value="">{t('exercise.notSelected')}</option>
           {data.map((exercise) => (
