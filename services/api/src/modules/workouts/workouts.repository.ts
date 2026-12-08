@@ -115,7 +115,7 @@ export class WorkoutsRepository {
     }
   }
 
-  async getExercises(userId: string) {
+  async getExercises(userId: string, exerciseSlug: string) {
     const query = `
       SELECT
         to_char(w.performed_on, 'YYYY-MM-DD') AS date,
@@ -138,9 +138,10 @@ export class WorkoutsRepository {
       WHERE w.performed_on >= CURRENT_DATE - INTERVAL '1 year'
       AND w.performed_on <= CURRENT_DATE
       AND w.owner_id = $1
+      AND e.slug = $2
       ORDER BY w.performed_on DESC, e.position;
     `
-    const { rows } = await this.db.query(query, [userId])
+    const { rows } = await this.db.query(query, [userId, exerciseSlug])
     return rows as {
       date: string
       slug: string

@@ -9,6 +9,10 @@ const exerciseApi = {
   async getMy(lang: Locale) {
     return await api(`users/me/exercises?lang=${lang}`)
   },
+
+  async getHistory() {
+    return await api('workouts/exercises')
+  }
 }
 
 export default exerciseApi

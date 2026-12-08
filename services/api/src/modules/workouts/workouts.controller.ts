@@ -4,6 +4,7 @@ import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
 
 import { CreateWorkout } from './dto/create-workout.js'
+import { GetExercises } from './dto/get-exercises.js'
 import { GetWorkouts } from './dto/get-workouts.js'
 import { WorkoutsService } from './workouts.service.js'
 
@@ -42,10 +43,10 @@ export class WorkoutsController {
   @UseGuards(SessionAuthGuard)
   @HttpCode(200)
   @Get('exercises')
-  async getExercises(@Session() session: Record<string, string>) {
+  async getExercises(@Query() dto: GetExercises, @Session() session: Record<string, string>) {
     const userId = session.userId
 
-    const exercises = await this.service.getExercises(userId)
+    const exercises = await this.service.getExercises(userId, dto.slug)
 
     return {
       success: true,

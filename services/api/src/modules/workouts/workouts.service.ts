@@ -98,8 +98,8 @@ export class WorkoutsService {
     return { workouts: newWorkouts }
   }
 
-  async getExercises(userId: string) {
-    const exercises = await this.repository.getExercises(userId)
+  async getExercises(userId: string, exerciseSlug: string) {
+    const exercises = await this.repository.getExercises(userId, exerciseSlug)
 
     return exercises.map((session) => ({
       date: session.date,
