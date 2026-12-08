@@ -9,7 +9,7 @@ import { Register } from './users.types.js'
 export class UsersService {
   constructor(
     private readonly repository: UsersRepository,
-    private readonly workouts: WorkoutsService
+    private readonly workouts: WorkoutsService,
   ) {}
 
   async getById(userId: string) {

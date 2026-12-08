@@ -117,6 +117,41 @@ export class WorkoutsRepository {
 
   async getExercises(userId: string) {
     const query = `
+      SELECT
+        to_char(w.performed_on, 'YYYY-MM-DD') AS date,
+        e.slug AS slug,
+        e.rest_type AS "restType",
+        e.rest_time AS "restTime",
+        COALESCE((
+          SELECT json_agg(
+            json_build_object(
+                'weight', s.weight,
+                'repetitions', s.repetitions,
+                'restTime', s.rest_time
+            ) ORDER BY s.position
+          )
+          FROM sets s
+          WHERE s.exercise_id = e.id
+        ), '[]'::json) AS sets
+      FROM workouts w
+      JOIN exercises e ON e.workout_id = w.id
+      WHERE w.performed_on >= CURRENT_DATE - INTERVAL '1 year'
+      AND w.performed_on <= CURRENT_DATE
+      AND w.owner_id = $1
+      ORDER BY w.performed_on DESC, e.position;
+    `
+    const { rows } = await this.db.query(query, [userId])
+    return rows as {
+      date: string
+      slug: string
+      restType: string
+      restTime: number | null
+      sets: { weight: number | null; repetitions: number | null; restTime: number | null }[]
+    }[]
+  }
+
+  async getExerciseSlugs(userId: string) {
+    const query = `
       SELECT DISTINCT
         e.slug
       FROM exercises e
@@ -125,7 +160,7 @@ export class WorkoutsRepository {
       ORDER BY e.slug
     `
     const { rows } = await this.db.query(query, [userId])
-    return rows as { slug: string }[] || []
+    return (rows as { slug: string }[]) || []
   }
 
   async getDates(userId: string) {

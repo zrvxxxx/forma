@@ -35,7 +35,21 @@ export class WorkoutsController {
 
     return {
       success: true,
-      data: dates
+      data: dates,
+    }
+  }
+
+  @UseGuards(SessionAuthGuard)
+  @HttpCode(200)
+  @Get('exercises')
+  async getExercises(@Session() session: Record<string, string>) {
+    const userId = session.userId
+
+    const exercises = await this.service.getExercises(userId)
+
+    return {
+      success: true,
+      data: exercises,
     }
   }
 

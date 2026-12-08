@@ -98,6 +98,38 @@ export class WorkoutsService {
     return { workouts: newWorkouts }
   }
 
+  async getExercises(userId: string) {
+    const exercises = await this.repository.getExercises(userId)
+
+    return exercises.map((session) => ({
+      date: session.date,
+      restType: session.restType,
+      restTime: session.restTime,
+      sets: session.sets.map((set) => ({
+        weight: set.weight,
+        repetitions: set.repetitions ?? 0,
+        restTime: set.restTime,
+      })),
+    }))
+  }
+
+  async getUserExercises(userId: string, lang: 'en' | 'ru') {
+    const exerciseTranslations = (await this.exercises.get(lang)) as {
+      slug: string
+      name: string
+    }[]
+
+    const exercises = await this.repository.getExerciseSlugs(userId)
+
+    return exercises.map((exercise) => {
+      return exerciseTranslations.find((e) => e.slug === exercise.slug)
+    })
+  }
+
+  async getDates(userId: string) {
+    return this.repository.getDates(userId)
+  }
+
   async create(userId: string, data: CreateWorkout) {
     const slugs = await this.exercises.getSlugs()
 
@@ -109,22 +141,5 @@ export class WorkoutsService {
 
     this.logger.info({ userId, workoutId: workout.id }, 'Workout created')
     return workout
-  }
-
-  async getUserExercises(userId: string, lang: 'en' | 'ru') {
-    const exerciseTranslations = (await this.exercises.get(lang)) as {
-      slug: string
-      name: string
-    }[]
-
-    const exercises = await this.repository.getExercises(userId)
-
-    return exercises.map(exercise => {
-      return exerciseTranslations.find((e) => e.slug === exercise.slug)
-    })
-  }
-
-  async getDates(userId: string) {
-    return this.repository.getDates(userId)
   }
 }

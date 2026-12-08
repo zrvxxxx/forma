@@ -1,9 +1,9 @@
-import { Controller, Get, HttpCode, Query, Session, UseGuards } from "@nestjs/common";
+import { Controller, Get, HttpCode, Query, Session, UseGuards } from '@nestjs/common'
 
-import { SessionAuthGuard } from "#guards/session-auth.js";
+import { SessionAuthGuard } from '#guards/session-auth.js'
 
-import { GetMyExercises } from "./dto/get-my-exercises.js";
-import { UsersService } from "./users.service.js";
+import { GetMyExercises } from './dto/get-my-exercises.js'
+import { UsersService } from './users.service.js'
 
 @Controller('users')
 export class UsersController {
@@ -19,7 +19,7 @@ export class UsersController {
 
     return {
       success: true,
-      data: exercises
+      data: exercises,
     }
   }
 }
