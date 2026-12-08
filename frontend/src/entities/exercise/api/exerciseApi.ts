@@ -10,8 +10,8 @@ const exerciseApi = {
     return await api(`users/me/exercises?lang=${lang}`)
   },
 
-  async getHistory() {
-    return await api('workouts/exercises')
+  async getHistory(exerciseSlug: string) {
+    return await api(`workouts/exercises?slug=${exerciseSlug}`)
   }
 }
 
