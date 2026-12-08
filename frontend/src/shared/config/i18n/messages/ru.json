@@ -123,8 +123,8 @@
       "caption": "История тренировок за последний год.",
       "activeDays": "{count, plural, one {# активный день} few {# активных дня} many {# активных дней} other {# активных дней}}",
       "metrics": {
-        "totalWorkouts": "тренировок",
-        "daysWithLoad": "дней с нагрузкой",
+        "totalActiveDays": "дней с тренировками",
+        "yearWorkouts": "тренировок за год",
         "averagePerWeek": "в среднем за неделю"
       },
       "legend": {

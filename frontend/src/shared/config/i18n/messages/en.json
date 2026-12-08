@@ -123,8 +123,8 @@
       "caption": "Workout history over the last year.",
       "activeDays": "{count, plural, one {# active day} other {# active days}}",
       "metrics": {
-        "totalWorkouts": "workouts",
-        "daysWithLoad": "active days",
+        "totalActiveDays": "workout days",
+        "yearWorkouts": "workouts per year",
         "averagePerWeek": "average per week"
       },
       "legend": {

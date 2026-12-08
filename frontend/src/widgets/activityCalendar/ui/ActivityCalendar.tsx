@@ -5,8 +5,6 @@ import { useTheme } from 'next-themes'
 import { useMemo, useState } from 'react'
 import { ActivityCalendar as ActivityCalendarLib } from 'react-activity-calendar'
 
-import { MOCK_ACTIVITY } from '@/_pages/statisticsPage/model/mockData'
-
 import useMyWorkoutDatesQuery from '../model/useMyWorkoutDatesQuery'
 
 import styles from './ActivityCalendar.module.scss'
@@ -51,9 +49,15 @@ const ActivityCalendar = () => {
 
   const months = t.raw('activity.months') as string[]
   const weekdays = t.raw('activity.weekdays') as string[]
-  const totalWorkouts = MOCK_ACTIVITY.reduce((sum, activity) => sum + activity.count, 0)
-  const activeDays = MOCK_ACTIVITY.filter((activity) => activity.count > 0).length
-  const averagePerWeek = Math.round(totalWorkouts / 52)
+  const totalActiveDays = data?.length ?? 0
+  const yearWorkouts = useMemo(() => {
+    if (!data || !activeYear) {
+      return 0
+    }
+
+    return data.filter(({ date }) => date.startsWith(activeYear)).length
+  }, [data, activeYear])
+  const averagePerWeek = Math.round(yearWorkouts / 52)
 
   if (!data) {
     return null
@@ -69,7 +73,7 @@ const ActivityCalendar = () => {
 
         <span className={styles.streak}>
           <span className={styles.streakDot} aria-hidden="true" />
-          {t('activity.activeDays', { count: activeDays })}
+          {t('activity.activeDays', { count: totalActiveDays })}
         </span>
       </div>
 
@@ -91,12 +95,12 @@ const ActivityCalendar = () => {
 
       <div className={styles.metrics}>
         <div className={styles.metric}>
-          <span className={styles.metricValue}>{totalWorkouts}</span>
-          <span className={styles.metricLabel}>{t('activity.metrics.totalWorkouts')}</span>
+          <span className={styles.metricValue}>{totalActiveDays}</span>
+          <span className={styles.metricLabel}>{t('activity.metrics.totalActiveDays')}</span>
         </div>
         <div className={styles.metric}>
-          <span className={styles.metricValue}>{activeDays}</span>
-          <span className={styles.metricLabel}>{t('activity.metrics.daysWithLoad')}</span>
+          <span className={styles.metricValue}>{yearWorkouts}</span>
+          <span className={styles.metricLabel}>{t('activity.metrics.yearWorkouts')}</span>
         </div>
         <div className={styles.metric}>
           <span className={styles.metricValue}>{averagePerWeek}</span>
