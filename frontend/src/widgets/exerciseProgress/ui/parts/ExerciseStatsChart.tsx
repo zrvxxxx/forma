@@ -94,10 +94,35 @@ const shiftDate = (isoDate: string, days: number) => {
   return date.toISOString().slice(0, 10)
 }
 
+const ChartPlaceholder = ({ title, text }: { title: string; text: string }) => (
+  <section className={`${styles.card} ${styles.placeholder}`}>
+    <span className={styles.placeholderIcon} aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width={24}
+        height={24}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M3 3v18h18" />
+        <path d="M7 16v-5" />
+        <path d="M12 16V7" />
+        <path d="M17 16v-8" />
+      </svg>
+    </span>
+
+    <h2 className={styles.placeholderTitle}>{title}</h2>
+    <p className={styles.placeholderText}>{text}</p>
+  </section>
+)
+
 const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const t = useTranslations('statistics')
   const { data: exercises } = useMyExercisesQuery()
-  const { data: history } = useMyExerciseHistoryQuery(slug)
+  const { data: history, isPending } = useMyExerciseHistoryQuery(slug)
   const [period, setPeriod] = useState<StatsPeriod>('year')
   const [hiddenSeries, setHiddenSeries] = useState<Set<SeriesKey>>(() => new Set())
   const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
@@ -112,37 +137,25 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     [history],
   )
 
+  const isHistoryPending = Boolean(slug) && isPending
   const sessionDays = new Set(data.map((point) => point.date)).size
-  const isEmpty = !exercise || data.length === 0
+  const isEmpty = !slug
+
+  if (isHistoryPending) {
+    return (
+      <ChartPlaceholder
+        title={t('chart.loadingTitle')}
+        text={t('chart.loadingText')}
+      />
+    )
+  }
 
   if (isEmpty || sessionDays < MIN_STATS_DAYS) {
     return (
-      <section className={`${styles.card} ${styles.placeholder}`}>
-        <span className={styles.placeholderIcon} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width={24}
-            height={24}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M3 3v18h18" />
-            <path d="M7 16v-5" />
-            <path d="M12 16V7" />
-            <path d="M17 16v-8" />
-          </svg>
-        </span>
-
-        <h2 className={styles.placeholderTitle}>
-          {isEmpty ? t('chart.emptyTitle') : t('chart.notEnoughTitle')}
-        </h2>
-        <p className={styles.placeholderText}>
-          {isEmpty ? t('chart.emptyText') : t('chart.notEnoughText')}
-        </p>
-      </section>
+      <ChartPlaceholder
+        title={isEmpty ? t('chart.emptyTitle') : t('chart.notEnoughTitle')}
+        text={isEmpty ? t('chart.emptyText') : t('chart.notEnoughText')}
+      />
     )
   }
 
@@ -221,7 +234,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     <section className={styles.card}>
       <div className={styles.header}>
         <div>
-          <h2 className={styles.title}>{exercise.name}</h2>
+          <h2 className={styles.title}>{exercise?.name ?? slug}</h2>
           <p className={styles.caption}>{t('chart.caption', { count: sessionsCount })}</p>
         </div>
 
