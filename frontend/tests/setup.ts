@@ -16,6 +16,7 @@ vi.mock('next/navigation', () => ({
 }))
 
 vi.mock('next-intl', () => ({
+  useLocale: () => 'en',
   useTranslations: (scope: string) => {
     const messages = {
       common: {

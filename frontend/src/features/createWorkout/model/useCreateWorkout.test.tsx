@@ -18,7 +18,7 @@ const { push, t } = vi.hoisted(() => ({
 }))
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
-vi.mock('next-intl', () => ({ useTranslations: () => t }))
+vi.mock('next-intl', () => ({ useLocale: () => 'en', useTranslations: () => t }))
 vi.mock('../api/createWorkout', () => ({ default: vi.fn() }))
 
 const createWorkoutMock = vi.mocked(createWorkout)
