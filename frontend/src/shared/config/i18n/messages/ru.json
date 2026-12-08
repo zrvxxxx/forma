@@ -261,6 +261,7 @@
     "homeNavigation": {
       "newWorkout": "НОВАЯ ТРЕНИРОВКА",
       "history": "ИСТОРИЯ",
+      "statistics": "СТАТИСТИКА",
       "settings": "НАСТРОЙКИ"
     },
     "profileSettings": {
