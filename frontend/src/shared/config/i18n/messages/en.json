@@ -156,19 +156,20 @@
     },
     "chart": {
       "emptyTitle": "Exercise statistics",
-      "emptyText": "Choose an exercise above — the chart of sets, weight and quality will appear here.",
-      "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · sets, weight and quality dynamics",
+      "emptyText": "Choose an exercise above — the chart of repetitions, average weight, intensity and time will appear here.",
+      "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · repetitions, average weight, intensity and time dynamics",
       "metrics": {
         "sessions": "workouts",
-        "bestWeight": "best weight",
-        "averageQuality": "average quality",
+        "bestWeight": "best average",
+        "averageIntensity": "average intensity",
         "weightValue": "{value} kg",
-        "qualityValue": "{value}%"
+        "intensityValue": "{value}%"
       },
       "series": {
-        "sets": "Sets",
-        "weight": "Weight, kg",
-        "quality": "Quality, %"
+        "repetitions": "Repetitions",
+        "weight": "Average weight, kg",
+        "intensity": "Intensity, %",
+        "time": "Time, min"
       },
       "periods": {
         "month": "Month",

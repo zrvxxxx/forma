@@ -36,9 +36,10 @@ const PERIOD_DAYS: Record<StatsPeriod, number> = {
 }
 
 const AXIS_PADDING_FACTORS = {
-  sets: 1.8,
+  repetitions: 1.8,
   weight: 1.35,
-  quality: 1.75,
+  intensity: 1.4,
+  time: 1.6,
 } as const
 
 const getPaddedMax = (maxValue: number, factor: number, step = 1) =>
@@ -91,26 +92,31 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   }
 
   const sessionsCount = data.length
-  const bestWeight = Math.max(...data.map((point) => point.totalWeight))
-  const averageQuality = Math.round(
-    data.reduce((sum, point) => sum + point.averageQuality, 0) / sessionsCount,
+  const bestWeight = Math.max(...data.map((point) => point.averageWeight))
+  const averageIntensity = Math.round(
+    data.reduce((sum, point) => sum + point.intensity, 0) / sessionsCount,
   )
   const lastDate = data[data.length - 1].performedOn
   const periodStart = shiftDate(lastDate, -PERIOD_DAYS[period])
   const visibleData = data.filter((point) => point.performedOn >= periodStart)
 
-  const setsDomainMax = getPaddedMax(
-    Math.max(...visibleData.map((point) => point.setsCount)),
-    AXIS_PADDING_FACTORS.sets,
+  const repetitionsDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.totalRepetitions)),
+    AXIS_PADDING_FACTORS.repetitions,
   )
   const weightDomainMax = getPaddedMax(
-    Math.max(...visibleData.map((point) => point.totalWeight)),
+    Math.max(...visibleData.map((point) => point.averageWeight)),
     AXIS_PADDING_FACTORS.weight,
     5,
   )
-  const qualityDomainMax = getPaddedMax(
-    Math.max(...visibleData.map((point) => point.averageQuality)),
-    AXIS_PADDING_FACTORS.quality,
+  const intensityDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.intensity)),
+    AXIS_PADDING_FACTORS.intensity,
+  )
+  const timeDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.timeSpent)),
+    AXIS_PADDING_FACTORS.time,
+    1,
   )
 
   const periodLabels: Record<StatsPeriod, string> = {
@@ -157,9 +163,9 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
         </div>
         <div className={styles.metric}>
           <span className={styles.metricValue}>
-            {t('chart.metrics.qualityValue', { value: averageQuality })}
+            {t('chart.metrics.intensityValue', { value: averageIntensity })}
           </span>
-          <span className={styles.metricLabel}>{t('chart.metrics.averageQuality')}</span>
+          <span className={styles.metricLabel}>{t('chart.metrics.averageIntensity')}</span>
         </div>
       </div>
 
@@ -181,8 +187,8 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 dy={8}
               />
               <YAxis
-                yAxisId="sets"
-                domain={[0, setsDomainMax]}
+                yAxisId="repetitions"
+                domain={[0, repetitionsDomainMax]}
                 allowDecimals={false}
                 width={44}
                 tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
@@ -195,11 +201,12 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 orientation="right"
                 domain={[0, weightDomainMax]}
                 width={52}
-                tick={{ fill: 'var(--color-text-muted)', fontSize: 12, dx: -48 }}
+                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis yAxisId="quality" orientation="right" domain={[0, qualityDomainMax]} hide />
+              <YAxis yAxisId="intensity" orientation="left" width={0} domain={[0, intensityDomainMax]} hide />
+              <YAxis yAxisId="time" orientation="left" width={0} domain={[0, timeDomainMax]} hide />
 
               <Tooltip
                 cursor={{ stroke: 'var(--color-border-strong)', strokeDasharray: '4 4' }}
@@ -221,10 +228,10 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
               />
 
               <Line
-                yAxisId="sets"
+                yAxisId="repetitions"
                 type="monotone"
-                dataKey="setsCount"
-                name={t('chart.series.sets')}
+                dataKey="totalRepetitions"
+                name={t('chart.series.repetitions')}
                 stroke="var(--color-accent)"
                 strokeWidth={2.5}
                 dot={{ r: 3, fill: 'var(--color-accent)', strokeWidth: 0 }}
@@ -233,7 +240,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
               <Line
                 yAxisId="weight"
                 type="monotone"
-                dataKey="totalWeight"
+                dataKey="averageWeight"
                 name={t('chart.series.weight')}
                 stroke="var(--color-success)"
                 strokeWidth={2.5}
@@ -241,13 +248,23 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 activeDot={{ r: 5 }}
               />
               <Line
-                yAxisId="quality"
+                yAxisId="intensity"
                 type="monotone"
-                dataKey="averageQuality"
-                name={t('chart.series.quality')}
+                dataKey="intensity"
+                name={t('chart.series.intensity')}
                 stroke="#60a5fa"
                 strokeWidth={2.5}
                 dot={{ r: 3, fill: '#60a5fa', strokeWidth: 0 }}
+                activeDot={{ r: 5 }}
+              />
+              <Line
+                yAxisId="time"
+                type="monotone"
+                dataKey="timeSpent"
+                name={t('chart.series.time')}
+                stroke="#f59e0b"
+                strokeWidth={2.5}
+                dot={{ r: 3, fill: '#f59e0b', strokeWidth: 0 }}
                 activeDot={{ r: 5 }}
               />
             </LineChart>
