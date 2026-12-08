@@ -25,6 +25,22 @@ export interface ExerciseTypeOption {
   nameEn: string
 }
 
+export type RestType = 'base' | 'custom'
+
+export interface RawDiamondPushUpSet {
+  weight: number | null
+  repetitions: number | null
+  restTime: number | null
+}
+
+export interface RawDiamondPushUpSession {
+  date: string
+  slug: ExerciseSlug
+  restType: RestType
+  restTime: number | null
+  sets: RawDiamondPushUpSet[]
+}
+
 export interface DiamondPushUpSet {
   weight: number | null
   repetitions: number
@@ -143,17 +159,23 @@ export const MOCK_ACTIVITY_LEVELS: Activity[] = MOCK_ACTIVITY.map((activity) => 
   level: activity.count > 0 ? 1 : 0,
 }))
 
-export const MOCK_DIAMOND_PUSH_UP_SESSIONS: DiamondPushUpSession[] = [
+export const MOCK_DIAMOND_PUSH_UP_SESSIONS: RawDiamondPushUpSession[] = [
   {
-    performedOn: '2026-11-02',
+    date: '2026-11-02',
+    slug: 'diamond-push-up',
+    restType: 'base',
+    restTime: 90,
     sets: [
-      { weight: 10, repetitions: 12, restTime: 90 },
-      { weight: 12.5, repetitions: 10, restTime: 90 },
-      { weight: 12.5, repetitions: 8, restTime: 90 },
+      { weight: 10, repetitions: 12, restTime: null },
+      { weight: 12.5, repetitions: 10, restTime: null },
+      { weight: 12.5, repetitions: 8, restTime: null },
     ],
   },
   {
-    performedOn: '2026-11-05',
+    date: '2026-11-05',
+    slug: 'diamond-push-up',
+    restType: 'custom',
+    restTime: null,
     sets: [
       { weight: 10, repetitions: 14, restTime: 75 },
       { weight: 12.5, repetitions: 12, restTime: 75 },
@@ -161,16 +183,22 @@ export const MOCK_DIAMOND_PUSH_UP_SESSIONS: DiamondPushUpSession[] = [
     ],
   },
   {
-    performedOn: '2026-11-09',
+    date: '2026-11-09',
+    slug: 'diamond-push-up',
+    restType: 'base',
+    restTime: 90,
     sets: [
-      { weight: 12.5, repetitions: 12, restTime: 90 },
-      { weight: 15, repetitions: 10, restTime: 90 },
-      { weight: 15, repetitions: 8, restTime: 90 },
-      { weight: 15, repetitions: 6, restTime: 90 },
+      { weight: 12.5, repetitions: 12, restTime: null },
+      { weight: 15, repetitions: 10, restTime: null },
+      { weight: 15, repetitions: 8, restTime: null },
+      { weight: 15, repetitions: 6, restTime: null },
     ],
   },
   {
-    performedOn: '2026-11-12',
+    date: '2026-11-12',
+    slug: 'diamond-push-up',
+    restType: 'custom',
+    restTime: null,
     sets: [
       { weight: 15, repetitions: 10, restTime: 60 },
       { weight: 15, repetitions: 10, restTime: 60 },
@@ -178,15 +206,21 @@ export const MOCK_DIAMOND_PUSH_UP_SESSIONS: DiamondPushUpSession[] = [
     ],
   },
   {
-    performedOn: '2026-11-16',
+    date: '2026-11-16',
+    slug: 'diamond-push-up',
+    restType: 'base',
+    restTime: 90,
     sets: [
-      { weight: 15, repetitions: 12, restTime: 90 },
-      { weight: 17.5, repetitions: 10, restTime: 90 },
-      { weight: 20, repetitions: 8, restTime: 90 },
+      { weight: 15, repetitions: 12, restTime: null },
+      { weight: 17.5, repetitions: 10, restTime: null },
+      { weight: 20, repetitions: 8, restTime: null },
     ],
   },
   {
-    performedOn: '2026-11-19',
+    date: '2026-11-19',
+    slug: 'diamond-push-up',
+    restType: 'custom',
+    restTime: null,
     sets: [
       { weight: 17.5, repetitions: 10, restTime: 75 },
       { weight: 20, repetitions: 8, restTime: 75 },
@@ -195,7 +229,10 @@ export const MOCK_DIAMOND_PUSH_UP_SESSIONS: DiamondPushUpSession[] = [
     ],
   },
   {
-    performedOn: '2026-11-23',
+    date: '2026-11-23',
+    slug: 'diamond-push-up',
+    restType: 'custom',
+    restTime: null,
     sets: [
       { weight: 20, repetitions: 10, restTime: 90 },
       { weight: 20, repetitions: 8, restTime: 90 },
@@ -203,7 +240,10 @@ export const MOCK_DIAMOND_PUSH_UP_SESSIONS: DiamondPushUpSession[] = [
     ],
   },
   {
-    performedOn: '2026-11-26',
+    date: '2026-11-26',
+    slug: 'diamond-push-up',
+    restType: 'custom',
+    restTime: null,
     sets: [
       { weight: 20, repetitions: 12, restTime: 60 },
       { weight: 22.5, repetitions: 10, restTime: 60 },
@@ -212,23 +252,41 @@ export const MOCK_DIAMOND_PUSH_UP_SESSIONS: DiamondPushUpSession[] = [
     ],
   },
   {
-    performedOn: '2026-11-30',
+    date: '2026-11-30',
+    slug: 'diamond-push-up',
+    restType: 'base',
+    restTime: 90,
     sets: [
-      { weight: 22.5, repetitions: 10, restTime: 90 },
-      { weight: 25, repetitions: 8, restTime: 90 },
-      { weight: 25, repetitions: 8, restTime: 90 },
+      { weight: 22.5, repetitions: 10, restTime: null },
+      { weight: 25, repetitions: 8, restTime: null },
+      { weight: 25, repetitions: 8, restTime: null },
     ],
   },
 ]
 
+export const normalizeDiamondPushUpSessions = (
+  rawSessions: RawDiamondPushUpSession[],
+): DiamondPushUpSession[] =>
+  rawSessions
+    .filter((session) => session.slug === 'diamond-push-up')
+    .map((session) => ({
+      performedOn: session.date,
+      sets: session.sets.map((set) => ({
+        weight: set.weight,
+        repetitions: set.repetitions ?? 0,
+        restTime:
+          session.restType === 'base'
+            ? (session.restTime ?? 0)
+            : (set.restTime ?? 0),
+      })),
+    }))
+
 const SECONDS_PER_REPETITION = 3
 
-export const getExerciseChartData = (slug: ExerciseSlug): ExerciseChartPoint[] => {
-  if (slug !== 'diamond-push-up') {
-    return []
-  }
-
-  const sessions = MOCK_DIAMOND_PUSH_UP_SESSIONS.map(({ performedOn, sets }) => {
+export const getExerciseChartData = (
+  sessions: DiamondPushUpSession[],
+): ExerciseChartPoint[] => {
+  const chartSessions = sessions.map(({ performedOn, sets }) => {
     const totalRepetitions = sets.reduce((sum, set) => sum + set.repetitions, 0)
     const totalVolume = sets.reduce((sum, set) => sum + (set.weight ?? 0) * set.repetitions, 0)
     const totalRestTime = sets.reduce((sum, set) => sum + set.restTime, 0)
@@ -245,9 +303,9 @@ export const getExerciseChartData = (slug: ExerciseSlug): ExerciseChartPoint[] =
     }
   })
 
-  const maxEfficiency = Math.max(...sessions.map((session) => session.efficiencyRaw), 1)
+  const maxEfficiency = Math.max(...chartSessions.map((session) => session.efficiencyRaw), 1)
 
-  return sessions
+  return chartSessions
     .sort((first, second) => first.performedOn.localeCompare(second.performedOn))
     .map(({ efficiencyRaw, ...session }) => ({
       ...session,

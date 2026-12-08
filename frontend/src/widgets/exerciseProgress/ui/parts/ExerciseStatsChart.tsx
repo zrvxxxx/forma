@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   CartesianGrid,
   Line,
@@ -13,8 +13,10 @@ import {
 } from 'recharts'
 
 import {
+  MOCK_DIAMOND_PUSH_UP_SESSIONS,
   MOCK_EXERCISE_TYPES,
   getExerciseChartData,
+  normalizeDiamondPushUpSessions,
   type ExerciseSlug,
 } from '@/_pages/statisticsPage/model/mockData'
 
@@ -99,7 +101,13 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
 
   const exercise = MOCK_EXERCISE_TYPES.find((option) => option.slug === slug)
-  const data = slug ? getExerciseChartData(slug) : []
+  const data = useMemo(
+    () =>
+      slug === 'diamond-push-up'
+        ? getExerciseChartData(normalizeDiamondPushUpSessions(MOCK_DIAMOND_PUSH_UP_SESSIONS))
+        : [],
+    [slug],
+  )
 
   if (!exercise || data.length === 0) {
     return (
