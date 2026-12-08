@@ -145,9 +145,9 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const seriesDescription = hoveredSeriesDefinition
     ? t(hoveredSeriesDefinition.descriptionKey)
     : t('chart.legendHint')
-  const lastDate = data[data.length - 1].performedOn
+  const lastDate = data[data.length - 1].date
   const periodStart = shiftDate(lastDate, -PERIOD_DAYS[period])
-  const visibleData = data.filter((point) => point.performedOn >= periodStart)
+  const visibleData = data.filter((point) => point.date >= periodStart)
 
   const repetitionsDomainMax = getPaddedMax(
     Math.max(...visibleData.map((point) => point.totalRepetitions)),
@@ -240,7 +240,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
             <LineChart data={visibleData} margin={{ top: 16, right: 4, bottom: 0, left: -16 }}>
               <CartesianGrid stroke="var(--color-grid)" vertical={false} />
               <XAxis
-                dataKey="performedOn"
+                dataKey="date"
                 tickFormatter={(value) => formatShortDate(String(value))}
                 interval="preserveStartEnd"
                 minTickGap={16}
