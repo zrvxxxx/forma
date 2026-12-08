@@ -40,7 +40,7 @@ export interface ExerciseChartPoint {
   performedOn: string
   totalRepetitions: number
   averageWeight: number
-  intensity: number
+  efficiency: number
   timeSpent: number
 }
 
@@ -234,23 +234,23 @@ export const getExerciseChartData = (slug: ExerciseSlug): ExerciseChartPoint[] =
     const totalRestTime = sets.reduce((sum, set) => sum + set.restTime, 0)
     const timeSpentSeconds = totalRestTime + totalRepetitions * SECONDS_PER_REPETITION
     const averageWeight = totalRepetitions > 0 ? totalVolume / totalRepetitions : 0
-    const intensityRaw = timeSpentSeconds > 0 ? totalVolume / timeSpentSeconds : 0
+    const efficiencyRaw = timeSpentSeconds > 0 ? totalVolume / timeSpentSeconds : 0
 
     return {
       performedOn,
       totalRepetitions,
       averageWeight: Math.round(averageWeight * 10) / 10,
       timeSpent: Math.round((timeSpentSeconds / 60) * 10) / 10,
-      intensityRaw,
+      efficiencyRaw,
     }
   })
 
-  const maxIntensity = Math.max(...sessions.map((session) => session.intensityRaw), 1)
+  const maxEfficiency = Math.max(...sessions.map((session) => session.efficiencyRaw), 1)
 
   return sessions
     .sort((first, second) => first.performedOn.localeCompare(second.performedOn))
-    .map(({ intensityRaw, ...session }) => ({
+    .map(({ efficiencyRaw, ...session }) => ({
       ...session,
-      intensity: Math.round((intensityRaw / maxIntensity) * 100),
+      efficiency: Math.round((efficiencyRaw / maxEfficiency) * 100),
     }))
 }

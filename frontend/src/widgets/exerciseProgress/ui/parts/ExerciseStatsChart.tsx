@@ -4,7 +4,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import {
   CartesianGrid,
-  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -35,10 +34,46 @@ const PERIOD_DAYS: Record<StatsPeriod, number> = {
   year: 365,
 }
 
+type SeriesKey = 'repetitions' | 'weight' | 'efficiency' | 'time'
+
+interface SeriesDefinition {
+  key: SeriesKey
+  labelKey: string
+  descriptionKey: string
+  color: string
+}
+
+const SERIES: SeriesDefinition[] = [
+  {
+    key: 'repetitions',
+    labelKey: 'chart.series.repetitions',
+    descriptionKey: 'chart.descriptions.repetitions',
+    color: 'var(--color-accent)',
+  },
+  {
+    key: 'weight',
+    labelKey: 'chart.series.weight',
+    descriptionKey: 'chart.descriptions.weight',
+    color: 'var(--color-success)',
+  },
+  {
+    key: 'efficiency',
+    labelKey: 'chart.series.efficiency',
+    descriptionKey: 'chart.descriptions.efficiency',
+    color: '#60a5fa',
+  },
+  {
+    key: 'time',
+    labelKey: 'chart.series.time',
+    descriptionKey: 'chart.descriptions.time',
+    color: '#f59e0b',
+  },
+]
+
 const AXIS_PADDING_FACTORS = {
   repetitions: 1.8,
   weight: 1.35,
-  intensity: 1.4,
+  efficiency: 1.4,
   time: 1.6,
 } as const
 
@@ -60,6 +95,8 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const t = useTranslations('statistics')
   const locale = useLocale()
   const [period, setPeriod] = useState<StatsPeriod>('year')
+  const [hiddenSeries, setHiddenSeries] = useState<Set<SeriesKey>>(() => new Set())
+  const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
 
   const exercise = MOCK_EXERCISE_TYPES.find((option) => option.slug === slug)
   const data = slug ? getExerciseChartData(slug) : []
@@ -93,9 +130,13 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
 
   const sessionsCount = data.length
   const bestWeight = Math.max(...data.map((point) => point.averageWeight))
-  const averageIntensity = Math.round(
-    data.reduce((sum, point) => sum + point.intensity, 0) / sessionsCount,
+  const averageEfficiency = Math.round(
+    data.reduce((sum, point) => sum + point.efficiency, 0) / sessionsCount,
   )
+  const hoveredSeriesDefinition = SERIES.find((series) => series.key === hoveredSeries)
+  const seriesDescription = hoveredSeriesDefinition
+    ? t(hoveredSeriesDefinition.descriptionKey)
+    : t('chart.legendHint')
   const lastDate = data[data.length - 1].performedOn
   const periodStart = shiftDate(lastDate, -PERIOD_DAYS[period])
   const visibleData = data.filter((point) => point.performedOn >= periodStart)
@@ -109,15 +150,29 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     AXIS_PADDING_FACTORS.weight,
     5,
   )
-  const intensityDomainMax = getPaddedMax(
-    Math.max(...visibleData.map((point) => point.intensity)),
-    AXIS_PADDING_FACTORS.intensity,
+  const efficiencyDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.efficiency)),
+    AXIS_PADDING_FACTORS.efficiency,
   )
   const timeDomainMax = getPaddedMax(
     Math.max(...visibleData.map((point) => point.timeSpent)),
     AXIS_PADDING_FACTORS.time,
     1,
   )
+
+  const toggleSeries = (key: SeriesKey) => {
+    setHiddenSeries((current) => {
+      const next = new Set(current)
+
+      if (next.has(key)) {
+        next.delete(key)
+      } else {
+        next.add(key)
+      }
+
+      return next
+    })
+  }
 
   const periodLabels: Record<StatsPeriod, string> = {
     month: t('chart.periods.month'),
@@ -163,9 +218,9 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
         </div>
         <div className={styles.metric}>
           <span className={styles.metricValue}>
-            {t('chart.metrics.intensityValue', { value: averageIntensity })}
+            {t('chart.metrics.efficiencyValue', { value: averageEfficiency })}
           </span>
-          <span className={styles.metricLabel}>{t('chart.metrics.averageIntensity')}</span>
+          <span className={styles.metricLabel}>{t('chart.metrics.averageEfficiency')}</span>
         </div>
       </div>
 
@@ -190,6 +245,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 yAxisId="repetitions"
                 domain={[0, repetitionsDomainMax]}
                 allowDecimals={false}
+                tickCount={4}
                 width={44}
                 tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
                 tickLine={false}
@@ -205,7 +261,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis yAxisId="intensity" orientation="left" width={0} domain={[0, intensityDomainMax]} hide />
+              <YAxis yAxisId="efficiency" orientation="left" width={0} domain={[0, efficiencyDomainMax]} hide />
               <YAxis yAxisId="time" orientation="left" width={0} domain={[0, timeDomainMax]} hide />
 
               <Tooltip
@@ -221,14 +277,9 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 itemStyle={{ color: 'var(--color-text)' }}
                 labelFormatter={(value) => formatShortDate(String(value))}
               />
-              <Legend
-                iconType="circle"
-                iconSize={8}
-                wrapperStyle={{ fontSize: 12, color: 'var(--color-text-muted)' }}
-              />
-
               <Line
                 yAxisId="repetitions"
+                hide={hiddenSeries.has('repetitions')}
                 type="monotone"
                 dataKey="totalRepetitions"
                 name={t('chart.series.repetitions')}
@@ -239,6 +290,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
               />
               <Line
                 yAxisId="weight"
+                hide={hiddenSeries.has('weight')}
                 type="monotone"
                 dataKey="averageWeight"
                 name={t('chart.series.weight')}
@@ -248,10 +300,11 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 activeDot={{ r: 5 }}
               />
               <Line
-                yAxisId="intensity"
+                yAxisId="efficiency"
+                hide={hiddenSeries.has('efficiency')}
                 type="monotone"
-                dataKey="intensity"
-                name={t('chart.series.intensity')}
+                dataKey="efficiency"
+                name={t('chart.series.efficiency')}
                 stroke="#60a5fa"
                 strokeWidth={2.5}
                 dot={{ r: 3, fill: '#60a5fa', strokeWidth: 0 }}
@@ -259,6 +312,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
               />
               <Line
                 yAxisId="time"
+                hide={hiddenSeries.has('time')}
                 type="monotone"
                 dataKey="timeSpent"
                 name={t('chart.series.time')}
@@ -271,6 +325,37 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
           </ResponsiveContainer>
         )}
       </div>
+
+      <div className={styles.legend} role="group" aria-label={t('chart.legendLabel')}>
+        {SERIES.map((series) => {
+          const isHidden = hiddenSeries.has(series.key)
+
+          return (
+            <button
+              key={series.key}
+              type="button"
+              className={`${styles.legendItem} ${isHidden ? styles.legendItemHidden : ''}`}
+              aria-pressed={!isHidden}
+              onClick={() => toggleSeries(series.key)}
+              onMouseEnter={() => setHoveredSeries(series.key)}
+              onMouseLeave={() => setHoveredSeries(null)}
+              onFocus={() => setHoveredSeries(series.key)}
+              onBlur={() => setHoveredSeries(null)}
+            >
+              <span
+                className={styles.legendDot}
+                style={{ backgroundColor: series.color }}
+                aria-hidden="true"
+              />
+              {t(series.labelKey)}
+            </button>
+          )
+        })}
+      </div>
+
+      <p className={styles.legendDescription} aria-live="polite">
+        {seriesDescription}
+      </p>
     </section>
   )
 }

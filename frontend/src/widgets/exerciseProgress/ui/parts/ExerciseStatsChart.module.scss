@@ -125,6 +125,69 @@
   }
 }
 
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+
+  margin-top: 12px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 2px 0;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--color-text-muted);
+
+  font-size: 12px;
+  cursor: pointer;
+
+  @include m.transition(color, opacity);
+
+  @include m.hover {
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    box-shadow: v.$focus-ring;
+    border-radius: v.$radius-sm;
+  }
+}
+
+.legendItemHidden {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.legendDot {
+  flex-shrink: 0;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+}
+
+.legendDescription {
+  min-height: 34px;
+  margin-top: 10px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .noData {
   @include m.flex-center;
 

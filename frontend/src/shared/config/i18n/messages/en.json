@@ -156,20 +156,28 @@
     },
     "chart": {
       "emptyTitle": "Exercise statistics",
-      "emptyText": "Choose an exercise above — the chart of repetitions, average weight, intensity and time will appear here.",
-      "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · repetitions, average weight, intensity and time dynamics",
+      "emptyText": "Choose an exercise above — the chart of repetitions, average weight, efficiency and time will appear here.",
+      "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · repetitions, average weight, efficiency and time dynamics",
       "metrics": {
         "sessions": "workouts",
         "bestWeight": "best average",
-        "averageIntensity": "average intensity",
+        "averageEfficiency": "average efficiency",
         "weightValue": "{value} kg",
-        "intensityValue": "{value}%"
+        "efficiencyValue": "{value}%"
       },
       "series": {
         "repetitions": "Repetitions",
         "weight": "Average weight, kg",
-        "intensity": "Intensity, %",
+        "efficiency": "Efficiency, %",
         "time": "Time, min"
+      },
+      "legendLabel": "Chart series",
+      "legendHint": "Hover over a series for an explanation, and click to hide or show the line.",
+      "descriptions": {
+        "repetitions": "Total repetitions across all sets for the day.",
+        "weight": "Average weight per repetition: total volume (weight × reps) divided by total reps.",
+        "efficiency": "Daily efficiency: volume (weight × reps) divided by rest and rep time, then normalized to 100% against the best day.",
+        "time": "Exercise time: rest between sets plus about 3 seconds per repetition."
       },
       "periods": {
         "month": "Month",
