@@ -123,12 +123,8 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     <section className={styles.card}>
       <div className={styles.header}>
         <div>
-          <h2 className={styles.title}>
-            {locale === 'en' ? exercise.nameEn : exercise.nameRu}
-          </h2>
-          <p className={styles.caption}>
-            {t('chart.caption', { count: sessionsCount })}
-          </p>
+          <h2 className={styles.title}>{locale === 'en' ? exercise.nameEn : exercise.nameRu}</h2>
+          <p className={styles.caption}>{t('chart.caption', { count: sessionsCount })}</p>
         </div>
 
         <div className={styles.periods} role="group" aria-label={t('chart.periodLabel')}>
@@ -203,12 +199,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis
-                yAxisId="quality"
-                orientation="right"
-                domain={[0, qualityDomainMax]}
-                hide
-              />
+              <YAxis yAxisId="quality" orientation="right" domain={[0, qualityDomainMax]} hide />
 
               <Tooltip
                 cursor={{ stroke: 'var(--color-border-strong)', strokeDasharray: '4 4' }}

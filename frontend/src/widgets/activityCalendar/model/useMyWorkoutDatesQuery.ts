@@ -1,6 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from '@tanstack/react-query'
 
-import workoutApi from "@/entities/workout/api/workoutApi";
+import workoutApi from '@/entities/workout/api/workoutApi'
 
 const getMyWorkoutDates = async () => {
   const { success, data } = await workoutApi.getMyDates()
@@ -11,9 +11,10 @@ const getMyWorkoutDates = async () => {
   return data as { date: string }[] | []
 }
 
-const useMyWorkoutDatesQuery = () => useQuery({
-  queryKey: ['workouts', 'me'],
-  queryFn: getMyWorkoutDates
-})
+const useMyWorkoutDatesQuery = () =>
+  useQuery({
+    queryKey: ['workouts', 'me'],
+    queryFn: getMyWorkoutDates,
+  })
 
 export default useMyWorkoutDatesQuery

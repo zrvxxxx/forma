@@ -13,7 +13,7 @@ const workoutApi = {
 
   async getMyDates() {
     return await api('workouts/dates')
-  }
+  },
 }
 
 export default workoutApi

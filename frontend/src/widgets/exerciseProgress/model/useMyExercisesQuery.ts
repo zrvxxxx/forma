@@ -1,8 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
-import { useLocale } from "next-intl";
+import { useQuery } from '@tanstack/react-query'
+import { useLocale } from 'next-intl'
 
-import exerciseApi from "@/entities/exercise/api/exerciseApi";
-import type { Locale } from "@/shared/config/i18n/config";
+import exerciseApi from '@/entities/exercise/api/exerciseApi'
+import type { Locale } from '@/shared/config/i18n/config'
 
 const getMyExercises = async (lang: Locale) => {
   const { success, data } = await exerciseApi.getMy(lang)
@@ -10,7 +10,7 @@ const getMyExercises = async (lang: Locale) => {
     return undefined
   }
 
-  return data as { slug: string, name: string }[]
+  return data as { slug: string; name: string }[]
 }
 
 const useMyExercisesQuery = () => {

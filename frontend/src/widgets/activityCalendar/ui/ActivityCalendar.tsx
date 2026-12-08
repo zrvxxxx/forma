@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { ActivityCalendar as ActivityCalendarLib } from 'react-activity-calendar'
 
 import { MOCK_ACTIVITY } from '@/_pages/statisticsPage/model/mockData'
@@ -18,19 +18,36 @@ const ActivityCalendar = () => {
   const t = useTranslations('statistics')
   const { resolvedTheme } = useTheme()
 
+  const [selectedYear, setSelectedYear] = useState<string | null>(null)
+
   const { data } = useMyWorkoutDatesQuery()
 
+  const years = useMemo(
+    () => [...new Set((data ?? []).map((d) => d.date.slice(0, 4)))].sort(),
+    [data],
+  )
+
+  const activeYear = selectedYear ?? years[years.length - 1]
+
   const calendarData = useMemo(() => {
-    if (!data) {
+    if (!data || !activeYear) {
       return []
     }
 
-    return data.map(({ date }) => ({
-      date,
-      count: 5,
-      level: 1
-    })) 
-  }, [data])
+    const workouts = data
+      .filter(({ date }) => date.startsWith(activeYear))
+      .map(({ date }) => ({ date, count: 5, level: 1 }))
+
+    const firstDay = `${activeYear}-01-01`
+    const lastDay = `${activeYear}-12-31`
+    const dates = new Set(workouts.map((w) => w.date))
+
+    return [
+      ...(dates.has(firstDay) ? [] : [{ date: firstDay, count: 0, level: 0 }]),
+      ...workouts,
+      ...(dates.has(lastDay) ? [] : [{ date: lastDay, count: 0, level: 0 }]),
+    ].sort((a, b) => a.date.localeCompare(b.date))
+  }, [data, activeYear])
 
   const months = t.raw('activity.months') as string[]
   const weekdays = t.raw('activity.weekdays') as string[]
@@ -38,7 +55,9 @@ const ActivityCalendar = () => {
   const activeDays = MOCK_ACTIVITY.filter((activity) => activity.count > 0).length
   const averagePerWeek = Math.round(totalWorkouts / 52)
 
-  if (!data) {return null}
+  if (!data) {
+    return null
+  }
 
   return (
     <section className={styles.card}>

@@ -18,7 +18,9 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
 
   const { data } = useMyExercisesQuery()
 
-  if (!data) {return null}
+  if (!data) {
+    return null
+  }
 
   return (
     <section className={styles.card}>
@@ -28,9 +30,7 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
           <p className={styles.caption}>{t('exercise.caption')}</p>
         </div>
 
-        <span className={styles.badge}>
-          {t('exercise.libraryCount', { count: data.length })}
-        </span>
+        <span className={styles.badge}>{t('exercise.libraryCount', { count: data.length })}</span>
       </div>
 
       <div className={styles.selectWrapper}>

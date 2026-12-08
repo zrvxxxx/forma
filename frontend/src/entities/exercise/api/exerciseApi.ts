@@ -8,7 +8,7 @@ const exerciseApi = {
 
   async getMy(lang: Locale) {
     return await api(`users/me/exercises?lang=${lang}`)
-  }
+  },
 }
 
 export default exerciseApi
