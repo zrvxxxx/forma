@@ -175,8 +175,8 @@
       "legendHint": "Hover over a series for an explanation, and click to hide or show the line.",
       "descriptions": {
         "repetitions": "Total repetitions across all sets for the day.",
-        "weight": "Average weight per repetition: total volume (weight × reps) divided by total reps.",
-        "efficiency": "Daily efficiency: volume (weight × reps) divided by rest and rep time, then normalized to 100% against the best day.",
+        "weight": "Average weight: weighted by reps when reps exist, otherwise the average set weight.",
+        "efficiency": "Daily efficiency: uses volume or total weight when weight exists, otherwise repetitions; divided by time and normalized to 100% against the best day.",
         "time": "Exercise time: rest between sets plus about 3 seconds per repetition."
       },
       "periods": {

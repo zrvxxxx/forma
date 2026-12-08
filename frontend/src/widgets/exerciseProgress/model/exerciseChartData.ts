@@ -34,6 +34,12 @@ export interface ExerciseChartPoint {
   timeSpent: number
 }
 
+export interface ExerciseChartData {
+  points: ExerciseChartPoint[]
+  hasWeight: boolean
+  hasRepetitions: boolean
+}
+
 export const normalizeExerciseHistorySessions = (
   sessions: ExerciseHistorySession[],
 ): NormalizedExerciseHistorySession[] =>
@@ -52,17 +58,41 @@ const SECONDS_PER_REPETITION = 3
 
 export const getExerciseChartData = (
   sessions: NormalizedExerciseHistorySession[],
-): ExerciseChartPoint[] => {
+): ExerciseChartData => {
+  const hasWeight = sessions.some((session) =>
+    session.sets.some((set) => (set.weight ?? 0) > 0),
+  )
+  const hasRepetitions = sessions.some((session) =>
+    session.sets.some((set) => set.repetitions > 0),
+  )
+
   const chartSessions = sessions.map(({ date, restType, restTime, sets }) => {
+    const sessionHasWeight = sets.some((set) => (set.weight ?? 0) > 0)
     const totalRepetitions = sets.reduce((sum, set) => sum + set.repetitions, 0)
+    const totalWeight = sets.reduce((sum, set) => sum + (set.weight ?? 0), 0)
     const totalVolume = sets.reduce((sum, set) => sum + (set.weight ?? 0) * set.repetitions, 0)
     const totalRestTime =
       restType === 'base'
         ? (restTime ?? 0) * sets.length
         : sets.reduce((sum, set) => sum + (set.restTime ?? 0), 0)
     const timeSpentSeconds = totalRestTime + totalRepetitions * SECONDS_PER_REPETITION
-    const averageWeight = totalRepetitions > 0 ? totalVolume / totalRepetitions : 0
-    const efficiencyRaw = timeSpentSeconds > 0 ? totalVolume / timeSpentSeconds : 0
+    let averageWeight = 0
+
+    if (totalRepetitions > 0) {
+      averageWeight = totalVolume / totalRepetitions
+    } else if (sets.length > 0) {
+      averageWeight = totalWeight / sets.length
+    }
+
+    let effort = 0
+
+    if (totalRepetitions > 0) {
+      effort = sessionHasWeight ? totalVolume : totalRepetitions
+    } else if (sessionHasWeight) {
+      effort = totalWeight
+    }
+
+    const efficiencyRaw = timeSpentSeconds > 0 ? effort / timeSpentSeconds : 0
 
     return {
       date,
@@ -75,10 +105,14 @@ export const getExerciseChartData = (
 
   const maxEfficiency = Math.max(...chartSessions.map((session) => session.efficiencyRaw), 1)
 
-  return chartSessions
-    .sort((first, second) => first.date.localeCompare(second.date))
-    .map(({ efficiencyRaw, ...session }) => ({
-      ...session,
-      efficiency: Math.round((efficiencyRaw / maxEfficiency) * 100),
-    }))
+  return {
+    points: chartSessions
+      .sort((first, second) => first.date.localeCompare(second.date))
+      .map(({ efficiencyRaw, ...session }) => ({
+        ...session,
+        efficiency: Math.round((efficiencyRaw / maxEfficiency) * 100),
+      })),
+    hasWeight,
+    hasRepetitions,
+  }
 }

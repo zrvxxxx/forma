@@ -101,7 +101,11 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
 
   const exercise = exercises?.find((option) => option.slug === slug)
-  const data = useMemo(
+  const {
+    points: data,
+    hasWeight,
+    hasRepetitions,
+  } = useMemo(
     () => getExerciseChartData(normalizeExerciseHistorySessions(history ?? [])),
     [history],
   )
@@ -132,6 +136,23 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
       </section>
     )
   }
+
+  const hasEfficiency = hasWeight || hasRepetitions
+  const availableSeries = SERIES.filter((series) => {
+    if (series.key === 'repetitions') {
+      return hasRepetitions
+    }
+
+    if (series.key === 'weight') {
+      return hasWeight
+    }
+
+    if (series.key === 'efficiency') {
+      return hasEfficiency
+    }
+
+    return true
+  })
 
   const sessionsCount = data.length
   const bestWeight = Math.max(...data.map((point) => point.averageWeight))
@@ -215,18 +236,22 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
           <span className={styles.metricValue}>{sessionsCount}</span>
           <span className={styles.metricLabel}>{t('chart.metrics.sessions')}</span>
         </div>
-        <div className={styles.metric}>
-          <span className={styles.metricValue}>
-            {t('chart.metrics.weightValue', { value: bestWeight })}
-          </span>
-          <span className={styles.metricLabel}>{t('chart.metrics.bestWeight')}</span>
-        </div>
-        <div className={styles.metric}>
-          <span className={styles.metricValue}>
-            {t('chart.metrics.efficiencyValue', { value: averageEfficiency })}
-          </span>
-          <span className={styles.metricLabel}>{t('chart.metrics.averageEfficiency')}</span>
-        </div>
+        {hasWeight ? (
+          <div className={styles.metric}>
+            <span className={styles.metricValue}>
+              {t('chart.metrics.weightValue', { value: bestWeight })}
+            </span>
+            <span className={styles.metricLabel}>{t('chart.metrics.bestWeight')}</span>
+          </div>
+        ) : null}
+        {hasEfficiency ? (
+          <div className={styles.metric}>
+            <span className={styles.metricValue}>
+              {t('chart.metrics.efficiencyValue', { value: averageEfficiency })}
+            </span>
+            <span className={styles.metricLabel}>{t('chart.metrics.averageEfficiency')}</span>
+          </div>
+        ) : null}
       </div>
 
       <div className={styles.chart}>
@@ -246,26 +271,30 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 axisLine={{ stroke: 'var(--color-border)' }}
                 dy={8}
               />
-              <YAxis
-                yAxisId="repetitions"
-                domain={[0, repetitionsDomainMax]}
-                allowDecimals={false}
-                tickCount={4}
-                width={44}
-                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
-                tickLine={false}
-                tickMargin={6}
-                axisLine={false}
-              />
-              <YAxis
-                yAxisId="weight"
-                orientation="right"
-                domain={[0, weightDomainMax]}
-                width={52}
-                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
-                tickLine={false}
-                axisLine={false}
-              />
+              {hasRepetitions ? (
+                <YAxis
+                  yAxisId="repetitions"
+                  domain={[0, repetitionsDomainMax]}
+                  allowDecimals={false}
+                  tickCount={4}
+                  width={44}
+                  tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                  tickLine={false}
+                  tickMargin={6}
+                  axisLine={false}
+                />
+              ) : null}
+              {hasWeight ? (
+                <YAxis
+                  yAxisId="weight"
+                  orientation="right"
+                  domain={[0, weightDomainMax]}
+                  width={52}
+                  tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                  tickLine={false}
+                  axisLine={false}
+                />
+              ) : null}
               <YAxis yAxisId="efficiency" orientation="left" width={0} domain={[0, efficiencyDomainMax]} hide />
               <YAxis yAxisId="time" orientation="left" width={0} domain={[0, timeDomainMax]} hide />
 
@@ -282,39 +311,45 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 itemStyle={{ color: 'var(--color-text)' }}
                 labelFormatter={(value) => formatShortDate(String(value))}
               />
-              <Line
-                yAxisId="repetitions"
-                hide={hiddenSeries.has('repetitions')}
-                type="monotone"
-                dataKey="totalRepetitions"
-                name={t('chart.series.repetitions')}
-                stroke="var(--color-accent)"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: 'var(--color-accent)', strokeWidth: 0 }}
-                activeDot={{ r: 5 }}
-              />
-              <Line
-                yAxisId="weight"
-                hide={hiddenSeries.has('weight')}
-                type="monotone"
-                dataKey="averageWeight"
-                name={t('chart.series.weight')}
-                stroke="var(--color-success)"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: 'var(--color-success)', strokeWidth: 0 }}
-                activeDot={{ r: 5 }}
-              />
-              <Line
-                yAxisId="efficiency"
-                hide={hiddenSeries.has('efficiency')}
-                type="monotone"
-                dataKey="efficiency"
-                name={t('chart.series.efficiency')}
-                stroke="#60a5fa"
-                strokeWidth={2.5}
-                dot={{ r: 3, fill: '#60a5fa', strokeWidth: 0 }}
-                activeDot={{ r: 5 }}
-              />
+              {hasRepetitions ? (
+                <Line
+                  yAxisId="repetitions"
+                  hide={hiddenSeries.has('repetitions')}
+                  type="monotone"
+                  dataKey="totalRepetitions"
+                  name={t('chart.series.repetitions')}
+                  stroke="var(--color-accent)"
+                  strokeWidth={2.5}
+                  dot={{ r: 3, fill: 'var(--color-accent)', strokeWidth: 0 }}
+                  activeDot={{ r: 5 }}
+                />
+              ) : null}
+              {hasWeight ? (
+                <Line
+                  yAxisId="weight"
+                  hide={hiddenSeries.has('weight')}
+                  type="monotone"
+                  dataKey="averageWeight"
+                  name={t('chart.series.weight')}
+                  stroke="var(--color-success)"
+                  strokeWidth={2.5}
+                  dot={{ r: 3, fill: 'var(--color-success)', strokeWidth: 0 }}
+                  activeDot={{ r: 5 }}
+                />
+              ) : null}
+              {hasEfficiency ? (
+                <Line
+                  yAxisId="efficiency"
+                  hide={hiddenSeries.has('efficiency')}
+                  type="monotone"
+                  dataKey="efficiency"
+                  name={t('chart.series.efficiency')}
+                  stroke="#60a5fa"
+                  strokeWidth={2.5}
+                  dot={{ r: 3, fill: '#60a5fa', strokeWidth: 0 }}
+                  activeDot={{ r: 5 }}
+                />
+              ) : null}
               <Line
                 yAxisId="time"
                 hide={hiddenSeries.has('time')}
@@ -332,7 +367,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
       </div>
 
       <div className={styles.legend} role="group" aria-label={t('chart.legendLabel')}>
-        {SERIES.map((series) => {
+        {availableSeries.map((series) => {
           const isHidden = hiddenSeries.has(series.key)
 
           return (
