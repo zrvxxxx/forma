@@ -12,6 +12,7 @@ const translate = vi.hoisted(() => {
     'exercise.libraryCount': '{count} exercises',
     'exercise.ariaLabel': 'Exercise selection',
     'exercise.notSelected': 'Not selected',
+    'exercise.loadingText': 'Loading exercises',
   }
 
   return (key: string, values?: Record<string, string | number>) => {
@@ -48,6 +49,16 @@ describe('ExerciseSelect', () => {
     const { container } = render(<ExerciseSelect value="" onChange={vi.fn()} />)
 
     expect(container).toBeEmptyDOMElement()
+  })
+
+  it('shows a loading placeholder while the exercise library is pending', () => {
+    useMyExercisesQueryMock.mockReturnValue({ data: undefined, isPending: true } as never)
+
+    render(<ExerciseSelect value="" onChange={vi.fn()} />)
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Exercise' })).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Loading exercises')
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   })
 
   it('renders the selected value, exercise count and options', () => {

@@ -121,6 +121,7 @@
     "activity": {
       "title": "Activity",
       "caption": "Workout history over the last year.",
+      "loadingText": "Loading activity history…",
       "activeDays": "{count, plural, one {# active day} other {# active days}}",
       "metrics": {
         "totalActiveDays": "workout days",
@@ -152,7 +153,8 @@
       "caption": "Choose an exercise to see its progress.",
       "libraryCount": "Library: {count}",
       "notSelected": "Not selected",
-      "ariaLabel": "Exercise selection"
+      "ariaLabel": "Exercise selection",
+      "loadingText": "Loading exercises…"
     },
     "chart": {
       "emptyTitle": "Exercise statistics",

@@ -2,8 +2,10 @@
 
 import { useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityCalendar as ActivityCalendarLib } from 'react-activity-calendar'
+
+import { LoadingSpinner } from '@/shared/ui'
 
 import useMyWorkoutDatesQuery from '../model/useMyWorkoutDatesQuery'
 
@@ -17,8 +19,10 @@ const ActivityCalendar = () => {
   const { resolvedTheme } = useTheme()
 
   const [selectedYear, setSelectedYear] = useState<string | null>(null)
+  const [calendarScale, setCalendarScale] = useState({ blockSize: 11, blockMargin: 3 })
+  const calendarRef = useRef<HTMLDivElement>(null)
 
-  const { data } = useMyWorkoutDatesQuery()
+  const { data, isPending } = useMyWorkoutDatesQuery()
 
   const years = useMemo(
     () => [...new Set((data ?? []).map((d) => d.date.slice(0, 4)))].sort(),
@@ -59,23 +63,76 @@ const ActivityCalendar = () => {
   }, [data, activeYear])
   const averagePerWeek = Math.round(yearWorkouts / 52)
 
+  useEffect(() => {
+    const element = calendarRef.current
+
+    if (!element) {
+      return
+    }
+
+    const updateScale = () => {
+      const width = element.clientWidth
+      const blockMargin = width < 260 ? 0 : width < 400 ? 1 : width < 700 ? 2 : 3
+      const blockSize = Math.max(
+        3,
+        Math.min(11, Math.floor((width - 30) / 53) - blockMargin),
+      )
+
+      setCalendarScale((current) =>
+        current.blockSize === blockSize && current.blockMargin === blockMargin
+          ? current
+          : { blockSize, blockMargin },
+      )
+    }
+
+    updateScale()
+
+    if (typeof ResizeObserver === 'undefined') {
+      return
+    }
+
+    const observer = new ResizeObserver(updateScale)
+    observer.observe(element)
+
+    return () => observer.disconnect()
+  }, [activeYear, data])
+
+  const header = (
+    <div className={styles.header}>
+      <div>
+        <h2 className={styles.title}>{t('activity.title')}</h2>
+        <p className={styles.caption}>{t('activity.caption')}</p>
+      </div>
+
+      {data ? (
+        <span className={styles.streak}>
+          <span className={styles.streakDot} aria-hidden="true" />
+          {t('activity.activeDays', { count: totalActiveDays })}
+        </span>
+      ) : null}
+    </div>
+  )
+
+  if (isPending) {
+    return (
+      <section className={styles.card}>
+        {header}
+
+        <div className={styles.loading} role="status" aria-live="polite">
+          <LoadingSpinner size={32} />
+          <p className={styles.loadingText}>{t('activity.loadingText')}</p>
+        </div>
+      </section>
+    )
+  }
+
   if (!data) {
     return null
   }
 
   return (
     <section className={styles.card}>
-      <div className={styles.header}>
-        <div>
-          <h2 className={styles.title}>{t('activity.title')}</h2>
-          <p className={styles.caption}>{t('activity.caption')}</p>
-        </div>
-
-        <span className={styles.streak}>
-          <span className={styles.streakDot} aria-hidden="true" />
-          {t('activity.activeDays', { count: totalActiveDays })}
-        </span>
-      </div>
+      {header}
 
       <div className={styles.years}>
         {years.map((year) => (
@@ -106,11 +163,11 @@ const ActivityCalendar = () => {
         </div>
       </div>
 
-      <div className={styles.calendar}>
+      <div className={styles.calendar} ref={calendarRef}>
         <ActivityCalendarLib
           data={calendarData}
-          blockSize={11}
-          blockMargin={3}
+          blockSize={calendarScale.blockSize}
+          blockMargin={calendarScale.blockMargin}
           blockRadius={3}
           fontSize={12}
           colorScheme={resolvedTheme === 'light' ? 'light' : 'dark'}

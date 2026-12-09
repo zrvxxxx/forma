@@ -12,6 +12,8 @@ import {
   YAxis,
 } from 'recharts'
 
+import { LoadingSpinner } from '@/shared/ui'
+
 import {
   getExerciseChartData,
   normalizeExerciseHistorySessions,
@@ -100,24 +102,40 @@ const shiftDate = (isoDate: string, days: number) => {
   return date.toISOString().slice(0, 10)
 }
 
-const ChartPlaceholder = ({ title, text }: { title: string; text: string }) => (
-  <section className={`${styles.card} ${styles.placeholder}`}>
+const ChartPlaceholder = ({
+  title,
+  text,
+  isLoading = false,
+}: {
+  title: string
+  text: string
+  isLoading?: boolean
+}) => (
+  <section
+    className={`${styles.card} ${styles.placeholder}`}
+    role={isLoading ? 'status' : undefined}
+    aria-live={isLoading ? 'polite' : undefined}
+  >
     <span className={styles.placeholderIcon} aria-hidden="true">
-      <svg
-        viewBox="0 0 24 24"
-        width={24}
-        height={24}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M3 3v18h18" />
-        <path d="M7 16v-5" />
-        <path d="M12 16V7" />
-        <path d="M17 16v-8" />
-      </svg>
+      {isLoading ? (
+        <LoadingSpinner size={24} />
+      ) : (
+        <svg
+          viewBox="0 0 24 24"
+          width={24}
+          height={24}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M3 3v18h18" />
+          <path d="M7 16v-5" />
+          <path d="M12 16V7" />
+          <path d="M17 16v-8" />
+        </svg>
+      )}
     </span>
 
     <h2 className={styles.placeholderTitle}>{title}</h2>
@@ -127,7 +145,7 @@ const ChartPlaceholder = ({ title, text }: { title: string; text: string }) => (
 
 const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const t = useTranslations('statistics')
-  const { data: exercises } = useMyExercisesQuery()
+  const { data: exercises, isPending: isExercisesPending } = useMyExercisesQuery()
   const { data: history, isPending } = useMyExerciseHistoryQuery(slug)
   const [selectedPeriod, setSelectedPeriod] = useState<StatsPeriod | null>(null)
   const [hiddenSeries, setHiddenSeries] = useState<Set<SeriesKey>>(() => new Set())
@@ -147,8 +165,14 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const sessionDays = new Set(data.map((point) => point.date)).size
   const isEmpty = !slug
 
-  if (isHistoryPending) {
-    return <ChartPlaceholder title={t('chart.loadingTitle')} text={t('chart.loadingText')} />
+  if (isExercisesPending || isHistoryPending) {
+    return (
+      <ChartPlaceholder
+        isLoading
+        title={t('chart.loadingTitle')}
+        text={t('chart.loadingText')}
+      />
+    )
   }
 
   if (isEmpty || sessionDays < MIN_STATS_DAYS) {

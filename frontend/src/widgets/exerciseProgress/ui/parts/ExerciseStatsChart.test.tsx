@@ -122,7 +122,26 @@ describe('ExerciseStatsChart', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Loading statistics' }),
     ).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Please wait while the exercise history is loading.',
+    )
     expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
+  })
+
+  it('shows a loading placeholder while the exercise library is pending', () => {
+    useMyExercisesQueryMock.mockReturnValue({
+      data: undefined,
+      isPending: true,
+    } as never)
+
+    renderChart('')
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Loading statistics' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Please wait while the exercise history is loading.',
+    )
   })
 
   it('shows the empty placeholder when no exercise is selected', () => {
