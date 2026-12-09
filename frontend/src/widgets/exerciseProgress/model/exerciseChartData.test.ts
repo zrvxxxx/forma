@@ -1,19 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import type {
-  ExerciseHistorySession,
-  NormalizedExerciseHistorySession,
-} from './exerciseChartData'
-import {
-  getExerciseChartData,
-  normalizeExerciseHistorySessions,
-} from './exerciseChartData'
+import type { ExerciseHistorySession, NormalizedExerciseHistorySession } from './exerciseChartData'
+import { getExerciseChartData, normalizeExerciseHistorySessions } from './exerciseChartData'
 
-const makeSet = (
-  weight: number | null,
-  repetitions: number,
-  restTime: number | null = 60,
-) => ({ weight, repetitions, restTime })
+const makeSet = (weight: number | null, repetitions: number, restTime: number | null = 60) => ({
+  weight,
+  repetitions,
+  restTime,
+})
 
 const makeSession = (
   overrides: Partial<NormalizedExerciseHistorySession> = {},

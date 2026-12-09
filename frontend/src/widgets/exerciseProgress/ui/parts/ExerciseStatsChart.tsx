@@ -148,12 +148,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const isEmpty = !slug
 
   if (isHistoryPending) {
-    return (
-      <ChartPlaceholder
-        title={t('chart.loadingTitle')}
-        text={t('chart.loadingText')}
-      />
-    )
+    return <ChartPlaceholder title={t('chart.loadingTitle')} text={t('chart.loadingText')} />
   }
 
   if (isEmpty || sessionDays < MIN_STATS_DAYS) {
@@ -202,9 +197,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     : t('chart.legendHint')
   const today = new Date().toISOString().slice(0, 10)
   const periodStart = shiftDate(today, -(PERIOD_DAYS[period] - 1))
-  const visibleData = data.filter(
-    (point) => point.date >= periodStart && point.date <= today,
-  )
+  const visibleData = data.filter((point) => point.date >= periodStart && point.date <= today)
 
   const repetitionsDomainMax = getPaddedMax(
     Math.max(...visibleData.map((point) => point.totalRepetitions)),
@@ -245,9 +238,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     year: t('chart.periods.year'),
   }
   const periodRequirementKey =
-    period === 'year'
-      ? 'chart.periodRequirements.year'
-      : 'chart.periodRequirements.halfYear'
+    period === 'year' ? 'chart.periodRequirements.year' : 'chart.periodRequirements.halfYear'
 
   return (
     <section className={styles.card}>
@@ -340,7 +331,13 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                   axisLine={false}
                 />
               ) : null}
-              <YAxis yAxisId="efficiency" orientation="left" width={0} domain={[0, efficiencyDomainMax]} hide />
+              <YAxis
+                yAxisId="efficiency"
+                orientation="left"
+                width={0}
+                domain={[0, efficiencyDomainMax]}
+                hide
+              />
               <YAxis yAxisId="time" orientation="left" width={0} domain={[0, timeDomainMax]} hide />
 
               <Tooltip

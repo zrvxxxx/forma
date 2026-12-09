@@ -17,9 +17,7 @@ const translate = vi.hoisted(() => {
   return (key: string, values?: Record<string, string | number>) => {
     const template = messages[key] ?? key
 
-    return template.replace(/\{(\w+)\}/g, (_, name: string) =>
-      String(values?.[name] ?? ''),
-    )
+    return template.replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? ''))
   }
 })
 

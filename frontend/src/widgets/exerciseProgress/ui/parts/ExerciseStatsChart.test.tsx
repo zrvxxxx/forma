@@ -36,8 +36,7 @@ const translate = vi.hoisted(() => {
     'chart.legendHint': 'Legend hint',
     'chart.legendLabel': 'Chart series',
     'chart.noDataForPeriod': 'No data for the selected period',
-    'chart.periodRequirements.halfYear':
-      'Half-year statistics requires more than 30 workout days.',
+    'chart.periodRequirements.halfYear': 'Half-year statistics requires more than 30 workout days.',
     'chart.periodRequirements.year':
       'Yearly statistics requires more than half a year — at least 184 workout days.',
   }
@@ -45,9 +44,7 @@ const translate = vi.hoisted(() => {
   return (key: string, values?: Record<string, string | number>) => {
     const template = messages[key] ?? key
 
-    return template.replace(/\{(\w+)\}/g, (_, name: string) =>
-      String(values?.[name] ?? ''),
-    )
+    return template.replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? ''))
   }
 })
 
@@ -56,33 +53,17 @@ vi.mock('next-intl', () => ({
 }))
 
 vi.mock('recharts', () => ({
-  ResponsiveContainer: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
+  ResponsiveContainer: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   LineChart: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="line-chart">{children}</div>
   ),
   CartesianGrid: () => null,
-  XAxis: ({ dataKey }: { dataKey: string }) => (
-    <div data-testid={`xaxis-${dataKey}`} />
-  ),
+  XAxis: ({ dataKey }: { dataKey: string }) => <div data-testid={`xaxis-${dataKey}`} />,
   YAxis: ({ yAxisId, hide }: { yAxisId: string; hide?: boolean }) =>
     hide ? null : <div data-testid={`yaxis-${yAxisId}`} />,
   Tooltip: () => null,
-  Line: ({
-    dataKey,
-    hide,
-    name,
-  }: {
-    dataKey: string
-    hide?: boolean
-    name?: string
-  }) => (
-    <div
-      data-testid={`line-${dataKey}`}
-      data-hidden={String(Boolean(hide))}
-      data-name={name}
-    />
+  Line: ({ dataKey, hide, name }: { dataKey: string; hide?: boolean; name?: string }) => (
+    <div data-testid={`line-${dataKey}`} data-hidden={String(Boolean(hide))} data-name={name} />
   ),
 }))
 
@@ -98,8 +79,7 @@ const useMyExerciseHistoryQueryMock = vi.mocked(useMyExerciseHistoryQuery)
 
 const DAY = 24 * 60 * 60 * 1000
 
-const daysAgo = (days: number) =>
-  new Date(Date.now() - days * DAY).toISOString().slice(0, 10)
+const daysAgo = (days: number) => new Date(Date.now() - days * DAY).toISOString().slice(0, 10)
 
 const makeSession = (
   date: string,
@@ -113,11 +93,8 @@ const makeSession = (
   sets: [{ weight, repetitions, restTime }],
 })
 
-const makeSessions = (
-  days: number[],
-  weight: number | null,
-  repetitions: number,
-) => days.map((day) => makeSession(daysAgo(day), weight, repetitions))
+const makeSessions = (days: number[], weight: number | null, repetitions: number) =>
+  days.map((day) => makeSession(daysAgo(day), weight, repetitions))
 
 const renderChart = (slug = 'squat') => render(<ExerciseStatsChart slug={slug} />)
 
@@ -165,9 +142,7 @@ describe('ExerciseStatsChart', () => {
 
     renderChart()
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Not enough data' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Not enough data' })).toBeInTheDocument()
     expect(screen.queryByText('Exercise statistics')).not.toBeInTheDocument()
     expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
   })
@@ -180,9 +155,7 @@ describe('ExerciseStatsChart', () => {
 
     renderChart()
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Not enough data' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Not enough data' })).toBeInTheDocument()
     expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
   })
 
@@ -194,9 +167,7 @@ describe('ExerciseStatsChart', () => {
 
     renderChart()
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Squat' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Squat' })).toBeInTheDocument()
     expect(screen.getByText('5 workouts in history')).toBeInTheDocument()
     expect(screen.getByTestId('line-chart')).toBeInTheDocument()
     expect(screen.getByTestId('line-totalRepetitions')).toBeInTheDocument()
@@ -239,9 +210,7 @@ describe('ExerciseStatsChart', () => {
 
     expect(screen.queryByTestId('line-totalRepetitions')).not.toBeInTheDocument()
     expect(screen.queryByTestId('yaxis-repetitions')).not.toBeInTheDocument()
-    expect(
-      screen.queryByRole('button', { name: 'Repetitions' }),
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Repetitions' })).not.toBeInTheDocument()
     expect(screen.getByTestId('line-averageWeight')).toBeInTheDocument()
     expect(screen.getByTestId('line-efficiency')).toBeInTheDocument()
   })
@@ -271,9 +240,7 @@ describe('ExerciseStatsChart', () => {
 
     renderChart('unknown-exercise')
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'unknown-exercise' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'unknown-exercise' })).toBeInTheDocument()
   })
 
   it('switches active period buttons', () => {
@@ -314,10 +281,7 @@ describe('ExerciseStatsChart', () => {
 
     renderChart()
 
-    expect(screen.getByRole('button', { name: 'Month' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
+    expect(screen.getByRole('button', { name: 'Month' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByTestId('line-chart')).toBeInTheDocument()
   })
 
@@ -336,9 +300,7 @@ describe('ExerciseStatsChart', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Half-year' }))
 
     expect(
-      screen.getByText(
-        'Half-year statistics requires more than 30 workout days.',
-      ),
+      screen.getByText('Half-year statistics requires more than 30 workout days.'),
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Month' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Half-year' })).toHaveAttribute(
@@ -376,10 +338,7 @@ describe('ExerciseStatsChart', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Month' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Half-year' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Year' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
+    expect(screen.getByRole('button', { name: 'Year' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
   })
 
@@ -391,9 +350,7 @@ describe('ExerciseStatsChart', () => {
 
     renderChart()
 
-    expect(
-      screen.getByText('No data for the selected period'),
-    ).toBeInTheDocument()
+    expect(screen.getByText('No data for the selected period')).toBeInTheDocument()
     expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
   })
 

@@ -12,7 +12,7 @@ const exerciseApi = {
 
   async getHistory(exerciseSlug: string) {
     return await api(`workouts/exercises?slug=${exerciseSlug}`)
-  }
+  },
 }
 
 export default exerciseApi

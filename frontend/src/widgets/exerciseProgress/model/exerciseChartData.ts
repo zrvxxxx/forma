@@ -59,12 +59,8 @@ const SECONDS_PER_REPETITION = 3
 export const getExerciseChartData = (
   sessions: NormalizedExerciseHistorySession[],
 ): ExerciseChartData => {
-  const hasWeight = sessions.some((session) =>
-    session.sets.some((set) => (set.weight ?? 0) > 0),
-  )
-  const hasRepetitions = sessions.some((session) =>
-    session.sets.some((set) => set.repetitions > 0),
-  )
+  const hasWeight = sessions.some((session) => session.sets.some((set) => (set.weight ?? 0) > 0))
+  const hasRepetitions = sessions.some((session) => session.sets.some((set) => set.repetitions > 0))
 
   const chartSessions = sessions.map(({ date, restType, restTime, sets }) => {
     const sessionHasWeight = sets.some((set) => (set.weight ?? 0) > 0)

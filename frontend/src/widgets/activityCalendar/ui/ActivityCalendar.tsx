@@ -82,9 +82,7 @@ const ActivityCalendar = () => {
           <button
             key={year}
             type="button"
-            className={`${styles.yearButton} ${
-              activeYear === year ? styles.yearButtonActive : ''
-            }`}
+            className={`${styles.yearButton} ${activeYear === year ? styles.yearButtonActive : ''}`}
             aria-pressed={activeYear === year}
             onClick={() => setSelectedYear(year)}
           >

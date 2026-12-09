@@ -2,13 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('./parts/ExerciseSelect', () => ({
-  default: ({
-    value,
-    onChange,
-  }: {
-    value: string
-    onChange: (value: string) => void
-  }) => (
+  default: ({ value, onChange }: { value: string; onChange: (value: string) => void }) => (
     <button type="button" onClick={() => onChange('squat')}>
       {value || 'no exercise'}
     </button>
@@ -16,9 +10,7 @@ vi.mock('./parts/ExerciseSelect', () => ({
 }))
 
 vi.mock('./parts/ExerciseStatsChart', () => ({
-  default: ({ slug }: { slug: string }) => (
-    <div data-testid="chart">{slug || 'no exercise'}</div>
-  ),
+  default: ({ slug }: { slug: string }) => <div data-testid="chart">{slug || 'no exercise'}</div>,
 }))
 
 import ExerciseProgress from './ExerciseProgress'

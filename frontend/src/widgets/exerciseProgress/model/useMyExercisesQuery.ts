@@ -19,7 +19,7 @@ const useMyExercisesQuery = () => {
   return useQuery({
     queryKey: ['exercises', 'me', locale],
     queryFn: () => getMyExercises(locale),
-    staleTime: 1000 * 60 * 30, 
+    staleTime: 1000 * 60 * 30,
     gcTime: 1000 * 60 * 60,
   })
 }
