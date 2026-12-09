@@ -341,6 +341,7 @@
       "year4Digits": "Year: 4 digits",
       "year1900To2100": "Year: from 1900 to 2100",
       "dateDoesNotExist": "Such a date does not exist",
+      "dateInFuture": "Date cannot be in the future",
       "restPerSet": "Rest per set",
       "custom": "Custom",
       "workoutName": "Name"

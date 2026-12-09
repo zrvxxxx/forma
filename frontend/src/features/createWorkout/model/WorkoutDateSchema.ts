@@ -40,7 +40,7 @@ export const createWorkoutDateSchema = (t: (key: string) => string) =>
       if (inputDate > localToday) {
         ctx.addIssue({
           code: 'custom',
-          message: 'Дата не может быть в будущем',
+          message: t('dateInFuture'),
           path: ['root'],
         })
       }
