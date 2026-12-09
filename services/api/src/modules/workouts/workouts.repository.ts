@@ -179,7 +179,7 @@ export class WorkoutsRepository {
   async delete(userId: string, workoutId: string) {
     const query = `
       DELETE FROM workouts
-      WHERE id = $1 AND owner_id = $2
+      WHERE owner_id = $1 AND id = $2
       RETURNING id;
     `
     const { rowCount } = await this.db.query(query, [userId, workoutId])

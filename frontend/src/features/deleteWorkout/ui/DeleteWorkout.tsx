@@ -1,12 +1,16 @@
 import { useTranslations } from 'next-intl'
 
+import useDeleteWorkout from '../model/useDeleteWorkout'
+
 import styles from './DeleteWorkout.module.scss'
 
-const DeleteWorkout = () => {
+const DeleteWorkout = ({ id }: { id: string }) => {
   const t = useTranslations('features.deleteWorkout')
 
+  const { onClick } = useDeleteWorkout(id)
+
   return (
-    <button type="button" className={styles.button}>
+    <button onClick={onClick} type="button" className={styles.button}>
       <svg
         viewBox="0 0 24 24"
         width={16}

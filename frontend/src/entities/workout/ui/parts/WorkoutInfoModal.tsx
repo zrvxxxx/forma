@@ -153,7 +153,7 @@ const WorkoutInfoModal = ({
         </div>
 
         <div className={styles.detailFooter}>
-          <DeleteWorkout />
+          <DeleteWorkout id={workout.id} />
         </div>
       </div>
     </div>
