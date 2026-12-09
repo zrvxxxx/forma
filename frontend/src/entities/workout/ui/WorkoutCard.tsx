@@ -22,10 +22,6 @@ const formatWorkoutDate = (date: string | null, locale: string) => {
   }
 
   const value = new Date(Date.UTC(year, month - 1, day))
-  const monthName = new Intl.DateTimeFormat(locale, {
-    month: 'long',
-    timeZone: 'UTC',
-  }).format(value)
   const weekday = new Intl.DateTimeFormat(locale, {
     weekday: 'long',
     timeZone: 'UTC',
@@ -33,7 +29,6 @@ const formatWorkoutDate = (date: string | null, locale: string) => {
 
   return {
     day: String(day).padStart(2, '0'),
-    month: capitalize(monthName),
     weekday: capitalize(weekday),
   }
 }
@@ -61,12 +56,7 @@ const WorkoutCard = (props: WorkoutCardProps) => {
           {formattedDate ? (
             <>
               <span className={styles.workoutDay}>{formattedDate.day}</span>{' '}
-              <span className={styles.workoutDateMeta}>
-                <span className={styles.workoutMonth}>
-                  {formattedDate.month}
-                </span>{' '}
-                <span className={styles.workoutWeekday}>{formattedDate.weekday}</span>
-              </span>
+              <span className={styles.workoutWeekday}>{formattedDate.weekday}</span>
             </>
           ) : (
             <span className={styles.workoutDateFallback}>{workout.date ?? '—'}</span>

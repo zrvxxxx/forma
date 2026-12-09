@@ -39,18 +39,11 @@
   background-color: var(--color-accent-soft);
 }
 
-.workoutDateMeta {
-  @include m.flex-column(flex-start, flex-start, 2px);
-}
-
-.workoutMonth {
-  font-size: v.$font-size-lg;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
 .workoutWeekday {
+  width: 80px;
+
   font-size: v.$font-size-sm;
+  white-space: nowrap;
 
   color: var(--color-text-muted);
 }
@@ -138,10 +131,6 @@
     height: 42px;
 
     font-size: v.$font-size-lg;
-  }
-
-  .workoutMonth {
-    font-size: v.$font-size-base;
   }
 
   .workoutRight {
