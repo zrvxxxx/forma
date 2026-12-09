@@ -283,7 +283,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
           <p className={styles.noData}>{t('chart.noDataForPeriod')}</p>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={visibleData} margin={{ top: 16, right: 4, bottom: 0, left: -16 }}>
+            <LineChart data={visibleData} margin={{ top: 16, right: 0, bottom: 0, left: 6 }}>
               <CartesianGrid stroke="var(--color-grid)" vertical={false} />
               <XAxis
                 dataKey="date"
