@@ -45,10 +45,7 @@ const WorkoutCard = (props: WorkoutCardProps) => {
   return (
     <>
       {isModalActive ? (
-        <WorkoutInfoModal
-          workout={workout}
-          setIsActive={() => setIsModalActive(false)}
-        />
+        <WorkoutInfoModal workout={workout} setIsActive={() => setIsModalActive(false)} />
       ) : null}
       <button
         type="button"

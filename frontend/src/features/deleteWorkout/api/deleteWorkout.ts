@@ -1,4 +1,4 @@
-import api from "@/shared/api/api"
+import api from '@/shared/api/api'
 
 const deleteWorkout = (id: string) => {
   return api(`workouts/${id}`, {

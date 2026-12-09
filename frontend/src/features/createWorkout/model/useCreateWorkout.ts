@@ -85,6 +85,7 @@ const useCreateWorkout = (workout: Workout, getControls: (slug: SlugTypes) => Co
       router.push('/')
       setIsSubmitting(false)
       queryClient.invalidateQueries({ queryKey: ['exercises', 'me', locale] })
+      queryClient.invalidateQueries({ queryKey: ['workouts', 'me', locale] })
       workout.exercises.forEach((e) =>
         queryClient.invalidateQueries({ queryKey: ['exercise', 'me', e.slug] }),
       )

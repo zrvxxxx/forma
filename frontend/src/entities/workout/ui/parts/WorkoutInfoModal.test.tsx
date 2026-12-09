@@ -42,12 +42,7 @@ describe('WorkoutInfoModal', () => {
   it('renders modal with title, date, close button and sections', () => {
     const setIsActive = vi.fn()
     setAllTime.mockClear()
-    render(
-      <WorkoutInfoModal
-        workout={workout}
-        setIsActive={setIsActive}
-      />,
-    )
+    render(<WorkoutInfoModal workout={workout} setIsActive={setIsActive} />)
 
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveAttribute('aria-modal', 'true')

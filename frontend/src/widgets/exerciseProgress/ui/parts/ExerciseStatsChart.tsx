@@ -167,11 +167,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
 
   if (isExercisesPending || isHistoryPending) {
     return (
-      <ChartPlaceholder
-        isLoading
-        title={t('chart.loadingTitle')}
-        text={t('chart.loadingText')}
-      />
+      <ChartPlaceholder isLoading title={t('chart.loadingTitle')} text={t('chart.loadingText')} />
     )
   }
 

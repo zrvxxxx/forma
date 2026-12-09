@@ -73,10 +73,7 @@ const ActivityCalendar = () => {
     const updateScale = () => {
       const width = element.clientWidth
       const blockMargin = width < 260 ? 0 : width < 400 ? 1 : width < 700 ? 2 : 3
-      const blockSize = Math.max(
-        3,
-        Math.min(11, Math.floor((width - 30) / 53) - blockMargin),
-      )
+      const blockSize = Math.max(3, Math.min(11, Math.floor((width - 30) / 53) - blockMargin))
 
       setCalendarScale((current) =>
         current.blockSize === blockSize && current.blockMargin === blockMargin

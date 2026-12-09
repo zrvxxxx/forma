@@ -11,9 +11,6 @@ describe('DeleteWorkout', () => {
   it('renders a delete workout button', () => {
     render(<DeleteWorkout />)
 
-    expect(screen.getByRole('button', { name: 'Delete workout' })).toHaveAttribute(
-      'type',
-      'button',
-    )
+    expect(screen.getByRole('button', { name: 'Delete workout' })).toHaveAttribute('type', 'button')
   })
 })
