@@ -1,7 +1,7 @@
 .workout {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 
   width: 100%;
   padding: 14px 16px;
@@ -9,41 +9,93 @@
   text-align: left;
 }
 
-.workoutText {
-  @include m.flex-column(flex-start, stretch, 3px);
+.workoutDate {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
 
-  min-width: 0;
-  flex: 1;
+  padding-right: 16px;
+
+  border-right: 1px solid var(--color-border);
 }
 
-.workoutDate {
+.workoutDay {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid var(--color-accent-soft);
+  border-radius: v.$radius-lg;
+
+  font-size: v.$font-size-2xl;
+  font-weight: 600;
+  line-height: 1;
+
+  color: var(--color-accent);
+
+  background-color: var(--color-accent-soft);
+}
+
+.workoutDateMeta {
+  @include m.flex-column(flex-start, flex-start, 2px);
+}
+
+.workoutMonth {
   font-size: v.$font-size-lg;
   font-weight: 500;
+  white-space: nowrap;
 }
 
-.workoutName {
-  @include m.flex-column(flex-start, center, 3px);
-
-  min-width: 0;
-}
-
-.workoutRight {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  margin-left: auto;
-}
-
-.workoutNameLabel {
+.workoutWeekday {
   font-size: v.$font-size-sm;
 
   color: var(--color-text-muted);
 }
 
-.workoutNameValue {
+.workoutDateFallback {
   font-size: v.$font-size-lg;
   font-weight: 500;
+}
+
+.workoutName {
+  @include m.flex-column(flex-start, flex-end, 3px);
+
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workoutRight {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.workoutNameLabel {
+  max-width: 100%;
+  overflow: hidden;
+
+  font-size: v.$font-size-sm;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--color-text-muted);
+}
+
+.workoutNameValue {
+  max-width: 100%;
+  overflow: hidden;
+
+  font-size: v.$font-size-lg;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .workoutPlaceholder {
@@ -67,5 +119,32 @@
     .workoutChevron {
       color: var(--color-accent);
     }
+  }
+}
+
+@media (max-width: 360px) {
+  .workout {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .workoutDate {
+    gap: 8px;
+    padding-right: 10px;
+  }
+
+  .workoutDay {
+    width: 42px;
+    height: 42px;
+
+    font-size: v.$font-size-lg;
+  }
+
+  .workoutMonth {
+    font-size: v.$font-size-base;
+  }
+
+  .workoutRight {
+    gap: 8px;
   }
 }

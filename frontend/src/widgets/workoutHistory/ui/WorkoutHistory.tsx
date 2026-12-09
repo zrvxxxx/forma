@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 
 import WorkoutCard from '@/entities/workout'
@@ -10,8 +10,27 @@ import useWorkoutsQuery from '../model/useWorkoutsQuery'
 
 import styles from './WorkoutHistory.module.scss'
 
+const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
+
+const formatMonth = (monthKey: string, locale: string) => {
+  const [year, month] = monthKey.split('-').map(Number)
+
+  if (!year || !month) {
+    return { month: monthKey, year: '' }
+  }
+
+  const date = new Date(Date.UTC(year, month - 1, 1))
+  const monthName = new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(date)
+
+  return { month: capitalize(monthName), year: String(year) }
+}
+
 const WorkoutHistory = () => {
   const t = useTranslations('widgets.workoutHistory')
+  const locale = useLocale()
   const loaderRef = useRef(null)
 
   const { data, fetchNextPage, hasNextPage } = useWorkoutsQuery()
@@ -22,22 +41,29 @@ const WorkoutHistory = () => {
       return null
     }
 
-    const dateArr = []
+    const monthKeys: string[] = []
 
     for (const workout of workouts) {
-      if (dateArr[dateArr.length - 1] !== workout.date.slice(0, 7)) {
-        dateArr.push(workout.date.slice(0, 7))
+      const monthKey = workout.date?.slice(0, 7)
+
+      if (monthKey && monthKeys[monthKeys.length - 1] !== monthKey) {
+        monthKeys.push(monthKey)
       }
     }
 
-    return dateArr.map((date) => {
+    return monthKeys.map((monthKey) => {
+      const { month, year } = formatMonth(monthKey, locale)
+
       return (
-        <section className={styles.month} key={date}>
-          <h2 className={styles.monthTitle}>{date}</h2>
+        <section className={styles.month} key={monthKey}>
+          <h2 className={styles.monthTitle}>
+            <span className={styles.monthName}>{month}</span>{' '}
+            <span className={styles.monthYear}>{year}</span>
+          </h2>
 
           <ul className={styles.list}>
             {workouts
-              .filter((workout) => workout.date.slice(0, 7) === date)
+              .filter((workout) => workout.date?.slice(0, 7) === monthKey)
               .map((workout) => {
                 return <WorkoutCard workout={workout} key={workout.id} />
               })}

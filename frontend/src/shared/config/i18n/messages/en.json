@@ -343,7 +343,7 @@
       "dateDoesNotExist": "Such a date does not exist",
       "restPerSet": "Rest per set",
       "custom": "Custom",
-      "workoutName": "Workout name"
+      "workoutName": "Name"
     }
   }
 }

@@ -7,7 +7,7 @@ import WorkoutCard from './WorkoutCard'
 
 const workout: Workout = {
   name: null,
-  date: 'Fri, Sep 12',
+  date: '2026-09-12',
   review: null,
   nextNote: null,
   exercises: [
@@ -29,7 +29,9 @@ describe('WorkoutCard', () => {
 
     const button = screen.getByRole('button')
     expect(button).toBeInTheDocument()
-    expect(screen.getByText('Fri, Sep 12')).toBeInTheDocument()
+    expect(screen.getByText('12')).toBeInTheDocument()
+    expect(screen.getByText('September')).toBeInTheDocument()
+    expect(screen.getByText('Saturday')).toBeInTheDocument()
     expect(container.querySelector('svg')).not.toBeNull()
   })
 })
