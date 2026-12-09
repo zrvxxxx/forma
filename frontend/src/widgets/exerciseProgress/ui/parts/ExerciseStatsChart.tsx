@@ -30,12 +30,18 @@ type StatsPeriod = 'month' | 'halfYear' | 'year'
 const PERIODS: StatsPeriod[] = ['month', 'halfYear', 'year']
 
 const PERIOD_DAYS: Record<StatsPeriod, number> = {
-  month: 31,
+  month: 30,
   halfYear: 183,
   year: 365,
 }
 
 const MIN_STATS_DAYS = 5
+
+const PERIOD_MIN_DAYS: Record<StatsPeriod, number> = {
+  month: MIN_STATS_DAYS,
+  halfYear: 31,
+  year: 184,
+}
 
 type SeriesKey = 'repetitions' | 'weight' | 'efficiency' | 'time'
 
@@ -123,7 +129,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const t = useTranslations('statistics')
   const { data: exercises } = useMyExercisesQuery()
   const { data: history, isPending } = useMyExerciseHistoryQuery(slug)
-  const [period, setPeriod] = useState<StatsPeriod>('year')
+  const [selectedPeriod, setSelectedPeriod] = useState<StatsPeriod | null>(null)
   const [hiddenSeries, setHiddenSeries] = useState<Set<SeriesKey>>(() => new Set())
   const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
 
@@ -159,6 +165,15 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     )
   }
 
+  const defaultPeriod: StatsPeriod =
+    sessionDays >= PERIOD_MIN_DAYS.year
+      ? 'year'
+      : sessionDays >= PERIOD_MIN_DAYS.halfYear
+        ? 'halfYear'
+        : 'month'
+  const period = selectedPeriod ?? defaultPeriod
+  const isPeriodUnavailable = sessionDays < PERIOD_MIN_DAYS[period]
+
   const hasEfficiency = hasWeight || hasRepetitions
   const availableSeries = SERIES.filter((series) => {
     if (series.key === 'repetitions') {
@@ -186,7 +201,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     ? t(hoveredSeriesDefinition.descriptionKey)
     : t('chart.legendHint')
   const today = new Date().toISOString().slice(0, 10)
-  const periodStart = shiftDate(today, -PERIOD_DAYS[period])
+  const periodStart = shiftDate(today, -(PERIOD_DAYS[period] - 1))
   const visibleData = data.filter(
     (point) => point.date >= periodStart && point.date <= today,
   )
@@ -229,6 +244,10 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     halfYear: t('chart.periods.halfYear'),
     year: t('chart.periods.year'),
   }
+  const periodRequirementKey =
+    period === 'year'
+      ? 'chart.periodRequirements.year'
+      : 'chart.periodRequirements.halfYear'
 
   return (
     <section className={styles.card}>
@@ -247,7 +266,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 period === value ? styles.periodButtonActive : ''
               }`}
               aria-pressed={period === value}
-              onClick={() => setPeriod(value)}
+              onClick={() => setSelectedPeriod(value)}
             >
               {periodLabels[value]}
             </button>
@@ -279,7 +298,9 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
       </div>
 
       <div className={styles.chart}>
-        {visibleData.length === 0 ? (
+        {isPeriodUnavailable ? (
+          <p className={styles.noData}>{t(periodRequirementKey)}</p>
+        ) : visibleData.length === 0 ? (
           <p className={styles.noData}>{t('chart.noDataForPeriod')}</p>
         ) : (
           <ResponsiveContainer width="100%" height="100%">

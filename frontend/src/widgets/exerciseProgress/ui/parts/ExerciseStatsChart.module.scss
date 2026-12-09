@@ -192,11 +192,15 @@
 .noData {
   @include m.flex-center;
 
+  max-width: 440px;
   height: 100%;
+  margin: 0 auto;
 
   color: var(--color-text-muted);
 
   font-size: v.$font-size-base;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .placeholder {

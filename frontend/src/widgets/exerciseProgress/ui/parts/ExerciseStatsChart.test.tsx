@@ -36,6 +36,10 @@ const translate = vi.hoisted(() => {
     'chart.legendHint': 'Legend hint',
     'chart.legendLabel': 'Chart series',
     'chart.noDataForPeriod': 'No data for the selected period',
+    'chart.periodRequirements.halfYear':
+      'Half-year statistics requires more than 30 workout days.',
+    'chart.periodRequirements.year':
+      'Yearly statistics requires more than half a year — at least 184 workout days.',
   }
 
   return (key: string, values?: Record<string, string | number>) => {
@@ -284,11 +288,6 @@ describe('ExerciseStatsChart', () => {
     const halfYear = screen.getByRole('button', { name: 'Half-year' })
     const year = screen.getByRole('button', { name: 'Year' })
 
-    expect(year).toHaveAttribute('aria-pressed', 'true')
-    expect(month).toHaveAttribute('aria-pressed', 'false')
-
-    fireEvent.click(month)
-
     expect(month).toHaveAttribute('aria-pressed', 'true')
     expect(year).toHaveAttribute('aria-pressed', 'false')
 
@@ -296,6 +295,92 @@ describe('ExerciseStatsChart', () => {
 
     expect(halfYear).toHaveAttribute('aria-pressed', 'true')
     expect(month).toHaveAttribute('aria-pressed', 'false')
+
+    fireEvent.click(year)
+
+    expect(year).toHaveAttribute('aria-pressed', 'true')
+    expect(halfYear).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('defaults to the month period when there are 30 workout days', () => {
+    useMyExerciseHistoryQueryMock.mockReturnValue({
+      data: makeSessions(
+        Array.from({ length: 30 }, (_, index) => index + 1),
+        50,
+        10,
+      ),
+      isPending: false,
+    } as never)
+
+    renderChart()
+
+    expect(screen.getByRole('button', { name: 'Month' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(screen.getByTestId('line-chart')).toBeInTheDocument()
+  })
+
+  it('shows the half-year requirement for 30 or fewer workout days', () => {
+    useMyExerciseHistoryQueryMock.mockReturnValue({
+      data: makeSessions(
+        Array.from({ length: 30 }, (_, index) => index + 1),
+        50,
+        10,
+      ),
+      isPending: false,
+    } as never)
+
+    renderChart()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Half-year' }))
+
+    expect(
+      screen.getByText(
+        'Half-year statistics requires more than 30 workout days.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Month' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Half-year' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(screen.getByRole('button', { name: 'Year' })).toBeInTheDocument()
+    expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
+  })
+
+  it('shows the year requirement for fewer than 184 workout days', () => {
+    useMyExerciseHistoryQueryMock.mockReturnValue({
+      data: makeSessions(
+        Array.from({ length: 31 }, (_, index) => index + 1),
+        50,
+        10,
+      ),
+      isPending: false,
+    } as never)
+
+    renderChart()
+
+    expect(screen.getByRole('button', { name: 'Half-year' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(screen.getByTestId('line-chart')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Year' }))
+
+    expect(
+      screen.getByText(
+        'Yearly statistics requires more than half a year — at least 184 workout days.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Month' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Half-year' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Year' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
   })
 
   it('shows a no-data message when sessions are outside the selected period', () => {

@@ -189,7 +189,11 @@
         "year": "Year"
       },
       "periodLabel": "Chart period",
-      "noDataForPeriod": "No data for the selected period."
+      "noDataForPeriod": "No data for the selected period.",
+      "periodRequirements": {
+        "halfYear": "Half-year statistics requires more than 30 workout days.",
+        "year": "Yearly statistics requires more than half a year — at least 184 workout days."
+      }
     }
   },
   "features": {
