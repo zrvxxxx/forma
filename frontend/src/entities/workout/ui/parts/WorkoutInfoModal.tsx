@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 
 import type { Set } from '@/entities/set/model/types'
+import DeleteWorkout from '@/features/deleteWorkout'
 import timeParser from '@/shared/lib/timeParser'
 import { CrossIcon, LinkButton } from '@/shared/ui'
 
@@ -149,6 +150,10 @@ const WorkoutInfoModal = ({
               <p className={styles.note}>{workout.review}</p>
             </section>
           ) : null}
+        </div>
+
+        <div className={styles.detailFooter}>
+          <DeleteWorkout />
         </div>
       </div>
     </div>

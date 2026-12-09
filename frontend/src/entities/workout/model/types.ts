@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import type { Exercise } from '@/entities/exercise/model/types'
 
 export interface Workout {
@@ -10,4 +12,5 @@ export interface Workout {
 
 export interface WorkoutCardProps {
   workout: Workout
+  deleteAction?: ReactNode
 }

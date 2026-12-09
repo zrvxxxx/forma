@@ -235,6 +235,9 @@
       "dark": "Темная",
       "light": "Светлая"
     },
+    "deleteWorkout": {
+      "button": "Удалить тренировку"
+    },
     "createWorkout": {
       "emptyExercise": "Создайте свое первое упражнение",
       "addExercise": "Добавить упражнение",

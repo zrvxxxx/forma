@@ -164,6 +164,9 @@ vi.mock('next-intl', () => ({
           dark: 'Dark',
           light: 'Light',
         },
+        deleteWorkout: {
+          button: 'Delete workout',
+        },
         createWorkout: {
           emptyExercise: 'Create your first exercise',
           addExercise: 'Add exercise',

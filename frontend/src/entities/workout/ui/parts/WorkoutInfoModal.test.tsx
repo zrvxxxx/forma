@@ -42,12 +42,18 @@ describe('WorkoutInfoModal', () => {
   it('renders modal with title, date, close button and sections', () => {
     const setIsActive = vi.fn()
     setAllTime.mockClear()
-    render(<WorkoutInfoModal workout={workout} setIsActive={setIsActive} />)
+    render(
+      <WorkoutInfoModal
+        workout={workout}
+        setIsActive={setIsActive}
+      />,
+    )
 
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveAttribute('aria-modal', 'true')
     expect(screen.getByText('Fri, Sep 12')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Delete workout' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 4, name: 'Exercises' })).toBeInTheDocument()
     expect(screen.getByText('Bench Press')).toBeInTheDocument()
     expect(screen.getAllByText('80 kg ×')).toHaveLength(2)

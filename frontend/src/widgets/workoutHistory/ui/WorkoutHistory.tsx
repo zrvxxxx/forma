@@ -65,7 +65,12 @@ const WorkoutHistory = () => {
             {workouts
               .filter((workout) => workout.date?.slice(0, 7) === monthKey)
               .map((workout) => {
-                return <WorkoutCard workout={workout} key={workout.id} />
+                return (
+                  <WorkoutCard
+                    workout={workout}
+                    key={workout.id}
+                  />
+                )
               })}
           </ul>
         </section>
