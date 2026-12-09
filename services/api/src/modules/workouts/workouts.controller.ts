@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Post, Query, Session, UseGuards } from '@nestjs/common'
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, Session, UseGuards } from '@nestjs/common'
 
 import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
@@ -63,6 +63,19 @@ export class WorkoutsController {
 
     return {
       success: true,
+    }
+  }
+
+  @UseGuards(SessionAuthGuard)
+  @HttpCode(204)
+  @Delete(':id')
+  async delete(@Param('id', ParseUUIDPipe) id: string, @Session() session: Record<string, string>) {
+    const userId = session.userId
+
+    await this.service.delete(userId, id)
+
+    return {
+      success: true
     }
   }
 }

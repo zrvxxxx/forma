@@ -175,4 +175,14 @@ export class WorkoutsRepository {
     const { rows } = await this.db.query(query, [userId])
     return rows as { date: string }[] | []
   }
+
+  async delete(userId: string, workoutId: string) {
+    const query = `
+      DELETE FROM workouts
+      WHERE id = $1 AND owner_id = $2
+      RETURNING id;
+    `
+    const { rowCount } = await this.db.query(query, [userId, workoutId])
+    return rowCount === 1
+  }
 }

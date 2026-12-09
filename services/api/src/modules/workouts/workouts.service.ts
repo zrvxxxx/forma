@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common'
+import { BadRequestException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common'
 import { PinoLogger } from 'nestjs-pino'
 
 import { Cursor } from '#cursor/cursor.service.js'
@@ -147,5 +147,12 @@ export class WorkoutsService {
 
     this.logger.info({ userId, workoutId: workout.id }, 'Workout created')
     return workout
+  }
+
+  async delete(userId: string, workoutId: string) {
+    const isDelete = await this.repository.delete(userId, workoutId)
+    if (!isDelete) {
+      throw new NotFoundException('Тренировка отсутствует')
+    }
   }
 }
