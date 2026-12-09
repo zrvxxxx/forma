@@ -99,6 +99,12 @@ export class WorkoutsService {
   }
 
   async getExercises(userId: string, exerciseSlug: string) {
+    const slugs = await this.exercises.getSlugs()
+
+    if (!slugs.has(exerciseSlug)) {
+      throw new BadRequestException(`Неизвестное упражнение`)
+    }
+
     const exercises = await this.repository.getExercises(userId, exerciseSlug)
 
     return exercises.map((session) => ({
