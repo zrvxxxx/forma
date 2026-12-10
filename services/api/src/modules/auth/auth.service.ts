@@ -1,6 +1,7 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common'
+import { Injectable } from '@nestjs/common'
 import { PinoLogger } from 'nestjs-pino'
 
+import { InvalidCredentialsError } from '#exceptions/invalid-credentials.js'
 import { UserAlreadyExistsError } from '#exceptions/user-already-exists.js'
 
 import { UsersService } from '../users/users.service.js'
@@ -39,7 +40,7 @@ export class AuthService {
     const user = await this.users.findByName(login)
     if (!user) {
       this.logger.warn({ reason: 'user_not_found', login }, 'Login failed')
-      throw new UnauthorizedException()
+      throw new InvalidCredentialsError()
     }
 
     const isValid = await this.password.verify(user.password, password)
@@ -48,7 +49,7 @@ export class AuthService {
         { reason: 'invalid_password', userId: user.id, username: user.name },
         'Login failed',
       )
-      throw new UnauthorizedException()
+      throw new InvalidCredentialsError()
     }
 
     this.logger.info({ userId: user.id, username: user.name }, 'User logged in')

@@ -96,7 +96,7 @@
     "year1900To2100": "Year: from 1900 to 2100",
     "dateDoesNotExist": "Such a date does not exist",
     "invalidLoginOrPassword": "invalid login or password",
-    "INVALID_LOGIN_OR_PASSWORD": "Invalid login or password",
+    "INVALID_CREDENTIALS": "Invalid login or password",
     "SERVER_ERROR": "The server is not responding. Please try again.",
     "ABORT_ERROR": "Request canceled",
     "NETWORK_ERROR": "No connection to the server",

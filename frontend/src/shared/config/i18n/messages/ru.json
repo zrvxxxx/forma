@@ -96,7 +96,7 @@
     "year1900To2100": "Год: от 1900 до 2100",
     "dateDoesNotExist": "Такой даты не существует",
     "invalidLoginOrPassword": "неверный логин или пароль",
-    "INVALID_LOGIN_OR_PASSWORD": "Неверный логин или пароль",
+    "INVALID_CREDENTIALS": "Неверный логин или пароль",
     "SERVER_ERROR": "Сервер не отвечает. Попробуйте ещё раз.",
     "ABORT_ERROR": "Запрос отменён",
     "NETWORK_ERROR": "Нет соединения с сервером",
