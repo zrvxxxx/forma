@@ -1,5 +1,7 @@
-import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common'
+import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { PinoLogger } from 'nestjs-pino'
+
+import { UserAlreadyExistsError } from '#exceptions/user-already-exists.js'
 
 import { UsersService } from '../users/users.service.js'
 
@@ -19,7 +21,7 @@ export class AuthService {
     const isUserExist = await this.users.existsByName(name)
     if (isUserExist) {
       this.logger.warn({ reason: 'username_taken', username: name }, 'Registration conflict')
-      throw new ConflictException('Пользователь с таким именем уже существует')
+      throw new UserAlreadyExistsError()
     }
 
     const hashPassword = await this.password.hash(password)
