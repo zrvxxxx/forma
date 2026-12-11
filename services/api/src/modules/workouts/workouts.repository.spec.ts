@@ -61,6 +61,87 @@ describe('WorkoutsRepository', () => {
     })
   })
 
+  describe('getExercises', () => {
+    it('queries exercise history for the last year', async () => {
+      const rows = [
+        {
+          date: '2024-01-15',
+          slug: 'squat',
+          restType: 'base',
+          restTime: 120,
+          sets: [],
+        },
+      ]
+      const query = vi.fn().mockResolvedValue({ rows })
+      const repository = makeRepository({ query })
+
+      const result = await repository.getExercises('user-1', 'squat')
+
+      expect(result).toEqual(rows)
+      const [sql, params] = query.mock.calls[0] as [string, unknown[]]
+      expect(params).toEqual(['user-1', 'squat'])
+      expect(sql).toContain("w.performed_on >= CURRENT_DATE - INTERVAL '1 year'")
+      expect(sql).toContain('w.performed_on <= CURRENT_DATE')
+      expect(sql).toContain('ORDER BY w.performed_on DESC, e.position')
+    })
+  })
+
+  describe('getExerciseSlugs', () => {
+    it('returns distinct exercise slugs of the user', async () => {
+      const rows = [{ slug: 'plank' }, { slug: 'squat' }]
+      const query = vi.fn().mockResolvedValue({ rows })
+      const repository = makeRepository({ query })
+
+      const result = await repository.getExerciseSlugs('user-1')
+
+      expect(result).toEqual(rows)
+      expect(query).toHaveBeenCalledWith(expect.stringContaining('SELECT DISTINCT'), ['user-1'])
+    })
+
+    it('returns an empty array when there are no rows', async () => {
+      const query = vi.fn().mockResolvedValue({ rows: null })
+      const repository = makeRepository({ query })
+
+      await expect(repository.getExerciseSlugs('user-1')).resolves.toEqual([])
+    })
+  })
+
+  describe('getDates', () => {
+    it('returns distinct workout dates in descending order', async () => {
+      const rows = [{ date: '2024-01-15' }, { date: '2024-01-10' }]
+      const query = vi.fn().mockResolvedValue({ rows })
+      const repository = makeRepository({ query })
+
+      const result = await repository.getDates('user-1')
+
+      expect(result).toEqual(rows)
+      const [sql, params] = query.mock.calls[0] as [string, unknown[]]
+      expect(params).toEqual(['user-1'])
+      expect(sql).toContain('SELECT DISTINCT')
+      expect(sql).toContain('ORDER BY date DESC')
+    })
+  })
+
+  describe('delete', () => {
+    it('returns true when a workout was deleted', async () => {
+      const query = vi.fn().mockResolvedValue({ rowCount: 1 })
+      const repository = makeRepository({ query })
+
+      await expect(repository.delete('user-1', 'workout-1')).resolves.toBe(true)
+      expect(query).toHaveBeenCalledWith(expect.stringContaining('DELETE FROM workouts'), [
+        'user-1',
+        'workout-1',
+      ])
+    })
+
+    it('returns false when no workout was deleted', async () => {
+      const query = vi.fn().mockResolvedValue({ rowCount: 0 })
+      const repository = makeRepository({ query })
+
+      await expect(repository.delete('user-1', 'workout-1')).resolves.toBe(false)
+    })
+  })
+
   describe('create', () => {
     it('inserts the workout, exercises and sets in a transaction', async () => {
       const client = makeClient()

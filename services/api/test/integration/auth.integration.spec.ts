@@ -1,6 +1,6 @@
 import { INestApplication, Global, Module } from '@nestjs/common'
 import { ConfigService, ConfigModule } from '@nestjs/config'
-import { APP_PIPE } from '@nestjs/core'
+import { APP_FILTER, APP_PIPE } from '@nestjs/core'
 import { Test } from '@nestjs/testing'
 import { RedisStore } from 'connect-redis'
 import { csrfSync } from 'csrf-sync'
@@ -14,6 +14,7 @@ import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
 
 import { CursorModule } from '../../src/common/cursor/cursor.module.js'
 import { Cursor } from '../../src/common/cursor/cursor.service.js'
+import { AllExceptionsFilter } from '../../src/common/filters/all-exceptions.js'
 import { CoreModule } from '../../src/core/core.module.js'
 import { POSTGRES_POOL } from '../../src/core/database/postgres.provider.js'
 import { REDIS_CLIENT } from '../../src/core/database/redis.provider.js'
@@ -64,6 +65,10 @@ describe('Auth integration', () => {
         {
           provide: APP_PIPE,
           useClass: ZodValidationPipe,
+        },
+        {
+          provide: APP_FILTER,
+          useClass: AllExceptionsFilter,
         },
       ],
     }).compile()

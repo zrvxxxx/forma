@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
+import type { WorkoutsService } from '../workouts/workouts.service.js'
+
 import type { UsersRepository } from './users.repository.js'
 import { UsersService } from './users.service.js'
 
@@ -10,13 +12,23 @@ const repositoryMock = {
   findByName: vi.fn(),
 }
 
+const workoutsServiceMock = {
+  getUserExercises: vi.fn(),
+}
+
+const makeService = () =>
+  new UsersService(
+    repositoryMock as unknown as UsersRepository,
+    workoutsServiceMock as unknown as WorkoutsService,
+  )
+
 describe('UsersService', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
   it('getById delegates to the repository', async () => {
-    const service = new UsersService(repositoryMock as unknown as UsersRepository)
+    const service = makeService()
 
     repositoryMock.getById.mockResolvedValue({ name: 'Alice' })
 
@@ -27,7 +39,7 @@ describe('UsersService', () => {
   })
 
   it('create delegates to the repository', async () => {
-    const service = new UsersService(repositoryMock as unknown as UsersRepository)
+    const service = makeService()
 
     repositoryMock.create.mockResolvedValue({ name: 'Alice', id: '1' })
 
@@ -38,7 +50,7 @@ describe('UsersService', () => {
   })
 
   it('existsByName delegates to the repository', async () => {
-    const service = new UsersService(repositoryMock as unknown as UsersRepository)
+    const service = makeService()
 
     repositoryMock.existsByName.mockResolvedValue(true)
 
@@ -49,7 +61,7 @@ describe('UsersService', () => {
   })
 
   it('findByName delegates to the repository', async () => {
-    const service = new UsersService(repositoryMock as unknown as UsersRepository)
+    const service = makeService()
 
     repositoryMock.findByName.mockResolvedValue({ id: '1', name: 'Alice', password: 'hash' })
 
@@ -60,12 +72,24 @@ describe('UsersService', () => {
   })
 
   it('findByName returns null when user is not found', async () => {
-    const service = new UsersService(repositoryMock as unknown as UsersRepository)
+    const service = makeService()
 
     repositoryMock.findByName.mockResolvedValue(null)
 
     const result = await service.findByName('Nobody')
 
     expect(result).toBeNull()
+  })
+
+  it('getExercises delegates to the workouts service', async () => {
+    const service = makeService()
+    const exercises = [{ slug: 'squat', name: 'Squat' }]
+
+    workoutsServiceMock.getUserExercises.mockResolvedValue(exercises)
+
+    const result = await service.getExercises('user-1', 'ru')
+
+    expect(workoutsServiceMock.getUserExercises).toHaveBeenCalledWith('user-1', 'ru')
+    expect(result).toEqual(exercises)
   })
 })
