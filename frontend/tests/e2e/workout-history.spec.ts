@@ -42,8 +42,8 @@ test('groups workouts by month and shows their names', async ({ page }) => {
 
   await page.goto('/workouts')
 
-  await expect(page.getByRole('heading', { name: '2026-09' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: '2026-08' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'September 2026' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'August 2026' })).toBeVisible()
   await expect(page.getByText('Leg day')).toBeVisible()
   await expect(page.getByText('Push day')).toBeVisible()
   await expect(page.getByText('Pull day')).toBeVisible()

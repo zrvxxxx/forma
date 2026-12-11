@@ -6,7 +6,7 @@ COPY package.json pnpm*.yaml ./
 RUN corepack install
 RUN pnpm i --frozen-lockfile
 
-FROM base AS developments
+FROM base AS development
 CMD [ "pnpm", "start:dev" ]
 
 FROM base AS builder

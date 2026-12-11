@@ -1,0 +1,465 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+import { useMemo, useState } from 'react'
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
+
+import { LoadingSpinner } from '@/shared/ui'
+
+import {
+  getExerciseChartData,
+  normalizeExerciseHistorySessions,
+} from '../../model/exerciseChartData'
+import useMyExerciseHistoryQuery from '../../model/useMyExerciseHistoryQuery'
+import useMyExercisesQuery from '../../model/useMyExercisesQuery'
+
+import styles from './ExerciseStatsChart.module.scss'
+
+interface ExerciseStatsChartProps {
+  slug: string
+}
+
+type StatsPeriod = 'month' | 'halfYear' | 'year'
+
+const PERIODS: StatsPeriod[] = ['month', 'halfYear', 'year']
+
+const PERIOD_DAYS: Record<StatsPeriod, number> = {
+  month: 30,
+  halfYear: 183,
+  year: 365,
+}
+
+const MIN_STATS_DAYS = 5
+
+const PERIOD_MIN_DAYS: Record<StatsPeriod, number> = {
+  month: MIN_STATS_DAYS,
+  halfYear: 31,
+  year: 184,
+}
+
+type SeriesKey = 'repetitions' | 'weight' | 'efficiency' | 'time'
+
+interface SeriesDefinition {
+  key: SeriesKey
+  labelKey: string
+  descriptionKey: string
+  color: string
+}
+
+const SERIES: SeriesDefinition[] = [
+  {
+    key: 'repetitions',
+    labelKey: 'chart.series.repetitions',
+    descriptionKey: 'chart.descriptions.repetitions',
+    color: 'var(--color-accent)',
+  },
+  {
+    key: 'weight',
+    labelKey: 'chart.series.weight',
+    descriptionKey: 'chart.descriptions.weight',
+    color: 'var(--color-success)',
+  },
+  {
+    key: 'efficiency',
+    labelKey: 'chart.series.efficiency',
+    descriptionKey: 'chart.descriptions.efficiency',
+    color: '#60a5fa',
+  },
+  {
+    key: 'time',
+    labelKey: 'chart.series.time',
+    descriptionKey: 'chart.descriptions.time',
+    color: '#f59e0b',
+  },
+]
+
+const AXIS_PADDING_FACTORS = {
+  repetitions: 1.8,
+  weight: 1.35,
+  efficiency: 1.4,
+  time: 1.6,
+} as const
+
+const getPaddedMax = (maxValue: number, factor: number, step = 1) =>
+  Math.max(step, Math.ceil((maxValue * factor) / step) * step)
+
+const formatShortDate = (isoDate: string) => {
+  const [, month, day] = isoDate.split('-')
+  return `${day}.${month}`
+}
+
+const shiftDate = (isoDate: string, days: number) => {
+  const date = new Date(`${isoDate}T00:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
+const ChartPlaceholder = ({
+  title,
+  text,
+  isLoading = false,
+}: {
+  title: string
+  text: string
+  isLoading?: boolean
+}) => (
+  <section
+    className={`${styles.card} ${styles.placeholder}`}
+    role={isLoading ? 'status' : undefined}
+    aria-live={isLoading ? 'polite' : undefined}
+  >
+    <span className={styles.placeholderIcon} aria-hidden="true">
+      {isLoading ? (
+        <LoadingSpinner size={24} />
+      ) : (
+        <svg
+          viewBox="0 0 24 24"
+          width={24}
+          height={24}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M3 3v18h18" />
+          <path d="M7 16v-5" />
+          <path d="M12 16V7" />
+          <path d="M17 16v-8" />
+        </svg>
+      )}
+    </span>
+
+    <h2 className={styles.placeholderTitle}>{title}</h2>
+    <p className={styles.placeholderText}>{text}</p>
+  </section>
+)
+
+const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
+  const t = useTranslations('statistics')
+  const { data: exercises, isPending: isExercisesPending } = useMyExercisesQuery()
+  const { data: history, isPending } = useMyExerciseHistoryQuery(slug)
+  const [selectedPeriod, setSelectedPeriod] = useState<StatsPeriod | null>(null)
+  const [hiddenSeries, setHiddenSeries] = useState<Set<SeriesKey>>(() => new Set())
+  const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
+
+  const exercise = exercises?.find((option) => option.slug === slug)
+  const {
+    points: data,
+    hasWeight,
+    hasRepetitions,
+  } = useMemo(
+    () => getExerciseChartData(normalizeExerciseHistorySessions(history ?? [])),
+    [history],
+  )
+
+  const isHistoryPending = Boolean(slug) && isPending
+  const sessionDays = new Set(data.map((point) => point.date)).size
+  const isEmpty = !slug
+
+  if (isExercisesPending || isHistoryPending) {
+    return (
+      <ChartPlaceholder isLoading title={t('chart.loadingTitle')} text={t('chart.loadingText')} />
+    )
+  }
+
+  if (isEmpty || sessionDays < MIN_STATS_DAYS) {
+    return (
+      <ChartPlaceholder
+        title={isEmpty ? t('chart.emptyTitle') : t('chart.notEnoughTitle')}
+        text={isEmpty ? t('chart.emptyText') : t('chart.notEnoughText')}
+      />
+    )
+  }
+
+  const defaultPeriod: StatsPeriod =
+    sessionDays >= PERIOD_MIN_DAYS.year
+      ? 'year'
+      : sessionDays >= PERIOD_MIN_DAYS.halfYear
+        ? 'halfYear'
+        : 'month'
+  const period = selectedPeriod ?? defaultPeriod
+  const isPeriodUnavailable = sessionDays < PERIOD_MIN_DAYS[period]
+
+  const hasEfficiency = hasWeight || hasRepetitions
+  const availableSeries = SERIES.filter((series) => {
+    if (series.key === 'repetitions') {
+      return hasRepetitions
+    }
+
+    if (series.key === 'weight') {
+      return hasWeight
+    }
+
+    if (series.key === 'efficiency') {
+      return hasEfficiency
+    }
+
+    return true
+  })
+
+  const sessionsCount = data.length
+  const bestWeight = Math.max(...data.map((point) => point.averageWeight))
+  const averageEfficiency = Math.round(
+    data.reduce((sum, point) => sum + point.efficiency, 0) / sessionsCount,
+  )
+  const hoveredSeriesDefinition = SERIES.find((series) => series.key === hoveredSeries)
+  const seriesDescription = hoveredSeriesDefinition
+    ? t(hoveredSeriesDefinition.descriptionKey)
+    : t('chart.legendHint')
+  const today = new Date().toISOString().slice(0, 10)
+  const periodStart = shiftDate(today, -(PERIOD_DAYS[period] - 1))
+  const visibleData = data.filter((point) => point.date >= periodStart && point.date <= today)
+
+  const repetitionsDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.totalRepetitions)),
+    AXIS_PADDING_FACTORS.repetitions,
+  )
+  const weightDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.averageWeight)),
+    AXIS_PADDING_FACTORS.weight,
+    5,
+  )
+  const efficiencyDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.efficiency)),
+    AXIS_PADDING_FACTORS.efficiency,
+  )
+  const timeDomainMax = getPaddedMax(
+    Math.max(...visibleData.map((point) => point.timeSpent)),
+    AXIS_PADDING_FACTORS.time,
+    1,
+  )
+
+  const toggleSeries = (key: SeriesKey) => {
+    setHiddenSeries((current) => {
+      const next = new Set(current)
+
+      if (next.has(key)) {
+        next.delete(key)
+      } else {
+        next.add(key)
+      }
+
+      return next
+    })
+  }
+
+  const periodLabels: Record<StatsPeriod, string> = {
+    month: t('chart.periods.month'),
+    halfYear: t('chart.periods.halfYear'),
+    year: t('chart.periods.year'),
+  }
+  const periodRequirementKey =
+    period === 'year' ? 'chart.periodRequirements.year' : 'chart.periodRequirements.halfYear'
+
+  return (
+    <section className={styles.card}>
+      <div className={styles.header}>
+        <div>
+          <h2 className={styles.title}>{exercise?.name ?? slug}</h2>
+          <p className={styles.caption}>{t('chart.caption', { count: sessionsCount })}</p>
+        </div>
+
+        <div className={styles.periods} role="group" aria-label={t('chart.periodLabel')}>
+          {PERIODS.map((value) => (
+            <button
+              key={value}
+              type="button"
+              className={`${styles.periodButton} ${
+                period === value ? styles.periodButtonActive : ''
+              }`}
+              aria-pressed={period === value}
+              onClick={() => setSelectedPeriod(value)}
+            >
+              {periodLabels[value]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.metrics}>
+        <div className={styles.metric}>
+          <span className={styles.metricValue}>{sessionsCount}</span>
+          <span className={styles.metricLabel}>{t('chart.metrics.sessions')}</span>
+        </div>
+        {hasWeight ? (
+          <div className={styles.metric}>
+            <span className={styles.metricValue}>
+              {t('chart.metrics.weightValue', { value: bestWeight })}
+            </span>
+            <span className={styles.metricLabel}>{t('chart.metrics.bestWeight')}</span>
+          </div>
+        ) : null}
+        {hasEfficiency ? (
+          <div className={styles.metric}>
+            <span className={styles.metricValue}>
+              {t('chart.metrics.efficiencyValue', { value: averageEfficiency })}
+            </span>
+            <span className={styles.metricLabel}>{t('chart.metrics.averageEfficiency')}</span>
+          </div>
+        ) : null}
+      </div>
+
+      <div className={styles.chart}>
+        {isPeriodUnavailable ? (
+          <p className={styles.noData}>{t(periodRequirementKey)}</p>
+        ) : visibleData.length === 0 ? (
+          <p className={styles.noData}>{t('chart.noDataForPeriod')}</p>
+        ) : (
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={visibleData} margin={{ top: 16, right: 0, bottom: 0, left: 6 }}>
+              <CartesianGrid stroke="var(--color-grid)" vertical={false} />
+              <XAxis
+                dataKey="date"
+                tickFormatter={(value) => formatShortDate(String(value))}
+                interval="preserveStartEnd"
+                minTickGap={16}
+                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                tickLine={false}
+                axisLine={{ stroke: 'var(--color-border)' }}
+                dy={8}
+              />
+              {hasRepetitions ? (
+                <YAxis
+                  yAxisId="repetitions"
+                  domain={[0, repetitionsDomainMax]}
+                  allowDecimals={false}
+                  tickCount={4}
+                  width={44}
+                  tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                  tickLine={false}
+                  tickMargin={6}
+                  axisLine={false}
+                />
+              ) : null}
+              {hasWeight ? (
+                <YAxis
+                  yAxisId="weight"
+                  orientation="right"
+                  domain={[0, weightDomainMax]}
+                  width={52}
+                  tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                  tickLine={false}
+                  axisLine={false}
+                />
+              ) : null}
+              <YAxis
+                yAxisId="efficiency"
+                orientation="left"
+                width={0}
+                domain={[0, efficiencyDomainMax]}
+                hide
+              />
+              <YAxis yAxisId="time" orientation="left" width={0} domain={[0, timeDomainMax]} hide />
+
+              <Tooltip
+                cursor={{ stroke: 'var(--color-border-strong)', strokeDasharray: '4 4' }}
+                contentStyle={{
+                  background: 'var(--color-surface)',
+                  border: '1px solid var(--color-border)',
+                  borderRadius: 12,
+                  color: 'var(--color-text)',
+                  fontSize: 12,
+                }}
+                labelStyle={{ color: 'var(--color-text-muted)' }}
+                itemStyle={{ color: 'var(--color-text)' }}
+                labelFormatter={(value) => formatShortDate(String(value))}
+              />
+              {hasRepetitions ? (
+                <Line
+                  yAxisId="repetitions"
+                  hide={hiddenSeries.has('repetitions')}
+                  type="monotone"
+                  dataKey="totalRepetitions"
+                  name={t('chart.series.repetitions')}
+                  stroke="var(--color-accent)"
+                  strokeWidth={2.5}
+                  dot={{ r: 3, fill: 'var(--color-accent)', strokeWidth: 0 }}
+                  activeDot={{ r: 5 }}
+                />
+              ) : null}
+              {hasWeight ? (
+                <Line
+                  yAxisId="weight"
+                  hide={hiddenSeries.has('weight')}
+                  type="monotone"
+                  dataKey="averageWeight"
+                  name={t('chart.series.weight')}
+                  stroke="var(--color-success)"
+                  strokeWidth={2.5}
+                  dot={{ r: 3, fill: 'var(--color-success)', strokeWidth: 0 }}
+                  activeDot={{ r: 5 }}
+                />
+              ) : null}
+              {hasEfficiency ? (
+                <Line
+                  yAxisId="efficiency"
+                  hide={hiddenSeries.has('efficiency')}
+                  type="monotone"
+                  dataKey="efficiency"
+                  name={t('chart.series.efficiency')}
+                  stroke="#60a5fa"
+                  strokeWidth={2.5}
+                  dot={{ r: 3, fill: '#60a5fa', strokeWidth: 0 }}
+                  activeDot={{ r: 5 }}
+                />
+              ) : null}
+              <Line
+                yAxisId="time"
+                hide={hiddenSeries.has('time')}
+                type="monotone"
+                dataKey="timeSpent"
+                name={t('chart.series.time')}
+                stroke="#f59e0b"
+                strokeWidth={2.5}
+                dot={{ r: 3, fill: '#f59e0b', strokeWidth: 0 }}
+                activeDot={{ r: 5 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        )}
+      </div>
+
+      <div className={styles.legend} role="group" aria-label={t('chart.legendLabel')}>
+        {availableSeries.map((series) => {
+          const isHidden = hiddenSeries.has(series.key)
+
+          return (
+            <button
+              key={series.key}
+              type="button"
+              className={`${styles.legendItem} ${isHidden ? styles.legendItemHidden : ''}`}
+              aria-pressed={!isHidden}
+              onClick={() => toggleSeries(series.key)}
+              onMouseEnter={() => setHoveredSeries(series.key)}
+              onMouseLeave={() => setHoveredSeries(null)}
+              onFocus={() => setHoveredSeries(series.key)}
+              onBlur={() => setHoveredSeries(null)}
+            >
+              <span
+                className={styles.legendDot}
+                style={{ backgroundColor: series.color }}
+                aria-hidden="true"
+              />
+              {t(series.labelKey)}
+            </button>
+          )
+        })}
+      </div>
+
+      <p className={styles.legendDescription} aria-live="polite">
+        {seriesDescription}
+      </p>
+    </section>
+  )
+}
+
+export default ExerciseStatsChart

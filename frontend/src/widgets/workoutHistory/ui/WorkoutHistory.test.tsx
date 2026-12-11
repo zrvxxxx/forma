@@ -48,7 +48,7 @@ describe('WorkoutHistory', () => {
   it('renders history months with workout cards', () => {
     render(<WorkoutHistory />)
 
-    expect(screen.getByRole('heading', { level: 2, name: '2026-09' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: '2026-08' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'September 2026' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'August 2026' })).toBeInTheDocument()
   })
 })

@@ -96,10 +96,31 @@
     "year1900To2100": "Year: from 1900 to 2100",
     "dateDoesNotExist": "Such a date does not exist",
     "invalidLoginOrPassword": "invalid login or password",
-    "SERVER_ERROR": "The server is not responding; please try again.",
+    "INVALID_CREDENTIALS": "Invalid login or password",
+    "SERVER_ERROR": "The server is not responding. Please try again.",
     "ABORT_ERROR": "Request canceled",
     "NETWORK_ERROR": "No connection to the server",
+    "BAD_REQUEST": "Invalid request. Check the entered data.",
+    "UNAUTHORIZED": "Authorization required. Please sign in.",
+    "FORBIDDEN": "You do not have permission to perform this action.",
+    "NOT_FOUND": "The requested data was not found.",
+    "METHOD_NOT_ALLOWED": "This action is not available.",
+    "REQUEST_TIMEOUT": "The server did not respond in time. Please try again.",
+    "CONFLICT": "The action could not be completed due to a data conflict.",
+    "PAYLOAD_TOO_LARGE": "The data is too large.",
+    "UNSUPPORTED_MEDIA_TYPE": "Unsupported data format.",
+    "UNPROCESSABLE_ENTITY": "The data could not be processed. Check the entered values.",
+    "TOO_MANY_REQUESTS": "Too many requests. Please try again later.",
+    "VALIDATION_ERROR": "Please check that the fields are filled in correctly.",
+    "INTERNAL_ERROR": "Internal server error. Please try again later.",
+    "INTERNAL_SERVER_ERROR": "Internal server error. Please try again later.",
+    "BAD_GATEWAY": "The service is temporarily unavailable. Please try again later.",
+    "SERVICE_UNAVAILABLE": "The service is temporarily unavailable. Please try again later.",
+    "GATEWAY_TIMEOUT": "The service did not respond in time. Please try again later.",
+    "HTTP_ERROR": "The request could not be completed. Please try again.",
+    "UNKNOWN_ERROR": "Unknown error. Please try again.",
     "userAlreadyExists": "user with this name already exists",
+    "USER_ALREADY_EXISTS": "A user with this name already exists",
     "dayPlaceholder": "DD",
     "monthPlaceholder": "MM",
     "yearPlaceholder": "YYYY",
@@ -115,6 +136,88 @@
     "signUp": "Sign up",
     "newWorkout": "New Workout",
     "history": "History"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "activity": {
+      "title": "Activity",
+      "caption": "Workout history over the last year.",
+      "loadingText": "Loading activity history…",
+      "activeDays": "{count, plural, one {# active day} other {# active days}}",
+      "metrics": {
+        "totalActiveDays": "workout days",
+        "yearWorkouts": "workouts per year",
+        "averagePerWeek": "average per week"
+      },
+      "legend": {
+        "less": "None",
+        "more": "Workout"
+      },
+      "months": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    },
+    "exercise": {
+      "title": "Exercise",
+      "caption": "Choose an exercise to see its progress.",
+      "libraryCount": "Library: {count}",
+      "notSelected": "Not selected",
+      "ariaLabel": "Exercise selection",
+      "loadingText": "Loading exercises…"
+    },
+    "chart": {
+      "emptyTitle": "Exercise statistics",
+      "emptyText": "Choose an exercise above — the chart of repetitions, average weight, efficiency and time will appear here.",
+      "notEnoughTitle": "Not enough data",
+      "notEnoughText": "To show statistics, complete the exercise on at least 5 different days.",
+      "loadingTitle": "Loading statistics",
+      "loadingText": "Please wait while the exercise history is loading.",
+      "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · repetitions, average weight, efficiency and time dynamics",
+      "metrics": {
+        "sessions": "workouts",
+        "bestWeight": "best average",
+        "averageEfficiency": "average efficiency",
+        "weightValue": "{value} kg",
+        "efficiencyValue": "{value}%"
+      },
+      "series": {
+        "repetitions": "Repetitions",
+        "weight": "Average weight, kg",
+        "efficiency": "Efficiency, %",
+        "time": "Time, min"
+      },
+      "legendLabel": "Chart series",
+      "legendHint": "Hover over a series for an explanation, and click to hide or show the line.",
+      "descriptions": {
+        "repetitions": "Total repetitions across all sets for the day.",
+        "weight": "Average weight: weighted by reps when reps exist, otherwise the average set weight.",
+        "efficiency": "Daily efficiency: uses volume or total weight when weight exists, otherwise repetitions; divided by time and normalized to 100% against the best day.",
+        "time": "Exercise time: rest between sets plus about 3 seconds per repetition."
+      },
+      "periods": {
+        "month": "Month",
+        "halfYear": "6 months",
+        "year": "Year"
+      },
+      "periodLabel": "Chart period",
+      "noDataForPeriod": "No data for the selected period.",
+      "periodRequirements": {
+        "halfYear": "Half-year statistics requires more than 30 workout days.",
+        "year": "Yearly statistics requires more than half a year — at least 184 workout days."
+      }
+    }
   },
   "features": {
     "signIn": {
@@ -153,6 +256,9 @@
       "dark": "Dark",
       "light": "Light"
     },
+    "deleteWorkout": {
+      "button": "Delete workout"
+    },
     "createWorkout": {
       "emptyExercise": "Create your first exercise",
       "addExercise": "Add exercise",
@@ -187,6 +293,7 @@
     "homeNavigation": {
       "newWorkout": "NEW WORKOUT",
       "history": "HISTORY",
+      "statistics": "STATISTICS",
       "settings": "SETTINGS"
     },
     "profileSettings": {
@@ -260,9 +367,10 @@
       "year4Digits": "Year: 4 digits",
       "year1900To2100": "Year: from 1900 to 2100",
       "dateDoesNotExist": "Such a date does not exist",
+      "dateInFuture": "Date cannot be in the future",
       "restPerSet": "Rest per set",
       "custom": "Custom",
-      "workoutName": "Workout name"
+      "workoutName": "Name"
     }
   }
 }

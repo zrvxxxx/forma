@@ -16,6 +16,7 @@ vi.mock('next/navigation', () => ({
 }))
 
 vi.mock('next-intl', () => ({
+  useLocale: () => 'en',
   useTranslations: (scope: string) => {
     const messages = {
       common: {
@@ -162,6 +163,9 @@ vi.mock('next-intl', () => ({
         themeSwitch: {
           dark: 'Dark',
           light: 'Light',
+        },
+        deleteWorkout: {
+          button: 'Delete workout',
         },
         createWorkout: {
           emptyExercise: 'Create your first exercise',

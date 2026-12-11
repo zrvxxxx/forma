@@ -11,7 +11,11 @@ import { WorkoutsService } from './workouts.service.js'
 
 const repositoryMock = {
   get: vi.fn(),
+  getExercises: vi.fn(),
+  getExerciseSlugs: vi.fn(),
+  getDates: vi.fn(),
   create: vi.fn(),
+  delete: vi.fn(),
 }
 
 const exercisesClientMock = {
@@ -202,6 +206,111 @@ describe('WorkoutsService', () => {
       expect(result).toEqual({
         workouts: [{ id: '1', date: '2024-01-15', exercises: [] }],
       })
+    })
+  })
+
+  describe('getExercises', () => {
+    it('returns the exercise history for a known slug', async () => {
+      const service = makeService()
+
+      exercisesClientMock.getSlugs.mockResolvedValue(new Set(['squat']))
+      repositoryMock.getExercises.mockResolvedValue([
+        {
+          date: '2024-01-15',
+          restType: 'custom',
+          restTime: null,
+          sets: [{ weight: null, repetitions: null, restTime: 60 }],
+        },
+      ])
+
+      const result = await service.getExercises('user-1', 'squat')
+
+      expect(exercisesClientMock.getSlugs).toHaveBeenCalled()
+      expect(repositoryMock.getExercises).toHaveBeenCalledWith('user-1', 'squat')
+      expect(result).toEqual([
+        {
+          date: '2024-01-15',
+          restType: 'custom',
+          restTime: null,
+          sets: [{ weight: null, repetitions: 0, restTime: 60 }],
+        },
+      ])
+    })
+
+    it('throws BadRequestException for an unknown slug', async () => {
+      const service = makeService()
+
+      exercisesClientMock.getSlugs.mockResolvedValue(new Set(['squat']))
+
+      await expect(service.getExercises('user-1', 'unknown')).rejects.toThrow()
+
+      expect(repositoryMock.getExercises).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('getUserExercises', () => {
+    it('returns translated exercises used by the user', async () => {
+      const service = makeService()
+
+      repositoryMock.getExerciseSlugs.mockResolvedValue([{ slug: 'squat' }, { slug: 'plank' }])
+      exercisesClientMock.get.mockResolvedValue([
+        { slug: 'squat', name: 'Squat' },
+        { slug: 'plank', name: 'Plank' },
+      ])
+
+      const result = await service.getUserExercises('user-1', 'ru')
+
+      expect(exercisesClientMock.get).toHaveBeenCalledWith('ru')
+      expect(repositoryMock.getExerciseSlugs).toHaveBeenCalledWith('user-1')
+      expect(result).toEqual([
+        { slug: 'squat', name: 'Squat' },
+        { slug: 'plank', name: 'Plank' },
+      ])
+    })
+
+    it('returns missing translations as undefined', async () => {
+      const service = makeService()
+
+      repositoryMock.getExerciseSlugs.mockResolvedValue([{ slug: 'squat' }])
+      exercisesClientMock.get.mockResolvedValue([{ slug: 'plank', name: 'Plank' }])
+
+      const result = await service.getUserExercises('user-1', 'en')
+
+      expect(result).toEqual([undefined])
+    })
+  })
+
+  describe('getDates', () => {
+    it('delegates to the repository', async () => {
+      const service = makeService()
+      const dates = [{ date: '2024-01-15' }]
+
+      repositoryMock.getDates.mockResolvedValue(dates)
+
+      const result = await service.getDates('user-1')
+
+      expect(repositoryMock.getDates).toHaveBeenCalledWith('user-1')
+      expect(result).toEqual(dates)
+    })
+  })
+
+  describe('delete', () => {
+    it('deletes a workout owned by the user', async () => {
+      const service = makeService()
+
+      repositoryMock.delete.mockResolvedValue(true)
+
+      await service.delete('user-1', 'workout-1')
+
+      expect(repositoryMock.delete).toHaveBeenCalledWith('user-1', 'workout-1')
+    })
+
+    it('throws NotFoundException when the workout is missing', async () => {
+      const service = makeService()
+
+      repositoryMock.delete.mockResolvedValue(false)
+
+      await expect(service.delete('user-1', 'workout-1')).rejects.toThrow()
     })
   })
 

@@ -3,12 +3,35 @@
 }
 
 .monthTitle {
-  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 
+  margin-bottom: 12px;
+
+  &::after {
+    content: '';
+
+    flex: 1;
+    height: 1px;
+
+    background-color: var(--color-border);
+  }
+}
+
+.monthName {
+  font-size: v.$font-size-2xl;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+
+  color: var(--color-text);
+}
+
+.monthYear {
   font-size: v.$font-size-sm;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
 
   color: var(--color-text-muted);
 }
@@ -18,9 +41,10 @@
 }
 
 .emptyWrapper {
-  width: 100%;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+
+  width: 100%;
   min-height: 70vh;
 }

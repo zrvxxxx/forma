@@ -99,7 +99,7 @@ test('sign up page shows a server error', async ({ page }) => {
   await page.getByRole('button', { name: 'Sign up' }).click()
 
   await expect(page).toHaveURL('/sign-up')
-  await expect(page.getByText('The server is not responding; please try again.')).toBeVisible()
+  await expect(page.getByText('The server is not responding. Please try again.')).toBeVisible()
 })
 
 test('sign up page navigates to sign in', async ({ page }) => {

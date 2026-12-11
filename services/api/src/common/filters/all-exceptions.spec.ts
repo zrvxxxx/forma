@@ -3,7 +3,9 @@ import type { ArgumentsHost } from '@nestjs/common'
 import type { HttpAdapterHost } from '@nestjs/core'
 import { captureException } from '@sentry/nestjs'
 import type { PinoLogger } from 'nestjs-pino'
+import { ZodValidationException } from 'nestjs-zod'
 import { describe, expect, it, vi } from 'vitest'
+import { ZodError } from 'zod'
 
 import { AppError } from '#exceptions/app.js'
 
@@ -44,6 +46,46 @@ describe('AllExceptionsFilter', () => {
     expect(reply).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({ statusCode: 400, message: 'Nope' }),
+      400,
+    )
+  })
+
+  it('joins an array message from an HttpException', () => {
+    const { filter, reply } = makeFilter()
+
+    filter.catch(new HttpException({ message: ['first', 'second'] }, 400), makeHost())
+
+    expect(reply).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ statusCode: 400, message: 'first, second' }),
+      400,
+    )
+  })
+
+  it('maps a ZodValidationException to validation issues', () => {
+    const { filter, reply } = makeFilter()
+    const error = new ZodValidationException(
+      new ZodError([
+        {
+          code: 'too_small',
+          origin: 'string',
+          minimum: 1,
+          inclusive: true,
+          path: ['name'],
+          message: 'Too small',
+        },
+      ]),
+    )
+
+    filter.catch(error, makeHost())
+
+    expect(reply).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        statusCode: 400,
+        code: 'VALIDATION_ERROR',
+        issues: [{ path: 'name', message: 'Too small' }],
+      }),
       400,
     )
   })

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 
 import { INestApplication, Global, Module } from '@nestjs/common'
 import { ConfigService, ConfigModule } from '@nestjs/config'
-import { APP_PIPE } from '@nestjs/core'
+import { APP_FILTER, APP_PIPE } from '@nestjs/core'
 import { Test } from '@nestjs/testing'
 import { RedisStore } from 'connect-redis'
 import { csrfSync } from 'csrf-sync'
@@ -13,10 +13,11 @@ import { ZodValidationPipe } from 'nestjs-zod'
 import { Pool } from 'pg'
 import { createClient } from 'redis'
 import supertest from 'supertest'
-import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
+import { describe, expect, it, beforeAll, afterAll, beforeEach, afterEach } from 'vitest'
 
 import { CursorModule } from '../../src/common/cursor/cursor.module.js'
 import { Cursor } from '../../src/common/cursor/cursor.service.js'
+import { AllExceptionsFilter } from '../../src/common/filters/all-exceptions.js'
 import { CacheModule } from '../../src/core/cache/cache.module.js'
 import { CacheService } from '../../src/core/cache/cache.service.js'
 import { POSTGRES_POOL } from '../../src/core/database/postgres.provider.js'
@@ -69,8 +70,10 @@ describe('Workouts integration', () => {
   let pool: Pool
   let redisClient: ReturnType<typeof createClient>
   let csrfToken: string
+  let userName: string
 
   const key = () => randomUUID()
+  const uniqueName = () => `workout_${randomUUID().replaceAll('-', '').slice(0, 16)}`
 
   const fetchCsrf = async (a: ReturnType<typeof supertest.agent>) => {
     const res = await a.get('/api/v1/__test/csrf-token').expect(200)
@@ -127,7 +130,10 @@ describe('Workouts integration', () => {
         WorkoutsModule,
         ExercisesModule,
       ],
-      providers: [{ provide: APP_PIPE, useClass: ZodValidationPipe }],
+      providers: [
+        { provide: APP_PIPE, useClass: ZodValidationPipe },
+        { provide: APP_FILTER, useClass: AllExceptionsFilter },
+      ],
     }).compile()
 
     app = moduleRef.createNestApplication()
@@ -168,10 +174,13 @@ describe('Workouts integration', () => {
   })
 
   beforeEach(async () => {
-    await pool.query('TRUNCATE sets, workouts, users CASCADE')
-    await redisClient.flushDb()
     agent = supertest.agent(app.getHttpServer())
-    await registerAndLogin()
+    userName = uniqueName()
+    await registerAndLogin(userName)
+  })
+
+  afterEach(async () => {
+    await pool.query('DELETE FROM users WHERE name = $1', [userName])
   })
 
   afterAll(async () => {
@@ -254,6 +263,63 @@ describe('Workouts integration', () => {
       weight: 60,
       repetitions: 10,
     })
+  })
+
+  it('returns the workout dates', async () => {
+    await createWorkout(workoutBody()).expect(201)
+
+    const res = await agent.get('/api/v1/workouts/dates').expect(200)
+
+    expect(res.body.success).toBe(true)
+    expect(res.body.data).toEqual([{ date: '2026-09-12' }])
+  })
+
+  it('returns the history of one exercise', async () => {
+    await createWorkout(workoutBody()).expect(201)
+
+    const res = await agent.get('/api/v1/workouts/exercises?slug=squat').expect(200)
+
+    expect(res.body.success).toBe(true)
+    expect(res.body.data).toEqual([
+      {
+        date: '2026-09-12',
+        restType: 'base',
+        restTime: 180,
+        sets: [{ weight: 60, repetitions: 10, restTime: null }],
+      },
+    ])
+  })
+
+  it('rejects a history request for an unknown exercise', async () => {
+    await agent.get('/api/v1/workouts/exercises?slug=unknown').expect(400)
+  })
+
+  it('returns exercises used by the user', async () => {
+    await createWorkout(workoutBody()).expect(201)
+
+    const res = await agent.get('/api/v1/users/me/exercises?lang=en').expect(200)
+
+    expect(res.body.success).toBe(true)
+    expect(res.body.data).toEqual([{ slug: 'squat', name: 'Squat' }])
+  })
+
+  it('deletes a workout of the current user', async () => {
+    await createWorkout(workoutBody()).expect(201)
+
+    const list = await agent.get('/api/v1/workouts').expect(200)
+    const workoutId = list.body.data.workouts[0].id as string
+
+    await agent.delete(`/api/v1/workouts/${workoutId}`).set('x-csrf-token', csrfToken).expect(204)
+
+    const afterDelete = await agent.get('/api/v1/workouts').expect(200)
+    expect(afterDelete.body.data.workouts).toEqual([])
+  })
+
+  it('returns 404 when deleting a missing workout', async () => {
+    await agent
+      .delete('/api/v1/workouts/00000000-0000-4000-8000-000000000000')
+      .set('x-csrf-token', csrfToken)
+      .expect(404)
   })
 
   it('rejects invalid workout data', async () => {

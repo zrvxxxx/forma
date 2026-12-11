@@ -59,7 +59,7 @@ test('sign in page shows a server error and clears it on change', async ({ page 
   await page.getByPlaceholder('e.g. 1qaz2wsx').fill('wrong')
   await page.getByRole('button', { name: 'Sign in' }).click()
 
-  const error = page.getByText('The server is not responding; please try again.')
+  const error = page.getByText('The server is not responding. Please try again.')
   await expect(page).toHaveURL('/sign-in')
   await expect(error).toBeVisible()
 

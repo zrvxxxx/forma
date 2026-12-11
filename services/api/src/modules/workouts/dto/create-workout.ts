@@ -24,6 +24,12 @@ const isoDate = z
     const dt = new Date(Date.UTC(y, m - 1, d))
     return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d
   }, 'Такой даты не существует')
+  .refine((date) => {
+    const maxTimezoneNow = new Date(Date.now() + 14 * 60 * 60 * 1000)
+    const maxAllowedDate = maxTimezoneNow.toISOString().split('T')[0]
+
+    return date <= maxAllowedDate
+  }, 'Дата не может быть в будущем')
 
 const optionalText = z
   .string()

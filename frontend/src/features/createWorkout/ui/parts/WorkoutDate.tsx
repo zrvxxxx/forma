@@ -49,11 +49,27 @@ const WorkoutDate = ({ setDate }: { setDate: (date: string | null) => void }) =>
     }
   }
 
-  const dayError = errors.day?.message && isSubmittedRef.current
-  const monthError = errors.month?.message && isSubmittedRef.current
-  const yearError = errors.year?.message && isSubmittedRef.current
+  const registerDatePart = (name: 'day' | 'month' | 'year') => {
+    const field = register(name)
+    return {
+      ...field,
+      onChange: async (e: React.ChangeEvent<HTMLInputElement>) => {
+        await field.onChange(e)
+        if (isSubmittedRef.current) {
+          await trigger()
+        }
+      },
+    }
+  }
+
+  const rootError = errors.root?.message
+
+  const dayError = Boolean((errors.day?.message || rootError) && isSubmittedRef.current)
+  const monthError = Boolean((errors.month?.message || rootError) && isSubmittedRef.current)
+  const yearError = Boolean((errors.year?.message || rootError) && isSubmittedRef.current)
+
   const errorMessage = isSubmittedRef.current
-    ? (errors.day?.message ?? errors.month?.message ?? errors.year?.message)
+    ? (errors.day?.message ?? errors.month?.message ?? errors.year?.message ?? rootError)
     : undefined
 
   const controls = !errorMessage ? (
@@ -105,7 +121,7 @@ const WorkoutDate = ({ setDate }: { setDate: (date: string | null) => void }) =>
         <label className={`${styles.field} ${styles.fieldDay}`}>
           <span className="visually-hidden">{t('day')}</span>
           <input
-            {...register('day')}
+            {...registerDatePart('day')}
             className={`${styles.input} ${dayError ? styles.inputError : ''}`}
             type="text"
             inputMode="numeric"
@@ -121,7 +137,7 @@ const WorkoutDate = ({ setDate }: { setDate: (date: string | null) => void }) =>
         <label className={`${styles.field} ${styles.fieldMonth}`}>
           <span className="visually-hidden">{t('month')}</span>
           <input
-            {...register('month')}
+            {...registerDatePart('month')}
             className={`${styles.input} ${monthError ? styles.inputError : ''}`}
             type="text"
             inputMode="numeric"
@@ -137,7 +153,7 @@ const WorkoutDate = ({ setDate }: { setDate: (date: string | null) => void }) =>
         <label className={`${styles.field} ${styles.fieldYear}`}>
           <span className="visually-hidden">{t('year')}</span>
           <input
-            {...register('year')}
+            {...registerDatePart('year')}
             className={`${styles.input} ${yearError ? styles.inputError : ''}`}
             type="text"
             inputMode="numeric"

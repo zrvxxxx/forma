@@ -1,10 +1,11 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import type { Set } from '@/entities/set/model/types'
 import type { Workout } from '@/entities/workout/model/types'
+import type { Locale } from '@/shared/config/i18n/config'
 import { ApiError } from '@/shared/lib/ApiError'
 import useIdempotentKey from '@/shared/model/useIdempotentKey'
 
@@ -51,6 +52,8 @@ const getExercises = (workout: Workout) => {
 const useCreateWorkout = (workout: Workout, getControls: (slug: SlugTypes) => Controls | null) => {
   const router = useRouter()
   const t = useTranslations('common')
+  const locale = useLocale() as Locale
+  const queryClient = useQueryClient()
 
   const key = useIdempotentKey()
 
@@ -81,6 +84,11 @@ const useCreateWorkout = (workout: Workout, getControls: (slug: SlugTypes) => Co
     onSuccess: () => {
       router.push('/')
       setIsSubmitting(false)
+      queryClient.invalidateQueries({ queryKey: ['exercises', 'me', locale] })
+      queryClient.invalidateQueries({ queryKey: ['workouts', 'me', locale] })
+      workout.exercises.forEach((e) =>
+        queryClient.invalidateQueries({ queryKey: ['exercise', 'me', e.slug] }),
+      )
     },
     onError: (err: ApiError) => {
       const message = (() => {

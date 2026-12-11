@@ -1,0 +1,120 @@
+.card {
+  padding: 18px 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background-color: var(--color-surface);
+
+  @include bp.respond-to('md') {
+    padding: 20px 24px;
+  }
+}
+
+.header {
+  @include m.flex-between(flex-start, wrap, 12px);
+}
+
+.title {
+  font-size: v.$font-size-lg;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.caption {
+  margin-top: 4px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+}
+
+.badge {
+  padding: 6px 10px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-pill;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  white-space: nowrap;
+}
+
+.selectWrapper {
+  position: relative;
+
+  margin-top: 16px;
+}
+
+.loading {
+  @include m.flex-column(center, center, 10px);
+
+  min-height: 96px;
+  margin-top: 16px;
+  padding: 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  text-align: center;
+}
+
+.loadingText {
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  line-height: 1.5;
+}
+
+.select {
+  width: 100%;
+  padding: 13px 44px 13px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+
+  font-size: v.$font-size-base;
+
+  appearance: none;
+  cursor: pointer;
+
+  @include m.transition(border-color, box-shadow, background-color);
+
+  option {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    border-color: var(--color-accent);
+
+    box-shadow: v.$focus-ring;
+  }
+
+  @include m.hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+
+  color: var(--color-text-muted);
+
+  transform: translateY(-50%);
+  pointer-events: none;
+}

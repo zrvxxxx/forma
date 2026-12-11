@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import api from '@/shared/api/api'
 
@@ -9,9 +9,25 @@ vi.mock('@/shared/api/api', () => ({ default: vi.fn() }))
 const apiMock = vi.mocked(api)
 
 describe('exerciseApi', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
   it('requests exercises for the given language', async () => {
     await exerciseApi.get('ru')
 
     expect(apiMock).toHaveBeenCalledWith('exercises?lang=ru')
+  })
+
+  it('requests the current user exercises for the given language', async () => {
+    await exerciseApi.getMy('en')
+
+    expect(apiMock).toHaveBeenCalledWith('users/me/exercises?lang=en')
+  })
+
+  it('requests history for the given exercise slug', async () => {
+    await exerciseApi.getHistory('squat')
+
+    expect(apiMock).toHaveBeenCalledWith('workouts/exercises?slug=squat')
   })
 })

@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import type { WorkoutCardProps } from '../model/types'
@@ -8,11 +8,39 @@ import type { WorkoutCardProps } from '../model/types'
 import WorkoutInfoModal from './parts/WorkoutInfoModal'
 import styles from './WorkoutCard.module.scss'
 
+const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
+
+const formatWorkoutDate = (date: string | null, locale: string) => {
+  if (!date) {
+    return null
+  }
+
+  const [year, month, day] = date.slice(0, 10).split('-').map(Number)
+
+  if (!year || !month || !day) {
+    return null
+  }
+
+  const value = new Date(Date.UTC(year, month - 1, day))
+  const weekday = new Intl.DateTimeFormat(locale, {
+    weekday: 'long',
+    timeZone: 'UTC',
+  }).format(value)
+
+  return {
+    day: String(day).padStart(2, '0'),
+    weekday: capitalize(weekday),
+  }
+}
+
 const WorkoutCard = (props: WorkoutCardProps) => {
   const { workout } = props
 
   const t = useTranslations('entities.workout')
+  const locale = useLocale()
   const [isModalActive, setIsModalActive] = useState(false)
+
+  const formattedDate = formatWorkoutDate(workout.date, locale)
 
   return (
     <>
@@ -24,8 +52,15 @@ const WorkoutCard = (props: WorkoutCardProps) => {
         className={`spotlight-card ${styles.workout}`}
         onClick={() => setIsModalActive(true)}
       >
-        <span className={styles.workoutText}>
-          <span className={styles.workoutDate}>{workout.date}</span>
+        <span className={styles.workoutDate}>
+          {formattedDate ? (
+            <>
+              <span className={styles.workoutDay}>{formattedDate.day}</span>{' '}
+              <span className={styles.workoutWeekday}>{formattedDate.weekday}</span>
+            </>
+          ) : (
+            <span className={styles.workoutDateFallback}>{workout.date ?? '—'}</span>
+          )}
         </span>
         <span className={styles.workoutRight}>
           <span className={styles.workoutName}>

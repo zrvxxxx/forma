@@ -8,6 +8,7 @@ import type { Workout } from '@/entities/workout/model/types'
 import WorkoutNotes from './WorkoutNotes'
 
 const initialWorkout: Workout = {
+  id: 'workout-1',
   name: null,
   date: null,
   review: null,

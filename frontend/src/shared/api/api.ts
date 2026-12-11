@@ -34,14 +34,22 @@ const api = async (path: string, options?: RequestInit, timeout = 10000) => {
 
   try {
     const res = await fetch(`/api/v1/${path}`, config)
-    const contentType = res.headers.get('content-type') || ''
 
+    if (res.status === 204 || res.status === 205 || res.headers.get('content-length') === '0') {
+      return {
+        success: true,
+        data: null,
+        status: res.status,
+      }
+    }
+
+    const contentType = res.headers.get('content-type') || ''
     if (!contentType.includes('application/json')) {
       return {
         success: false,
         message: 'Сервер временно недоступен. Попробуйте позже.',
         code: 'SERVER_ERROR',
-        status: res?.status,
+        status: res.status,
       }
     }
 

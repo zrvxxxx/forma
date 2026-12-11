@@ -17,11 +17,13 @@ const useWorkoutsQuery = () => {
   const locale = useLocale() as Locale
 
   return useInfiniteQuery({
-    queryKey: ['workouts'],
+    queryKey: ['workouts', 'me', locale],
     queryFn: ({ pageParam }: { pageParam: string | null }) => getWorkouts(pageParam, locale),
     initialPageParam: null as null | string,
     select: (data) => data.pages.flatMap((page) => page.workouts ?? []),
     getNextPageParam: (lastPage) => lastPage?.next_cursor ?? undefined,
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 5,
   })
 }
 

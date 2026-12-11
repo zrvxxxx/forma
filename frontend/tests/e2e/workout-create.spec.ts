@@ -249,6 +249,6 @@ test('shows a server error when creation fails', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Create workout' }).click()
 
-  await expect(page.getByText('The server is not responding; please try again.')).toBeVisible()
+  await expect(page.getByText('The server is not responding. Please try again.')).toBeVisible()
   await expect(page).toHaveURL('/workouts/new')
 })

@@ -16,15 +16,34 @@ export const createWorkoutDateSchema = (t: (key: string) => string) =>
         .regex(/^\d{4}$/, t('year4Digits'))
         .refine((v) => Number(v) >= 1900 && Number(v) <= 2100, t('year1900To2100')),
     })
-    .refine(
-      ({ day, month, year }) => {
-        const d = Number(day)
-        const m = Number(month)
-        const y = Number(year)
-        const date = new Date(y, m - 1, d)
-        return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d
-      },
-      { message: t('dateDoesNotExist') },
-    )
+    .superRefine(({ day, month, year }, ctx) => {
+      const d = Number(day)
+      const m = Number(month)
+      const y = Number(year)
+
+      const date = new Date(y, m - 1, d)
+      const isValidDate =
+        date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d
+
+      if (!isValidDate) {
+        ctx.addIssue({
+          code: 'custom',
+          message: t('dateDoesNotExist'),
+          path: ['root'],
+        })
+        return
+      }
+
+      const inputDate = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+      const localToday = new Date().toLocaleDateString('en-CA')
+
+      if (inputDate > localToday) {
+        ctx.addIssue({
+          code: 'custom',
+          message: t('dateInFuture'),
+          path: ['root'],
+        })
+      }
+    })
 
 export type WorkoutDate = z.infer<ReturnType<typeof createWorkoutDateSchema>>

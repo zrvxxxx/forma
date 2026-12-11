@@ -57,6 +57,34 @@ const HomeNavigation = () => {
 
       <Link
         href={{
+          pathname: user ? '/statistics' : '/sign-in',
+          query: user ? null : { redirectTo: '/statistics' },
+        }}
+        type="button"
+        className={`spotlight-card ${styles.item}`}
+      >
+        <span className={styles.icon} aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width={18}
+            height={18}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 3v18h18" />
+            <path d="M7 16v-5" />
+            <path d="M12 16V7" />
+            <path d="M17 16v-8" />
+          </svg>
+        </span>
+        <span className={styles.label}>{t('statistics')}</span>
+      </Link>
+
+      <Link
+        href={{
           pathname: user ? '/settings' : '/sign-in',
           query: user ? null : { redirectTo: '/settings' },
         }}

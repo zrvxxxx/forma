@@ -18,7 +18,7 @@ services:
   api:
     build: 
       context: ./services/api
-      target: developments
+      target: development
     volumes:
       - ./services/api:/app
       - /app/node_modules

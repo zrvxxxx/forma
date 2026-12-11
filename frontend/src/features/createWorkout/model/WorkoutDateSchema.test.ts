@@ -74,4 +74,18 @@ describe('createWorkoutDateSchema', () => {
 
     expect(result.success).toBe(true)
   })
+
+  it('rejects a date in the future with a localized message', () => {
+    const result = createWorkoutDateSchema(t).safeParse({
+      day: '01',
+      month: '01',
+      year: '2100',
+    })
+
+    expect(result.success).toBe(false)
+
+    if (!result.success) {
+      expect(result.error.issues[0]?.message).toBe('dateInFuture')
+    }
+  })
 })

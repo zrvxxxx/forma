@@ -10,6 +10,10 @@ const workoutApi = {
 
     return await api(`workouts?${params}`)
   },
+
+  async getMyDates() {
+    return await api('workouts/dates')
+  },
 }
 
 export default workoutApi
