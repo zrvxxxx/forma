@@ -110,7 +110,7 @@ sequenceDiagram
   C->>A: POST /api/v1/workouts (x-csrf-token, Idempotency-Key)
   A->>A: SessionAuthGuard + проверка CSRF
   A->>R: idempotency lock (NX EX 30)
-  A->>E: GET /translations?lang=en (x-secret-key)
+  A->>E: GET /api/v1/translations?lang=en (x-secret-key)
   E-->>A: [{ slug, name }]
   A->>A: проверить, что все slug известны
   A->>P: BEGIN
@@ -134,7 +134,7 @@ sequenceDiagram
   A->>A: SessionAuthGuard + дешифровка cursor
   A->>P: SELECT workouts + json_agg(exercises + sets)
   P-->>A: строки с вложенным JSON
-  A->>E: GET /translations?lang=ru (или in-memory кэш)
+  A->>E: GET /api/v1/translations?lang=ru (или in-memory кэш)
   E-->>A: [{ slug, name }]
   A->>A: подставить name вместо slug
   A->>A: закодировать next_cursor (AES-256-GCM)
@@ -155,7 +155,7 @@ sequenceDiagram
   alt есть в кэше
     A-->>C: данные из кэша
   else нет
-    A->>E: GET /translations?lang=en (x-secret-key, x-request-id, timeout 5s)
+    A->>E: GET /api/v1/translations?lang=en (x-secret-key, x-request-id, timeout 5s)
     E-->>A: { success, data: [{ slug, name }] }
     A->>A: CacheService.set(..., ~16.7 ч)
     A-->>C: { success, data: [...] }
@@ -183,6 +183,7 @@ flowchart TD
 |---|---|---|
 | `/` | `page.tsx` | `homePage` |
 | `/settings` | `settings/page.tsx` | `settingsPage` |
+| `/statistics` | `statistics/page.tsx` | `statisticsPage` |
 | `/workouts` | `workouts/page.tsx` | `workoutHistoryPage` |
 | `/workouts/new` | `workouts/new/page.tsx` | `workoutCreatePage` |
 | `/sign-in` | `(auth)/sign-in/page.tsx` | `signInPage` |
@@ -210,7 +211,8 @@ QueryProvider (TanStack Query)
    - `credentials: 'include'` для cookie сессии;
    - для `POST/PUT/PATCH/DELETE` добавляется `x-csrf-token`;
    - `AbortSignal.timeout(10000)`;
-   - вместо `throw` возвращается `{ success, ... }`; сетевые ошибки, таймауты и не-JSON превращаются в объект с `code` (`NETWORK_ERROR`, `ABORT_ERROR`, `SERVER_ERROR`).
+   - вместо `throw` возвращается `{ success, ... }`; сетевые ошибки, таймауты и не-JSON превращаются в объект с `code` (`NETWORK_ERROR`, `ABORT_ERROR`, `SERVER_ERROR`);
+   - ответы `204`, `205` и с `content-length: 0` считаются успешными и возвращаются как `{ success: true, data: null, status }` (нужно для `DELETE`).
 2. **Серверный `getMe`** (`src/entities/user/lib/getMe.ts`)
    - `import 'server-only'`, читает cookie `connect.sid`;
    - обращается к `${API_URL}/auth/me` напрямую, обёрнут в React `cache()`.
@@ -234,17 +236,49 @@ QueryProvider (TanStack Query)
 | Локальное состояние и формы | `useState` + React Hook Form |
 
 - `useExercisesQuery` — `useQuery(['exercises'])`, `staleTime` 1 час;
-- `useWorkoutsQuery` — `useInfiniteQuery(['workouts'])`, `getNextPageParam` из `next_cursor`;
+- `useWorkoutsQuery` — `useInfiniteQuery(['workouts', 'me', locale])`, `getNextPageParam` из `next_cursor`, `staleTime` и `gcTime` 5 минут;
+- `useMyWorkoutDatesQuery`, `useMyExercisesQuery` (`['exercises', 'me', locale]`) и `useMyExerciseHistoryQuery` (`['exercise', 'me', slug]`) обслуживают страницу статистики;
 - при смене языка инвалидируется `['exercises']`.
 
 ### Сущности, фичи, виджеты
 
 | Слой | Содержимое |
 |---|---|
-| **entities** | `exercise` (типы, API, `useExercisesQuery`, модалка, блок), `set` (схема, `SetInput`, парсер `повторения!вес`, таймер отдыха), `rest` (модалка времени отдыха), `workout` (типы, API, карточка с названием тренировки, модалка деталей), `user` (`userApi.me`, `getMe`) |
-| **features** | `signIn`, `signUp`, `createWorkout`, `changeLocale` (вызывает server action `setUserLocale` из `shared/config/i18n/actions.ts`), `themeSwitch` |
-| **widgets** | `homeNavigation`, `workoutHistory` (IntersectionObserver + бесконечная подгрузка), `profileSettings`, `themeSettings`, `localeSettings` |
-| **shared** | `api`, `config/i18n`, `lib` (`ApiError`, парсеры), `model/useIdempotentKey`, `styles`, `ui` |
+| **entities** | `exercise` (типы, API, `useExercisesQuery`, модалка, блок), `set` (схема, `SetInput`, парсер `повторения!вес`, таймер отдыха), `rest` (модалка времени отдыха), `workout` (типы с обязательным `id`, API, карточка с названием тренировки, модалка деталей), `user` (`userApi.me`, `getMe`) |
+| **features** | `signIn`, `signUp`, `createWorkout`, `deleteWorkout`, `changeLocale` (вызывает server action `setUserLocale` из `shared/config/i18n/actions.ts`), `themeSwitch` |
+| **widgets** | `homeNavigation`, `workoutHistory` (IntersectionObserver + бесконечная подгрузка), `activityCalendar`, `exerciseProgress`, `profileSettings`, `themeSettings`, `localeSettings` |
+| **shared** | `api`, `config/i18n`, `lib` (`ApiError`, парсеры), `model/useIdempotentKey`, `styles`, `ui` (в том числе общий `LoadingSpinner`) |
+
+### Страница статистики
+
+Страница `/statistics` (`_pages/statisticsPage`) собрана из двух независимых виджетов: `activityCalendar` и `exerciseProgress`. В `HomeNavigation` есть ссылка на неё; без авторизации она ведёт на `/sign-in?redirectTo=/statistics`.
+
+**ActivityCalendar**
+
+- даты тренировок приходят из `GET /workouts/dates` и группируются по годам; по умолчанию выбран последний год с тренировками;
+- календарь показывает выбранный год (дни с тренировками отмечены одним уровнем активности), неделя начинается с понедельника, подписаны дни `mon`, `wed`, `fri`;
+- метрики: всего активных дней, тренировок за год, среднее число тренировок в неделю (`тренировки за год / 52`, округление);
+- размер блоков и отступы пересчитываются через `ResizeObserver` под ширину контейнера, цвета заданы отдельно для тёмной и светлой тем;
+- во время загрузки показывается `LoadingSpinner`, без данных виджет не рендерится.
+
+**ExerciseProgress**
+
+- `ExerciseSelect` загружает упражнения пользователя через `GET /users/me/exercises?lang=<locale>` (query key `['exercises', 'me', locale]`) и передаёт выбранный `slug` в график;
+- `ExerciseStatsChart` загружает историю через `GET /workouts/exercises?slug=<slug>` (query key `['exercise', 'me', slug]`; пока `slug` не выбран, запрос не выполняется);
+- для графика нужно минимум 5 разных дней с упражнением, иначе показывается состояние «недостаточно данных»;
+- периоды: месяц (30 дней), полгода (183), год (365). Для полугода нужно минимум 31 день данных, для года — 184. Период по умолчанию выбирается автоматически по объёму данных;
+- серии: повторения, средний вес, эффективность, затраченное время. Серии без данных (например, вес у упражнения без веса) скрыты, а остальными можно управлять через легенду-переключатель;
+- на каждой сессии считаются суммарные повторения и вес, объём (`weight × repetitions`), средний вес, время отдыха (для `base` — `restTime × число подходов`, для `custom` — сумма `restTime` подходов) и время выполнения (отдых + 3 секунды на повторение);
+- эффективность — `объём или повторения / затраченное время`, нормализованная к 100% по максимуму в выборке;
+- кроме графика показываются метрики: число сессий, лучший вес, средняя эффективность.
+
+Все запросы статистики кэшируются на 5 минут (`staleTime` и `gcTime`).
+
+### Удаление тренировки
+
+Feature `deleteWorkout` вызывает `DELETE /workouts/:id`. Кнопка находится в футере `WorkoutInfoModal`. После успеха выполняется переход на `/workouts` и инвалидируется `['workouts', 'me', locale]`; при ошибке показывается перевод по `err.code` (запасной вариант — `SERVER_ERROR`).
+
+На API удаление требует `SessionAuthGuard`, `id` проверяется `ParseUUIDPipe`, ответ — `204 No Content`. Удаление выполняется по паре `owner_id` и `id`, поэтому чужая или несуществующая тренировка даёт `404`.
 
 ### Формы и валидация
 
@@ -253,7 +287,7 @@ QueryProvider (TanStack Query)
 - **регистрация:** имя 3–50 символов (как на бэкенде и в БД), один алфавит + цифры + `_`, NFKC-нормализация; пароль 8–128 символов;
 - **вход:** логин и пароль — минимум 1 символ, проверки алфавита нет (на бэкенде `LoginSchema`: логин 1–50, пароль 1–128);
 - подход вводится строкой `повторения!вес`, например `12!80`;
-- дата вводится тремя полями (день / месяц / год) и проверяется на реальность; если переключатель даты выключен, подставляется сегодняшняя;
+- дата вводится тремя полями (день / месяц / год) и проверяется на реальность и на то, что она не в будущем (ошибка выводится на уровне формы у всех трёх полей); если переключатель даты выключен, подставляется сегодняшняя;
 - название тренировки необязательно: включается переключателем «Указать название тренировки», 1–40 символов после trim.
 
 ### Стили и темы
@@ -346,7 +380,7 @@ flowchart TD
 
 ### Эндпоинты
 
-Все пути под глобальным префиксом `/api/v1`.
+Все пути в таблице ниже указаны относительно глобального префикса `/api/v1` (например, `POST /auth/login` доступен по `/api/v1/auth/login`). Подробный контракт каждого эндпоинта — в [api.md](api.md).
 
 | Метод | Путь | Особенности | Описание |
 |---|---|---|---|
@@ -354,10 +388,15 @@ flowchart TD
 | `POST` | `/auth/login` | CSRF исключён | Вход, создаёт сессию |
 | `GET` | `/auth/me` | `SessionAuthGuard` | Текущий пользователь + CSRF-токен |
 | `GET` | `/workouts` | `SessionAuthGuard` | История, cursor-пагинация, `lang` |
+| `GET` | `/workouts/dates` | `SessionAuthGuard` | Уникальные даты тренировок пользователя (`YYYY-MM-DD`, по убыванию) |
+| `GET` | `/workouts/exercises?slug=` | `SessionAuthGuard` | История выбранного упражнения за последний год: дата, тип и время отдыха, подходы |
 | `POST` | `/workouts` | `Idempotent`, `SessionAuthGuard`, CSRF | Создание тренировки |
-| `GET` | `/exercises` | — | Список упражнений из exercise-library |
+| `DELETE` | `/workouts/:id` | `SessionAuthGuard`, CSRF, `ParseUUIDPipe` | Удаление своей тренировки, `204`; чужая или несуществующая — `404` |
+| `GET` | `/users/me/exercises?lang=` | `SessionAuthGuard` | Упражнения пользователя с локализованными названиями (используется на странице статистики) |
+| `GET` | `/exercises?lang=` | — | Список упражнений из exercise-library; `lang` обязателен (`en\|ru`), значения по умолчанию нет |
 | `GET` | `/health` | — | Terminus: Postgres + Redis |
-| `GET` | `/docs` | только non-production | Swagger UI |
+
+Swagger UI (вне production) доступен по `/api/v1/docs`. Он подключается в `main.ts` и не входит в таблицу как обычный маршрут.
 
 Успешный ответ: `{ success: true, data: ... }`.
 Ошибка: `{ statusCode, code, message, timestamp }`, для Zod дополнительно `issues: [{ path, message }]`.
@@ -481,7 +520,7 @@ erDiagram
 - `workouts.review` / `next_note` — до 500 символов, если заданы — не пустые;
 - `exercises.slug` — `^[a-z0-9]+(-[a-z0-9]+)*$`, до 50;
 - `exercises`: `base` требует `rest_time`, `custom` его запрещает; в `sets` наоборот;
-- `sets` ссылается на `exercises (id, rest_type)` составным FK;
+- `sets` ссылается на `exercises (id, rest_type)` составным FK: колонка `sets.exercise_rest_type` дублирует `exercises.rest_type` и вместе с `exercise_id` гарантирует, что режим отдыха подхода (`rest_time`) согласован с режимом упражнения;
 - `sets.repetitions` nullable, но `sets_weight_or_repetitions_check` требует заданный вес или повторения;
 - уникальные позиции: `(workout_id, position)` и `(exercise_id, position)`;
 - каскадное удаление: пользователь → тренировки → упражнения → подходы;
@@ -494,13 +533,14 @@ erDiagram
 | `RegisterSchema` | `name` 3–50, один алфавит + цифры + `_`, NFKC; `password` 8–128; `confirmPassword` совпадает |
 | `LoginSchema` | `login` 1–50, NFKC; `password` 1–128 |
 | `GetWorkoutsSchema` | `limit` 1–100 (по умолчанию 20), `cursor` 1–512, `lang` `en\|ru` (по умолчанию `en`) |
-| `CreateWorkoutSchema` | `name` nullable, trim, 1–40; `date` в формате `YYYY-MM-DD` и существующая; `review`, `nextNote` до 500 (trim, пустое → `null`); `exercises` 1–50; `slug` 1–50; `timeMode` `base\|custom`; `sets` 1–50; `repetitions` 1–32767 (nullable); `weight` 0–99999.99 (до 2 знаков, nullable); время отдыха строкой `m:ss` (до 59:59) → секунды |
+| `CreateWorkoutSchema` | `name` nullable, trim, 1–40; `date` в формате `YYYY-MM-DD`, существующая и не позже текущей даты с запасом на максимальный часовой пояс `UTC+14`; `review`, `nextNote` до 500 (trim, пустое → `null`); `exercises` 1–50; `slug` 1–50; `timeMode` `base\|custom`; `sets` 1–50; `repetitions` 1–32767 (nullable); `weight` 0–99999.99 (до 2 знаков, nullable); время отдыха строкой `m:ss` (до 59:59) → секунды |
 
 Для `base` время отдыха задаётся у упражнения, для `custom` — у каждого подхода (`superRefine`). Также должно быть задано хотя бы одно из полей: вес или повторения.
 
 ### Ошибки и логирование
 
 - `AllExceptionsFilter` обрабатывает `AppError`, `ZodValidationException`, `HttpException`;
+- для аутентификации есть собственные ошибки `InvalidCredentialsError` (`INVALID_CREDENTIALS`) и `UserAlreadyExistsError` (`USER_ALREADY_EXISTS`), которые использует `AuthService`;
 - 5xx уходят в Sentry (`GLITCHTIP_DSN`), события без `in_app` фреймов отбрасываются; без DSN Sentry выключен;
 - `nestjs-pino`: `debug` в dev, `info` в prod; redact `req.headers.cookie`, `req.body.password`;
 - `ClsModule` пробрасывает request id, в том числе при вызове exercise-library.
@@ -540,7 +580,7 @@ services/exercise-library/
 │       └── health/
 ├── db/
 │   ├── migrations/             # SQL-миграции
-│   ├── seeds/                  # 001_seed.sql, 002_add-new-exercise-types.sql (17 упражнений)
+│   ├── seeds/                  # 001_seed.sql, 002_..., 003_add-new-exercise-types.sql (28 упражнений)
 │   └── seed.ts                 # запуск сидов
 ├── test/integration/
 └── Dockerfile
@@ -550,14 +590,15 @@ services/exercise-library/
 
 ### Эндпоинты
 
-Все пути контроллеров под `/api/v1` защищены заголовком `x-secret-key` (глобальный `ApiKeyGuard`). Swagger `/docs` обслуживается middleware и этот guard не проходит.
+Все пути контроллеров под `/api/v1` защищены заголовком `x-secret-key` (глобальный `ApiKeyGuard`). Swagger (`/api/v1/docs`) обслуживается middleware и этот guard не проходит.
 
 | Метод | Путь | Описание |
 |---|---|---|
 | `GET` | `/exercises` | Список `slug` из `exercise_types` |
 | `GET` | `/translations?lang=en\|ru` | Список `{ slug, name }`, `lang` по умолчанию `en` |
 | `GET` | `/health` | Terminus: Postgres |
-| `GET` | `/docs` | Swagger (non-production) |
+
+Swagger UI (вне production) доступен по `/api/v1/docs`.
 
 ### Аутентификация сервис-сервис
 
@@ -587,9 +628,11 @@ erDiagram
 
 ### Сиды
 
-Сиды лежат в `db/seeds/` и содержат 17 упражнений с переводами ru/en. `001_seed.sql` создаёт базовые 9: `wide-pull-up`, `medium-pull-up`, `wide-push-up`, `medium-push-up`, `military-push-up`, `diamond-push-up`, `squat`, `forward-lean-dip`, `upright-dip`.
+Сиды лежат в `db/seeds/` и содержат 28 упражнений с переводами ru/en. `001_seed.sql` создаёт базовые 9: `wide-pull-up`, `medium-pull-up`, `wide-push-up`, `medium-push-up`, `military-push-up`, `diamond-push-up`, `squat`, `forward-lean-dip`, `upright-dip`.
 
 `002_add-new-exercise-types.sql` добавляет ещё 8: `goblet-squat`, `kettlebell-romanian-deadlift`, `dead-hang`, `hand-gripper`, `kettlebell-swing`, `crunch`, `plank`, `jump-rope`.
+
+`003_add-new-exercise-types.sql` добавляет ещё 11: `kettlebell-bent-over-row`, `kettlebell-two-hand-biceps-curl`, `dumbbell-lateral-raise`, `kettlebell-sumo-deadlift`, `weighted-medium-pull-up`, `weighted-dip`, `dumbbell-bent-over-reverse-fly`, `chin-up`, `decline-push-up`, `calf-raise`, `kettlebell-overhead-press`.
 
 Сиды идемпотентны (`ON CONFLICT DO NOTHING / DO UPDATE`).
 
@@ -626,10 +669,12 @@ flowchart TD
 
   Actions --> New["/workouts/new — создание"]
   Actions --> Hist["/workouts — история"]
+  Actions --> Stat["/statistics — календарь и график прогресса"]
   Actions --> Set["/settings — профиль, тема, язык"]
 
   New -->|"POST /workouts"| Hist
   Hist -->|"GET /workouts + cursor"| Hist
+  Hist -->|"DELETE /workouts/:id"| Hist
 ```
 
 **Создание тренировки:**
@@ -643,6 +688,10 @@ flowchart TD
 7. Нажать «Создать тренировку» — отправится `POST /workouts` с CSRF-токеном и idempotency key.
 8. При успехе произойдёт переход на `/`.
 
+**Просмотр статистики:** на `/statistics` виден календарь активности по годам; ниже выбирается упражнение и открывается график прогресса за месяц, полгода или год (нужно минимум 5 дней с упражнением).
+
+**Удаление тренировки:** в модалке тренировки на `/workouts` нажать кнопку удаления — после успеха произойдёт переход на `/workouts` и история обновится.
+
 ## Карта ключевых файлов
 
 | Что | Где |
@@ -652,6 +701,8 @@ flowchart TD
 | Браузерный API-клиент | `frontend/src/shared/api/api.ts` |
 | Серверный `getMe` | `frontend/src/entities/user/lib/getMe.ts` |
 | TanStack Query хуки | `frontend/src/entities/exercise/model/useExercisesQuery.ts`, `frontend/src/widgets/workoutHistory/model/useWorkoutsQuery.ts` |
+| Страница статистики | `frontend/src/_pages/statisticsPage/`, `frontend/src/widgets/activityCalendar/`, `frontend/src/widgets/exerciseProgress/` |
+| Удаление тренировки | `frontend/src/features/deleteWorkout/` |
 | Создание тренировки (UI) | `frontend/src/features/createWorkout/ui/WorkoutCreate.tsx` |
 | Логика создания | `frontend/src/features/createWorkout/model/useWorkoutCreate.ts`, `useCreateWorkout.ts` |
 | i18n | `frontend/src/shared/config/i18n/*` |
@@ -676,5 +727,4 @@ flowchart TD
 - **Mobile-клиент.** Сейчас это стартовый шаблон Expo (см. `mobile/AGENTS.md`). Мобильный клиент пойдёт напрямую в API, минуя Next.js rewrite, CORS уже допускает заголовки `x-csrf-token` и `idempotency-key`, но `origin` ограничен `FRONTEND_URL`. Остаётся продумать хранение cookie сессии и CSRF-токена в мобильном клиенте.
 - **Общий кэш переводов.** `CacheService` хранит данные в памяти процесса; при нескольких инстансах API имеет смысл перенести кэш в Redis.
 
-Инфраструктура и CI/CD — в [ops.md](ops.md).
-
+Контракт API (запросы, ответы, ошибки) — в [api.md](api.md). Инфраструктура и CI/CD — в [ops.md](ops.md).
