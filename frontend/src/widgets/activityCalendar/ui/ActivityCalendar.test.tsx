@@ -63,11 +63,7 @@ vi.mock('../model/useMyWorkoutDatesQuery', () => ({ default: vi.fn() }))
 
 const useMyWorkoutDatesQueryMock = vi.mocked(useMyWorkoutDatesQuery)
 
-const dates = [
-  { date: '2025-03-02' },
-  { date: '2026-01-05' },
-  { date: '2026-02-07' },
-]
+const dates = [{ date: '2025-03-02' }, { date: '2026-01-05' }, { date: '2026-02-07' }]
 
 describe('ActivityCalendar', () => {
   beforeEach(() => {

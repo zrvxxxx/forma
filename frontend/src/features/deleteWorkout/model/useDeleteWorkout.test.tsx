@@ -7,9 +7,12 @@ import deleteWorkout from '../api/deleteWorkout'
 import useDeleteWorkout from './useDeleteWorkout'
 
 const { t, push, deleteWorkoutMock } = vi.hoisted(() => {
-  const t = Object.assign(vi.fn((key: string) => `tr:${key}`), {
-    has: vi.fn((code: string) => code === 'NOT_FOUND'),
-  })
+  const t = Object.assign(
+    vi.fn((key: string) => `tr:${key}`),
+    {
+      has: vi.fn((code: string) => code === 'NOT_FOUND'),
+    },
+  )
 
   return {
     t,

@@ -1,4 +1,4 @@
-import { AppError } from "./app.js";
+import { AppError } from './app.js'
 
 export class UserAlreadyExistsError extends AppError {
   constructor() {

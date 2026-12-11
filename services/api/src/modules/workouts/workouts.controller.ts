@@ -1,4 +1,16 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, Session, UseGuards } from '@nestjs/common'
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Query,
+  Session,
+  UseGuards,
+} from '@nestjs/common'
 
 import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
@@ -75,7 +87,7 @@ export class WorkoutsController {
     await this.service.delete(userId, id)
 
     return {
-      success: true
+      success: true,
     }
   }
 }
