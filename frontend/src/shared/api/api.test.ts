@@ -67,6 +67,40 @@ describe('api', () => {
     expect(result).toMatchObject({ success: false, code: 'SERVER_ERROR', status: 502 })
   })
 
+  it('treats a 204 response as a successful empty result', async () => {
+    const json = vi.fn()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        status: 204,
+        headers: new Headers(),
+        json,
+      }),
+    )
+
+    const result = await api('workouts/workout-1', { method: 'DELETE' })
+
+    expect(result).toEqual({ success: true, data: null, status: 204 })
+    expect(json).not.toHaveBeenCalled()
+  })
+
+  it('treats an empty response body as a successful empty result', async () => {
+    const json = vi.fn()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        status: 200,
+        headers: new Headers({ 'content-length': '0' }),
+        json,
+      }),
+    )
+
+    const result = await api('workouts')
+
+    expect(result).toEqual({ success: true, data: null, status: 200 })
+    expect(json).not.toHaveBeenCalled()
+  })
+
   it('passes through an unsuccessful JSON response', async () => {
     vi.stubGlobal(
       'fetch',

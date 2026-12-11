@@ -7,6 +7,7 @@ import type { Workout } from '@/entities/workout/model/types'
 import useWorkoutNotes from './useWorkoutNotes'
 
 const initialWorkout: Workout = {
+  id: 'workout-1',
   name: 'Leg day',
   date: '2024-01-01',
   review: 'old review',

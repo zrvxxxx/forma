@@ -7,6 +7,10 @@ import type { Workout } from '../../model/types'
 
 import WorkoutInfoModal from './WorkoutInfoModal'
 
+vi.mock('@/features/deleteWorkout', () => ({
+  default: () => <button type="button">Delete workout</button>,
+}))
+
 const setAllTime = vi.fn()
 
 vi.mock('react', async (importOriginal) => {
@@ -18,6 +22,7 @@ vi.mock('react', async (importOriginal) => {
 })
 
 const workout: Workout = {
+  id: 'workout-1',
   name: null,
   date: 'Fri, Sep 12',
   review: 'Felt strong today.',

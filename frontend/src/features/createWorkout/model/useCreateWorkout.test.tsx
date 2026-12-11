@@ -24,6 +24,7 @@ vi.mock('../api/createWorkout', () => ({ default: vi.fn() }))
 const createWorkoutMock = vi.mocked(createWorkout)
 
 const makeWorkout = (overrides: Partial<Workout> = {}): Workout => ({
+  id: 'workout-1',
   name: 'Leg day',
   date: '2024-01-15',
   review: 'Solid',
