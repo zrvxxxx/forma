@@ -13,7 +13,7 @@ import { ZodValidationPipe } from 'nestjs-zod'
 import { Pool } from 'pg'
 import { createClient } from 'redis'
 import supertest from 'supertest'
-import { describe, expect, it, beforeAll, afterAll, beforeEach } from 'vitest'
+import { describe, expect, it, beforeAll, afterAll, beforeEach, afterEach } from 'vitest'
 
 import { CursorModule } from '../../src/common/cursor/cursor.module.js'
 import { Cursor } from '../../src/common/cursor/cursor.service.js'
@@ -70,8 +70,10 @@ describe('Workouts integration', () => {
   let pool: Pool
   let redisClient: ReturnType<typeof createClient>
   let csrfToken: string
+  let userName: string
 
   const key = () => randomUUID()
+  const uniqueName = () => `workout_${randomUUID().replaceAll('-', '').slice(0, 16)}`
 
   const fetchCsrf = async (a: ReturnType<typeof supertest.agent>) => {
     const res = await a.get('/api/v1/__test/csrf-token').expect(200)
@@ -172,10 +174,13 @@ describe('Workouts integration', () => {
   })
 
   beforeEach(async () => {
-    await pool.query('TRUNCATE sets, workouts, users CASCADE')
-    await redisClient.flushDb()
     agent = supertest.agent(app.getHttpServer())
-    await registerAndLogin()
+    userName = uniqueName()
+    await registerAndLogin(userName)
+  })
+
+  afterEach(async () => {
+    await pool.query('DELETE FROM users WHERE name = $1', [userName])
   })
 
   afterAll(async () => {
