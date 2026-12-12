@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 
-import type { Workout } from '@/entities/workout/model/types'
 import { NoteTextarea } from '@/shared/ui'
 
+import type { Workout } from '../../model/types'
 import useWorkoutNotes from '../../model/useWorkoutNotes'
 
 import styles from './WorkoutNotes.module.scss'

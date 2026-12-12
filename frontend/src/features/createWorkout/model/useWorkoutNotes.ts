@@ -1,4 +1,4 @@
-import type { Workout } from '@/entities/workout/model/types'
+import type { Workout } from './types'
 
 const useWorkoutNotes = (setWorkout: React.Dispatch<React.SetStateAction<Workout>>) => {
   const setReview = (text?: string) => {

@@ -6,9 +6,9 @@ import { useCallback, useState } from 'react'
 import { ExerciseAddModal, ExerciseBlock } from '@/entities/exercise'
 import RestTimeAddModal from '@/entities/rest'
 import type { Set } from '@/entities/set/model/types'
-import type { Workout } from '@/entities/workout/model/types'
 import { PlusSvg, SecondButton, Empty } from '@/shared/ui'
 
+import type { Workout } from '../model/types'
 import useWorkoutControls from '../model/useWorkoutControls'
 import useWorkoutCreate from '../model/useWorkoutCreate'
 

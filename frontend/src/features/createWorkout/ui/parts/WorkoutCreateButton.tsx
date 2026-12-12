@@ -1,9 +1,9 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
-import type { Workout } from '@/entities/workout/model/types'
 import { ErrorMessage, PrimaryButton } from '@/shared/ui'
 
+import type { Workout } from '../../model/types'
 import useCreateWorkout from '../../model/useCreateWorkout'
 import type { Controls, SlugTypes } from '../../model/useWorkoutControls'
 

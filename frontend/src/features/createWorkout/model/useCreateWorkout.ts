@@ -4,13 +4,13 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import type { Set } from '@/entities/set/model/types'
-import type { Workout } from '@/entities/workout/model/types'
 import type { Locale } from '@/shared/config/i18n/config'
 import { ApiError } from '@/shared/lib/ApiError'
 import useIdempotentKey from '@/shared/model/useIdempotentKey'
 
 import createWorkout from '../api/createWorkout'
 
+import type { Workout } from './types'
 import type { Controls, SlugTypes } from './useWorkoutControls'
 
 const getSets = (sets: Set[]) => {
