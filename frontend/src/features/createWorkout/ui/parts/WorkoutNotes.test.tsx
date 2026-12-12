@@ -3,12 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
 
-import type { Workout } from '@/entities/workout/model/types'
+import type { Workout } from '../../model/types'
 
 import WorkoutNotes from './WorkoutNotes'
 
 const initialWorkout: Workout = {
-  id: 'workout-1',
   name: null,
   date: null,
   review: null,

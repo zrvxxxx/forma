@@ -8,3 +8,7 @@ export interface Workout {
   nextNote: string | null
   exercises: Exercise[]
 }
+
+export interface WorkoutCardProps {
+  workout: Workout
+}

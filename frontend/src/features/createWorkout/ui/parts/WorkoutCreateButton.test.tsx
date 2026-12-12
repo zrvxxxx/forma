@@ -2,8 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { Workout } from '@/entities/workout/model/types'
-
+import type { Workout } from '../../model/types'
 import useCreateWorkout from '../../model/useCreateWorkout'
 import type { Controls, SlugTypes } from '../../model/useWorkoutControls'
 
@@ -14,7 +13,6 @@ vi.mock('../../model/useCreateWorkout', () => ({ default: vi.fn() }))
 const useCreateWorkoutMock = vi.mocked(useCreateWorkout)
 
 const makeWorkout = (overrides: Partial<Workout> = {}): Workout => ({
-  id: 'workout-1',
   name: 'Leg day',
   date: '2024-01-15',
   review: 'Solid',

@@ -2,10 +2,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { Workout } from '@/entities/workout/model/types'
-
 import createWorkout from '../api/createWorkout'
 
+import type { Workout } from './types'
 import useCreateWorkout from './useCreateWorkout'
 import type { Controls, SlugTypes } from './useWorkoutControls'
 
@@ -24,7 +23,6 @@ vi.mock('../api/createWorkout', () => ({ default: vi.fn() }))
 const createWorkoutMock = vi.mocked(createWorkout)
 
 const makeWorkout = (overrides: Partial<Workout> = {}): Workout => ({
-  id: 'workout-1',
   name: 'Leg day',
   date: '2024-01-15',
   review: 'Solid',
