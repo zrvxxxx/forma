@@ -135,7 +135,8 @@
     "signIn": "Вход",
     "signUp": "Регистрация",
     "newWorkout": "Новая тренировка",
-    "history": "История"
+    "history": "История",
+    "workout": "Тренировка"
   },
   "statistics": {
     "title": "Статистика",

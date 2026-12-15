@@ -98,7 +98,8 @@ vi.mock('next-intl', () => ({
         enterPassword: 'Enter password',
         nameMin3: 'Name must be at least 3 characters long',
         nameMax32: 'Name must be at most 32 characters long',
-        nameSingleAlphabet: "Name may only contain letters from a single alphabet, digits, and _ (mixing, for example, Latin and Cyrillic is not allowed)",
+        nameSingleAlphabet:
+          'Name may only contain letters from a single alphabet, digits, and _ (mixing, for example, Latin and Cyrillic is not allowed)',
         passwordMin8: 'Password must be at least 8 characters long',
         passwordMax128: 'Password must be at most 128 characters long',
         confirmPasswordRequired: 'Please confirm your password',
@@ -132,6 +133,7 @@ vi.mock('next-intl', () => ({
         signUp: 'Sign up',
         newWorkout: 'New Workout',
         history: 'History',
+        workout: 'Workout',
       },
       features: {
         signIn: {
@@ -277,7 +279,7 @@ vi.mock('next-intl', () => ({
       current = current?.[part] as Record<string, unknown> | undefined
     }
     const scopeMessages = current as Record<string, string> | undefined
-    return (key: string) => (scopeMessages ? scopeMessages[key] ?? key : key)
+    return (key: string) => (scopeMessages ? (scopeMessages[key] ?? key) : key)
   },
 }))
 

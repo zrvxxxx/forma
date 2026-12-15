@@ -135,7 +135,8 @@
     "signIn": "Sign in",
     "signUp": "Sign up",
     "newWorkout": "New Workout",
-    "history": "History"
+    "history": "History",
+    "workout": "Workout"
   },
   "statistics": {
     "title": "Statistics",
