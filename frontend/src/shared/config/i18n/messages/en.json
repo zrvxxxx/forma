@@ -371,7 +371,9 @@
       "dateInFuture": "Date cannot be in the future",
       "restPerSet": "Rest per set",
       "custom": "Custom",
-      "workoutName": "Name"
+      "workoutName": "Name",
+      "date": "Date",
+      "totalTime": "Total time"
     }
   }
 }
