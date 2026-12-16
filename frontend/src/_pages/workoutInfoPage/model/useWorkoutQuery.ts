@@ -3,6 +3,7 @@ import { notFound, useParams } from "next/navigation";
 import z from "zod";
 
 import workoutApi from "@/entities/workout/api/workoutApi";
+import type { Workout } from "@/entities/workout/model/types";
 
 const getWorkout = async (id: string) => {
   const { success, data } = await workoutApi.get(id)
@@ -10,7 +11,7 @@ const getWorkout = async (id: string) => {
     return undefined
   }
 
-  return data
+  return data as Workout
 }
 
 const useWorkoutQuery = () => {

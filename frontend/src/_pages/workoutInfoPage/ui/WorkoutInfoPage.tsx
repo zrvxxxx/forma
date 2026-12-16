@@ -13,7 +13,6 @@ import { createMockWorkout } from '../model/mockWorkout'
 import useWorkoutQuery from '../model/useWorkoutQuery'
 
 import styles from './WorkoutInfoPage.module.scss'
-import type { Workout } from '@/entities/workout/model/types'
 
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 
@@ -51,13 +50,11 @@ const WorkoutInfoPage = ({ id }: { id: string }) => {
     notFound()
   }
 
-  const { data } = useWorkoutQuery()
-  console.log(data)
+  const { data: workout } = useWorkoutQuery()
 
-  if (!data) {
+  if (!workout) {
     return null
   }
-  const workout = data[0] as Workout
 
   const totalRestTime = workout.exercises.reduce(
     (total, exercise) => total + getExerciseRestSeconds(exercise),
