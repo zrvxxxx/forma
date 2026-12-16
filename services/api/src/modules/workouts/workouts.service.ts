@@ -23,7 +23,11 @@ export class WorkoutsService {
     private readonly logger: PinoLogger,
   ) {}
 
-  async get(userId: string, data: GetWorkouts) {
+  async get(userId: string, workoutId: string) {
+    return this.repository.get(userId, workoutId)
+  }
+
+  async getAll(userId: string, data: GetWorkouts) {
     let cursor: null | { date: string; createdAt: string; id: string } = null
 
     if (data.cursor) {
@@ -34,7 +38,7 @@ export class WorkoutsService {
       }
     }
 
-    const workouts = await this.repository.get(userId, {
+    const workouts = await this.repository.getAll(userId, {
       limit: data.limit,
       cursor: cursor as { date: string; createdAt: string; id: string },
     })

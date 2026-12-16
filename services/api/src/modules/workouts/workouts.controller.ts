@@ -27,10 +27,10 @@ export class WorkoutsController {
   @UseGuards(SessionAuthGuard)
   @HttpCode(200)
   @Get()
-  async get(@Query() query: GetWorkouts, @Session() session: Record<string, string>) {
+  async getAll(@Query() query: GetWorkouts, @Session() session: Record<string, string>) {
     const userId = session.userId
 
-    const workouts = await this.service.get(userId, query)
+    const workouts = await this.service.getAll(userId, query)
 
     return {
       success: true,
@@ -63,6 +63,20 @@ export class WorkoutsController {
     return {
       success: true,
       data: exercises,
+    }
+  }
+
+  @UseGuards(SessionAuthGuard)
+  @HttpCode(200)
+  @Get(':id')
+  async get(@Param('id', ParseUUIDPipe) id: string, @Session() session: Record<string, string>) {
+    const userId = session.userId
+
+    const workout = await this.service.get(userId, id)
+
+    return {
+      success: true,
+      data: workout
     }
   }
 

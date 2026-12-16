@@ -10,7 +10,47 @@ import { Workout } from './workouts.entity.js'
 export class WorkoutsRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}
 
-  async get(
+  async get(userId: string, workoutId: string) {
+    const query = `
+      SELECT
+    w.name,
+    w.review,
+    w.next_note AS "nextNote",
+    TO_CHAR(w.performed_on, 'YYYY-MM-DD') AS date,
+    COALESCE((
+        SELECT JSON_AGG(
+            JSON_BUILD_OBJECT(
+                'id', e.id,
+                'slug', e.slug,
+                'restType', e.rest_type,
+                'restTime', e.rest_time,
+                'sets', COALESCE((
+                    SELECT JSON_AGG(
+                        JSON_BUILD_OBJECT(
+                            'id', s.id,
+                            'weight', s.weight,
+                            'repetitions', s.repetitions,
+                            'restTime', s.rest_time
+                        ) ORDER BY s.position
+                    )
+                    FROM sets s
+                    WHERE s.exercise_id = e.id
+                ), '[]'::json)
+            ) ORDER BY e.position
+        )
+        FROM exercises e
+        WHERE e.workout_id = w.id
+    ), '[]'::json) AS exercises
+FROM workouts w
+WHERE w.id = $1
+  AND w.owner_id = $2
+LIMIT 1;
+    `
+    const { rows } = await this.db.query(query, [workoutId, userId])
+    return rows as Workout[]
+  }
+
+  async getAll(
     userId: string,
     { limit, cursor }: { limit: number; cursor: { date: string; createdAt: string; id: string } },
   ) {
