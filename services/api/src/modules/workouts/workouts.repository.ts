@@ -47,7 +47,7 @@ WHERE w.id = $1
 LIMIT 1;
     `
     const { rows } = await this.db.query(query, [workoutId, userId])
-    return rows as Workout[]
+    return rows?.[0] as Workout ?? null
   }
 
   async getAll(

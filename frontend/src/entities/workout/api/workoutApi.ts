@@ -2,7 +2,11 @@ import api from '@/shared/api/api'
 import type { Locale } from '@/shared/config/i18n/config'
 
 const workoutApi = {
-  async get(cursor: string | null, lang: Locale, limit = 20) {
+  async get(workoutId: string) {
+    return await api(`workouts/${workoutId}`)
+  },
+
+  async getAll(cursor: string | null, lang: Locale, limit = 20) {
     const params = new URLSearchParams({ limit: String(limit), lang: String(lang) })
     if (cursor) {
       params.set('cursor', cursor)

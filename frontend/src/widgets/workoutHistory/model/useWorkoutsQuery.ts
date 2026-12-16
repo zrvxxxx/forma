@@ -5,7 +5,7 @@ import workoutApi from '@/entities/workout/api/workoutApi'
 import type { Locale } from '@/shared/config/i18n/config'
 
 const getWorkouts = async (pageParam: string | null, locale: Locale) => {
-  const { success, data } = await workoutApi.get(pageParam, locale)
+  const { success, data } = await workoutApi.getAll(pageParam, locale)
   if (!success) {
     return undefined
   }

@@ -24,7 +24,12 @@ export class WorkoutsService {
   ) {}
 
   async get(userId: string, workoutId: string) {
-    return this.repository.get(userId, workoutId)
+    const workout = await this.repository.get(userId, workoutId)
+    if (!workout) {
+      throw new NotFoundException('Такая тренировка отсутствует')
+    }
+
+    return workout
   }
 
   async getAll(userId: string, data: GetWorkouts) {

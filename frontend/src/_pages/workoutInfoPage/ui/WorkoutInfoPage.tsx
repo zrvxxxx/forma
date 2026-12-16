@@ -1,3 +1,5 @@
+'use client'
+
 import { notFound } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import z from 'zod'
@@ -8,8 +10,10 @@ import { Container, Header } from '@/shared/ui'
 
 import type { MockWorkoutExercise } from '../model/mockWorkout'
 import { createMockWorkout } from '../model/mockWorkout'
+import useWorkoutQuery from '../model/useWorkoutQuery'
 
 import styles from './WorkoutInfoPage.module.scss'
+import type { Workout } from '@/entities/workout/model/types'
 
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 
@@ -47,7 +51,14 @@ const WorkoutInfoPage = ({ id }: { id: string }) => {
     notFound()
   }
 
-  const workout = createMockWorkout(id)
+  const { data } = useWorkoutQuery()
+  console.log(data)
+
+  if (!data) {
+    return null
+  }
+  const workout = data[0] as Workout
+
   const totalRestTime = workout.exercises.reduce(
     (total, exercise) => total + getExerciseRestSeconds(exercise),
     0,
