@@ -1,5 +1,6 @@
-import { Controller, Get, HttpCode } from '@nestjs/common';
+import { Controller, Get, HttpCode, Query } from '@nestjs/common';
 
+import { Get as GetType } from './dto/get.js';
 import { ExercisesService } from './exercises.service.js';
 
 @Controller('exercises')
@@ -8,8 +9,8 @@ export class ExercisesController {
 
   @Get()
   @HttpCode(200)
-  async get() {
-    const exercises = await this.service.get();
+  async get(@Query() query: GetType) {
+    const exercises = await this.service.get(query.lang);
 
     return {
       success: true,

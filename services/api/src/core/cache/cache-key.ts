@@ -1,3 +1,3 @@
 export const CacheKeys = {
-  translations: (lang: 'en' | 'ru') => `translations:lang=${lang}`,
+  exercises: (lang: 'en' | 'ru') => `exercises:lang=${lang}`,
 }

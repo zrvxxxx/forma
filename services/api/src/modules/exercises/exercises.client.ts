@@ -24,12 +24,12 @@ export class ExercisesClient {
   ) {}
 
   async get(lang: 'en' | 'ru') {
-    const cachedValue = this.cache.get(CacheKeys.translations(lang))
+    const cachedValue = this.cache.get(CacheKeys.exercises(lang))
     if (cachedValue) {
       return cachedValue as (ExerciseType & { name: string })[]
     }
 
-    const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`
+    const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/exercises?lang=${lang}`
 
     try {
       const res = await fetch(url, {
@@ -58,7 +58,7 @@ export class ExercisesClient {
 
       const { data } = await res.json()
 
-      this.cache.set(CacheKeys.translations(lang), data, 60_000_000)
+      this.cache.set(CacheKeys.exercises(lang), data, 60_000_000)
 
       return data as (ExerciseType & { name: string })[]
     } catch (err) {

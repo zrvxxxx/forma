@@ -53,16 +53,50 @@ test('navigates to the workout details page from a card', async ({ page }) => {
   const workoutId = '11111111-1111-4111-8111-111111111111'
   mockWorkoutPages(page, [{ workouts: [workout({ id: workoutId })] }])
 
+  await page.route(`**/api/v1/workouts/${workoutId}`, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        success: true,
+        data: {
+          name: 'Leg day',
+          date: '2026-09-12',
+          review: 'Felt strong',
+          nextNote: 'Add weight',
+          exercises: [
+            {
+              id: 'e-1',
+              slug: 'squat',
+              restType: 'base',
+              restTime: 180,
+              sets: [{ id: 's-1', weight: 60, repetitions: 10, restTime: null }],
+            },
+            {
+              id: 'e-2',
+              slug: 'wide-pull-up',
+              restType: 'custom',
+              restTime: null,
+              sets: [{ id: 's-2', weight: null, repetitions: 8, restTime: 120 }],
+            },
+          ],
+        },
+      }),
+    }),
+  )
+
   await page.goto('/workouts')
   await page.getByRole('link', { name: /Leg day/ }).click()
 
   await expect(page).toHaveURL(`/workouts/${workoutId}`)
-  await expect(page.getByRole('heading', { level: 1, name: 'Push Day' })).toBeVisible()
-  await expect(page.getByText('Wide push-up')).toBeVisible()
-  await expect(page.getByText('Squat')).toBeVisible()
-  await expect(page.getByText('Kettlebell sumo deadlift')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Leg day' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 3, name: 'squat' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 3, name: 'wide-pull-up' })).toBeVisible()
+  await expect(page.getByText('05 min 00 sec')).toBeVisible()
   await expect(page.getByText('Next Session')).toBeVisible()
+  await expect(page.getByText('Add weight')).toBeVisible()
   await expect(page.getByText('Review')).toBeVisible()
+  await expect(page.getByText('Felt strong')).toBeVisible()
 })
 
 test('loads the next page when the cursor is present', async ({ page }) => {

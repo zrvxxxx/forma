@@ -3,14 +3,23 @@ import { Pool } from 'pg';
 
 import { POSTGRES_POOL } from '#database/postgres.provider.js';
 
-import { Exercise } from './exercises.entity.js';
-
 @Injectable()
 export class ExercisesRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}
 
-  async get() {
-    const { rows } = await this.db.query('SELECT slug FROM exercise_types');
-    return rows as Exercise[];
+  async get(lang: string) {
+    const { rows } = await this.db.query(
+      `
+      SELECT 
+        e.slug,
+        t.name
+      FROM exercise_types e
+      LEFT JOIN exercise_type_translations t
+        ON t.exercise_type_slug = e.slug AND t.lang = $1
+      ORDER BY t.name
+    `,
+      [lang],
+    );
+    return rows as { slug: string; name: string }[];
   }
 }

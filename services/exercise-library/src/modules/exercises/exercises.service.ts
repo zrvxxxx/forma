@@ -6,7 +6,7 @@ import { ExercisesRepository } from './exercises.repository.js';
 export class ExercisesService {
   constructor(private readonly repository: ExercisesRepository) {}
 
-  async get() {
-    return this.repository.get();
+  async get(lang: 'ru' | 'en') {
+    return this.repository.get(lang);
   }
 }

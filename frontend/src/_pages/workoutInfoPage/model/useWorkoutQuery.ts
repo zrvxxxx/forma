@@ -1,9 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
-import { notFound, useParams } from "next/navigation";
-import z from "zod";
+import { useQuery } from '@tanstack/react-query'
+import { notFound, useParams } from 'next/navigation'
+import z from 'zod'
 
-import workoutApi from "@/entities/workout/api/workoutApi";
-import type { Workout } from "@/entities/workout/model/types";
+import workoutApi from '@/entities/workout/api/workoutApi'
+import type { WorkoutDetails } from '@/entities/workout/model/types'
 
 const getWorkout = async (id: string) => {
   const { success, data } = await workoutApi.get(id)
@@ -11,7 +11,7 @@ const getWorkout = async (id: string) => {
     return undefined
   }
 
-  return data as Workout
+  return data as WorkoutDetails
 }
 
 const useWorkoutQuery = () => {
@@ -23,7 +23,7 @@ const useWorkoutQuery = () => {
 
   return useQuery({
     queryKey: ['workout', id],
-    queryFn: () => getWorkout(id as string)
+    queryFn: () => getWorkout(id as string),
   })
 }
 

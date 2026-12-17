@@ -1,15 +1,12 @@
 'use client'
 
-import { notFound } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import z from 'zod'
 
+import type { WorkoutDetailsExercise } from '@/entities/workout/model/types'
 import DeleteWorkout from '@/features/deleteWorkout'
 import timeParser from '@/shared/lib/timeParser'
 import { Container, Header } from '@/shared/ui'
 
-import type { MockWorkoutExercise } from '../model/mockWorkout'
-import { createMockWorkout } from '../model/mockWorkout'
 import useWorkoutQuery from '../model/useWorkoutQuery'
 
 import styles from './WorkoutInfoPage.module.scss'
@@ -33,7 +30,7 @@ const formatWorkoutDate = (date: string, locale: string) => {
   return capitalize(formatted)
 }
 
-const getExerciseRestSeconds = (exercise: MockWorkoutExercise) => {
+const getExerciseRestSeconds = (exercise: WorkoutDetailsExercise) => {
   if (exercise.restType === 'base') {
     return (exercise.restTime ?? 0) * exercise.sets.length
   }
@@ -45,10 +42,6 @@ const WorkoutInfoPage = ({ id }: { id: string }) => {
   const t = useTranslations('entities.workout')
   const pageT = useTranslations('pages')
   const locale = useLocale()
-
-  if (!z.uuid().safeParse(id).success) {
-    notFound()
-  }
 
   const { data: workout } = useWorkoutQuery()
 
@@ -126,7 +119,7 @@ const WorkoutInfoPage = ({ id }: { id: string }) => {
                         <span className={styles.exerciseIndex} aria-hidden="true">
                           {String(exerciseIndex + 1).padStart(2, '0')}
                         </span>
-                        <h3 className={styles.exerciseName}>{exercise.name}</h3>
+                        <h3 className={styles.exerciseName}>{exercise.slug}</h3>
                       </div>
 
                       <div className={styles.exerciseMeta}>
@@ -191,7 +184,7 @@ const WorkoutInfoPage = ({ id }: { id: string }) => {
           </div>
 
           <div className={styles.actions}>
-            <DeleteWorkout id={workout.id} />
+            <DeleteWorkout id={id} />
           </div>
         </article>
       </Container>
