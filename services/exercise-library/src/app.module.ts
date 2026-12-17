@@ -10,7 +10,6 @@ import { resolveReqId } from './common/utils/request-id.js';
 import { CoreModule } from './core/core.module.js';
 import { ExercisesModule } from './modules/exercises/exercises.module.js';
 import { HealthModule } from './modules/health/health.module.js';
-import { TranslationsModule } from './modules/translations/translations.module.js';
 
 @Module({
   imports: [
@@ -35,7 +34,6 @@ import { TranslationsModule } from './modules/translations/translations.module.j
     HealthModule,
     CoreModule,
     ExercisesModule,
-    TranslationsModule,
   ],
   controllers: [],
   providers: [
