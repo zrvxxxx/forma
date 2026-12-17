@@ -9,6 +9,7 @@ import { Container, Header } from '@/shared/ui'
 
 import useWorkoutQuery from '../model/useWorkoutQuery'
 
+import MuscleGroupChart from './parts/MuscleGroupChart'
 import styles from './WorkoutInfoPage.module.scss'
 
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
@@ -102,6 +103,8 @@ const WorkoutInfoPage = ({ id }: { id: string }) => {
               </div>
             </dl>
           </section>
+
+          <MuscleGroupChart exercises={workout.exercises} />
 
           <div className={styles.layout}>
             <section aria-labelledby="workout-exercises-title">

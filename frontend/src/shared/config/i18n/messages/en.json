@@ -373,7 +373,20 @@
       "custom": "Custom",
       "workoutName": "Name",
       "date": "Date",
-      "totalTime": "Total time"
+      "totalTime": "Total time",
+      "muscleLoad": "Muscle load",
+      "muscleLoadCaption": "Distribution of load across muscle groups based on completed exercises and their sets.",
+      "muscleLoadLoading": "Loading muscle group data…",
+      "muscleLoadEmpty": "No muscle group data for the completed exercises.",
+      "muscleLoadValue": "Load",
+      "muscleGroups": {
+        "chest": "Chest",
+        "back": "Back",
+        "shoulders": "Shoulders",
+        "arms": "Arms",
+        "core": "Core",
+        "legs": "Legs"
+      }
     }
   }
 }
