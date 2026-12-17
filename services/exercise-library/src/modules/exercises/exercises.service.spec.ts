@@ -22,9 +22,9 @@ describe('ExercisesService', () => {
       { slug: 'bench' },
     ]);
 
-    const result = await service.get();
+    const result = await service.get('en');
 
-    expect(repositoryMock.get).toHaveBeenCalled();
+    expect(repositoryMock.get).toHaveBeenCalledWith('en');
     expect(result).toEqual([{ slug: 'squat' }, { slug: 'bench' }]);
   });
 });

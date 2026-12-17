@@ -15,9 +15,9 @@ describe('ExercisesController', () => {
     const controller = makeController();
     serviceMock.get.mockResolvedValue([{ slug: 'squat' }]);
 
-    const result = await controller.get();
+    const result = await controller.get({ lang: 'en' });
 
-    expect(serviceMock.get).toHaveBeenCalled();
+    expect(serviceMock.get).toHaveBeenCalledWith('en');
     expect(result).toEqual({ success: true, data: [{ slug: 'squat' }] });
   });
 });
