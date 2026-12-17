@@ -1,3 +1,6 @@
 export interface Exercise {
-  slug: string;
+  slug: string
+  name: string 
+  group: string
+  role: string
 }

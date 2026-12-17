@@ -3,6 +3,8 @@ import { Pool } from 'pg';
 
 import { POSTGRES_POOL } from '#database/postgres.provider.js';
 
+import { Exercise } from './exercises.entity.js';
+
 @Injectable()
 export class ExercisesRepository {
   constructor(@Inject(POSTGRES_POOL) private readonly db: Pool) {}
@@ -10,16 +12,19 @@ export class ExercisesRepository {
   async get(lang: string) {
     const { rows } = await this.db.query(
       `
-      SELECT 
-        e.slug,
-        t.name
-      FROM exercise_types e
-      LEFT JOIN exercise_type_translations t
-        ON t.exercise_type_slug = e.slug AND t.lang = $1
-      ORDER BY t.name
+        SELECT e.slug, t.name, m.group_slug AS "group", MIN(em.role) AS "role"
+        FROM exercise_types e
+        JOIN exercise_type_translations t
+          ON t.exercise_type_slug = e.slug AND t.lang = $1
+        JOIN exercise_type_muscles em
+          ON em.exercise_type_slug = e.slug
+        JOIN muscles m
+          ON m.slug = em.muscle_slug
+        GROUP BY e.slug, t.name, m.group_slug
+        ORDER BY t.name, m.group_slug;
     `,
       [lang],
     );
-    return rows as { slug: string; name: string }[];
+    return rows as Exercise[];
   }
 }
