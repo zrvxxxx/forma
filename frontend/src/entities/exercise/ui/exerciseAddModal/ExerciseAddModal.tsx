@@ -69,9 +69,6 @@ const ExerciseAddModal = ({
 
   const nameError = errors.name?.message
 
-  const render = [...new Set(data?.map(d => ({ slug: d.slug, name: d.name })))]
-  console.log(render)
-
   return (
     <div
       className={styles.modalOverlay}
@@ -106,7 +103,7 @@ const ExerciseAddModal = ({
             <option value="" disabled>
               {t('selectExercise')}
             </option>
-            {render?.map((exercise: { slug: string; name: string }) => (
+            {data?.map((exercise: { slug: string; name: string }) => (
               <option key={exercise.slug} value={exercise.slug}>
                 {exercise.name}
               </option>

@@ -24,7 +24,7 @@ export class ExercisesClient {
   ) {}
 
   async get(lang: 'en' | 'ru', include?: string) {
-    const cachedValue = this.cache.get(CacheKeys.exercises(lang))
+    const cachedValue = this.cache.get(CacheKeys.exercises(lang, include))
     if (cachedValue) {
       return cachedValue as ExerciseType[]
     }
@@ -63,7 +63,7 @@ export class ExercisesClient {
 
       const { data } = await res.json()
 
-      this.cache.set(CacheKeys.exercises(lang), data, 60_000_000)
+      this.cache.set(CacheKeys.exercises(lang, include), data, 60_000_000)
 
       return data as ExerciseType[]
     } catch (err) {
