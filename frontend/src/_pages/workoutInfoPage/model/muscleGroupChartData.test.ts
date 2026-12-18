@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ExerciseLibraryItem } from '@/entities/exercise/model/types'
+import type { WorkoutExerciseGroup } from '@/entities/workout/model/types'
 
 import { getMuscleGroupChartData } from './muscleGroupChartData'
 
-const makeWorkoutExercise = (slug: string, sets: number) => ({
-  slug,
+const makeWorkoutExercise = (groups: WorkoutExerciseGroup[], sets: number) => ({
+  groups,
   sets: Array.from({ length: sets }, (_, index) => ({
     id: String(index + 1),
     repetitions: 10,
@@ -14,15 +14,9 @@ const makeWorkoutExercise = (slug: string, sets: number) => ({
   })),
 })
 
-const makeLibraryItem = (
-  slug: string,
-  group: ExerciseLibraryItem['group'],
-  role: ExerciseLibraryItem['role'],
-): ExerciseLibraryItem => ({ slug, name: slug, group, role })
-
 describe('getMuscleGroupChartData', () => {
   it('returns all muscle groups in a stable order', () => {
-    const data = getMuscleGroupChartData([], [])
+    const data = getMuscleGroupChartData([])
 
     expect(data.map((point) => point.group)).toEqual([
       'chest',
@@ -35,14 +29,16 @@ describe('getMuscleGroupChartData', () => {
   })
 
   it('weights muscle group impact by role and completed sets', () => {
-    const data = getMuscleGroupChartData(
-      [makeWorkoutExercise('bench-press', 2)],
-      [
-        makeLibraryItem('bench-press', 'chest', 'agonist'),
-        makeLibraryItem('bench-press', 'arms', 'synergist'),
-        makeLibraryItem('bench-press', 'shoulders', 'stabilizer'),
-      ],
-    )
+    const data = getMuscleGroupChartData([
+      makeWorkoutExercise(
+        [
+          { group: 'chest', role: 'agonist' },
+          { group: 'arms', role: 'synergist' },
+          { group: 'shoulders', role: 'stabilizer' },
+        ],
+        2,
+      ),
+    ])
 
     expect(data).toEqual([
       { group: 'chest', value: 100, rawValue: 2 },
@@ -54,24 +50,23 @@ describe('getMuscleGroupChartData', () => {
     ])
   })
 
-  it('ignores workout exercises missing from the library', () => {
-    const data = getMuscleGroupChartData(
-      [makeWorkoutExercise('unknown', 3)],
-      [makeLibraryItem('squat', 'legs', 'agonist')],
-    )
+  it('returns zero values when no muscle groups are provided', () => {
+    const data = getMuscleGroupChartData([makeWorkoutExercise([], 3)])
 
     expect(data.every((point) => point.value === 0 && point.rawValue === 0)).toBe(true)
   })
 
   it('aggregates multiple exercises for the same muscle group', () => {
-    const data = getMuscleGroupChartData(
-      [makeWorkoutExercise('bench-press', 1), makeWorkoutExercise('push-up', 1)],
-      [
-        makeLibraryItem('bench-press', 'chest', 'agonist'),
-        makeLibraryItem('push-up', 'chest', 'agonist'),
-        makeLibraryItem('push-up', 'core', 'stabilizer'),
-      ],
-    )
+    const data = getMuscleGroupChartData([
+      makeWorkoutExercise([{ group: 'chest', role: 'agonist' }], 1),
+      makeWorkoutExercise(
+        [
+          { group: 'chest', role: 'agonist' },
+          { group: 'core', role: 'stabilizer' },
+        ],
+        1,
+      ),
+    ])
 
     expect(data.find((point) => point.group === 'chest')).toEqual({
       group: 'chest',

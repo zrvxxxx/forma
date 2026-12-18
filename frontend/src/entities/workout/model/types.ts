@@ -1,4 +1,4 @@
-import type { Exercise } from '@/entities/exercise/model/types'
+import type { Exercise, MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
 
 export interface Workout {
   id: string
@@ -20,12 +20,18 @@ export interface WorkoutDetailsSet {
   restTime: number | null
 }
 
+export interface WorkoutExerciseGroup {
+  group: MuscleGroup
+  role: MuscleRole
+}
+
 export interface WorkoutDetailsExercise {
   id: string
-  slug: string
+  name: string
   restType: 'base' | 'custom'
-  restTime: number | null
+  restTime?: number | null
   sets: WorkoutDetailsSet[]
+  groups: WorkoutExerciseGroup[]
 }
 
 export interface WorkoutDetails {

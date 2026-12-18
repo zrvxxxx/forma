@@ -69,10 +69,14 @@ export class WorkoutsController {
   @UseGuards(SessionAuthGuard)
   @HttpCode(200)
   @Get(':id')
-  async get(@Param('id', ParseUUIDPipe) id: string, @Session() session: Record<string, string>) {
+  async get(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Query() query: GetWorkouts, 
+    @Session() session: Record<string, string>
+  ) {
     const userId = session.userId
 
-    const workout = await this.service.get(userId, id)
+    const workout = await this.service.get(userId, id, query.lang)
 
     return {
       success: true,

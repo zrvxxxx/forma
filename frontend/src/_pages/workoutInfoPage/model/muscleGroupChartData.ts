@@ -1,4 +1,4 @@
-import type { ExerciseLibraryItem, MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
+import type { MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
 import { MUSCLE_GROUPS } from '@/entities/exercise/model/types'
 import type { WorkoutDetailsExercise } from '@/entities/workout/model/types'
 
@@ -16,29 +16,18 @@ export interface MuscleGroupChartPoint {
 }
 
 export const getMuscleGroupChartData = (
-  workoutExercises: Pick<WorkoutDetailsExercise, 'slug' | 'sets'>[],
-  exerciseLibrary: ExerciseLibraryItem[],
+  workoutExercises: Pick<WorkoutDetailsExercise, 'groups' | 'sets'>[],
 ): MuscleGroupChartPoint[] => {
-  const impactsBySlug = new Map<string, ExerciseLibraryItem[]>()
-
-  for (const exercise of exerciseLibrary) {
-    const impacts = impactsBySlug.get(exercise.slug) ?? []
-    impacts.push(exercise)
-    impactsBySlug.set(exercise.slug, impacts)
-  }
-
   const scores = new Map<MuscleGroup, number>(MUSCLE_GROUPS.map((group) => [group, 0]))
 
   for (const workoutExercise of workoutExercises) {
-    const impacts = impactsBySlug.get(workoutExercise.slug)
-
-    if (!impacts) {
-      continue
-    }
-
     const completedSets = Math.max(workoutExercise.sets.length, 1)
 
-    for (const impact of impacts) {
+    for (const impact of workoutExercise.groups) {
+      if (!scores.has(impact.group)) {
+        continue
+      }
+
       const roleWeight = MUSCLE_ROLE_WEIGHTS[impact.role] ?? 0
       scores.set(impact.group, (scores.get(impact.group) ?? 0) + roleWeight * completedSets)
     }

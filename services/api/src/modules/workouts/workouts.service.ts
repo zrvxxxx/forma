@@ -23,13 +23,13 @@ export class WorkoutsService {
     private readonly logger: PinoLogger,
   ) {}
 
-  async get(userId: string, workoutId: string) {
+  async get(userId: string, workoutId: string, lang: 'ru' | 'en') {
     const workout = await this.repository.get(userId, workoutId)
     if (!workout) {
       throw new NotFoundException('Такая тренировка отсутствует')
     }
 
-    const exercises = await this.exercises.get('ru')
+    const exercises = await this.exercises.get(lang)
 
     const newWorkout = {
       ...workout,

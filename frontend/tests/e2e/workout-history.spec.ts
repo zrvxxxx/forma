@@ -67,16 +67,23 @@ test('navigates to the workout details page from a card', async ({ page }) => {
           exercises: [
             {
               id: 'e-1',
-              slug: 'squat',
+              name: 'Squat',
               restType: 'base',
               restTime: 180,
+              groups: [
+                { group: 'legs', role: 'agonist' },
+                { group: 'core', role: 'stabilizer' },
+              ],
               sets: [{ id: 's-1', weight: 60, repetitions: 10, restTime: null }],
             },
             {
               id: 'e-2',
-              slug: 'wide-pull-up',
+              name: 'Wide pull-up',
               restType: 'custom',
-              restTime: null,
+              groups: [
+                { group: 'back', role: 'agonist' },
+                { group: 'arms', role: 'synergist' },
+              ],
               sets: [{ id: 's-2', weight: null, repetitions: 8, restTime: 120 }],
             },
           ],
@@ -90,8 +97,8 @@ test('navigates to the workout details page from a card', async ({ page }) => {
 
   await expect(page).toHaveURL(`/workouts/${workoutId}`)
   await expect(page.getByRole('heading', { level: 1, name: 'Leg day' })).toBeVisible()
-  await expect(page.getByRole('heading', { level: 3, name: 'squat' })).toBeVisible()
-  await expect(page.getByRole('heading', { level: 3, name: 'wide-pull-up' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 3, name: 'Squat' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 3, name: 'Wide pull-up' })).toBeVisible()
   await expect(page.getByText('05 min 00 sec')).toBeVisible()
   await expect(page.getByText('Next Session')).toBeVisible()
   await expect(page.getByText('Add weight')).toBeVisible()

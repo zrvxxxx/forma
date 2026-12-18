@@ -122,7 +122,7 @@ const WorkoutInfoPage = ({ id }: { id: string }) => {
                         <span className={styles.exerciseIndex} aria-hidden="true">
                           {String(exerciseIndex + 1).padStart(2, '0')}
                         </span>
-                        <h3 className={styles.exerciseName}>{exercise.slug}</h3>
+                        <h3 className={styles.exerciseName}>{exercise.name}</h3>
                       </div>
 
                       <div className={styles.exerciseMeta}>

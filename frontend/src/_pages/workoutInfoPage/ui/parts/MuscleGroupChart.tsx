@@ -12,9 +12,7 @@ import {
   Tooltip,
 } from 'recharts'
 
-import useExercisesQuery from '@/entities/exercise/model/useExercisesQuery'
 import type { WorkoutDetailsExercise } from '@/entities/workout/model/types'
-import { LoadingSpinner } from '@/shared/ui'
 
 import { getMuscleGroupChartData } from '../../model/muscleGroupChartData'
 
@@ -22,12 +20,8 @@ import styles from './MuscleGroupChart.module.scss'
 
 const MuscleGroupChart = ({ exercises }: { exercises: WorkoutDetailsExercise[] }) => {
   const t = useTranslations('entities.workout')
-  const { data: exerciseLibrary, isPending } = useExercisesQuery()
 
-  const chartData = useMemo(
-    () => getMuscleGroupChartData(exercises, exerciseLibrary ?? []),
-    [exerciseLibrary, exercises],
-  )
+  const chartData = useMemo(() => getMuscleGroupChartData(exercises), [exercises])
   const hasData = chartData.some((point) => point.rawValue > 0)
 
   return (
@@ -41,12 +35,7 @@ const MuscleGroupChart = ({ exercises }: { exercises: WorkoutDetailsExercise[] }
         </div>
       </header>
 
-      {isPending ? (
-        <div className={styles.state} role="status" aria-live="polite">
-          <LoadingSpinner size={24} />
-          <span>{t('muscleLoadLoading')}</span>
-        </div>
-      ) : hasData ? (
+      {hasData ? (
         <div className={styles.chart}>
           <ResponsiveContainer width="100%" height="100%">
             <RadarChart data={chartData} outerRadius="72%">
