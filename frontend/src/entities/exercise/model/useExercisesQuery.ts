@@ -5,7 +5,7 @@ import type { Locale } from '@/shared/config/i18n/config'
 
 import exerciseApi from '../api/exerciseApi'
 
-import type { ExerciseLibraryItem } from './types'
+import type { ExerciseLibrary } from './types'
 
 const getExercises = async (locale: Locale) => {
   const { success, data } = await exerciseApi.get(locale)
@@ -13,7 +13,7 @@ const getExercises = async (locale: Locale) => {
     return null
   }
 
-  return data as ExerciseLibraryItem[]
+  return data as ExerciseLibrary[]
 }
 
 const useExercisesQuery = () => {

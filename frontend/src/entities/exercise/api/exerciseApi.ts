@@ -2,8 +2,13 @@ import api from '@/shared/api/api'
 import type { Locale } from '@/shared/config/i18n/config'
 
 const exerciseApi = {
-  async get(lang: Locale) {
-    return await api(`exercises?lang=${lang}`)
+  async get(lang: Locale, include?: string) {
+    const params = new URLSearchParams({ lang })
+    if (include) {
+      params.set('include', include)
+    }
+
+    return await api(`exercises?${params.toString()}`)
   },
 
   async getMy(lang: Locale) {

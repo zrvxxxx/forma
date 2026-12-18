@@ -29,7 +29,7 @@ export class WorkoutsService {
       throw new NotFoundException('Такая тренировка отсутствует')
     }
 
-    const exercises = await this.exercises.get(lang)
+    const exercises = await this.exercises.get(lang, 'groups')
 
     const newWorkout = {
       ...workout,
