@@ -186,6 +186,11 @@
       "loadingTitle": "Loading statistics",
       "loadingText": "Please wait while the exercise history is loading.",
       "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · repetitions, average weight, efficiency and time dynamics",
+      "filters": {
+        "workoutNameLabel": "Workout name",
+        "allWorkoutNames": "All workouts",
+        "notEnoughForWorkoutName": "Fewer than 5 workout days match the selected workout name. Choose another name or show all workouts."
+      },
       "metrics": {
         "sessions": "workouts",
         "bestWeight": "best average",

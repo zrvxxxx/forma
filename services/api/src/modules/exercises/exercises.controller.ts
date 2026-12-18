@@ -10,8 +10,8 @@ export class ExercisesController {
   @Get()
   @Header('Cache-Control', 'public, max-age=3600')
   @HttpCode(200)
-  async get(@Query() query: GetType) {
-    const exercises = await this.client.get(query.lang)
+  async getWithGroups(@Query() query: GetType) {
+    const exercises = await this.client.get(query.lang, query.include)
 
     return {
       success: true,

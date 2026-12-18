@@ -12,6 +12,22 @@ export class ExercisesRepository {
   async get(lang: string) {
     const { rows } = await this.db.query(
       `
+      SELECT 
+        e.slug,
+        t.name
+      FROM exercise_types e
+      LEFT JOIN exercise_type_translations t
+        ON t.exercise_type_slug = e.slug AND t.lang = $1
+      ORDER BY t.name
+    `,
+      [lang],
+    );
+    return rows as { slug: string; name: string }[];
+  }
+
+  async getWithGroups(lang: string) {
+    const { rows } = await this.db.query(
+      `
         SELECT e.slug, t.name, m.group_slug AS "group", MIN(em.role) AS "role"
         FROM exercise_types e
         JOIN exercise_type_translations t

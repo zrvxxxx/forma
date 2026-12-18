@@ -23,13 +23,18 @@ export class ExercisesClient {
     private readonly logger: PinoLogger,
   ) {}
 
-  async get(lang: 'en' | 'ru') {
+  async get(lang: 'en' | 'ru', include?: string) {
     const cachedValue = this.cache.get(CacheKeys.exercises(lang))
     if (cachedValue) {
       return cachedValue as ExerciseType[]
     }
 
-    const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/exercises?lang=${lang}`
+    const params = new URLSearchParams({ lang })
+    if (include) {
+      params.set('include', include)
+    }
+
+    const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/exercises?${params.toString()}`
 
     try {
       const res = await fetch(url, {

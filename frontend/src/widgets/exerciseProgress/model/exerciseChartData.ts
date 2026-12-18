@@ -10,6 +10,7 @@ export interface ExerciseHistorySession {
   date: string
   restType: RestType
   restTime: number | null
+  name: string | null
   sets: ExerciseHistorySet[]
 }
 
@@ -38,6 +39,29 @@ export interface ExerciseChartData {
   points: ExerciseChartPoint[]
   hasWeight: boolean
   hasRepetitions: boolean
+}
+
+export const getExerciseHistoryWorkoutNames = (sessions: ExerciseHistorySession[]): string[] => {
+  const names = new Set<string>()
+
+  for (const session of sessions) {
+    if (session.name) {
+      names.add(session.name)
+    }
+  }
+
+  return [...names].sort((first, second) => first.localeCompare(second))
+}
+
+export const filterExerciseHistoryByWorkoutName = (
+  sessions: ExerciseHistorySession[],
+  name: string | null,
+): ExerciseHistorySession[] => {
+  if (!name) {
+    return sessions
+  }
+
+  return sessions.filter((session) => session.name === name)
 }
 
 export const normalizeExerciseHistorySessions = (

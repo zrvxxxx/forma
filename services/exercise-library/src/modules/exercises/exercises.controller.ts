@@ -10,7 +10,7 @@ export class ExercisesController {
   @Get()
   @HttpCode(200)
   async get(@Query() query: GetType) {
-    const exercises = await this.service.get(query.lang);
+    const exercises = await this.service.get(query.lang, query.include);
 
     return {
       success: true,

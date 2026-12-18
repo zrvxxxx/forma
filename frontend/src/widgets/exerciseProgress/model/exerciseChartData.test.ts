@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import type { ExerciseHistorySession, NormalizedExerciseHistorySession } from './exerciseChartData'
-import { getExerciseChartData, normalizeExerciseHistorySessions } from './exerciseChartData'
+import {
+  filterExerciseHistoryByWorkoutName,
+  getExerciseChartData,
+  getExerciseHistoryWorkoutNames,
+  normalizeExerciseHistorySessions,
+} from './exerciseChartData'
 
 const makeSet = (weight: number | null, repetitions: number, restTime: number | null = 60) => ({
   weight,
@@ -19,6 +24,47 @@ const makeSession = (
   ...overrides,
 })
 
+const makeHistorySession = (
+  name: string | null,
+  overrides: Partial<ExerciseHistorySession> = {},
+): ExerciseHistorySession => ({
+  date: '2026-01-01',
+  restType: 'base',
+  restTime: 60,
+  name,
+  sets: [],
+  ...overrides,
+})
+
+describe('getExerciseHistoryWorkoutNames', () => {
+  it('returns unique sorted workout names and excludes missing names', () => {
+    const sessions = [
+      makeHistorySession('Push day'),
+      makeHistorySession(null),
+      makeHistorySession('Leg day'),
+      makeHistorySession('Push day'),
+    ]
+
+    expect(getExerciseHistoryWorkoutNames(sessions)).toEqual(['Leg day', 'Push day'])
+  })
+})
+
+describe('filterExerciseHistoryByWorkoutName', () => {
+  const sessions = [
+    makeHistorySession('Push day', { date: '2026-01-02' }),
+    makeHistorySession(null, { date: '2026-01-03' }),
+    makeHistorySession('Leg day', { date: '2026-01-01' }),
+  ]
+
+  it('returns all sessions when no workout name is selected', () => {
+    expect(filterExerciseHistoryByWorkoutName(sessions, '')).toBe(sessions)
+  })
+
+  it('returns only sessions with the selected workout name', () => {
+    expect(filterExerciseHistoryByWorkoutName(sessions, 'Push day')).toEqual([sessions[0]])
+  })
+})
+
 describe('normalizeExerciseHistorySessions', () => {
   it('converts missing repetitions to zero and preserves other fields', () => {
     const sessions: ExerciseHistorySession[] = [
@@ -26,6 +72,7 @@ describe('normalizeExerciseHistorySessions', () => {
         date: '2026-02-01',
         restType: 'custom',
         restTime: null,
+        name: null,
         sets: [{ weight: null, repetitions: null, restTime: 20 }],
       },
     ]
