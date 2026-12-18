@@ -60,7 +60,7 @@ export class ExercisesClient {
 
       this.cache.set(CacheKeys.exercises(lang), data, 60_000_000)
 
-      return data as (ExerciseType & { name: string })[]
+      return data as ExerciseType[]
     } catch (err) {
       if (err instanceof HttpException) {
         throw err
