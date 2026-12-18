@@ -188,7 +188,6 @@ LIMIT 1;
       slug: string
       restType: string
       restTime: number | null
-      name: string | null
       sets: { weight: number | null; repetitions: number | null; restTime: number | null }[]
     }[]
   }
