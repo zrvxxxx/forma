@@ -429,21 +429,21 @@ describe('ExerciseStatsChart', () => {
     expect(screen.getByText('Legend hint')).toBeInTheDocument()
   })
 
-  it('lists unique workout slugs sorted alphabetically in the filter', () => {
+  it('lists unique non-null workout names sorted alphabetically in the filter', () => {
     useMyExerciseHistoryQueryMock.mockReturnValue({
       data: [
-        makeSession(daysAgo(1), 50, 10, 60, 'push-day'),
-        makeSession(daysAgo(2), 50, 10, 60, ''),
-        makeSession(daysAgo(3), 50, 10, 60, 'leg-day'),
-        makeSession(daysAgo(4), 50, 10, 60, 'push-day'),
-        makeSession(daysAgo(5), 50, 10, 60, 'leg-day'),
+        makeSession(daysAgo(1), 50, 10, 60, 'Push day'),
+        makeSession(daysAgo(2), 50, 10, 60, null),
+        makeSession(daysAgo(3), 50, 10, 60, 'Leg day'),
+        makeSession(daysAgo(4), 50, 10, 60, 'Push day'),
+        makeSession(daysAgo(5), 50, 10, 60, 'Leg day'),
       ],
       isPending: false,
     } as never)
 
     renderChart()
 
-    const select = screen.getByRole('combobox', { name: 'Workout' })
+    const select = screen.getByRole('combobox', { name: 'Workout name' })
 
     expect(select).toHaveValue('')
     expect(
@@ -453,54 +453,54 @@ describe('ExerciseStatsChart', () => {
       ]),
     ).toEqual([
       ['', 'All workouts'],
-      ['leg-day', 'leg-day'],
-      ['push-day', 'push-day'],
+      ['Leg day', 'Leg day'],
+      ['Push day', 'Push day'],
     ])
   })
 
-  it('hides the workout filter when history has no workout slugs', () => {
+  it('hides the workout name filter when history has no workout names', () => {
     useMyExerciseHistoryQueryMock.mockReturnValue({
-      data: makeSessions([1, 2, 3, 4, 5], 50, 10, ''),
+      data: makeSessions([1, 2, 3, 4, 5], 50, 10),
       isPending: false,
     } as never)
 
     renderChart()
 
-    expect(screen.queryByRole('combobox', { name: 'Workout' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('combobox', { name: 'Workout name' })).not.toBeInTheDocument()
     expect(screen.getByTestId('line-chart')).toBeInTheDocument()
   })
 
-  it('filters sessions by workout slug and keeps the filter available when too few days match', () => {
+  it('filters sessions by workout name and keeps the filter available when too few days match', () => {
     useMyExerciseHistoryQueryMock.mockReturnValue({
       data: [
-        ...makeSessions([1, 2, 3, 4, 5, 6], 50, 10, 'leg-day'),
-        ...makeSessions([7, 8, 9, 10], 50, 10, 'push-day'),
+        ...makeSessions([1, 2, 3, 4, 5, 6], 50, 10, 'Leg day'),
+        ...makeSessions([7, 8, 9, 10], 50, 10, 'Push day'),
       ],
       isPending: false,
     } as never)
 
     renderChart()
 
-    const select = screen.getByRole('combobox', { name: 'Workout' })
+    const select = screen.getByRole('combobox', { name: 'Workout name' })
 
     expect(screen.getByText('10 workouts in history')).toBeInTheDocument()
 
-    fireEvent.change(select, { target: { value: 'leg-day' } })
+    fireEvent.change(select, { target: { value: 'Leg day' } })
 
-    expect(select).toHaveValue('leg-day')
+    expect(select).toHaveValue('Leg day')
     expect(screen.getByText('6 workouts in history')).toBeInTheDocument()
     expect(screen.getByTestId('line-chart')).toBeInTheDocument()
 
-    fireEvent.change(select, { target: { value: 'push-day' } })
+    fireEvent.change(select, { target: { value: 'Push day' } })
 
-    expect(select).toHaveValue('push-day')
+    expect(select).toHaveValue('Push day')
     expect(
       screen.getByText(
-        'Fewer than 5 workout days match the selected workout. Choose another workout or show all workouts.',
+        'Fewer than 5 workout days match the selected workout name. Choose another name or show all workouts.',
       ),
     ).toBeInTheDocument()
     expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
-    expect(screen.getByRole('combobox', { name: 'Workout' })).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Workout name' })).toBeInTheDocument()
 
     fireEvent.change(select, { target: { value: '' } })
 
@@ -509,13 +509,13 @@ describe('ExerciseStatsChart', () => {
     expect(screen.getByTestId('line-chart')).toBeInTheDocument()
   })
 
-  it('resets the selected period when switching workout slug', () => {
+  it('resets the selected period when switching workout name', () => {
     const days = Array.from({ length: 40 }, (_, index) => index + 1)
 
     useMyExerciseHistoryQueryMock.mockReturnValue({
       data: [
-        ...makeSessions(days.slice(6), 50, 10, 'leg-day'),
-        ...makeSessions(days.slice(0, 6), 50, 10, 'push-day'),
+        ...makeSessions(days.slice(6), 50, 10, 'Leg day'),
+        ...makeSessions(days.slice(0, 6), 50, 10, 'Push day'),
       ],
       isPending: false,
     } as never)
@@ -526,8 +526,8 @@ describe('ExerciseStatsChart', () => {
 
     expect(screen.getByRole('button', { name: 'Year' })).toHaveAttribute('aria-pressed', 'true')
 
-    fireEvent.change(screen.getByRole('combobox', { name: 'Workout' }), {
-      target: { value: 'push-day' },
+    fireEvent.change(screen.getByRole('combobox', { name: 'Workout name' }), {
+      target: { value: 'Push day' },
     })
 
     expect(screen.getByRole('button', { name: 'Month' })).toHaveAttribute('aria-pressed', 'true')
