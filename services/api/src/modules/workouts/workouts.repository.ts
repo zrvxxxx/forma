@@ -162,7 +162,7 @@ LIMIT 1;
         e.slug AS slug,
         e.rest_type AS "restType",
         e.rest_time AS "restTime",
-        e.name AS name,
+        e.slug AS slug,
         COALESCE((
           SELECT json_agg(
             json_build_object(
