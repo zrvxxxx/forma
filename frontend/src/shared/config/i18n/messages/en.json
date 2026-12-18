@@ -189,7 +189,27 @@
       "filters": {
         "workoutNameLabel": "Workout name",
         "allWorkoutNames": "All workouts",
-        "notEnoughForWorkoutName": "Fewer than 5 workout days match the selected workout name. Choose another name or show all workouts."
+        "weekdaysLabel": "Days of week",
+        "allWeekdays": "All days",
+        "weekdayShort": {
+          "monday": "Mon",
+          "tuesday": "Tue",
+          "wednesday": "Wed",
+          "thursday": "Thu",
+          "friday": "Fri",
+          "saturday": "Sat",
+          "sunday": "Sun"
+        },
+        "weekdayFull": {
+          "monday": "Monday",
+          "tuesday": "Tuesday",
+          "wednesday": "Wednesday",
+          "thursday": "Thursday",
+          "friday": "Friday",
+          "saturday": "Saturday",
+          "sunday": "Sunday"
+        },
+        "notEnoughForFilters": "Fewer than 5 workout days match the selected filters. Change the filters or show all workouts and days."
       },
       "metrics": {
         "sessions": "workouts",

@@ -41,6 +41,35 @@ export interface ExerciseChartData {
   hasRepetitions: boolean
 }
 
+export type Weekday =
+  'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
+
+export const WEEKDAYS: Weekday[] = [
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+  'sunday',
+]
+
+const WEEKDAY_BY_INDEX: Weekday[] = [
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+]
+
+export const getWeekdayFromIsoDate = (isoDate: string): Weekday => {
+  const [year, month, day] = isoDate.split('-').map(Number)
+
+  return WEEKDAY_BY_INDEX[new Date(Date.UTC(year, month - 1, day)).getUTCDay()]
+}
+
 export const getExerciseHistoryWorkoutNames = (sessions: ExerciseHistorySession[]): string[] => {
   const names = new Set<string>()
 
@@ -62,6 +91,17 @@ export const filterExerciseHistoryByWorkoutName = (
   }
 
   return sessions.filter((session) => session.name === name)
+}
+
+export const filterExerciseHistoryByWeekdays = (
+  sessions: ExerciseHistorySession[],
+  weekdays: ReadonlySet<Weekday>,
+): ExerciseHistorySession[] => {
+  if (weekdays.size === 0) {
+    return sessions
+  }
+
+  return sessions.filter((session) => weekdays.has(getWeekdayFromIsoDate(session.date)))
 }
 
 export const normalizeExerciseHistorySessions = (

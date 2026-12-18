@@ -96,6 +96,28 @@
   pointer-events: none;
 }
 
+.weekdayFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 14px;
+}
+
+.weekdays {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+
+  padding: 3px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+}
+
 .periods {
   display: inline-flex;
   gap: 2px;

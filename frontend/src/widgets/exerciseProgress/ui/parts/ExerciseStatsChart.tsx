@@ -15,11 +15,14 @@ import {
 import { LoadingSpinner } from '@/shared/ui'
 
 import {
+  filterExerciseHistoryByWeekdays,
   filterExerciseHistoryByWorkoutName,
   getExerciseChartData,
   getExerciseHistoryWorkoutNames,
   normalizeExerciseHistorySessions,
+  WEEKDAYS,
 } from '../../model/exerciseChartData'
+import type { Weekday } from '../../model/exerciseChartData'
 import useMyExerciseHistoryQuery from '../../model/useMyExerciseHistoryQuery'
 import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
@@ -151,6 +154,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const { data: history, isPending } = useMyExerciseHistoryQuery(slug)
   const [selectedPeriod, setSelectedPeriod] = useState<StatsPeriod | null>(null)
   const [selectedWorkoutName, setSelectedWorkoutName] = useState('')
+  const [selectedWeekdays, setSelectedWeekdays] = useState<Set<Weekday>>(() => new Set())
   const [hiddenSeries, setHiddenSeries] = useState<Set<SeriesKey>>(() => new Set())
   const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
 
@@ -158,9 +162,13 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const sessions = useMemo(() => history ?? [], [history])
   const workoutNames = useMemo(() => getExerciseHistoryWorkoutNames(sessions), [sessions])
   const activeWorkoutName = workoutNames.includes(selectedWorkoutName) ? selectedWorkoutName : ''
-  const filteredSessions = useMemo(
+  const nameFilteredSessions = useMemo(
     () => filterExerciseHistoryByWorkoutName(sessions, activeWorkoutName),
     [sessions, activeWorkoutName],
+  )
+  const filteredSessions = useMemo(
+    () => filterExerciseHistoryByWeekdays(nameFilteredSessions, selectedWeekdays),
+    [nameFilteredSessions, selectedWeekdays],
   )
   const {
     points: data,
@@ -281,6 +289,30 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     setSelectedPeriod(null)
   }
 
+  const toggleWeekday = (weekday: Weekday) => {
+    setSelectedWeekdays((current) => {
+      const next = new Set(current)
+
+      if (next.has(weekday)) {
+        next.delete(weekday)
+      } else {
+        next.add(weekday)
+      }
+
+      return next
+    })
+    setSelectedPeriod(null)
+  }
+
+  const clearWeekdays = () => {
+    if (selectedWeekdays.size === 0) {
+      return
+    }
+
+    setSelectedWeekdays(new Set())
+    setSelectedPeriod(null)
+  }
+
   const header = (
     <div className={styles.header}>
       <div>
@@ -345,12 +377,51 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     </div>
   )
 
+  const weekdayFilter = (
+    <div className={styles.weekdayFilters}>
+      <span className={styles.filterLabel}>{t('chart.filters.weekdaysLabel')}</span>
+
+      <div className={styles.weekdays} role="group" aria-label={t('chart.filters.weekdaysLabel')}>
+        <button
+          type="button"
+          className={`${styles.periodButton} ${
+            selectedWeekdays.size === 0 ? styles.periodButtonActive : ''
+          }`}
+          aria-pressed={selectedWeekdays.size === 0}
+          onClick={clearWeekdays}
+        >
+          {t('chart.filters.allWeekdays')}
+        </button>
+
+        {WEEKDAYS.map((weekday) => {
+          const isSelected = selectedWeekdays.has(weekday)
+          const fullLabel = t(`chart.filters.weekdayFull.${weekday}`)
+
+          return (
+            <button
+              key={weekday}
+              type="button"
+              className={`${styles.periodButton} ${isSelected ? styles.periodButtonActive : ''}`}
+              aria-label={fullLabel}
+              aria-pressed={isSelected}
+              title={fullLabel}
+              onClick={() => toggleWeekday(weekday)}
+            >
+              {t(`chart.filters.weekdayShort.${weekday}`)}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+
   if (!hasEnoughSessions) {
     return (
       <section className={styles.card}>
         {header}
+        {weekdayFilter}
 
-        <p className={styles.filteredEmpty}>{t('chart.filters.notEnoughForWorkoutName')}</p>
+        <p className={styles.filteredEmpty}>{t('chart.filters.notEnoughForFilters')}</p>
       </section>
     )
   }
@@ -358,6 +429,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   return (
     <section className={styles.card}>
       {header}
+      {weekdayFilter}
 
       <div className={styles.metrics}>
         <div className={styles.metric}>

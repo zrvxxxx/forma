@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ExerciseHistorySession, NormalizedExerciseHistorySession } from './exerciseChartData'
+import type {
+  ExerciseHistorySession,
+  NormalizedExerciseHistorySession,
+  Weekday,
+} from './exerciseChartData'
 import {
+  filterExerciseHistoryByWeekdays,
   filterExerciseHistoryByWorkoutName,
   getExerciseChartData,
   getExerciseHistoryWorkoutNames,
+  getWeekdayFromIsoDate,
   normalizeExerciseHistorySessions,
 } from './exerciseChartData'
 
@@ -62,6 +68,39 @@ describe('filterExerciseHistoryByWorkoutName', () => {
 
   it('returns only sessions with the selected workout name', () => {
     expect(filterExerciseHistoryByWorkoutName(sessions, 'Push day')).toEqual([sessions[0]])
+  })
+})
+
+describe('getWeekdayFromIsoDate', () => {
+  it('determines the weekday from a calendar date in UTC', () => {
+    expect(getWeekdayFromIsoDate('2026-01-05')).toBe('monday')
+    expect(getWeekdayFromIsoDate('2026-01-04')).toBe('sunday')
+  })
+})
+
+describe('filterExerciseHistoryByWeekdays', () => {
+  const sessions = [
+    makeHistorySession('Leg day', { date: '2026-01-05' }),
+    makeHistorySession('Push day', { date: '2026-01-06' }),
+    makeHistorySession('Leg day', { date: '2026-01-12' }),
+  ]
+
+  it('returns all sessions when no weekdays are selected', () => {
+    expect(filterExerciseHistoryByWeekdays(sessions, new Set())).toBe(sessions)
+  })
+
+  it('returns sessions that fall on any selected weekday', () => {
+    const weekdays = new Set<Weekday>(['monday', 'tuesday'])
+
+    expect(filterExerciseHistoryByWeekdays(sessions, weekdays)).toEqual([
+      sessions[0],
+      sessions[1],
+      sessions[2],
+    ])
+    expect(filterExerciseHistoryByWeekdays(sessions, new Set<Weekday>(['monday']))).toEqual([
+      sessions[0],
+      sessions[2],
+    ])
   })
 })
 

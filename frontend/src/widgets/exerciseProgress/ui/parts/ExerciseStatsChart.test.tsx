@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { ExerciseHistorySession } from '../../model/exerciseChartData'
 import useMyExerciseHistoryQuery from '../../model/useMyExerciseHistoryQuery'
@@ -18,8 +18,24 @@ const translate = vi.hoisted(() => {
     'chart.caption': '{count} workouts in history',
     'chart.filters.workoutNameLabel': 'Workout name',
     'chart.filters.allWorkoutNames': 'All workouts',
-    'chart.filters.notEnoughForWorkoutName':
-      'Fewer than 5 workout days match the selected workout name. Choose another name or show all workouts.',
+    'chart.filters.weekdaysLabel': 'Days of week',
+    'chart.filters.allWeekdays': 'All days',
+    'chart.filters.weekdayShort.monday': 'Mon',
+    'chart.filters.weekdayShort.tuesday': 'Tue',
+    'chart.filters.weekdayShort.wednesday': 'Wed',
+    'chart.filters.weekdayShort.thursday': 'Thu',
+    'chart.filters.weekdayShort.friday': 'Fri',
+    'chart.filters.weekdayShort.saturday': 'Sat',
+    'chart.filters.weekdayShort.sunday': 'Sun',
+    'chart.filters.weekdayFull.monday': 'Monday',
+    'chart.filters.weekdayFull.tuesday': 'Tuesday',
+    'chart.filters.weekdayFull.wednesday': 'Wednesday',
+    'chart.filters.weekdayFull.thursday': 'Thursday',
+    'chart.filters.weekdayFull.friday': 'Friday',
+    'chart.filters.weekdayFull.saturday': 'Saturday',
+    'chart.filters.weekdayFull.sunday': 'Sunday',
+    'chart.filters.notEnoughForFilters':
+      'Fewer than 5 workout days match the selected filters. Change the filters or show all workouts and days.',
     'chart.periodLabel': 'Statistics period',
     'chart.periods.month': 'Month',
     'chart.periods.halfYear': 'Half-year',
@@ -109,6 +125,10 @@ const makeSessions = (
 const renderChart = (slug = 'squat') => render(<ExerciseStatsChart slug={slug} />)
 
 describe('ExerciseStatsChart', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   beforeEach(() => {
     vi.clearAllMocks()
     useMyExercisesQueryMock.mockReturnValue({
@@ -496,7 +516,7 @@ describe('ExerciseStatsChart', () => {
     expect(select).toHaveValue('Push day')
     expect(
       screen.getByText(
-        'Fewer than 5 workout days match the selected workout name. Choose another name or show all workouts.',
+        'Fewer than 5 workout days match the selected filters. Change the filters or show all workouts and days.',
       ),
     ).toBeInTheDocument()
     expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
@@ -531,6 +551,86 @@ describe('ExerciseStatsChart', () => {
     })
 
     expect(screen.getByRole('button', { name: 'Month' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByTestId('line-chart')).toBeInTheDocument()
+  })
+
+  it('filters sessions by selected weekdays', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-14T12:00:00Z'))
+
+    useMyExerciseHistoryQueryMock.mockReturnValue({
+      data: [
+        ...makeSessions([0, 7, 14, 21, 28], 50, 10, 'Leg day'),
+        ...makeSessions([1, 8, 15, 22, 29], 50, 10, 'Push day'),
+      ],
+      isPending: false,
+    } as never)
+
+    renderChart()
+
+    const allDays = screen.getByRole('button', { name: 'All days' })
+    const monday = screen.getByRole('button', { name: 'Monday' })
+    const tuesday = screen.getByRole('button', { name: 'Tuesday' })
+
+    expect(screen.getByRole('group', { name: 'Days of week' })).toBeInTheDocument()
+    expect(allDays).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('10 workouts in history')).toBeInTheDocument()
+
+    fireEvent.click(monday)
+
+    expect(monday).toHaveAttribute('aria-pressed', 'true')
+    expect(allDays).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByText('5 workouts in history')).toBeInTheDocument()
+    expect(screen.getByTestId('line-chart')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sunday' }))
+
+    expect(screen.getByText('10 workouts in history')).toBeInTheDocument()
+
+    fireEvent.click(allDays)
+    fireEvent.click(tuesday)
+
+    expect(tuesday).toHaveAttribute('aria-pressed', 'true')
+    expect(
+      screen.getByText(
+        'Fewer than 5 workout days match the selected filters. Change the filters or show all workouts and days.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Days of week' })).toBeInTheDocument()
+  })
+
+  it('combines workout name and weekday filters', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-14T12:00:00Z'))
+
+    useMyExerciseHistoryQueryMock.mockReturnValue({
+      data: [
+        ...makeSessions([0, 7, 14, 21, 28], 50, 10, 'Leg day'),
+        ...makeSessions([1, 8, 15, 22, 29], 50, 10, 'Push day'),
+      ],
+      isPending: false,
+    } as never)
+
+    renderChart()
+
+    const select = screen.getByRole('combobox', { name: 'Workout name' })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Monday' }))
+    fireEvent.change(select, { target: { value: 'Push day' } })
+
+    expect(select).toHaveValue('Push day')
+    expect(
+      screen.getByText(
+        'Fewer than 5 workout days match the selected filters. Change the filters or show all workouts and days.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Monday' })).toHaveAttribute('aria-pressed', 'true')
+    expect(select).toBeInTheDocument()
+
+    fireEvent.change(select, { target: { value: 'Leg day' } })
+
+    expect(screen.getByText('5 workouts in history')).toBeInTheDocument()
     expect(screen.getByTestId('line-chart')).toBeInTheDocument()
   })
 })
