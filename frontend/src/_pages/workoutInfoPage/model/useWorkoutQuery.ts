@@ -1,12 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 import { notFound, useParams } from 'next/navigation'
+import { useLocale } from 'next-intl'
 import z from 'zod'
 
 import workoutApi from '@/entities/workout/api/workoutApi'
 import type { WorkoutDetails } from '@/entities/workout/model/types'
+import type { Locale } from '@/shared/config/i18n/config'
 
-const getWorkout = async (id: string) => {
-  const { success, data } = await workoutApi.get(id)
+const getWorkout = async (id: string, locale: Locale) => {
+  const { success, data } = await workoutApi.get(id, locale)
   if (!success) {
     return undefined
   }
@@ -16,14 +18,17 @@ const getWorkout = async (id: string) => {
 
 const useWorkoutQuery = () => {
   const { id } = useParams()
+  const locale = useLocale()
 
   if (!z.uuid().safeParse(id).success) {
     notFound()
   }
 
   return useQuery({
-    queryKey: ['workout', id],
-    queryFn: () => getWorkout(id as string),
+    queryKey: ['workout', id, locale],
+    queryFn: () => getWorkout(id as string, locale as Locale),
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 5,
   })
 }
 

@@ -2,8 +2,8 @@ import api from '@/shared/api/api'
 import type { Locale } from '@/shared/config/i18n/config'
 
 const workoutApi = {
-  async get(workoutId: string) {
-    return await api(`workouts/${workoutId}`)
+  async get(workoutId: string, lang: Locale) {
+    return await api(`workouts/${workoutId}?lang=${lang}`)
   },
 
   async getAll(cursor: string | null, lang: Locale, limit = 20) {
