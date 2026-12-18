@@ -162,7 +162,7 @@ LIMIT 1;
         e.slug AS slug,
         e.rest_type AS "restType",
         e.rest_time AS "restTime",
-        e.slug AS slug,
+        w.name AS name,
         COALESCE((
           SELECT json_agg(
             json_build_object(
@@ -188,6 +188,7 @@ LIMIT 1;
       slug: string
       restType: string
       restTime: number | null
+      name: string | null
       sets: { weight: number | null; repetitions: number | null; restTime: number | null }[]
     }[]
   }

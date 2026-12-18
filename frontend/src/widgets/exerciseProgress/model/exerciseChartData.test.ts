@@ -37,7 +37,7 @@ const makeHistorySession = (
 })
 
 describe('getExerciseHistoryWorkoutNames', () => {
-  it('returns unique sorted workout names and excludes missing names', () => {
+  it('returns unique workout names sorted alphabetically and excludes missing names', () => {
     const sessions = [
       makeHistorySession('Push day'),
       makeHistorySession(null),

@@ -166,6 +166,7 @@ export class WorkoutsService {
       restType: session.restType,
       restTime: session.restTime,
       slug: session.slug,
+      name: session.name,
       sets: session.sets.map((set) => ({
         weight: set.weight,
         repetitions: set.repetitions ?? 0,
