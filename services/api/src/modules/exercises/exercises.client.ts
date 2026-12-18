@@ -26,7 +26,7 @@ export class ExercisesClient {
   async get(lang: 'en' | 'ru') {
     const cachedValue = this.cache.get(CacheKeys.exercises(lang))
     if (cachedValue) {
-      return cachedValue as (ExerciseType)[]
+      return cachedValue as ExerciseType[]
     }
 
     const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/exercises?lang=${lang}`

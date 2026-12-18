@@ -34,22 +34,7 @@ export class WorkoutsService {
     const newWorkout = {
       ...workout,
       exercises: workout.exercises.map((exercise) => {
-          if (exercise.restType === 'base') {
-            return {
-              id: exercise.id,
-              name: (
-                exercises.find((translation) => translation.slug === exercise.slug) as {
-                  slug: string
-                  name: string
-                }
-              ).name,
-              restTime: exercise.restTime,
-              restType: exercise.restType,
-              sets: exercise.sets,
-              groups: exercises.filter(e => exercise.slug === e.slug).map(e => ({ group: e.group, role: e.role }))
-            }
-          }
-
+        if (exercise.restType === 'base') {
           return {
             id: exercise.id,
             name: (
@@ -58,16 +43,33 @@ export class WorkoutsService {
                 name: string
               }
             ).name,
+            restTime: exercise.restTime,
             restType: exercise.restType,
             sets: exercise.sets,
-            groups: exercises.filter(e => exercise.slug === e.slug).map(e => ({ group: e.group, role: e.role }))
+            groups: exercises
+              .filter((e) => exercise.slug === e.slug)
+              .map((e) => ({ group: e.group, role: e.role })),
           }
-        })
+        }
+
+        return {
+          id: exercise.id,
+          name: (
+            exercises.find((translation) => translation.slug === exercise.slug) as {
+              slug: string
+              name: string
+            }
+          ).name,
+          restType: exercise.restType,
+          sets: exercise.sets,
+          groups: exercises
+            .filter((e) => exercise.slug === e.slug)
+            .map((e) => ({ group: e.group, role: e.role })),
+        }
+      }),
     }
 
-    console.log(newWorkout)
-
-    return workout
+    return newWorkout
   }
 
   async getAll(userId: string, data: GetWorkouts) {

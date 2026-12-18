@@ -76,7 +76,7 @@ export class WorkoutsController {
 
     return {
       success: true,
-      data: workout
+      data: workout,
     }
   }
 
