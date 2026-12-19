@@ -53,7 +53,7 @@ test('navigates to the workout details page from a card', async ({ page }) => {
   const workoutId = '11111111-1111-4111-8111-111111111111'
   mockWorkoutPages(page, [{ workouts: [workout({ id: workoutId })] }])
 
-  await page.route(`**/api/v1/workouts/${workoutId}`, (route) =>
+  await page.route(new RegExp(`/api/v1/workouts/${workoutId}(?:\\?.*)?$`), (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',

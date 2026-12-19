@@ -5,6 +5,7 @@ import { ExercisesService } from './exercises.service.js';
 
 const repositoryMock = {
   get: vi.fn(),
+  getWithGroups: vi.fn(),
 };
 
 describe('ExercisesService', () => {
@@ -22,9 +23,24 @@ describe('ExercisesService', () => {
       { slug: 'bench' },
     ]);
 
-    const result = await service.get('en');
+    const result = await service.get('en', undefined);
 
     expect(repositoryMock.get).toHaveBeenCalledWith('en');
     expect(result).toEqual([{ slug: 'squat' }, { slug: 'bench' }]);
+  });
+
+  it('get delegates to getWithGroups when groups are requested', async () => {
+    const service = new ExercisesService(
+      repositoryMock as unknown as ExercisesRepository,
+    );
+    const exercises = [
+      { slug: 'squat', name: 'Squat', group: 'legs', role: 'agonist' },
+    ];
+    repositoryMock.getWithGroups.mockResolvedValue(exercises);
+
+    const result = await service.get('ru', 'groups');
+
+    expect(repositoryMock.getWithGroups).toHaveBeenCalledWith('ru');
+    expect(result).toEqual(exercises);
   });
 });

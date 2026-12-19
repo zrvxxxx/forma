@@ -9,10 +9,10 @@ vi.mock('@/shared/api/api', () => ({ default: vi.fn() }))
 const apiMock = vi.mocked(api)
 
 describe('workoutApi', () => {
-  it('requests a single workout by id', async () => {
-    await workoutApi.get('workout-1')
+  it('requests a single workout by id and language', async () => {
+    await workoutApi.get('workout-1', 'en')
 
-    expect(apiMock).toHaveBeenCalledWith('workouts/workout-1')
+    expect(apiMock).toHaveBeenCalledWith('workouts/workout-1?lang=en')
   })
 
   it('requests workouts with the default limit and language', async () => {

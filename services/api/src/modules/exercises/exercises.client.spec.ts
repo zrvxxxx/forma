@@ -53,7 +53,23 @@ describe('ExercisesClient', () => {
     const result = await makeClient(cache).get('ru')
 
     expect(result).toEqual(data)
-    expect(cache.set).toHaveBeenCalledWith(CacheKeys.translations('ru'), data, 60_000_000)
+    expect(cache.set).toHaveBeenCalledWith(CacheKeys.exercises('ru'), data, 60_000_000)
+  })
+
+  it('requests and caches exercises with groups', async () => {
+    const cache = makeCache()
+    const data = [{ slug: 'squat', name: 'Squat', group: 'legs', role: 'agonist' }]
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(data))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await makeClient(cache).get('en', 'groups')
+
+    expect(result).toEqual(data)
+    expect(fetchMock).toHaveBeenCalledWith(
+      'value:EXERCISE_LIBRARY_URL/api/v1/exercises?lang=en&include=groups',
+      expect.any(Object),
+    )
+    expect(cache.set).toHaveBeenCalledWith(CacheKeys.exercises('en', 'groups'), data, 60_000_000)
   })
 
   it('throws InternalServerErrorException when the service rejects the key', async () => {

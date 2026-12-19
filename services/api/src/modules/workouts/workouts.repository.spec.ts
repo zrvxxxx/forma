@@ -33,24 +33,48 @@ const createWorkout: CreateWorkout = {
 
 describe('WorkoutsRepository', () => {
   describe('get', () => {
+    it('queries a workout by id and owner', async () => {
+      const rows = [{ id: 'w-1', name: 'Leg day', exercises: [] }]
+      const query = vi.fn().mockResolvedValue({ rows })
+      const repository = makeRepository({ query })
+
+      const result = await repository.get('user-1', 'w-1')
+
+      expect(result).toEqual(rows[0])
+      const [sql, params] = query.mock.calls[0] as [string, unknown[]]
+      expect(params).toEqual(['w-1', 'user-1'])
+      expect(sql).toContain('w.name')
+      expect(sql).toContain('WHERE w.id = $1')
+      expect(sql).toContain('AND w.owner_id = $2')
+    })
+
+    it('returns null when the workout is missing', async () => {
+      const query = vi.fn().mockResolvedValue({ rows: [] })
+      const repository = makeRepository({ query })
+
+      await expect(repository.get('user-1', 'w-1')).resolves.toBeNull()
+    })
+  })
+
+  describe('getAll', () => {
     it('queries workouts without a cursor', async () => {
       const query = vi.fn().mockResolvedValue({ rows: [{ id: 'w-1' }] })
       const repository = makeRepository({ query })
 
-      const result = await repository.get('user-1', { limit: 20, cursor: null as never })
+      const result = await repository.getAll('user-1', { limit: 20, cursor: null as never })
 
       expect(result).toEqual([{ id: 'w-1' }])
       const [sql, params] = query.mock.calls[0] as [string, unknown[]]
       expect(sql).toContain('w.name AS name')
       expect(params).toEqual(['user-1', 20])
-      expect(sql).not.toContain('AND (w.performed_on, w.created_at) < ($3, $4)')
+      expect(sql).not.toContain('AND (w.performed_on, w.created_at, w.id) < ($3, $4, $5)')
     })
 
     it('adds the cursor condition and params when a cursor is provided', async () => {
       const query = vi.fn().mockResolvedValue({ rows: [] })
       const repository = makeRepository({ query })
 
-      await repository.get('user-1', {
+      await repository.getAll('user-1', {
         limit: 10,
         cursor: { date: '2024-01-10', createdAt: '2024-01-10T10:00:00Z', id: 'w-1' },
       })
@@ -69,6 +93,7 @@ describe('WorkoutsRepository', () => {
           slug: 'squat',
           restType: 'base',
           restTime: 120,
+          name: 'Leg day',
           sets: [],
         },
       ]
@@ -80,6 +105,8 @@ describe('WorkoutsRepository', () => {
       expect(result).toEqual(rows)
       const [sql, params] = query.mock.calls[0] as [string, unknown[]]
       expect(params).toEqual(['user-1', 'squat'])
+      expect(sql).toContain('e.slug AS slug')
+      expect(sql).toContain('w.name AS name')
       expect(sql).toContain("w.performed_on >= CURRENT_DATE - INTERVAL '1 year'")
       expect(sql).toContain('w.performed_on <= CURRENT_DATE')
       expect(sql).toContain('ORDER BY w.performed_on DESC, e.position')

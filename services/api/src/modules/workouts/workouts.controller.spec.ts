@@ -1,10 +1,11 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { WorkoutsController } from './workouts.controller.js'
 import type { WorkoutsService } from './workouts.service.js'
 
 const serviceMock = {
   get: vi.fn(),
+  getAll: vi.fn(),
   getDates: vi.fn(),
   getExercises: vi.fn(),
   create: vi.fn(),
@@ -14,14 +15,28 @@ const serviceMock = {
 const makeController = () => new WorkoutsController(serviceMock as unknown as WorkoutsService)
 
 describe('WorkoutsController', () => {
-  it('get returns the workouts of the session user', async () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('getAll returns the workouts of the session user', async () => {
     const controller = makeController()
-    serviceMock.get.mockResolvedValue([{ id: 'w-1' }])
+    serviceMock.getAll.mockResolvedValue({ workouts: [{ id: 'w-1' }] })
 
-    const result = await controller.get({ limit: 20, lang: 'en' }, { userId: 'user-1' })
+    const result = await controller.getAll({ limit: 20, lang: 'en' }, { userId: 'user-1' })
 
-    expect(serviceMock.get).toHaveBeenCalledWith('user-1', { limit: 20, lang: 'en' })
-    expect(result).toEqual({ success: true, data: [{ id: 'w-1' }] })
+    expect(serviceMock.getAll).toHaveBeenCalledWith('user-1', { limit: 20, lang: 'en' })
+    expect(result).toEqual({ success: true, data: { workouts: [{ id: 'w-1' }] } })
+  })
+
+  it('get returns a workout of the session user', async () => {
+    const controller = makeController()
+    serviceMock.get.mockResolvedValue({ id: 'w-1' })
+
+    const result = await controller.get('w-1', { limit: 20, lang: 'en' }, { userId: 'user-1' })
+
+    expect(serviceMock.get).toHaveBeenCalledWith('user-1', 'w-1', 'en')
+    expect(result).toEqual({ success: true, data: { id: 'w-1' } })
   })
 
   it('getMyDates returns the dates of the session user', async () => {

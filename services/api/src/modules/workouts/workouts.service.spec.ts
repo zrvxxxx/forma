@@ -1,4 +1,4 @@
-import { InternalServerErrorException } from '@nestjs/common'
+import { InternalServerErrorException, NotFoundException } from '@nestjs/common'
 import { PinoLogger } from 'nestjs-pino'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -11,6 +11,7 @@ import { WorkoutsService } from './workouts.service.js'
 
 const repositoryMock = {
   get: vi.fn(),
+  getAll: vi.fn(),
   getExercises: vi.fn(),
   getExerciseSlugs: vi.fn(),
   getDates: vi.fn(),
@@ -48,61 +49,197 @@ describe('WorkoutsService', () => {
   })
 
   describe('get', () => {
+    it('returns a workout with translated exercises and groups', async () => {
+      const service = makeService()
+
+      repositoryMock.get.mockResolvedValue({
+        id: 'w-1',
+        name: 'Leg day',
+        review: 'Felt strong',
+        nextNote: 'Add weight',
+        createdAt: '2024-01-15T10:00:00Z',
+        date: '2024-01-15',
+        exercises: [
+          {
+            id: 'ex-1',
+            slug: 'squat',
+            restType: 'base',
+            restTime: 90,
+            sets: [{ id: 's-1', weight: 60, repetitions: 10, restTime: null }],
+          },
+        ],
+      })
+      exercisesClientMock.get.mockResolvedValue([
+        { slug: 'squat', name: 'Squat', group: 'legs', role: 'agonist' },
+        { slug: 'squat', name: 'Squat', group: 'core', role: 'stabilizer' },
+        { slug: 'bench', name: 'Bench', group: 'chest', role: 'agonist' },
+      ])
+
+      const result = await service.get('user-1', 'w-1', 'ru')
+
+      expect(repositoryMock.get).toHaveBeenCalledWith('user-1', 'w-1')
+      expect(exercisesClientMock.get).toHaveBeenCalledWith('ru', 'groups')
+      expect(result).toEqual({
+        id: 'w-1',
+        name: 'Leg day',
+        review: 'Felt strong',
+        nextNote: 'Add weight',
+        createdAt: '2024-01-15T10:00:00Z',
+        date: '2024-01-15',
+        exercises: [
+          {
+            id: 'ex-1',
+            name: 'Squat',
+            restTime: 90,
+            restType: 'base',
+            sets: [{ id: 's-1', weight: 60, repetitions: 10, restTime: null }],
+            groups: [
+              { group: 'legs', role: 'agonist' },
+              { group: 'core', role: 'stabilizer' },
+            ],
+          },
+        ],
+      })
+    })
+
+    it('omits rest time for a custom rest type', async () => {
+      const service = makeService()
+
+      repositoryMock.get.mockResolvedValue({
+        id: 'w-1',
+        name: null,
+        review: null,
+        nextNote: null,
+        createdAt: '2024-01-15T10:00:00Z',
+        date: '2024-01-15',
+        exercises: [
+          {
+            id: 'ex-1',
+            slug: 'squat',
+            restType: 'custom',
+            restTime: null,
+            sets: [],
+          },
+        ],
+      })
+      exercisesClientMock.get.mockResolvedValue([
+        { slug: 'squat', name: 'Squat', group: 'legs', role: 'agonist' },
+      ])
+
+      const result = await service.get('user-1', 'w-1', 'en')
+
+      expect(result.exercises[0]).toEqual({
+        id: 'ex-1',
+        name: 'Squat',
+        restType: 'custom',
+        sets: [],
+        groups: [{ group: 'legs', role: 'agonist' }],
+      })
+      expect(result.exercises[0]).not.toHaveProperty('restTime')
+    })
+
+    it('throws NotFoundException when the workout is missing', async () => {
+      const service = makeService()
+
+      repositoryMock.get.mockResolvedValue(null)
+
+      await expect(service.get('user-1', 'w-1', 'en')).rejects.toThrow(NotFoundException)
+      expect(exercisesClientMock.get).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('getAll', () => {
     it('returns workouts without cursor when no cursor is provided', async () => {
       const service = makeService()
 
-      repositoryMock.get.mockResolvedValue([{ id: '1', date: '2024-01-15', exercises: [] }])
+      repositoryMock.getAll.mockResolvedValue([
+        {
+          id: '1',
+          name: 'Leg day',
+          review: 'Felt strong',
+          nextNote: 'Add weight',
+          createdAt: '2024-01-15T10:00:00Z',
+          date: '2024-01-15',
+          exercises: [],
+        },
+      ])
       exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
-      const result = await service.get('user-1', { limit: 20, lang: 'en' })
+      const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
-      expect(repositoryMock.get).toHaveBeenCalledWith('user-1', {
+      expect(repositoryMock.getAll).toHaveBeenCalledWith('user-1', {
         limit: 20,
         cursor: null,
       })
       expect(exercisesClientMock.get).toHaveBeenCalledWith('en')
       expect(result).toEqual({
-        workouts: [{ id: '1', date: '2024-01-15', exercises: [] }],
+        workouts: [
+          {
+            id: '1',
+            name: 'Leg day',
+            review: 'Felt strong',
+            nextNote: 'Add weight',
+            date: '2024-01-15',
+            exercises: [],
+          },
+        ],
       })
+      expect(cursorMock.decodeCursor).not.toHaveBeenCalled()
       expect(cursorMock.encodeCursor).not.toHaveBeenCalled()
     })
 
-    it('returns the workout name from the repository', async () => {
+    it('preserves a null workout name', async () => {
       const service = makeService()
 
-      repositoryMock.get.mockResolvedValue([
-        { id: '1', name: 'Leg day', date: '2024-01-15', exercises: [] },
+      repositoryMock.getAll.mockResolvedValue([
+        {
+          id: '1',
+          name: null,
+          review: null,
+          nextNote: null,
+          createdAt: '2024-01-15T10:00:00Z',
+          date: '2024-01-15',
+          exercises: [],
+        },
       ])
       exercisesClientMock.get.mockResolvedValue([])
 
-      const result = await service.get('user-1', { limit: 20, lang: 'en' })
+      const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
-      expect(result.workouts[0].name).toBe('Leg day')
+      expect(result.workouts[0].name).toBeNull()
     })
 
     it('decodes and passes cursor when provided', async () => {
       const service = makeService()
 
-      repositoryMock.get.mockResolvedValue([])
+      repositoryMock.getAll.mockResolvedValue([])
       exercisesClientMock.get.mockResolvedValue([])
-      cursorMock.decodeCursor.mockReturnValue({ date: '2024-01-10', id: '0' })
+      cursorMock.decodeCursor.mockReturnValue({
+        date: '2024-01-10',
+        createdAt: '2024-01-10T10:00:00Z',
+        id: '0',
+      })
 
-      await service.get('user-1', { limit: 20, cursor: 'some-cursor' } as any)
+      const result = await service.getAll('user-1', {
+        limit: 20,
+        cursor: 'some-cursor',
+        lang: 'en',
+      })
 
       expect(cursorMock.decodeCursor).toHaveBeenCalledWith('some-cursor')
-      expect(repositoryMock.get).toHaveBeenCalledWith('user-1', {
+      expect(repositoryMock.getAll).toHaveBeenCalledWith('user-1', {
         limit: 20,
-        cursor: { date: '2024-01-10', id: '0' },
+        cursor: { date: '2024-01-10', createdAt: '2024-01-10T10:00:00Z', id: '0' },
       })
+      expect(result).toEqual({ workouts: [] })
     })
 
     it('throws InternalServerErrorException when repository returns no workouts', async () => {
       const service = makeService()
 
-      repositoryMock.get.mockResolvedValue(null)
-      exercisesClientMock.get.mockResolvedValue([])
+      repositoryMock.getAll.mockResolvedValue(null)
 
-      await expect(service.get('user-1', { limit: 20 } as any)).rejects.toThrow(
+      await expect(service.getAll('user-1', { limit: 20, lang: 'en' })).rejects.toThrow(
         InternalServerErrorException,
       )
     })
@@ -110,9 +247,13 @@ describe('WorkoutsService', () => {
     it('maps exercises with translations for base rest type', async () => {
       const service = makeService()
 
-      repositoryMock.get.mockResolvedValue([
+      repositoryMock.getAll.mockResolvedValue([
         {
           id: '1',
+          name: 'Leg day',
+          review: null,
+          nextNote: null,
+          createdAt: '2024-01-15T10:00:00Z',
           date: '2024-01-15',
           exercises: [
             {
@@ -127,7 +268,7 @@ describe('WorkoutsService', () => {
       ])
       exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
-      const result = await service.get('user-1', { limit: 20 } as any)
+      const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
       expect(result.workouts[0].exercises[0]).toEqual({
         id: 'ex-1',
@@ -141,9 +282,13 @@ describe('WorkoutsService', () => {
     it('maps exercises without name for custom rest type', async () => {
       const service = makeService()
 
-      repositoryMock.get.mockResolvedValue([
+      repositoryMock.getAll.mockResolvedValue([
         {
           id: '1',
+          name: 'Leg day',
+          review: null,
+          nextNote: null,
+          createdAt: '2024-01-15T10:00:00Z',
           date: '2024-01-15',
           exercises: [
             {
@@ -158,7 +303,7 @@ describe('WorkoutsService', () => {
       ])
       exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
-      const result = await service.get('user-1', { limit: 20 } as any)
+      const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
       expect(result.workouts[0].exercises[0]).toEqual({
         id: 'ex-1',
@@ -166,22 +311,26 @@ describe('WorkoutsService', () => {
         restType: 'custom',
         sets: [],
       })
+      expect(result.workouts[0].exercises[0]).not.toHaveProperty('restTime')
     })
 
     it('returns next_cursor when workouts length reaches limit', async () => {
       const service = makeService()
 
-      const workouts = Array(20).fill({
-        id: 'last',
-        date: '2024-01-15',
+      const workouts = Array.from({ length: 20 }, (_, index) => ({
+        id: index === 19 ? 'last' : `w-${index}`,
+        name: 'Leg day',
+        review: null,
+        nextNote: null,
         createdAt: '2024-01-15T10:00:00Z',
+        date: '2024-01-15',
         exercises: [],
-      })
-      repositoryMock.get.mockResolvedValue(workouts)
+      }))
+      repositoryMock.getAll.mockResolvedValue(workouts)
       exercisesClientMock.get.mockResolvedValue([])
       cursorMock.encodeCursor.mockReturnValue('encoded-cursor')
 
-      const result = await service.get('user-1', { limit: 20 } as any)
+      const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
       expect(cursorMock.encodeCursor).toHaveBeenCalledWith({
         id: 'last',
@@ -192,19 +341,39 @@ describe('WorkoutsService', () => {
         workouts: expect.any(Array),
         next_cursor: 'encoded-cursor',
       })
+      expect(result.workouts).toHaveLength(20)
     })
 
     it('omits next_cursor when workouts length is below limit', async () => {
       const service = makeService()
 
-      repositoryMock.get.mockResolvedValue([{ id: '1', date: '2024-01-15', exercises: [] }])
+      repositoryMock.getAll.mockResolvedValue([
+        {
+          id: '1',
+          name: 'Leg day',
+          review: null,
+          nextNote: null,
+          createdAt: '2024-01-15T10:00:00Z',
+          date: '2024-01-15',
+          exercises: [],
+        },
+      ])
       exercisesClientMock.get.mockResolvedValue([])
 
-      const result = await service.get('user-1', { limit: 20 } as any)
+      const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
       expect(cursorMock.encodeCursor).not.toHaveBeenCalled()
       expect(result).toEqual({
-        workouts: [{ id: '1', date: '2024-01-15', exercises: [] }],
+        workouts: [
+          {
+            id: '1',
+            name: 'Leg day',
+            review: null,
+            nextNote: null,
+            date: '2024-01-15',
+            exercises: [],
+          },
+        ],
       })
     })
   })
@@ -217,6 +386,8 @@ describe('WorkoutsService', () => {
       repositoryMock.getExercises.mockResolvedValue([
         {
           date: '2024-01-15',
+          slug: 'squat',
+          name: 'Leg day',
           restType: 'custom',
           restTime: null,
           sets: [{ weight: null, repetitions: null, restTime: 60 }],
@@ -230,6 +401,8 @@ describe('WorkoutsService', () => {
       expect(result).toEqual([
         {
           date: '2024-01-15',
+          slug: 'squat',
+          name: 'Leg day',
           restType: 'custom',
           restTime: null,
           sets: [{ weight: null, repetitions: 0, restTime: 60 }],
