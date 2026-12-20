@@ -186,7 +186,7 @@ importers:
         version: 19.2.8
       react-activity-calendar:
         specifier: ^3.2.1
-        version: 3.2.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 3.2.7(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-dom:
         specifier: 19.2.8
         version: 19.2.8(react@19.2.8)
@@ -2709,8 +2709,8 @@ packages:
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
 
-  react-activity-calendar@3.2.1:
-    resolution: {integrity: sha512-FcdwCu7V0XzGfx3MNQ7qFuIA0IGnJ0yPu46jvDjfA33OlqIkcth096Mdpl1exR3HwLv2nbK2yJAKyBqdzk4DHw==}
+  react-activity-calendar@3.2.7:
+    resolution: {integrity: sha512-N8n0/23ixF9EWXhc6eLxZvi3aUfowS+mMJdEdfgFJTWoI3L/lMVqpnzpHkJp3O4gnxUv+txPgr2u49wes/zncA==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
@@ -5587,7 +5587,7 @@ snapshots:
 
   queue-microtask@1.2.3: {}
 
-  react-activity-calendar@3.2.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
+  react-activity-calendar@3.2.7(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       date-fns: 4.4.0
