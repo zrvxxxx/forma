@@ -9,6 +9,8 @@ describe('mockExercise', () => {
 
     expect(ruExercise.name).toBe('Приседания')
     expect(ruExercise.primaryGroup).toBe('legs')
+    expect(ruExercise.description).toContain('многосуставное упражнение')
+    expect(ruExercise.fact).toContain('энергозатратным')
     expect(ruExercise.muscles).toHaveLength(13)
     expect(ruExercise.muscles[0]).toMatchObject({
       slug: 'rectus-femoris',
@@ -17,6 +19,8 @@ describe('mockExercise', () => {
       role: 'agonist',
     })
     expect(enExercise.name).toBe('Squat')
+    expect(enExercise.description).toContain('compound lower-body exercise')
+    expect(enExercise.fact).toContain('energy-demanding')
     expect(enExercise.muscles[0].name).toBe('Rectus femoris')
     expect(enExercise.muscles.at(-1)).toMatchObject({
       slug: 'transversus-abdominis',
@@ -28,8 +32,10 @@ describe('mockExercise', () => {
   it('provides localized copy', () => {
     expect(getExercisePageCopy('ru').groups.back).toBe('Спина')
     expect(getExercisePageCopy('ru').roles.agonist).toBe('Основные')
+    expect(getExercisePageCopy('ru').about.title).toBe('Об упражнении')
     expect(getExercisePageCopy('en').groups.back).toBe('Back')
     expect(getExercisePageCopy('en').roles.agonist).toBe('Agonists')
+    expect(getExercisePageCopy('en').media.placeholderTitle).toBe('Technique video')
   })
 
   it('formats muscle counts for each locale', () => {

@@ -97,6 +97,16 @@ const EXERCISE_PAGE_COPY: Record<Locale, ExercisePageCopy> = {
       eyebrow: 'Основная группа',
       caption: 'Основная нагрузка упражнения приходится на эту группу мышц.',
     },
+    media: {
+      title: 'Видео упражнения',
+      playerLabel: 'Видеоплеер',
+      placeholderTitle: 'Видео техники',
+      placeholderText: 'Здесь появится демонстрация выполнения упражнения.',
+      unsupportedText: 'Ваш браузер не поддерживает воспроизведение видео.',
+    },
+    about: {
+      title: 'Об упражнении',
+    },
     metrics: {
       totalMuscles: 'Мышц всего',
       primaryMuscles: 'Основных',
@@ -142,6 +152,16 @@ const EXERCISE_PAGE_COPY: Record<Locale, ExercisePageCopy> = {
       eyebrow: 'Primary group',
       caption: 'The main load of the exercise falls on this muscle group.',
     },
+    media: {
+      title: 'Exercise video',
+      playerLabel: 'Video player',
+      placeholderTitle: 'Technique video',
+      placeholderText: 'A demonstration of the exercise will appear here.',
+      unsupportedText: 'Your browser does not support video playback.',
+    },
+    about: {
+      title: 'About this exercise',
+    },
     metrics: {
       totalMuscles: 'Total muscles',
       primaryMuscles: 'Primary',
@@ -182,10 +202,28 @@ const EXERCISE_PAGE_COPY: Record<Locale, ExercisePageCopy> = {
   },
 }
 
+const SQUAT_CONTENT: Record<Locale, Pick<MockExercise, 'name' | 'description' | 'fact'>> = {
+  ru: {
+    name: 'Приседания',
+    description:
+      'Приседания — базовое многосуставное упражнение, которое развивает силу ног и ягодиц. В работе одновременно участвуют тазобедренные, коленные и голеностопные суставы, а корпус удерживает равновесие.',
+    fact: 'Приседания относят к самым энергозатратным силовым движениям: в них одновременно включаются крупные мышцы ног, ягодиц и корпуса.',
+  },
+  en: {
+    name: 'Squat',
+    description:
+      'The squat is a compound lower-body exercise that builds strength in the legs and glutes. It engages the hips, knees, and ankles together while the core works to keep the torso stable.',
+    fact: 'Squats are among the most energy-demanding strength movements because they recruit large muscle groups across the lower body and trunk at the same time.',
+  },
+}
+
+const SQUAT_VIDEO: Pick<MockExercise, 'videoUrl' | 'videoPoster'> = {}
+
 export const getMockExercise = (locale: Locale): MockExercise => ({
   slug: 'squat',
-  name: locale === 'ru' ? 'Приседания' : 'Squat',
+  ...SQUAT_CONTENT[locale],
   primaryGroup: 'legs',
+  ...SQUAT_VIDEO,
   muscles: SQUAT_MUSCLES.map(({ slug, group, role, names }) => ({
     slug,
     group,

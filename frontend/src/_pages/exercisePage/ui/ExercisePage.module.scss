@@ -51,6 +51,98 @@
   line-height: 1.5;
 }
 
+.videoCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  aspect-ratio: 16 / 9;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background:
+    radial-gradient(circle at 50% 0%, var(--color-accent-spotlight), transparent 62%),
+    var(--color-surface);
+}
+
+.video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background-color: var(--color-background);
+  object-fit: contain;
+}
+
+.videoPlaceholder {
+  @include m.flex-column(center, center, 6px);
+
+  height: 100%;
+  padding: 16px;
+
+  text-align: center;
+}
+
+.playBadge {
+  display: grid;
+  place-items: center;
+  flex: none;
+
+  width: 46px;
+  height: 46px;
+  margin-bottom: 2px;
+
+  border: 1px solid var(--color-accent-soft);
+  border-radius: 50%;
+
+  background-color: var(--color-accent-soft);
+
+  color: var(--color-accent);
+}
+
+.videoPlaceholderTitle {
+  font-size: v.$font-size-base;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.videoPlaceholderText {
+  max-width: 240px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  line-height: 1.45;
+}
+
+.aboutCard {
+  @include m.flex-column(flex-start, stretch, 12px);
+
+  padding: 18px 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background:
+    radial-gradient(circle at 100% 0%, var(--color-accent-spotlight), transparent 48%),
+    var(--color-surface);
+}
+
+.aboutTitle {
+  font-size: m.rem(17);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.aboutText {
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-base;
+  line-height: 1.65;
+}
+
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -427,6 +519,15 @@
 @include bp.respond-to('sm') {
   .overview {
     padding: 22px 20px;
+  }
+
+  .aboutCard {
+    padding: 20px;
+  }
+
+  .videoPlaceholder {
+    gap: 8px;
+    padding: 20px;
   }
 
   .card,

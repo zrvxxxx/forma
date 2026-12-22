@@ -8,6 +8,7 @@ import { Container, Header } from '@/shared/ui'
 import { formatMuscleCount, getExercisePageCopy, getMockExercise } from '../model/mockExercise'
 import { getMuscleGroupDistribution, getMuscleRoleDistribution } from '../model/muscleDistribution'
 import type { MuscleRoleStat } from '../model/muscleDistribution'
+import type { ExercisePageCopy } from '../model/types'
 
 import styles from './ExercisePage.module.scss'
 
@@ -42,6 +43,44 @@ const getRoleChartBackground = (stats: MuscleRoleStat[]) => {
 
   return `conic-gradient(${segments.join(', ')})`
 }
+
+interface ExerciseMediaProps {
+  media: ExercisePageCopy['media']
+  videoUrl?: string
+  videoPoster?: string
+}
+
+export const ExerciseMedia = ({ media, videoUrl, videoPoster }: ExerciseMediaProps) => (
+  <section className={styles.videoCard} aria-labelledby="exercise-video-title">
+    <h2 id="exercise-video-title" className="visually-hidden">
+      {media.title}
+    </h2>
+
+    {videoUrl ? (
+      <video
+        className={styles.video}
+        src={videoUrl}
+        poster={videoPoster}
+        controls
+        playsInline
+        preload="metadata"
+        aria-label={media.playerLabel}
+      >
+        {media.unsupportedText}
+      </video>
+    ) : (
+      <div className={styles.videoPlaceholder}>
+        <span className={styles.playBadge} aria-hidden="true">
+          <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor">
+            <path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" />
+          </svg>
+        </span>
+        <span className={styles.videoPlaceholderTitle}>{media.placeholderTitle}</span>
+        <span className={styles.videoPlaceholderText}>{media.placeholderText}</span>
+      </div>
+    )}
+  </section>
+)
 
 const ExercisePage = () => {
   const locale = useLocale() as Locale
@@ -83,6 +122,15 @@ const ExercisePage = () => {
                 <dd className={styles.metricValue}>{groupStats.length}</dd>
               </div>
             </dl>
+          </section>
+
+          <section className={styles.aboutCard} aria-labelledby="exercise-about-title">
+            <h2 id="exercise-about-title" className={styles.aboutTitle}>
+              {copy.about.title}
+            </h2>
+            <p className={styles.aboutText}>{exercise.description}</p>
+
+            {exercise.fact ? <p className={styles.aboutText}>{exercise.fact}</p> : null}
           </section>
 
           <div className={styles.insights}>
@@ -186,6 +234,12 @@ const ExercisePage = () => {
               ))}
             </div>
           </section>
+
+          <ExerciseMedia
+            media={copy.media}
+            videoUrl={exercise.videoUrl}
+            videoPoster={exercise.videoPoster}
+          />
         </article>
       </Container>
     </main>

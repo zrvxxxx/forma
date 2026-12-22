@@ -1,7 +1,9 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import ExercisePage from './ExercisePage'
+import { getExercisePageCopy } from '../model/mockExercise'
+
+import ExercisePage, { ExerciseMedia } from './ExercisePage'
 
 vi.mock('next/link', () => ({
   default: ({ children, ...props }: { children: React.ReactNode; href?: string }) => (
@@ -30,6 +32,23 @@ describe('ExercisePage', () => {
     expect(within(overview).getByText('13')).toBeInTheDocument()
     expect(within(overview).getByText('5')).toBeInTheDocument()
     expect(within(overview).getByText('3')).toBeInTheDocument()
+  })
+
+  it('renders the exercise description and full-width video placeholder at the bottom', () => {
+    render(<ExercisePage />)
+
+    const article = screen.getByRole('article')
+    const video = within(article).getByRole('region', { name: 'Exercise video' })
+    expect(article.lastElementChild).toBe(video)
+    expect(within(video).getByText('Technique video')).toBeInTheDocument()
+    expect(
+      within(video).getByText('A demonstration of the exercise will appear here.'),
+    ).toBeInTheDocument()
+
+    const about = screen.getByRole('region', { name: 'About this exercise' })
+    expect(within(about).getByText(/compound lower-body exercise/)).toBeInTheDocument()
+    expect(within(about).getByText(/energy-demanding strength movements/)).toBeInTheDocument()
+    expect(within(about).queryByText('Good to know')).not.toBeInTheDocument()
   })
 
   it('renders group and role distribution charts', () => {
@@ -77,5 +96,37 @@ describe('ExercisePage', () => {
     expect(within(stabilizers).getAllByText('Core')).toHaveLength(2)
 
     expect(screen.queryByRole('heading', { level: 3, name: 'Antagonists' })).not.toBeInTheDocument()
+  })
+})
+
+describe('ExerciseMedia', () => {
+  const media = getExercisePageCopy('en').media
+
+  it('renders a placeholder when the exercise has no video', () => {
+    render(<ExerciseMedia media={media} />)
+
+    expect(screen.getByRole('region', { name: 'Exercise video' })).toBeInTheDocument()
+    expect(screen.getByText('Technique video')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Video player')).not.toBeInTheDocument()
+  })
+
+  it('renders a video player with controls when a video URL is provided', () => {
+    render(
+      <ExerciseMedia
+        media={media}
+        videoUrl="/videos/exercises/squat.mp4"
+        videoPoster="/videos/exercises/squat.jpg"
+      />,
+    )
+
+    const video = screen.getByLabelText('Video player')
+
+    expect(video.tagName).toBe('VIDEO')
+    expect(video).toHaveAttribute('src', '/videos/exercises/squat.mp4')
+    expect(video).toHaveAttribute('poster', '/videos/exercises/squat.jpg')
+    expect(video).toHaveAttribute('controls')
+    expect(video).toHaveAttribute('playsinline')
+    expect(video).toHaveAttribute('preload', 'metadata')
+    expect(screen.queryByText('Technique video')).not.toBeInTheDocument()
   })
 })
