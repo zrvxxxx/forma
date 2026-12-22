@@ -318,6 +318,7 @@
     },
     "homeNavigation": {
       "newWorkout": "NEW WORKOUT",
+      "exercises": "EXERCISES",
       "history": "HISTORY",
       "statistics": "STATISTICS",
       "settings": "SETTINGS"

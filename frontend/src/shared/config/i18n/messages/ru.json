@@ -318,6 +318,7 @@
     },
     "homeNavigation": {
       "newWorkout": "НОВАЯ ТРЕНИРОВКА",
+      "exercises": "УПРАЖНЕНИЯ",
       "history": "ИСТОРИЯ",
       "statistics": "СТАТИСТИКА",
       "settings": "НАСТРОЙКИ"

@@ -195,6 +195,7 @@ vi.mock('next-intl', () => ({
         },
         homeNavigation: {
           newWorkout: 'NEW WORKOUT',
+          exercises: 'EXERCISES',
           history: 'HISTORY',
           settings: 'SETTINGS',
         },
