@@ -1,0 +1,45 @@
+.list {
+  @include m.flex-column(flex-start, stretch, 10px);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+
+  text-align: left;
+
+  @include m.hover {
+    .chevron {
+      color: var(--color-accent);
+      transform: translateX(2px);
+    }
+  }
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  font-size: v.$font-size-lg;
+  font-weight: 500;
+}
+
+.chevron {
+  flex: none;
+
+  color: var(--color-text-muted);
+
+  @include m.transition(color, transform);
+}
+
+.loading {
+  @include m.flex-column(center, center, 16px);
+
+  min-height: 40vh;
+}

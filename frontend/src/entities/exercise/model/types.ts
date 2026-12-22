@@ -38,8 +38,6 @@ export type MuscleRole = (typeof MUSCLE_ROLES)[number]
 export interface ExerciseLibrary {
   slug: string
   name: string
-  group: MuscleGroup
-  role: MuscleRole
 }
 
 export interface ExerciseLibraryItem {
