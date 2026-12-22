@@ -43,4 +43,25 @@ export class ExercisesRepository {
     );
     return rows as Exercise[];
   }
+
+  async getInfo(lang: string, slug: string) {
+    const { rows } = await this.db.query(`
+      SELECT
+        e.slug,
+        t.name,
+        em.muscle_slug AS "muscle",
+        m.group_slug AS "group",
+        em.role
+      FROM exercise_types e
+      JOIN exercise_type_translations t
+        ON t.exercise_type_slug = e.slug AND t.lang = $1
+      JOIN exercise_type_muscles em
+        ON em.exercise_type_slug = e.slug
+      JOIN muscles m
+        ON m.slug = em.muscle_slug
+      WHERE e.slug = $2
+      ORDER BY t.name, m.group_slug, em.role, em.muscle_slug;
+    `, [lang, slug])
+    return rows as (Exercise & { muscle: string })[]
+  }
 }

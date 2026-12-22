@@ -1,14 +1,17 @@
 import api from '@/shared/api/api'
 import type { Locale } from '@/shared/config/i18n/config'
 
+type IncludeOption = 'groups' | 'muscles';
+
 const exerciseApi = {
-  async get(lang: Locale, include?: string) {
-    const params = new URLSearchParams({ lang })
-    if (include) {
-      params.set('include', include)
+  async get(lang: Locale, include?: IncludeOption[]) {
+    const params = new URLSearchParams({ lang });
+
+    if (include?.length) {
+      params.set('include', include.join(','));
     }
 
-    return await api(`exercises?${params.toString()}`)
+    return await api(`exercises?${params.toString()}`);
   },
 
   async getMy(lang: Locale) {

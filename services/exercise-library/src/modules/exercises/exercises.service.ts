@@ -13,4 +13,8 @@ export class ExercisesService {
 
     return this.repository.get(lang);
   }
+
+  async getInfo(lang: 'ru' | 'en', slug: string) {
+    return this.repository.getInfo(lang, slug)
+  }
 }
