@@ -26,7 +26,7 @@ export class ExercisesService {
 
     return {
       ...exercise,
-      videoUrl: toUrl(exercise?.[0].key)
+      videoUrl: toUrl(exercise.media)
     }
   }
 }

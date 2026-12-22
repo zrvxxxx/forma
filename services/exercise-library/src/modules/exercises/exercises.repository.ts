@@ -46,25 +46,39 @@ export class ExercisesRepository {
 
   async getInfo(lang: string, slug: string) {
     const { rows } = await this.db.query(`
-      SELECT
-        e.slug,
-        t.name,
-        em.object_key AS "key",
-        etm.muscle_slug AS "muscle",
-        m.group_slug AS "group",
-        etm.role
-      FROM exercise_types e
-      JOIN exercise_type_translations t
-        ON t.exercise_type_slug = e.slug AND t.lang = $1
-      JOIN exercise_type_muscles etm
-        ON etm.exercise_type_slug = e.slug
-      JOIN muscles m
-        ON m.slug = etm.muscle_slug
-      LEFT JOIN exercise_media em
-        ON e.slug = em.exercise_type_slug
-      WHERE e.slug = $2
-      ORDER BY t.name, m.group_slug, etm.role, etm.muscle_slug;
+ SELECT
+    e.slug,
+    t.name,
+    (
+        SELECT em.object_key
+        FROM exercise_media em
+        WHERE em.exercise_type_slug = e.slug
+        ORDER BY em.sort_order
+        LIMIT 1
+    ) AS media,
+    (
+        SELECT coalesce(
+            jsonb_agg(
+                jsonb_build_object(
+                    'muscle', etm.muscle_slug,
+                    'group', m.group_slug,
+                    'role', etm.role
+                )
+                ORDER BY m.group_slug, etm.role, etm.muscle_slug
+            ),
+            '[]'::jsonb
+        )
+        FROM exercise_type_muscles etm
+        JOIN muscles m ON m.slug = etm.muscle_slug
+        WHERE etm.exercise_type_slug = e.slug
+    ) AS muscles
+FROM exercise_types e
+JOIN exercise_type_translations t
+  ON t.exercise_type_slug = e.slug AND t.lang = 'ru'
+WHERE e.slug = 'wide-pull-up';
     `, [lang, slug])
-    return rows as (Exercise & { muscle: string, key: string | null })[]
+    return rows[0] as {
+      slug: string, name: string, media: string | null, muscles: { role: string, group: string, muscle: string}[]
+    }
   }
 }
