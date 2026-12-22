@@ -7,14 +7,9 @@ export interface ExerciseMuscle {
   role: MuscleRole
 }
 
-export interface MockExercise {
+export interface ExerciseDetails {
   slug: string
   name: string
-  primaryGroup: MuscleGroup
-  description: string
-  fact?: string
-  videoUrl?: string
-  videoPoster?: string
   muscles: ExerciseMuscle[]
 }
 
@@ -26,6 +21,9 @@ export interface MuscleCountForms {
 }
 
 export interface ExercisePageCopy {
+  pageTitle: string
+  loadingLabel: string
+  notFound: string
   overview: {
     eyebrow: string
     caption: string
@@ -36,9 +34,6 @@ export interface ExercisePageCopy {
     placeholderTitle: string
     placeholderText: string
     unsupportedText: string
-  }
-  about: {
-    title: string
   }
   metrics: {
     totalMuscles: string

@@ -1,12 +1,31 @@
 import { describe, expect, it } from 'vitest'
 
-import { getMockExercise } from './mockExercise'
 import { getMuscleGroupDistribution, getMuscleRoleDistribution } from './muscleDistribution'
+import type { ExerciseMuscle } from './types'
+
+const muscles: ExerciseMuscle[] = [
+  { slug: 'rectus-femoris', name: 'Rectus femoris', group: 'legs', role: 'agonist' },
+  { slug: 'vastus-lateralis', name: 'Vastus lateralis', group: 'legs', role: 'agonist' },
+  { slug: 'vastus-medialis', name: 'Vastus medialis', group: 'legs', role: 'agonist' },
+  { slug: 'vastus-intermedius', name: 'Vastus intermedius', group: 'legs', role: 'agonist' },
+  { slug: 'gluteus-maximus', name: 'Gluteus maximus', group: 'legs', role: 'agonist' },
+  { slug: 'adductor-magnus', name: 'Adductor magnus', group: 'legs', role: 'synergist' },
+  { slug: 'biceps-femoris', name: 'Biceps femoris', group: 'legs', role: 'synergist' },
+  { slug: 'semitendinosus', name: 'Semitendinosus', group: 'legs', role: 'synergist' },
+  { slug: 'semimembranosus', name: 'Semimembranosus', group: 'legs', role: 'synergist' },
+  { slug: 'soleus', name: 'Soleus', group: 'legs', role: 'stabilizer' },
+  { slug: 'erector-spinae', name: 'Erector spinae', group: 'back', role: 'stabilizer' },
+  { slug: 'rectus-abdominis', name: 'Rectus abdominis', group: 'core', role: 'stabilizer' },
+  {
+    slug: 'transversus-abdominis',
+    name: 'Transversus abdominis',
+    group: 'core',
+    role: 'stabilizer',
+  },
+]
 
 describe('muscleDistribution', () => {
   it('calculates the weighted distribution by muscle group', () => {
-    const { muscles } = getMockExercise('en')
-
     expect(getMuscleGroupDistribution(muscles)).toEqual([
       { group: 'legs', count: 10, percent: 90 },
       { group: 'core', count: 2, percent: 7 },
@@ -15,8 +34,6 @@ describe('muscleDistribution', () => {
   })
 
   it('groups muscles by role and skips empty roles', () => {
-    const { muscles } = getMockExercise('en')
-
     const stats = getMuscleRoleDistribution(muscles)
 
     expect(stats.map(({ role, count, percent }) => ({ role, count, percent }))).toEqual([

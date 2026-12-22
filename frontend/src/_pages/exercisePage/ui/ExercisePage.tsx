@@ -4,16 +4,20 @@ import { useLocale } from 'next-intl'
 import type { CSSProperties } from 'react'
 
 import type { MuscleRole } from '@/entities/exercise/model/types'
+import useExerciseQuery from '@/entities/exercise/model/useExerciseQuery'
 import type { Locale } from '@/shared/config/i18n/config'
-import { Container, Header } from '@/shared/ui'
+import { Container, Empty, Header, LoadingSpinner } from '@/shared/ui'
 
-import { formatMuscleCount, getExercisePageCopy, getMockExercise } from '../model/mockExercise'
+import {
+  formatMuscleCount,
+  getExerciseDetails,
+  getExercisePageCopy,
+} from '../model/exercisePageData'
 import { getMuscleGroupDistribution, getMuscleRoleDistribution } from '../model/muscleDistribution'
 import type { MuscleRoleStat } from '../model/muscleDistribution'
 import type { ExercisePageCopy } from '../model/types'
 
 import styles from './ExercisePage.module.scss'
-import useExerciseQuery from '@/entities/exercise/model/useExerciseQuery'
 
 const MUSCLE_ROLE_COLORS: Record<MuscleRole, string> = {
   agonist: 'var(--color-accent)',
@@ -88,15 +92,34 @@ export const ExerciseMedia = ({ media, videoUrl, videoPoster }: ExerciseMediaPro
 const ExercisePage = () => {
   const locale = useLocale() as Locale
   const copy = getExercisePageCopy(locale)
-  const exercise = getMockExercise(locale)
+  const { data, isPending } = useExerciseQuery()
+  const exercise = data ? getExerciseDetails(data) : null
+
+  if (isPending || !exercise) {
+    return (
+      <main className="app-viewport">
+        <div className="ambient-glow" aria-hidden="true" />
+        <Container width="860px">
+          <Header title={copy.pageTitle} href="/exercises" />
+
+          {isPending ? (
+            <div className={styles.state} role="status" aria-label={copy.loadingLabel}>
+              <LoadingSpinner />
+            </div>
+          ) : (
+            <Empty text={copy.notFound} />
+          )}
+        </Container>
+      </main>
+    )
+  }
+
   const groupStats = getMuscleGroupDistribution(exercise.muscles)
   const roleStats = getMuscleRoleDistribution(exercise.muscles)
   const totalMuscles = exercise.muscles.length
+  const primaryGroup = groupStats[0].group
   const primaryMusclesCount = roleStats.find((stat) => stat.role === 'agonist')?.count ?? 0
   const roleChartBackground = getRoleChartBackground(roleStats)
-
-  const { data } = useExerciseQuery()
-  console.log(data)
 
   return (
     <main className="app-viewport">
@@ -109,7 +132,7 @@ const ExercisePage = () => {
             <div className={styles.overviewMain}>
               <span className={styles.eyebrow}>{copy.overview.eyebrow}</span>
               <h2 id="exercise-primary-group" className={styles.primaryGroup}>
-                {copy.groups[exercise.primaryGroup]}
+                {copy.groups[primaryGroup]}
               </h2>
               <p className={styles.primaryCaption}>{copy.overview.caption}</p>
             </div>
@@ -128,15 +151,6 @@ const ExercisePage = () => {
                 <dd className={styles.metricValue}>{groupStats.length}</dd>
               </div>
             </dl>
-          </section>
-
-          <section className={styles.aboutCard} aria-labelledby="exercise-about-title">
-            <h2 id="exercise-about-title" className={styles.aboutTitle}>
-              {copy.about.title}
-            </h2>
-            <p className={styles.aboutText}>{exercise.description}</p>
-
-            {exercise.fact ? <p className={styles.aboutText}>{exercise.fact}</p> : null}
           </section>
 
           <div className={styles.insights}>
@@ -241,11 +255,7 @@ const ExercisePage = () => {
             </div>
           </section>
 
-          <ExerciseMedia
-            media={copy.media}
-            videoUrl={exercise.videoUrl}
-            videoPoster={exercise.videoPoster}
-          />
+          <ExerciseMedia media={copy.media} />
         </article>
       </Container>
     </main>

@@ -46,3 +46,7 @@ export interface ExerciseLibraryItem {
   group: MuscleGroup
   role: MuscleRole
 }
+
+export interface ExerciseInfoItem extends ExerciseLibraryItem {
+  muscle: string
+}

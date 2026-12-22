@@ -4,6 +4,13 @@
   margin-top: 8px;
 }
 
+.state {
+  display: grid;
+  place-items: center;
+
+  min-height: 240px;
+}
+
 .overview {
   display: grid;
   gap: 18px;
@@ -115,32 +122,6 @@
 
   font-size: v.$font-size-sm;
   line-height: 1.45;
-}
-
-.aboutCard {
-  @include m.flex-column(flex-start, stretch, 12px);
-
-  padding: 18px 16px;
-
-  border: 1px solid var(--color-border);
-  border-radius: v.$radius-2xl;
-
-  background:
-    radial-gradient(circle at 100% 0%, var(--color-accent-spotlight), transparent 48%),
-    var(--color-surface);
-}
-
-.aboutTitle {
-  font-size: m.rem(17);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.aboutText {
-  color: var(--color-text-muted);
-
-  font-size: v.$font-size-base;
-  line-height: 1.65;
 }
 
 .metrics {
@@ -523,10 +504,6 @@
 @include bp.respond-to('sm') {
   .overview {
     padding: 22px 20px;
-  }
-
-  .aboutCard {
-    padding: 20px;
   }
 
   .videoPlaceholder {

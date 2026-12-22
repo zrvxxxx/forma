@@ -19,9 +19,9 @@ vi.mock('@/entities/exercise/model/useExercisesQuery', () => ({
 const useExercisesQueryMock = vi.mocked(useExercisesQuery)
 
 const exercises: ExerciseLibrary[] = [
-  { slug: 'squat', name: 'Приседания', group: 'legs', role: 'agonist' },
-  { slug: 'bench-press', name: 'Жим лёжа', group: 'chest', role: 'agonist' },
-  { slug: 'plank', name: 'Планка', group: 'core', role: 'agonist' },
+  { slug: 'squat', name: 'Приседания' },
+  { slug: 'bench-press', name: 'Жим лёжа' },
+  { slug: 'plank', name: 'Планка' },
 ]
 
 const mockQuery = (data: ExerciseLibrary[] | null | undefined, isPending = false) => {

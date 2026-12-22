@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest'
+
+import type { ExerciseInfoItem } from '@/entities/exercise/model/types'
+
+import { formatMuscleCount, getExerciseDetails, getExercisePageCopy } from './exercisePageData'
+
+const rows: ExerciseInfoItem[] = [
+  {
+    slug: 'calf-raise',
+    name: 'Calf raise',
+    muscle: 'gastrocnemius',
+    group: 'legs',
+    role: 'agonist',
+  },
+  {
+    slug: 'calf-raise',
+    name: 'Calf raise',
+    muscle: 'soleus',
+    group: 'legs',
+    role: 'synergist',
+  },
+]
+
+describe('exercisePageData', () => {
+  it('maps exercise info rows from the API', () => {
+    expect(getExerciseDetails(rows)).toEqual({
+      slug: 'calf-raise',
+      name: 'Calf raise',
+      muscles: [
+        {
+          slug: 'gastrocnemius',
+          name: 'Gastrocnemius',
+          group: 'legs',
+          role: 'agonist',
+        },
+        {
+          slug: 'soleus',
+          name: 'Soleus',
+          group: 'legs',
+          role: 'synergist',
+        },
+      ],
+    })
+  })
+
+  it('returns null when the API returns no rows', () => {
+    expect(getExerciseDetails([])).toBeNull()
+  })
+
+  it('provides localized copy', () => {
+    expect(getExercisePageCopy('ru').groups.back).toBe('Спина')
+    expect(getExercisePageCopy('ru').roles.agonist).toBe('Основные')
+    expect(getExercisePageCopy('en').groups.back).toBe('Back')
+    expect(getExercisePageCopy('en').roles.agonist).toBe('Agonists')
+    expect(getExercisePageCopy('en').media.placeholderTitle).toBe('Technique video')
+  })
+
+  it('formats muscle counts for each locale', () => {
+    expect(formatMuscleCount(1, 'ru')).toBe('1 мышца')
+    expect(formatMuscleCount(2, 'ru')).toBe('2 мышцы')
+    expect(formatMuscleCount(5, 'ru')).toBe('5 мышц')
+    expect(formatMuscleCount(1, 'en')).toBe('1 muscle')
+    expect(formatMuscleCount(2, 'en')).toBe('2 muscles')
+  })
+})
