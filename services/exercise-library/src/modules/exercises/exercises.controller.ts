@@ -22,7 +22,7 @@ export class ExercisesController {
   @Get(':slug')
   @HttpCode(200)
   async getInfo(@Param() param: GetInfoParam, @Query() query: GetInfoQuery) {
-    const exercises = await this.service.get(query.lang, param.slug);
+    const exercises = await this.service.getInfo(query.lang, param.slug);
 
     return {
       success: true,

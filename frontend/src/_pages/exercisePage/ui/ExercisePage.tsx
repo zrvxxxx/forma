@@ -1,3 +1,5 @@
+'use client'
+
 import { useLocale } from 'next-intl'
 import type { CSSProperties } from 'react'
 
@@ -11,6 +13,7 @@ import type { MuscleRoleStat } from '../model/muscleDistribution'
 import type { ExercisePageCopy } from '../model/types'
 
 import styles from './ExercisePage.module.scss'
+import useExerciseQuery from '@/entities/exercise/model/useExerciseQuery'
 
 const MUSCLE_ROLE_COLORS: Record<MuscleRole, string> = {
   agonist: 'var(--color-accent)',
@@ -91,6 +94,9 @@ const ExercisePage = () => {
   const totalMuscles = exercise.muscles.length
   const primaryMusclesCount = roleStats.find((stat) => stat.role === 'agonist')?.count ?? 0
   const roleChartBackground = getRoleChartBackground(roleStats)
+
+  const { data } = useExerciseQuery()
+  console.log(data)
 
   return (
     <main className="app-viewport">
