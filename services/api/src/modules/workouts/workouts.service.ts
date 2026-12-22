@@ -29,7 +29,7 @@ export class WorkoutsService {
       throw new NotFoundException('Такая тренировка отсутствует')
     }
 
-    const exercises = await this.exercises.get(lang, 'groups')
+    const exercises = await this.exercises.getExercises(lang, 'groups')
 
     const newWorkout = {
       ...workout,
@@ -91,7 +91,7 @@ export class WorkoutsService {
       throw new InternalServerErrorException()
     }
 
-    const exerciseTranslations = (await this.exercises.get(data.lang)) as {
+    const exerciseTranslations = (await this.exercises.getExercises(data.lang)) as {
       slug: string
       name: string
     }[]
@@ -176,7 +176,7 @@ export class WorkoutsService {
   }
 
   async getUserExercises(userId: string, lang: 'en' | 'ru') {
-    const exerciseTranslations = (await this.exercises.get(lang)) as {
+    const exerciseTranslations = (await this.exercises.getExercises(lang)) as {
       slug: string
       name: string
     }[]
