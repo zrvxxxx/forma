@@ -1,10 +1,14 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
 import { ExercisesRepository } from './exercises.repository.js';
 
 @Injectable()
 export class ExercisesService {
-  constructor(private readonly repository: ExercisesRepository) {}
+  constructor(
+    private readonly repository: ExercisesRepository,
+    private readonly config: ConfigService,
+  ) {}
 
   async get(lang: 'ru' | 'en', include: string | undefined) {
     if (include === 'groups') {
@@ -15,6 +19,14 @@ export class ExercisesService {
   }
 
   async getInfo(lang: 'ru' | 'en', slug: string) {
-    return this.repository.getInfo(lang, slug)
+    const exercise = await this.repository.getInfo(lang, slug)
+
+    const base = this.config.getOrThrow<string>('MEDIA_URL');
+    const toUrl = (key: string | null) => (key ? `${base}/${key}` : null);
+
+    return {
+      ...exercise,
+      videoUrl: toUrl(exercise?.[0].key)
+    }
   }
 }
