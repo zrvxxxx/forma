@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import exerciseApi from '../api/exerciseApi'
 
-import type { ExerciseInfoItem } from './types'
+import type { ExerciseInfo } from './types'
 import useExerciseQuery from './useExerciseQuery'
 
 vi.mock('next/navigation', () => ({ useParams: () => ({ slug: 'squat' }) }))
@@ -23,24 +23,28 @@ const makeWrapper = () => {
   )
 }
 
-const rows: ExerciseInfoItem[] = [
-  { slug: 'squat', name: 'Приседания', muscle: 'rectus-femoris', group: 'legs', role: 'agonist' },
-]
+const exercise: ExerciseInfo = {
+  slug: 'squat',
+  name: 'Приседания',
+  media: 'exercises/squat/video.mp4',
+  videoUrl: 'https://media.example.com/exercises/squat/video.mp4',
+  muscles: [{ muscle: 'rectus-femoris', group: 'legs', role: 'agonist' }],
+}
 
 describe('useExerciseQuery', () => {
   beforeEach(() => {
     vi.clearAllMocks()
   })
 
-  it('returns the exercise info rows on success', async () => {
-    getExerciseMock.mockResolvedValue({ success: true, data: rows } as never)
+  it('returns the exercise info on success', async () => {
+    getExerciseMock.mockResolvedValue({ success: true, data: exercise } as never)
 
     const { result } = renderHook(() => useExerciseQuery(), { wrapper: makeWrapper() })
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
 
     expect(getExerciseMock).toHaveBeenCalledWith('ru', 'squat')
-    expect(result.current.data).toEqual(rows)
+    expect(result.current.data).toEqual(exercise)
   })
 
   it('returns null when the request is unsuccessful', async () => {

@@ -255,7 +255,7 @@ const ExercisePage = () => {
             </div>
           </section>
 
-          <ExerciseMedia media={copy.media} />
+          <ExerciseMedia media={copy.media} videoUrl={exercise.videoUrl ?? undefined} />
         </article>
       </Container>
     </main>

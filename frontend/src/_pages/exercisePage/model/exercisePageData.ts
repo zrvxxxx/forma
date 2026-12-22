@@ -1,4 +1,4 @@
-import type { ExerciseInfoItem } from '@/entities/exercise/model/types'
+import type { ExerciseInfo } from '@/entities/exercise/model/types'
 import type { Locale } from '@/shared/config/i18n/config'
 
 import type { ExerciseDetails, ExercisePageCopy } from './types'
@@ -120,9 +120,7 @@ const formatMuscleName = (muscle: string) =>
     .map((part, index) => (index === 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part))
     .join(' ')
 
-export const getExerciseDetails = (rows: ExerciseInfoItem[]): ExerciseDetails | null => {
-  const [exercise] = rows
-
+export const getExerciseDetails = (exercise: ExerciseInfo | null): ExerciseDetails | null => {
   if (!exercise) {
     return null
   }
@@ -130,7 +128,8 @@ export const getExerciseDetails = (rows: ExerciseInfoItem[]): ExerciseDetails | 
   return {
     slug: exercise.slug,
     name: exercise.name,
-    muscles: rows.map(({ muscle, group, role }) => ({
+    videoUrl: exercise.videoUrl,
+    muscles: exercise.muscles.map(({ muscle, group, role }) => ({
       slug: muscle,
       name: formatMuscleName(muscle),
       group,

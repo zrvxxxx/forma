@@ -10,6 +10,7 @@ export interface ExerciseMuscle {
 export interface ExerciseDetails {
   slug: string
   name: string
+  videoUrl: string | null
   muscles: ExerciseMuscle[]
 }
 

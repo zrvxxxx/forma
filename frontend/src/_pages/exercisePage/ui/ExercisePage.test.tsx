@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { ExerciseInfoItem } from '@/entities/exercise/model/types'
+import type { ExerciseInfo } from '@/entities/exercise/model/types'
 import useExerciseQuery from '@/entities/exercise/model/useExerciseQuery'
 
 import { getExercisePageCopy } from '../model/exercisePageData'
@@ -20,35 +20,29 @@ vi.mock('@/entities/exercise/model/useExerciseQuery', () => ({
 
 const useExerciseQueryMock = vi.mocked(useExerciseQuery)
 
-const exerciseRows: ExerciseInfoItem[] = [
-  { slug: 'squat', name: 'Squat', muscle: 'erector-spinae', group: 'back', role: 'stabilizer' },
-  {
-    slug: 'squat',
-    name: 'Squat',
-    muscle: 'rectus-abdominis',
-    group: 'core',
-    role: 'stabilizer',
-  },
-  {
-    slug: 'squat',
-    name: 'Squat',
-    muscle: 'transversus-abdominis',
-    group: 'core',
-    role: 'stabilizer',
-  },
-  { slug: 'squat', name: 'Squat', muscle: 'gluteus-maximus', group: 'legs', role: 'agonist' },
-  { slug: 'squat', name: 'Squat', muscle: 'rectus-femoris', group: 'legs', role: 'agonist' },
-  { slug: 'squat', name: 'Squat', muscle: 'vastus-intermedius', group: 'legs', role: 'agonist' },
-  { slug: 'squat', name: 'Squat', muscle: 'vastus-lateralis', group: 'legs', role: 'agonist' },
-  { slug: 'squat', name: 'Squat', muscle: 'vastus-medialis', group: 'legs', role: 'agonist' },
-  { slug: 'squat', name: 'Squat', muscle: 'adductor-magnus', group: 'legs', role: 'synergist' },
-  { slug: 'squat', name: 'Squat', muscle: 'biceps-femoris', group: 'legs', role: 'synergist' },
-  { slug: 'squat', name: 'Squat', muscle: 'semimembranosus', group: 'legs', role: 'synergist' },
-  { slug: 'squat', name: 'Squat', muscle: 'semitendinosus', group: 'legs', role: 'synergist' },
-  { slug: 'squat', name: 'Squat', muscle: 'soleus', group: 'legs', role: 'stabilizer' },
-]
+const exercise: ExerciseInfo = {
+  slug: 'squat',
+  name: 'Squat',
+  media: null,
+  videoUrl: null,
+  muscles: [
+    { muscle: 'erector-spinae', group: 'back', role: 'stabilizer' },
+    { muscle: 'rectus-abdominis', group: 'core', role: 'stabilizer' },
+    { muscle: 'transversus-abdominis', group: 'core', role: 'stabilizer' },
+    { muscle: 'gluteus-maximus', group: 'legs', role: 'agonist' },
+    { muscle: 'rectus-femoris', group: 'legs', role: 'agonist' },
+    { muscle: 'vastus-intermedius', group: 'legs', role: 'agonist' },
+    { muscle: 'vastus-lateralis', group: 'legs', role: 'agonist' },
+    { muscle: 'vastus-medialis', group: 'legs', role: 'agonist' },
+    { muscle: 'adductor-magnus', group: 'legs', role: 'synergist' },
+    { muscle: 'biceps-femoris', group: 'legs', role: 'synergist' },
+    { muscle: 'semimembranosus', group: 'legs', role: 'synergist' },
+    { muscle: 'semitendinosus', group: 'legs', role: 'synergist' },
+    { muscle: 'soleus', group: 'legs', role: 'stabilizer' },
+  ],
+}
 
-const mockQuery = (data: ExerciseInfoItem[] | null | undefined, isPending = false) => {
+const mockQuery = (data: ExerciseInfo | null | undefined, isPending = false) => {
   useExerciseQueryMock.mockReturnValue({
     data,
     isPending,
@@ -81,7 +75,7 @@ describe('ExercisePage', () => {
   })
 
   it('renders an empty state when the exercise is not found', () => {
-    mockQuery([])
+    mockQuery(null)
 
     render(<ExercisePage />)
 
@@ -90,7 +84,7 @@ describe('ExercisePage', () => {
   })
 
   it('renders the exercise overview and back link from the API data', () => {
-    mockQuery(exerciseRows)
+    mockQuery(exercise)
 
     render(<ExercisePage />)
 
@@ -105,7 +99,7 @@ describe('ExercisePage', () => {
   })
 
   it('renders the full-width video placeholder at the bottom', () => {
-    mockQuery(exerciseRows)
+    mockQuery(exercise)
 
     render(<ExercisePage />)
 
@@ -118,8 +112,22 @@ describe('ExercisePage', () => {
     ).toBeInTheDocument()
   })
 
+  it('renders the exercise video when the API provides a video URL', () => {
+    mockQuery({
+      ...exercise,
+      media: 'exercises/squat/video.mp4',
+      videoUrl: 'https://media.example.com/exercises/squat/video.mp4',
+    })
+
+    render(<ExercisePage />)
+
+    const video = screen.getByLabelText('Video player')
+    expect(video).toHaveAttribute('src', 'https://media.example.com/exercises/squat/video.mp4')
+    expect(screen.queryByText('Technique video')).not.toBeInTheDocument()
+  })
+
   it('renders group and role distribution charts', () => {
-    mockQuery(exerciseRows)
+    mockQuery(exercise)
 
     render(<ExercisePage />)
 
@@ -140,7 +148,7 @@ describe('ExercisePage', () => {
   })
 
   it('renders all muscles grouped by role with their group badges', () => {
-    mockQuery(exerciseRows)
+    mockQuery(exercise)
 
     render(<ExercisePage />)
 

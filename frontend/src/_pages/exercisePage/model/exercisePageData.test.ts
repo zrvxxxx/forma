@@ -1,31 +1,34 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ExerciseInfoItem } from '@/entities/exercise/model/types'
+import type { ExerciseInfo } from '@/entities/exercise/model/types'
 
 import { formatMuscleCount, getExerciseDetails, getExercisePageCopy } from './exercisePageData'
 
-const rows: ExerciseInfoItem[] = [
-  {
-    slug: 'calf-raise',
-    name: 'Calf raise',
-    muscle: 'gastrocnemius',
-    group: 'legs',
-    role: 'agonist',
-  },
-  {
-    slug: 'calf-raise',
-    name: 'Calf raise',
-    muscle: 'soleus',
-    group: 'legs',
-    role: 'synergist',
-  },
-]
+const exercise: ExerciseInfo = {
+  slug: 'calf-raise',
+  name: 'Calf raise',
+  media: 'exercises/calf-raise/video-v1.mp4',
+  videoUrl: 'https://media.example.com/exercises/calf-raise/video-v1.mp4',
+  muscles: [
+    {
+      muscle: 'gastrocnemius',
+      group: 'legs',
+      role: 'agonist',
+    },
+    {
+      muscle: 'soleus',
+      group: 'legs',
+      role: 'synergist',
+    },
+  ],
+}
 
 describe('exercisePageData', () => {
-  it('maps exercise info rows from the API', () => {
-    expect(getExerciseDetails(rows)).toEqual({
+  it('maps exercise info from the API', () => {
+    expect(getExerciseDetails(exercise)).toEqual({
       slug: 'calf-raise',
       name: 'Calf raise',
+      videoUrl: 'https://media.example.com/exercises/calf-raise/video-v1.mp4',
       muscles: [
         {
           slug: 'gastrocnemius',
@@ -43,8 +46,8 @@ describe('exercisePageData', () => {
     })
   })
 
-  it('returns null when the API returns no rows', () => {
-    expect(getExerciseDetails([])).toBeNull()
+  it('returns null when the API returns no exercise', () => {
+    expect(getExerciseDetails(null)).toBeNull()
   })
 
   it('provides localized copy', () => {

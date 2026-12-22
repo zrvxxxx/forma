@@ -12,21 +12,21 @@ export class ExercisesService {
 
   async get(lang: 'ru' | 'en', include: string | undefined) {
     if (include === 'groups') {
-      return this.repository.getWithGroups(lang)
+      return this.repository.getWithGroups(lang);
     }
 
     return this.repository.get(lang);
   }
 
   async getInfo(lang: 'ru' | 'en', slug: string) {
-    const exercise = await this.repository.getInfo(lang, slug)
+    const exercise = await this.repository.getInfo(lang, slug);
 
     const base = this.config.getOrThrow<string>('MEDIA_URL');
     const toUrl = (key: string | null) => (key ? `${base}/${key}` : null);
 
     return {
       ...exercise,
-      videoUrl: toUrl(exercise.media)
-    }
+      videoUrl: toUrl(exercise.media),
+    };
   }
 }

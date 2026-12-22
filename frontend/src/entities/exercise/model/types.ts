@@ -47,6 +47,14 @@ export interface ExerciseLibraryItem {
   role: MuscleRole
 }
 
-export interface ExerciseInfoItem extends ExerciseLibraryItem {
+export interface ExerciseInfoMuscle {
   muscle: string
+  group: MuscleGroup
+  role: MuscleRole
+}
+
+export interface ExerciseInfo extends ExerciseLibrary {
+  media: string | null
+  videoUrl: string | null
+  muscles: ExerciseInfoMuscle[]
 }
