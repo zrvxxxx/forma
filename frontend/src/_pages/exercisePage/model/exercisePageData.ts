@@ -110,12 +110,6 @@ const EXERCISE_PAGE_COPY: Record<Locale, ExercisePageCopy> = {
   },
 }
 
-const formatMuscleName = (muscle: string) =>
-  muscle
-    .split('-')
-    .map((part, index) => (index === 0 ? part.charAt(0).toUpperCase() + part.slice(1) : part))
-    .join(' ')
-
 export const getExerciseDetails = (exercise: ExerciseInfo | null): ExerciseDetails | null => {
   if (!exercise) {
     return null
@@ -125,9 +119,9 @@ export const getExerciseDetails = (exercise: ExerciseInfo | null): ExerciseDetai
     slug: exercise.slug,
     name: exercise.name,
     videoUrl: exercise.videoUrl,
-    muscles: exercise.muscles.map(({ muscle, group, role }) => ({
+    muscles: exercise.muscles.map(({ muscle, name, group, role }) => ({
       slug: muscle,
-      name: formatMuscleName(muscle),
+      name,
       group,
       role,
     })),

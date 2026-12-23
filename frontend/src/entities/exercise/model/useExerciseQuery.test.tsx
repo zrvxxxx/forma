@@ -28,7 +28,9 @@ const exercise: ExerciseInfo = {
   name: 'Приседания',
   media: 'exercises/squat/video.mp4',
   videoUrl: 'https://media.example.com/exercises/squat/video.mp4',
-  muscles: [{ muscle: 'rectus-femoris', group: 'legs', role: 'agonist' }],
+  muscles: [
+    { muscle: 'rectus-femoris', name: 'Прямая мышца бедра', group: 'legs', role: 'agonist' },
+  ],
 }
 
 describe('useExerciseQuery', () => {

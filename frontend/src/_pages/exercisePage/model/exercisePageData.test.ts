@@ -12,11 +12,13 @@ const exercise: ExerciseInfo = {
   muscles: [
     {
       muscle: 'gastrocnemius',
+      name: 'Икроножная мышца',
       group: 'legs',
       role: 'agonist',
     },
     {
       muscle: 'soleus',
+      name: 'Камбаловидная мышца',
       group: 'legs',
       role: 'synergist',
     },
@@ -32,13 +34,13 @@ describe('exercisePageData', () => {
       muscles: [
         {
           slug: 'gastrocnemius',
-          name: 'Gastrocnemius',
+          name: 'Икроножная мышца',
           group: 'legs',
           role: 'agonist',
         },
         {
           slug: 'soleus',
-          name: 'Soleus',
+          name: 'Камбаловидная мышца',
           group: 'legs',
           role: 'synergist',
         },

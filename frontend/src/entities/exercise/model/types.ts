@@ -53,6 +53,7 @@ export interface ExerciseLibraryItem {
 
 export interface ExerciseInfoMuscle {
   muscle: string
+  name: string
   group: MuscleGroup
   role: MuscleRole
 }
