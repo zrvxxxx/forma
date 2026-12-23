@@ -53,21 +53,23 @@ const getRoleChartBackground = (stats: MuscleRoleStat[]) => {
 
 interface ExerciseMediaProps {
   media: ExercisePageCopy['media']
-  videoUrl?: string
-  videoPoster?: string
+  videoUrl: string | null
 }
 
-export const ExerciseMedia = ({ media, videoUrl, videoPoster }: ExerciseMediaProps) => (
-  <section className={styles.videoCard} aria-labelledby="exercise-video-title">
-    <h2 id="exercise-video-title" className="visually-hidden">
-      {media.title}
-    </h2>
+export const ExerciseMedia = ({ media, videoUrl }: ExerciseMediaProps) => {
+  if (!videoUrl) {
+    return null
+  }
 
-    {videoUrl ? (
+  return (
+    <section className={styles.videoCard} aria-labelledby="exercise-video-title">
+      <h2 id="exercise-video-title" className="visually-hidden">
+        {media.title}
+      </h2>
+
       <video
         className={styles.video}
         src={videoUrl}
-        poster={videoPoster}
         controls
         playsInline
         preload="metadata"
@@ -75,19 +77,9 @@ export const ExerciseMedia = ({ media, videoUrl, videoPoster }: ExerciseMediaPro
       >
         {media.unsupportedText}
       </video>
-    ) : (
-      <div className={styles.videoPlaceholder}>
-        <span className={styles.playBadge} aria-hidden="true">
-          <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor">
-            <path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" />
-          </svg>
-        </span>
-        <span className={styles.videoPlaceholderTitle}>{media.placeholderTitle}</span>
-        <span className={styles.videoPlaceholderText}>{media.placeholderText}</span>
-      </div>
-    )}
-  </section>
-)
+    </section>
+  )
+}
 
 const ExercisePage = () => {
   const locale = useLocale() as Locale
@@ -255,7 +247,7 @@ const ExercisePage = () => {
             </div>
           </section>
 
-          <ExerciseMedia media={copy.media} videoUrl={exercise.videoUrl ?? undefined} />
+          <ExerciseMedia media={copy.media} videoUrl={exercise.videoUrl} />
         </article>
       </Container>
     </main>

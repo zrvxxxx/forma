@@ -55,7 +55,7 @@ describe('exercisePageData', () => {
     expect(getExercisePageCopy('ru').roles.agonist).toBe('Основные')
     expect(getExercisePageCopy('en').groups.back).toBe('Back')
     expect(getExercisePageCopy('en').roles.agonist).toBe('Agonists')
-    expect(getExercisePageCopy('en').media.placeholderTitle).toBe('Technique video')
+    expect(getExercisePageCopy('en').media.title).toBe('Exercise video')
   })
 
   it('formats muscle counts for each locale', () => {

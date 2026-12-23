@@ -32,8 +32,6 @@ export interface ExercisePageCopy {
   media: {
     title: string
     playerLabel: string
-    placeholderTitle: string
-    placeholderText: string
     unsupportedText: string
   }
   metrics: {

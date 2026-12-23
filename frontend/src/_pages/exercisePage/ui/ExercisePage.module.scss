@@ -83,47 +83,6 @@
   object-fit: contain;
 }
 
-.videoPlaceholder {
-  @include m.flex-column(center, center, 6px);
-
-  height: 100%;
-  padding: 16px;
-
-  text-align: center;
-}
-
-.playBadge {
-  display: grid;
-  place-items: center;
-  flex: none;
-
-  width: 46px;
-  height: 46px;
-  margin-bottom: 2px;
-
-  border: 1px solid var(--color-accent-soft);
-  border-radius: 50%;
-
-  background-color: var(--color-accent-soft);
-
-  color: var(--color-accent);
-}
-
-.videoPlaceholderTitle {
-  font-size: v.$font-size-base;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.videoPlaceholderText {
-  max-width: 240px;
-
-  color: var(--color-text-muted);
-
-  font-size: v.$font-size-sm;
-  line-height: 1.45;
-}
-
 .metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -504,11 +463,6 @@
 @include bp.respond-to('sm') {
   .overview {
     padding: 22px 20px;
-  }
-
-  .videoPlaceholder {
-    gap: 8px;
-    padding: 20px;
   }
 
   .card,

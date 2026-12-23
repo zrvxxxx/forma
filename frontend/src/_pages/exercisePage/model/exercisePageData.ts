@@ -15,8 +15,6 @@ const EXERCISE_PAGE_COPY: Record<Locale, ExercisePageCopy> = {
     media: {
       title: 'Видео упражнения',
       playerLabel: 'Видеоплеер',
-      placeholderTitle: 'Видео техники',
-      placeholderText: 'Здесь появится демонстрация выполнения упражнения.',
       unsupportedText: 'Ваш браузер не поддерживает воспроизведение видео.',
     },
     metrics: {
@@ -70,8 +68,6 @@ const EXERCISE_PAGE_COPY: Record<Locale, ExercisePageCopy> = {
     media: {
       title: 'Exercise video',
       playerLabel: 'Video player',
-      placeholderTitle: 'Technique video',
-      placeholderText: 'A demonstration of the exercise will appear here.',
       unsupportedText: 'Your browser does not support video playback.',
     },
     metrics: {
