@@ -1,7 +1,3 @@
-.list {
-  @include m.flex-column(flex-start, stretch, 10px);
-}
-
 .card {
   display: flex;
   align-items: center;
@@ -36,10 +32,4 @@
   color: var(--color-text-muted);
 
   @include m.transition(color, transform);
-}
-
-.loading {
-  @include m.flex-column(center, center, 16px);
-
-  min-height: 40vh;
 }

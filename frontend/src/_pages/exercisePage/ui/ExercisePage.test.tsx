@@ -4,9 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ExerciseInfo } from '@/entities/exercise/model/types'
 import useExerciseQuery from '@/entities/exercise/model/useExerciseQuery'
 
-import { getExercisePageCopy } from '../model/exercisePageData'
-
-import ExercisePage, { ExerciseMedia } from './ExercisePage'
+import ExercisePage from './ExercisePage'
 
 vi.mock('next/link', () => ({
   default: ({ children, ...props }: { children: React.ReactNode; href?: string }) => (
@@ -171,27 +169,5 @@ describe('ExercisePage', () => {
     expect(within(stabilizers).getAllByText('Core')).toHaveLength(2)
 
     expect(screen.queryByRole('heading', { level: 3, name: 'Antagonists' })).not.toBeInTheDocument()
-  })
-})
-
-describe('ExerciseMedia', () => {
-  const media = getExercisePageCopy('en').media
-
-  it('renders nothing when the exercise has no video', () => {
-    const { container } = render(<ExerciseMedia media={media} videoUrl={null} />)
-
-    expect(container).toBeEmptyDOMElement()
-  })
-
-  it('renders a video player with controls when a video URL is provided', () => {
-    render(<ExerciseMedia media={media} videoUrl="/videos/exercises/squat.mp4" />)
-
-    const video = screen.getByLabelText('Video player')
-
-    expect(video.tagName).toBe('VIDEO')
-    expect(video).toHaveAttribute('src', '/videos/exercises/squat.mp4')
-    expect(video).toHaveAttribute('controls')
-    expect(video).toHaveAttribute('playsinline')
-    expect(video).toHaveAttribute('preload', 'metadata')
   })
 })

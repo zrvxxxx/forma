@@ -40,6 +40,10 @@ export interface ExerciseLibrary {
   name: string
 }
 
+export interface ExerciseCardProps {
+  exercise: ExerciseLibrary
+}
+
 export interface ExerciseLibraryItem {
   slug: string
   name: string
