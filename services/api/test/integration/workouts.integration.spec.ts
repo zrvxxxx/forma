@@ -318,7 +318,7 @@ describe('Workouts integration', () => {
   it('returns the history of one exercise', async () => {
     await createWorkout(workoutBody({ name: 'Leg day' })).expect(201)
 
-    const res = await agent.get('/api/v1/workouts/exercises?slug=squat').expect(200)
+    const res = await agent.get('/api/v1/workouts/exercises/squat').expect(200)
 
     expect(res.body.success).toBe(true)
     expect(res.body.data).toEqual([
@@ -334,7 +334,7 @@ describe('Workouts integration', () => {
   })
 
   it('rejects a history request for an unknown exercise', async () => {
-    await agent.get('/api/v1/workouts/exercises?slug=unknown').expect(400)
+    await agent.get('/api/v1/workouts/exercises/unknown').expect(400)
   })
 
   it('returns exercises used by the user', async () => {
