@@ -1,4 +1,5 @@
 import { Body, Controller, Get, HttpCode, Post, Req, Session, UseGuards } from '@nestjs/common'
+import { Throttle } from '@nestjs/throttler'
 
 import { Idempotent } from '#decorators/idempotent.js'
 import { SessionAuthGuard } from '#guards/session-auth.js'
@@ -13,6 +14,7 @@ import { Register } from './dto/register.js'
 export class AuthController {
   constructor(private readonly service: AuthService) {}
 
+  @Throttle({ default: { limit: 5, ttl: 3_600_000 } })
   @Idempotent()
   @Post('register')
   @HttpCode(201)
@@ -32,6 +34,7 @@ export class AuthController {
     }
   }
 
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post('login')
   @HttpCode(200)
   async login(@Body() dto: Login, @Req() req: AuthRequest) {
