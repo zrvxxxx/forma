@@ -39,9 +39,10 @@ describe('ExercisesClient', () => {
     vi.stubGlobal('fetch', fetchMock)
     cache.get.mockReturnValue([{ slug: 'squat', name: 'Squat' }])
 
-    const result = await makeClient(cache).get('en')
+    const result = await makeClient(cache).getExercises('en')
 
     expect(result).toEqual([{ slug: 'squat', name: 'Squat' }])
+    expect(cache.get).toHaveBeenCalledWith(CacheKeys.exercises('en'))
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -50,7 +51,7 @@ describe('ExercisesClient', () => {
     const data = [{ slug: 'squat', name: 'Squat' }]
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonResponse(data)))
 
-    const result = await makeClient(cache).get('ru')
+    const result = await makeClient(cache).getExercises('ru')
 
     expect(result).toEqual(data)
     expect(cache.set).toHaveBeenCalledWith(CacheKeys.exercises('ru'), data, 60_000_000)
@@ -62,7 +63,7 @@ describe('ExercisesClient', () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(data))
     vi.stubGlobal('fetch', fetchMock)
 
-    const result = await makeClient(cache).get('en', 'groups')
+    const result = await makeClient(cache).getExercises('en', 'groups')
 
     expect(result).toEqual(data)
     expect(fetchMock).toHaveBeenCalledWith(
@@ -72,39 +73,55 @@ describe('ExercisesClient', () => {
     expect(cache.set).toHaveBeenCalledWith(CacheKeys.exercises('en', 'groups'), data, 60_000_000)
   })
 
+  it('requests and caches exercise info by slug', async () => {
+    const cache = makeCache()
+    const data = { slug: 'squat', name: 'Squat', videoUrl: null, muscles: [] }
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(data))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await makeClient(cache).getExercise('ru', 'squat')
+
+    expect(result).toEqual(data)
+    expect(fetchMock).toHaveBeenCalledWith(
+      'value:EXERCISE_LIBRARY_URL/api/v1/exercises/squat?lang=ru',
+      expect.any(Object),
+    )
+    expect(cache.set).toHaveBeenCalledWith(CacheKeys.exercise('ru', 'squat'), data, 60_000_000)
+  })
+
   it('throws InternalServerErrorException when the service rejects the key', async () => {
     const cache = makeCache()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 401 }))
 
-    await expect(makeClient(cache).get('en')).rejects.toThrow(InternalServerErrorException)
+    await expect(makeClient(cache).getExercises('en')).rejects.toThrow(InternalServerErrorException)
   })
 
   it('throws BadGatewayException on another non-ok response', async () => {
     const cache = makeCache()
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }))
 
-    await expect(makeClient(cache).get('en')).rejects.toThrow(BadGatewayException)
+    await expect(makeClient(cache).getExercises('en')).rejects.toThrow(BadGatewayException)
   })
 
   it('throws GatewayTimeoutException on a timeout', async () => {
     const cache = makeCache()
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new DOMException('timeout', 'TimeoutError')))
 
-    await expect(makeClient(cache).get('en')).rejects.toThrow(GatewayTimeoutException)
+    await expect(makeClient(cache).getExercises('en')).rejects.toThrow(GatewayTimeoutException)
   })
 
   it('throws BadGatewayException on a network error', async () => {
     const cache = makeCache()
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('network')))
 
-    await expect(makeClient(cache).get('en')).rejects.toThrow(BadGatewayException)
+    await expect(makeClient(cache).getExercises('en')).rejects.toThrow(BadGatewayException)
   })
 
   it('throws InternalServerErrorException on an unexpected error', async () => {
     const cache = makeCache()
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('boom')))
 
-    await expect(makeClient(cache).get('en')).rejects.toThrow(InternalServerErrorException)
+    await expect(makeClient(cache).getExercises('en')).rejects.toThrow(InternalServerErrorException)
   })
 
   it('getSlugs returns a set of exercise slugs', async () => {

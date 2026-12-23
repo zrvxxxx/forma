@@ -20,7 +20,7 @@ const repositoryMock = {
 }
 
 const exercisesClientMock = {
-  get: vi.fn(),
+  getExercises: vi.fn(),
   getSlugs: vi.fn(),
 }
 
@@ -69,7 +69,7 @@ describe('WorkoutsService', () => {
           },
         ],
       })
-      exercisesClientMock.get.mockResolvedValue([
+      exercisesClientMock.getExercises.mockResolvedValue([
         { slug: 'squat', name: 'Squat', group: 'legs', role: 'agonist' },
         { slug: 'squat', name: 'Squat', group: 'core', role: 'stabilizer' },
         { slug: 'bench', name: 'Bench', group: 'chest', role: 'agonist' },
@@ -78,7 +78,7 @@ describe('WorkoutsService', () => {
       const result = await service.get('user-1', 'w-1', 'ru')
 
       expect(repositoryMock.get).toHaveBeenCalledWith('user-1', 'w-1')
-      expect(exercisesClientMock.get).toHaveBeenCalledWith('ru', 'groups')
+      expect(exercisesClientMock.getExercises).toHaveBeenCalledWith('ru', 'groups')
       expect(result).toEqual({
         id: 'w-1',
         name: 'Leg day',
@@ -122,7 +122,7 @@ describe('WorkoutsService', () => {
           },
         ],
       })
-      exercisesClientMock.get.mockResolvedValue([
+      exercisesClientMock.getExercises.mockResolvedValue([
         { slug: 'squat', name: 'Squat', group: 'legs', role: 'agonist' },
       ])
 
@@ -144,7 +144,7 @@ describe('WorkoutsService', () => {
       repositoryMock.get.mockResolvedValue(null)
 
       await expect(service.get('user-1', 'w-1', 'en')).rejects.toThrow(NotFoundException)
-      expect(exercisesClientMock.get).not.toHaveBeenCalled()
+      expect(exercisesClientMock.getExercises).not.toHaveBeenCalled()
     })
   })
 
@@ -163,7 +163,7 @@ describe('WorkoutsService', () => {
           exercises: [],
         },
       ])
-      exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
+      exercisesClientMock.getExercises.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
       const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
@@ -171,7 +171,7 @@ describe('WorkoutsService', () => {
         limit: 20,
         cursor: null,
       })
-      expect(exercisesClientMock.get).toHaveBeenCalledWith('en')
+      expect(exercisesClientMock.getExercises).toHaveBeenCalledWith('en')
       expect(result).toEqual({
         workouts: [
           {
@@ -202,7 +202,7 @@ describe('WorkoutsService', () => {
           exercises: [],
         },
       ])
-      exercisesClientMock.get.mockResolvedValue([])
+      exercisesClientMock.getExercises.mockResolvedValue([])
 
       const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
@@ -213,7 +213,7 @@ describe('WorkoutsService', () => {
       const service = makeService()
 
       repositoryMock.getAll.mockResolvedValue([])
-      exercisesClientMock.get.mockResolvedValue([])
+      exercisesClientMock.getExercises.mockResolvedValue([])
       cursorMock.decodeCursor.mockReturnValue({
         date: '2024-01-10',
         createdAt: '2024-01-10T10:00:00Z',
@@ -266,7 +266,7 @@ describe('WorkoutsService', () => {
           ],
         },
       ])
-      exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
+      exercisesClientMock.getExercises.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
       const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
@@ -301,7 +301,7 @@ describe('WorkoutsService', () => {
           ],
         },
       ])
-      exercisesClientMock.get.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
+      exercisesClientMock.getExercises.mockResolvedValue([{ slug: 'squat', name: 'Squat' }])
 
       const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
@@ -327,7 +327,7 @@ describe('WorkoutsService', () => {
         exercises: [],
       }))
       repositoryMock.getAll.mockResolvedValue(workouts)
-      exercisesClientMock.get.mockResolvedValue([])
+      exercisesClientMock.getExercises.mockResolvedValue([])
       cursorMock.encodeCursor.mockReturnValue('encoded-cursor')
 
       const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
@@ -358,7 +358,7 @@ describe('WorkoutsService', () => {
           exercises: [],
         },
       ])
-      exercisesClientMock.get.mockResolvedValue([])
+      exercisesClientMock.getExercises.mockResolvedValue([])
 
       const result = await service.getAll('user-1', { limit: 20, lang: 'en' })
 
@@ -426,14 +426,14 @@ describe('WorkoutsService', () => {
       const service = makeService()
 
       repositoryMock.getExerciseSlugs.mockResolvedValue([{ slug: 'squat' }, { slug: 'plank' }])
-      exercisesClientMock.get.mockResolvedValue([
+      exercisesClientMock.getExercises.mockResolvedValue([
         { slug: 'squat', name: 'Squat' },
         { slug: 'plank', name: 'Plank' },
       ])
 
       const result = await service.getUserExercises('user-1', 'ru')
 
-      expect(exercisesClientMock.get).toHaveBeenCalledWith('ru')
+      expect(exercisesClientMock.getExercises).toHaveBeenCalledWith('ru')
       expect(repositoryMock.getExerciseSlugs).toHaveBeenCalledWith('user-1')
       expect(result).toEqual([
         { slug: 'squat', name: 'Squat' },
@@ -445,7 +445,7 @@ describe('WorkoutsService', () => {
       const service = makeService()
 
       repositoryMock.getExerciseSlugs.mockResolvedValue([{ slug: 'squat' }])
-      exercisesClientMock.get.mockResolvedValue([{ slug: 'plank', name: 'Plank' }])
+      exercisesClientMock.getExercises.mockResolvedValue([{ slug: 'plank', name: 'Plank' }])
 
       const result = await service.getUserExercises('user-1', 'en')
 

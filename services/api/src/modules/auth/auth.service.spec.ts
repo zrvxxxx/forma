@@ -109,7 +109,7 @@ describe('AuthService', () => {
 
     await expect(service.login({ login: 'Nobody', password: 'secret123' })).rejects.toThrow()
 
-    expect(passwordServiceMock.verify).not.toHaveBeenCalled()
+    expect(passwordServiceMock.verify).toHaveBeenCalledWith(expect.any(String), 'secret123')
   })
 
   it('throws UserUnauthorizedException when the password is invalid', async () => {

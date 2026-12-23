@@ -19,11 +19,11 @@ describe('WorkoutsController', () => {
     vi.clearAllMocks()
   })
 
-  it('getAll returns the workouts of the session user', async () => {
+  it('findAllMy returns the workouts of the session user', async () => {
     const controller = makeController()
     serviceMock.getAll.mockResolvedValue({ workouts: [{ id: 'w-1' }] })
 
-    const result = await controller.getAll({ limit: 20, lang: 'en' }, { userId: 'user-1' })
+    const result = await controller.findAllMy({ limit: 20, lang: 'en' }, { userId: 'user-1' })
 
     expect(serviceMock.getAll).toHaveBeenCalledWith('user-1', { limit: 20, lang: 'en' })
     expect(result).toEqual({ success: true, data: { workouts: [{ id: 'w-1' }] } })
