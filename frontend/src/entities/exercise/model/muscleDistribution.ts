@@ -1,7 +1,6 @@
 import { MUSCLE_ROLES } from '@/entities/exercise/model/types'
-import type { MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
 
-import type { ExerciseMuscle } from './types'
+import type { ExerciseMuscle, MuscleGroup, MuscleRole } from './types'
 
 export const MUSCLE_ROLE_WEIGHTS: Record<MuscleRole, number> = {
   agonist: 1,

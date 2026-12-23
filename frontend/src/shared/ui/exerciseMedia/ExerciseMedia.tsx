@@ -1,9 +1,13 @@
-import type { ExercisePageCopy } from '../../model/types'
-
 import styles from './ExerciseMedia.module.scss'
 
+interface ExerciseMediaCopy {
+  title: string
+  playerLabel: string
+  unsupportedText: string
+}
+
 interface ExerciseMediaProps {
-  media: ExercisePageCopy['media']
+  media: ExerciseMediaCopy
   videoUrl: string | null
 }
 

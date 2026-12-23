@@ -1,20 +1,25 @@
-import type { Locale } from '@/shared/config/i18n/config'
-
-import { formatMuscleCount } from '../../model/exercisePageData'
-import type { MuscleRoleStat } from '../../model/muscleDistribution'
-import type { ExercisePageCopy } from '../../model/types'
+import type { MuscleRoleStat } from '@/entities/exercise/model/muscleDistribution'
+import type { MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
 
 import styles from './ExerciseMuscles.module.scss'
-import ExerciseRoleCard from './ExerciseRoleCard'
+import ExerciseRoleCard from './parts/ExerciseRoleCard'
+
+interface ExerciseMusclesCopy {
+  muscles: {
+    title: string
+    caption: string
+  }
+  roles: Record<MuscleRole, string>
+  groups: Record<MuscleGroup, string>
+}
 
 interface ExerciseMusclesProps {
   roleStats: MuscleRoleStat[]
-  totalMuscles: number
-  locale: Locale
-  copy: Pick<ExercisePageCopy, 'muscles' | 'roles' | 'groups'>
+  totalCountLabel: string
+  copy: ExerciseMusclesCopy
 }
 
-const ExerciseMuscles = ({ roleStats, totalMuscles, locale, copy }: ExerciseMusclesProps) => (
+const ExerciseMuscles = ({ roleStats, totalCountLabel, copy }: ExerciseMusclesProps) => (
   <section className={styles.section} aria-labelledby="exercise-muscles-title">
     <header className={styles.head}>
       <div>
@@ -24,7 +29,7 @@ const ExerciseMuscles = ({ roleStats, totalMuscles, locale, copy }: ExerciseMusc
         <p className={styles.caption}>{copy.muscles.caption}</p>
       </div>
 
-      <span className={styles.badge}>{formatMuscleCount(totalMuscles, locale)}</span>
+      <span className={styles.badge}>{totalCountLabel}</span>
     </header>
 
     <div className={styles.grid}>

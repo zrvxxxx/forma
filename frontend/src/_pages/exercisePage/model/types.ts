@@ -1,11 +1,4 @@
-import type { MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
-
-export interface ExerciseMuscle {
-  slug: string
-  name: string
-  group: MuscleGroup
-  role: MuscleRole
-}
+import type { ExerciseMuscle, MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
 
 export interface ExerciseDetails {
   slug: string

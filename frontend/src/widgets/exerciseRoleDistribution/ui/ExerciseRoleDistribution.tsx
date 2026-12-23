@@ -1,13 +1,23 @@
-import type { MuscleRoleStat } from '../../model/muscleDistribution'
-import type { ExercisePageCopy } from '../../model/types'
-import { getMuscleRoleStyle, MUSCLE_ROLE_COLORS } from '../muscleRoleStyles'
+import { getMuscleRoleStyle, MUSCLE_ROLE_COLORS } from '@/entities/exercise/lib/muscleRoleStyles'
+import type { MuscleRoleStat } from '@/entities/exercise/model/muscleDistribution'
+import type { MuscleRole } from '@/entities/exercise/model/types'
 
 import styles from './ExerciseRoleDistribution.module.scss'
+
+interface ExerciseRoleDistributionCopy {
+  roleDistribution: {
+    title: string
+    caption: string
+    chartLabel: string
+    totalLabel: string
+  }
+  roles: Record<MuscleRole, string>
+}
 
 interface ExerciseRoleDistributionProps {
   stats: MuscleRoleStat[]
   totalMuscles: number
-  copy: Pick<ExercisePageCopy, 'roleDistribution' | 'roles'>
+  copy: ExerciseRoleDistributionCopy
 }
 
 const getRoleChartBackground = (stats: MuscleRoleStat[]) => {

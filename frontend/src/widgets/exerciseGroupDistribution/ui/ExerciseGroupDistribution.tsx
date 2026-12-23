@@ -1,18 +1,27 @@
-import type { Locale } from '@/shared/config/i18n/config'
-
-import { formatMuscleCount } from '../../model/exercisePageData'
-import type { MuscleGroupStat } from '../../model/muscleDistribution'
-import type { ExercisePageCopy } from '../../model/types'
+import type { MuscleGroupStat } from '@/entities/exercise/model/muscleDistribution'
+import type { MuscleGroup } from '@/entities/exercise/model/types'
 
 import styles from './ExerciseGroupDistribution.module.scss'
 
-interface ExerciseGroupDistributionProps {
-  stats: MuscleGroupStat[]
-  locale: Locale
-  copy: Pick<ExercisePageCopy, 'groupDistribution' | 'groups'>
+interface ExerciseGroupDistributionCopy {
+  groupDistribution: {
+    title: string
+    caption: string
+  }
+  groups: Record<MuscleGroup, string>
 }
 
-const ExerciseGroupDistribution = ({ stats, locale, copy }: ExerciseGroupDistributionProps) => (
+interface ExerciseGroupDistributionProps {
+  stats: MuscleGroupStat[]
+  formatCount: (count: number) => string
+  copy: ExerciseGroupDistributionCopy
+}
+
+const ExerciseGroupDistribution = ({
+  stats,
+  formatCount,
+  copy,
+}: ExerciseGroupDistributionProps) => (
   <section className={styles.card} aria-labelledby="exercise-group-distribution-title">
     <header className={styles.header}>
       <h2 id="exercise-group-distribution-title" className={styles.title}>
@@ -26,7 +35,7 @@ const ExerciseGroupDistribution = ({ stats, locale, copy }: ExerciseGroupDistrib
         <li className={styles.item} key={group}>
           <div className={styles.head}>
             <span className={styles.name}>{copy.groups[group]}</span>
-            <span className={styles.meta}>{formatMuscleCount(count, locale)}</span>
+            <span className={styles.meta}>{formatCount(count)}</span>
             <span className={styles.percent}>{percent}%</span>
           </div>
 

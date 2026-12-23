@@ -1,8 +1,7 @@
 import { useTranslations } from 'next-intl'
 
 import { Container, Header } from '@/shared/ui'
-
-import ExercisesList from './parts/ExercisesList'
+import ExercisesList from '@/widgets/exercisesList'
 
 const ExercisesPage = () => {
   const t = useTranslations('common')

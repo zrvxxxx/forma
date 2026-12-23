@@ -1,12 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { getExercisePageCopy } from '../../model/exercisePageData'
-
 import ExerciseMedia from './ExerciseMedia'
 
 describe('ExerciseMedia', () => {
-  const media = getExercisePageCopy('en').media
+  const media = {
+    title: 'Exercise video',
+    playerLabel: 'Video player',
+    unsupportedText: 'Your browser does not support video playback.',
+  }
 
   it('renders nothing when the exercise has no video', () => {
     const { container } = render(<ExerciseMedia media={media} videoUrl={null} />)

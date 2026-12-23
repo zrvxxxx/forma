@@ -2,19 +2,25 @@
 
 import { useLocale } from 'next-intl'
 
+import {
+  getMuscleGroupDistribution,
+  getMuscleRoleDistribution,
+} from '@/entities/exercise/model/muscleDistribution'
 import useExerciseQuery from '@/entities/exercise/model/useExerciseQuery'
 import type { Locale } from '@/shared/config/i18n/config'
-import { Container, Empty, Header, LoadingSpinner } from '@/shared/ui'
+import { Container, Empty, ExerciseMedia, Header, LoadingSpinner } from '@/shared/ui'
+import ExerciseGroupDistribution from '@/widgets/exerciseGroupDistribution'
+import ExerciseMuscles from '@/widgets/exerciseMuscles'
+import ExerciseOverview from '@/widgets/exerciseOverview'
+import ExerciseRoleDistribution from '@/widgets/exerciseRoleDistribution'
 
-import { getExerciseDetails, getExercisePageCopy } from '../model/exercisePageData'
-import { getMuscleGroupDistribution, getMuscleRoleDistribution } from '../model/muscleDistribution'
+import {
+  formatMuscleCount,
+  getExerciseDetails,
+  getExercisePageCopy,
+} from '../model/exercisePageData'
 
 import styles from './ExercisePage.module.scss'
-import ExerciseGroupDistribution from './parts/ExerciseGroupDistribution'
-import ExerciseMedia from './parts/ExerciseMedia'
-import ExerciseMuscles from './parts/ExerciseMuscles'
-import ExerciseOverview from './parts/ExerciseOverview'
-import ExerciseRoleDistribution from './parts/ExerciseRoleDistribution'
 
 const ExercisePage = () => {
   const locale = useLocale() as Locale
@@ -62,14 +68,17 @@ const ExercisePage = () => {
           />
 
           <div className={styles.insights}>
-            <ExerciseGroupDistribution stats={groupStats} locale={locale} copy={copy} />
+            <ExerciseGroupDistribution
+              stats={groupStats}
+              formatCount={(count) => formatMuscleCount(count, locale)}
+              copy={copy}
+            />
             <ExerciseRoleDistribution stats={roleStats} totalMuscles={totalMuscles} copy={copy} />
           </div>
 
           <ExerciseMuscles
             roleStats={roleStats}
-            totalMuscles={totalMuscles}
-            locale={locale}
+            totalCountLabel={formatMuscleCount(totalMuscles, locale)}
             copy={copy}
           />
 

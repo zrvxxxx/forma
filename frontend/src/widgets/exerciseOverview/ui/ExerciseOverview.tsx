@@ -1,15 +1,26 @@
 import type { MuscleGroup } from '@/entities/exercise/model/types'
 
-import type { ExercisePageCopy } from '../../model/types'
-
 import styles from './ExerciseOverview.module.scss'
+
+interface ExerciseOverviewCopy {
+  overview: {
+    eyebrow: string
+    caption: string
+  }
+  metrics: {
+    totalMuscles: string
+    primaryMuscles: string
+    groups: string
+  }
+  groups: Record<MuscleGroup, string>
+}
 
 interface ExerciseOverviewProps {
   primaryGroup: MuscleGroup
   totalMuscles: number
   primaryMusclesCount: number
   groupsCount: number
-  copy: Pick<ExercisePageCopy, 'overview' | 'metrics' | 'groups'>
+  copy: ExerciseOverviewCopy
 }
 
 const ExerciseOverview = ({

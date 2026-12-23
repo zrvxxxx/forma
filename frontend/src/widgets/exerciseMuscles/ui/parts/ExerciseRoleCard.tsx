@@ -1,15 +1,18 @@
-import type { MuscleRole } from '@/entities/exercise/model/types'
-
-import type { ExerciseMuscle, ExercisePageCopy } from '../../model/types'
-import { getMuscleRoleStyle } from '../muscleRoleStyles'
+import { getMuscleRoleStyle } from '@/entities/exercise/lib/muscleRoleStyles'
+import type { ExerciseMuscle, MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
 
 import styles from './ExerciseRoleCard.module.scss'
+
+interface ExerciseRoleCardCopy {
+  roles: Record<MuscleRole, string>
+  groups: Record<MuscleGroup, string>
+}
 
 interface ExerciseRoleCardProps {
   role: MuscleRole
   muscles: ExerciseMuscle[]
   count: number
-  copy: Pick<ExercisePageCopy, 'roles' | 'groups'>
+  copy: ExerciseRoleCardCopy
 }
 
 const ExerciseRoleCard = ({ role, muscles, count, copy }: ExerciseRoleCardProps) => (
