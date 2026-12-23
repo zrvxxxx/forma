@@ -27,7 +27,7 @@ export class WorkoutsController {
   @UseGuards(SessionAuthGuard)
   @HttpCode(200)
   @Get()
-  async getAll(@Query() query: GetWorkouts, @Session() session: Record<string, string>) {
+  async findAllMy(@Query() query: GetWorkouts, @Session() session: Record<string, string>) {
     const userId = session.userId
 
     const workouts = await this.service.getAll(userId, query)
