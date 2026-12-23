@@ -63,7 +63,8 @@ export class ExercisesRepository {
                 jsonb_build_object(
                     'muscle', etm.muscle_slug,
                     'group', m.group_slug,
-                    'role', etm.role
+                    'role', etm.role,
+                    'name', mt.name
                 )
                 ORDER BY m.group_slug, etm.role, etm.muscle_slug
             ),
@@ -76,6 +77,7 @@ export class ExercisesRepository {
       FROM exercise_types e
       JOIN exercise_type_translations t
         ON t.exercise_type_slug = e.slug AND t.lang = $1
+      JOIN muscle_translations mt ON mt.muscle_slug = m.slug AND mt.lang = $1
       WHERE e.slug = $2;
     `,
       [lang, slug],
