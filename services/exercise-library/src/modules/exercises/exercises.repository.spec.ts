@@ -49,4 +49,55 @@ describe('ExercisesRepository', () => {
       ['ru'],
     );
   });
+
+  it('queries exercise info with media and translated muscles', async () => {
+    const rows = [
+      {
+        slug: 'squat',
+        name: 'Приседания',
+        media: 'exercises/squat/video.mp4',
+        muscles: [
+          {
+            muscle: 'quadriceps',
+            name: 'Квадрицепс',
+            group: 'legs',
+            role: 'agonist',
+          },
+        ],
+      },
+    ];
+    const query = vi.fn().mockResolvedValue({ rows });
+    const repository = new ExercisesRepository({ query } as unknown as Pool);
+
+    const result = await repository.getInfo('ru', 'squat');
+
+    expect(result).toEqual(rows[0]);
+    const [sql, params] = query.mock.calls[0] as [string, string[]];
+    expect(params).toEqual(['ru', 'squat']);
+    expect(sql).toContain('exercise_media');
+    expect(sql).toContain("'name', mt.name");
+    expect(sql).toContain('JOIN muscle_translations mt');
+    expect(sql).toContain('WHERE e.slug = $2');
+  });
+
+  it('checks whether an exercise slug exists', async () => {
+    const query = vi.fn().mockResolvedValue({ rows: [{ exists: true }] });
+    const repository = new ExercisesRepository({ query } as unknown as Pool);
+
+    const result = await repository.existsBySlug('squat');
+
+    expect(result).toBe(true);
+    const [sql, params] = query.mock.calls[0] as [string, string[]];
+    expect(params).toEqual(['squat']);
+    expect(sql).toContain('SELECT EXISTS');
+    expect(sql).toContain('FROM exercise_types AS e');
+    expect(sql).toContain('WHERE e.slug = $1');
+  });
+
+  it('returns false when an exercise slug does not exist', async () => {
+    const query = vi.fn().mockResolvedValue({ rows: [{ exists: false }] });
+    const repository = new ExercisesRepository({ query } as unknown as Pool);
+
+    await expect(repository.existsBySlug('unknown')).resolves.toBe(false);
+  });
 });

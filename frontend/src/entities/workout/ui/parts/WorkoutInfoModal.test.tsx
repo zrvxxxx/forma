@@ -14,7 +14,7 @@ vi.mock('@/features/deleteWorkout', () => ({
 const setAllTime = vi.fn()
 
 vi.mock('react', async (importOriginal) => {
-  const actual = (await importOriginal()) as Record<string, any>
+  const actual = (await importOriginal()) as typeof import('react')
   return {
     ...actual,
     useState: (initial: unknown) => [initial, setAllTime],
@@ -57,5 +57,37 @@ describe('WorkoutInfoModal', () => {
     expect(screen.getByRole('heading', { level: 4, name: 'Exercises' })).toBeInTheDocument()
     expect(screen.getByText('Bench Press')).toBeInTheDocument()
     expect(screen.getAllByText('80 kg ×')).toHaveLength(2)
+  })
+
+  it('renders exercises and sets without rest time and omits empty notes', () => {
+    const minimalWorkout: Workout = {
+      id: 'workout-2',
+      name: null,
+      date: 'Mon, Sep 15',
+      review: null,
+      nextNote: null,
+      exercises: [
+        {
+          id: 'ex-2',
+          name: 'Plank',
+          slug: 'plank',
+          timeMode: 'custom',
+          isConfirmed: false,
+          sets: [
+            { id: 'set-1', repetitions: 12, weight: null, isConfirmed: false },
+            { id: 'set-2', repetitions: 15, weight: 0, isConfirmed: false },
+          ],
+        },
+      ],
+    }
+
+    render(<WorkoutInfoModal workout={minimalWorkout} setIsActive={vi.fn()} />)
+
+    expect(screen.getByText('Plank')).toBeInTheDocument()
+    expect(screen.getByText('12 repetitions')).toBeInTheDocument()
+    expect(screen.getByText('15 repetitions')).toBeInTheDocument()
+    expect(screen.queryByText(/kg ×/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Next Session' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Review' })).not.toBeInTheDocument()
   })
 })

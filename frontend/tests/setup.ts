@@ -135,6 +135,9 @@ vi.mock('next-intl', () => ({
         history: 'History',
         workout: 'Workout',
       },
+      statistics: {
+        title: 'Statistics',
+      },
       features: {
         signIn: {
           title: 'Sign in',
@@ -251,6 +254,7 @@ vi.mock('next-intl', () => ({
           sets: 'Sets',
           exercises: 'Exercises',
           date: 'Date',
+          workoutName: 'Name',
           totalTime: 'Total time',
           sec: 'sec',
           repetitions: 'repetitions',

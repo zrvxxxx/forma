@@ -31,6 +31,26 @@ const workout: Workout = {
 }
 
 describe('WorkoutCard', () => {
+  it('renders the workout name when present', () => {
+    render(<WorkoutCard workout={{ ...workout, name: 'Leg day' }} />)
+
+    expect(screen.getByText('Name')).toBeInTheDocument()
+    expect(screen.getByText('Leg day')).toBeInTheDocument()
+  })
+
+  it('renders the raw date when the workout date cannot be formatted', () => {
+    render(<WorkoutCard workout={{ ...workout, date: 'invalid-date' }} />)
+
+    expect(screen.getByText('invalid-date')).toBeInTheDocument()
+    expect(screen.queryByText('Saturday')).not.toBeInTheDocument()
+  })
+
+  it('renders a dash when the workout date is missing', () => {
+    render(<WorkoutCard workout={{ ...workout, date: null }} />)
+
+    expect(screen.getByText('—')).toBeInTheDocument()
+  })
+
   it('renders workout card as a link with date and chevron', () => {
     const { container } = render(<WorkoutCard workout={workout} />)
 

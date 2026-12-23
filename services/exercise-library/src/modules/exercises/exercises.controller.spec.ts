@@ -5,6 +5,7 @@ import type { ExercisesService } from './exercises.service.js';
 
 const serviceMock = {
   get: vi.fn(),
+  getInfo: vi.fn(),
 };
 
 const makeController = () =>
@@ -36,5 +37,22 @@ describe('ExercisesController', () => {
 
     expect(serviceMock.get).toHaveBeenCalledWith('ru', 'groups');
     expect(result).toEqual({ success: true, data: exercises });
+  });
+
+  it('returns exercise info from the service', async () => {
+    const controller = makeController();
+    const exercise = {
+      slug: 'squat',
+      name: 'Squat',
+      media: 'exercises/squat/video.mp4',
+      videoUrl: 'https://media.example.com/exercises/squat/video.mp4',
+      muscles: [],
+    };
+    serviceMock.getInfo.mockResolvedValue(exercise);
+
+    const result = await controller.getInfo({ slug: 'squat' }, { lang: 'en' });
+
+    expect(serviceMock.getInfo).toHaveBeenCalledWith('en', 'squat');
+    expect(result).toEqual({ success: true, data: exercise });
   });
 });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import type { MuscleGroup, MuscleRole } from '@/entities/exercise/model/types'
 import type { WorkoutExerciseGroup } from '@/entities/workout/model/types'
 
 import { getMuscleGroupChartData } from './muscleGroupChartData'
@@ -52,6 +53,35 @@ describe('getMuscleGroupChartData', () => {
 
   it('returns zero values when no muscle groups are provided', () => {
     const data = getMuscleGroupChartData([makeWorkoutExercise([], 3)])
+
+    expect(data.every((point) => point.value === 0 && point.rawValue === 0)).toBe(true)
+  })
+
+  it('uses a single set as the minimum and applies the antagonist weight', () => {
+    const data = getMuscleGroupChartData([
+      {
+        groups: [{ group: 'back', role: 'antagonist' }],
+        sets: [],
+      },
+    ])
+
+    expect(data.find((point) => point.group === 'back')).toEqual({
+      group: 'back',
+      value: 100,
+      rawValue: 0.1,
+    })
+  })
+
+  it('ignores unknown muscle groups and roles', () => {
+    const data = getMuscleGroupChartData([
+      {
+        groups: [
+          { group: 'unknown' as MuscleGroup, role: 'agonist' },
+          { group: 'chest', role: 'unknown' as MuscleRole },
+        ],
+        sets: [],
+      },
+    ])
 
     expect(data.every((point) => point.value === 0 && point.rawValue === 0)).toBe(true)
   })

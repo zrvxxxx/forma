@@ -26,6 +26,17 @@ describe('useWorkoutsQuery', () => {
     vi.clearAllMocks()
   })
 
+  it('fails the query when the request is unsuccessful', async () => {
+    getAllMock.mockResolvedValue({ success: false } as never)
+
+    const { result } = renderHook(() => useWorkoutsQuery(), { wrapper: makeWrapper() })
+
+    await waitFor(() => expect(result.current.isError).toBe(true))
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.error).toBeInstanceOf(Error)
+  })
+
   it('flattens pages and fetches the next page with the cursor', async () => {
     getAllMock
       .mockResolvedValueOnce({

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import useMyWorkoutDatesQuery from '../model/useMyWorkoutDatesQuery'
@@ -107,5 +107,76 @@ describe('ActivityCalendar', () => {
       'data-dates',
       '2025-01-01,2025-03-02,2025-12-31',
     )
+  })
+
+  it('renders an empty calendar when there are no workout dates', () => {
+    useMyWorkoutDatesQueryMock.mockReturnValue({ data: [], isPending: false } as never)
+
+    render(<ActivityCalendar />)
+
+    expect(screen.getByText('0 active days')).toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    expect(screen.getByTestId('calendar')).toHaveAttribute('data-dates', '')
+  })
+
+  it('does not duplicate the first and last day of the active year', () => {
+    useMyWorkoutDatesQueryMock.mockReturnValue({
+      data: [{ date: '2026-01-01' }, { date: '2026-12-31' }],
+      isPending: false,
+    } as never)
+
+    render(<ActivityCalendar />)
+
+    expect(screen.getByTestId('calendar')).toHaveAttribute('data-dates', '2026-01-01,2026-12-31')
+  })
+
+  it('updates the calendar scale when its container is resized', () => {
+    let width = 200
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width)
+    let callback: ResizeObserverCallback | undefined
+    const observe = vi.fn()
+
+    class ResizeObserverMock {
+      constructor(cb: ResizeObserverCallback) {
+        callback = cb
+      }
+
+      observe = observe
+      unobserve = vi.fn()
+      disconnect = vi.fn()
+    }
+
+    vi.stubGlobal('ResizeObserver', ResizeObserverMock)
+    render(<ActivityCalendar />)
+
+    const calendar = screen.getByTestId('calendar')
+    expect(observe).toHaveBeenCalledTimes(1)
+    expect(calendar).toHaveAttribute('data-block-size', '3')
+    expect(calendar).toHaveAttribute('data-block-margin', '0')
+
+    width = 300
+    act(() => callback?.([], {} as ResizeObserver))
+    expect(calendar).toHaveAttribute('data-block-size', '4')
+    expect(calendar).toHaveAttribute('data-block-margin', '1')
+
+    width = 500
+    act(() => callback?.([], {} as ResizeObserver))
+    expect(calendar).toHaveAttribute('data-block-size', '6')
+    expect(calendar).toHaveAttribute('data-block-margin', '2')
+
+    width = 900
+    act(() => callback?.([], {} as ResizeObserver))
+    expect(calendar).toHaveAttribute('data-block-size', '11')
+    expect(calendar).toHaveAttribute('data-block-margin', '3')
+
+    act(() => callback?.([], {} as ResizeObserver))
+    expect(calendar).toHaveAttribute('data-block-size', '11')
+
+    width = 50
+    act(() => callback?.([], {} as ResizeObserver))
+    expect(calendar).toHaveAttribute('data-block-size', '3')
+    expect(calendar).toHaveAttribute('data-block-margin', '0')
+
+    vi.stubGlobal('ResizeObserver', undefined)
   })
 })

@@ -1,7 +1,7 @@
 import api from '@/shared/api/api'
 import type { Locale } from '@/shared/config/i18n/config'
 
-type IncludeOption = 'groups' | 'muscles'
+type IncludeOption = 'groups'
 
 const exerciseApi = {
   async get(lang: Locale, include?: IncludeOption[]) {

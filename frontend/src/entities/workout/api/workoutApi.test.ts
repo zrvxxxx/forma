@@ -26,4 +26,10 @@ describe('workoutApi', () => {
 
     expect(apiMock).toHaveBeenCalledWith('workouts?limit=5&lang=ru&cursor=cursor-1')
   })
+
+  it('requests the current user workout dates', async () => {
+    await workoutApi.getMyDates()
+
+    expect(apiMock).toHaveBeenCalledWith('workouts/dates')
+  })
 })

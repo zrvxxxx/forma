@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 import { ExercisesRepository } from './exercises.repository.js';
@@ -19,6 +19,11 @@ export class ExercisesService {
   }
 
   async getInfo(lang: 'ru' | 'en', slug: string) {
+    const isSlugExists = await this.repository.existsBySlug(slug)
+    if (!isSlugExists) {
+      throw new NotFoundException('такого упржанения несуществует')
+    }
+
     const exercise = await this.repository.getInfo(lang, slug);
 
     const base = this.config.getOrThrow<string>('MEDIA_URL');

@@ -86,7 +86,18 @@ export class ExercisesRepository {
       slug: string;
       name: string;
       media: string | null;
-      muscles: { role: string; group: string; muscle: string }[];
+      muscles: { role: string; group: string; muscle: string, name: string }[];
     };
+  }
+
+  async existsBySlug(slug: string) {
+    const { rows } = await this.db.query(`
+      SELECT EXISTS (
+        SELECT 1
+        FROM exercise_types AS e
+        WHERE e.slug = $1
+      );
+    `, [slug])
+    return rows[0]?.exists as boolean ?? false
   }
 }
