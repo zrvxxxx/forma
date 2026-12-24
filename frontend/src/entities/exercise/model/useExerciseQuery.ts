@@ -11,7 +11,7 @@ import type { ExerciseInfo } from './types'
 const getExercise = async (locale: Locale, slug: string) => {
   const { success, data } = await exerciseApi.getExercise(locale, slug)
   if (!success) {
-    throw new Error()
+    return undefined
   }
 
   return data as ExerciseInfo
