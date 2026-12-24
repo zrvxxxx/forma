@@ -43,15 +43,16 @@ describe('useExercisesWithGroupsQuery', () => {
     expect(result.current.data).toEqual(exercises)
   })
 
-  it('returns null when the request is unsuccessful', async () => {
+  it('fails the query when the request is unsuccessful', async () => {
     getMock.mockResolvedValue({ success: false } as never)
 
     const { result } = renderHook(() => useExercisesWithGroupsQuery(), {
       wrapper: makeWrapper(),
     })
 
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    await waitFor(() => expect(result.current.isError).toBe(true))
 
-    expect(result.current.data).toBeNull()
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.error).toBeInstanceOf(Error)
   })
 })

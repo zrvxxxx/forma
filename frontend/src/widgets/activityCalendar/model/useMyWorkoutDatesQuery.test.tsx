@@ -41,13 +41,12 @@ describe('useMyWorkoutDatesQuery', () => {
 
   it('fails the query when the request is unsuccessful', async () => {
     getMyDatesMock.mockResolvedValue({ success: false } as never)
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
 
     const { result } = renderHook(() => useMyWorkoutDatesQuery(), { wrapper: makeWrapper() })
 
     await waitFor(() => expect(result.current.isError).toBe(true))
 
     expect(result.current.data).toBeUndefined()
-    expect(consoleError).toHaveBeenCalled()
+    expect(result.current.error).toBeInstanceOf(Error)
   })
 })

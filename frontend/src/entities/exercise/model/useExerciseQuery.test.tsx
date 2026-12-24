@@ -15,7 +15,7 @@ const getExerciseMock = vi.mocked(exerciseApi.getExercise)
 
 const makeWrapper = () => {
   const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
+    defaultOptions: { queries: { retry: false, retryDelay: 0 } },
   })
 
   return ({ children }: { children: React.ReactNode }) => (
@@ -49,13 +49,15 @@ describe('useExerciseQuery', () => {
     expect(result.current.data).toEqual(exercise)
   })
 
-  it('returns null when the request is unsuccessful', async () => {
+  it('fails the query when the request is unsuccessful', async () => {
     getExerciseMock.mockResolvedValue({ success: false } as never)
 
     const { result } = renderHook(() => useExerciseQuery(), { wrapper: makeWrapper() })
 
-    await waitFor(() => expect(result.current.isSuccess).toBe(true))
+    await waitFor(() => expect(result.current.isError).toBe(true))
 
-    expect(result.current.data).toBeNull()
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.error).toBeInstanceOf(Error)
+    expect(getExerciseMock).toHaveBeenCalledTimes(4)
   })
 })

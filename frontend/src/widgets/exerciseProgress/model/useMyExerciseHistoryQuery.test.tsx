@@ -62,7 +62,6 @@ describe('useMyExerciseHistoryQuery', () => {
 
   it('fails the query when the request is unsuccessful', async () => {
     getHistoryMock.mockResolvedValue({ success: false } as never)
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
 
     const { result } = renderHook(() => useMyExerciseHistoryQuery('squat'), {
       wrapper: makeWrapper(),
@@ -71,7 +70,7 @@ describe('useMyExerciseHistoryQuery', () => {
     await waitFor(() => expect(result.current.isError).toBe(true))
 
     expect(result.current.data).toBeUndefined()
-    expect(consoleError).toHaveBeenCalled()
+    expect(result.current.error).toBeInstanceOf(Error)
   })
 
   it('does not request history without a selected slug', async () => {
