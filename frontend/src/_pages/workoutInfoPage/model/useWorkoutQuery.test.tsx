@@ -62,14 +62,13 @@ describe('useWorkoutQuery', () => {
 
   it('fails the query when the request is unsuccessful', async () => {
     getWorkoutMock.mockResolvedValue({ success: false } as never)
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
 
     const { result } = renderHook(() => useWorkoutQuery(), { wrapper: makeWrapper() })
 
     await waitFor(() => expect(result.current.isError).toBe(true))
 
     expect(result.current.data).toBeUndefined()
-    expect(consoleError).toHaveBeenCalled()
+    expect(result.current.error).toBeInstanceOf(Error)
   })
 
   it('calls notFound for an invalid workout id', () => {
