@@ -305,6 +305,7 @@ QueryProvider (TanStack Query)
 - `syncCsrfToken(...)` сохраняет токен в module-level переменную `shared/api/api.ts`, и каждая мутация отправляет `x-csrf-token` автоматически;
 - `useIdempotentKey()` генерирует стабильный `crypto.randomUUID()` на время жизни компонента (регистрация, создание тренировки);
 - ссылки навигации без пользователя ведут на `/sign-in?redirectTo=...`;
+- в навигации есть переход к разделу упражнений (`/exercises`);
 - `middleware.ts` нет — реальная проверка сессии происходит на API.
 
 ### Состояние
@@ -322,12 +323,13 @@ QueryProvider (TanStack Query)
 - `useWorkoutsQuery` — `useInfiniteQuery(['workouts', 'me', locale])`, `getNextPageParam` из `next_cursor`, `staleTime` и `gcTime` 5 минут;
 - `useMyWorkoutDatesQuery`, `useMyExercisesQuery` (`['exercises', 'me', locale]`) и `useMyExerciseHistoryQuery` (`['exercise', 'me', slug]`) обслуживают страницу статистики;
 - при смене языка инвалидируется `['exercises']`.
+- если в `ExerciseAddModal` не найдено название упражнения, вместо него показывается `slug`.
 
 ### Сущности, фичи, виджеты
 
 | Слой | Содержимое |
 |---|---|
-| **entities** | `exercise` (типы, API, `useExercisesQuery`, `useExercisesWithGroupsQuery`, `useExerciseQuery`, `muscleDistribution`, `muscleRoleStyles`, карточка, модалка, блок), `set` (схема, `SetInput`, парсер `повторения!вес`, таймер отдыха), `rest` (модалка времени отдыха), `workout` (типы, API, карточка-ссылка на `/workouts/[id]`, модалка деталей), `user` (`userApi.me`, `getMe`) |
+| **entities** | `exercise` (типы, API, `useExercisesQuery`, `useExercisesWithGroupsQuery`, `useExerciseQuery`, `muscleDistribution`, `muscleRoleStyles`, карточка, модалка, блок), `set` (схема, `SetInput`, парсер `повторения!вес`, таймер отдыха), `rest` (модалка времени отдыха), `workout` (типы, API, карточка-ссылка на `/workouts/[id]`), `user` (`userApi.me`, `getMe`) |
 | **features** | `signIn`, `signUp`, `createWorkout`, `deleteWorkout` (клиентский компонент), `changeLocale` (вызывает server action `setUserLocale` из `shared/config/i18n/actions.ts`), `themeSwitch` |
 | **widgets** | `homeNavigation`, `workoutHistory` (IntersectionObserver + бесконечная подгрузка), `activityCalendar`, `exerciseProgress`, `exercisesList`, `exerciseOverview`, `exerciseMuscles`, `exerciseGroupDistribution`, `exerciseRoleDistribution`, `profileSettings`, `themeSettings`, `localeSettings` |
 | **shared** | `api`, `config/i18n`, `lib` (`ApiError`, парсеры), `model/useIdempotentKey`, `styles`, `ui` (в том числе `LoadingSpinner`, `ExerciseMedia`) |
@@ -414,6 +416,8 @@ Feature `deleteWorkout` вызывает `DELETE /workouts/:id`. Кнопка н
 - Unit/component: Vitest + jsdom + Testing Library, файлы рядом с кодом; покрыты страницы, виджеты, сущности, фичи, маршруты, layout, API-хуки и графики;
 - `tests/setup.ts` мокает `next/navigation`, `next-intl`, `IntersectionObserver`;
 - E2E: Playwright, `tests/e2e/*.spec.ts` — 6 спек (`home`, `sign-in`, `sign-up`, `workout-create`, `workout-history`, `settings`) и общий `support.ts`; `playwright.config.ts` поднимает `pnpm dev` на `http://localhost:3000`.
+- покрытие frontend unit-тестами: ~98.5% statements/lines, ~93.3% branches, ~97.6% functions;
+- E2E-сценарии истории тренировок обновлены под переход на детальную страницу.
 
 ### Скрипты
 
@@ -802,11 +806,11 @@ erDiagram
 
 `002_add-new-exercise-types.sql` добавляет ещё 8: `goblet-squat`, `kettlebell-romanian-deadlift`, `dead-hang`, `hand-gripper`, `kettlebell-swing`, `crunch`, `plank`, `jump-rope`.
 
-`003_add-new-exercise-types.sql` добавляет ещё 11: `kettlebell-bent-over-row`, `kettlebell-two-hand-biceps-curl`, `dumbbell-lateral-raise`, `kettlebell-sumo-deadlift`, `weighted-medium-pull-up`, `weighted-dip`, `dumbbell-bent-over-reverse-fly`, `chin-up`, `decline-push-up`, `calf-raise`, `kettlebell-overhead-press`.
+`003_add-new-exercise-types.sql` добавляет ещё 9: `kettlebell-bent-over-row`, `kettlebell-two-hand-biceps-curl`, `dumbbell-lateral-raise`, `kettlebell-sumo-deadlift`, `dumbbell-bent-over-reverse-fly`, `chin-up`, `decline-push-up`, `calf-raise`, `kettlebell-overhead-press`.
 
 `004_add-muscles.sql` создаёт 6 групп мышц (`chest`, `back`, `shoulders`, `arms`, `core`, `legs`), мышцы и их переводы ru/en. `005_exercise-type-muscles.sql` заполняет связи упражнение–мышца–роль. `006_add-wide-pull-up-media.sql` добавляет видео `exercises/wide-pull-up/video-v1.mp4` для `wide-pull-up`.
 
-Миграция `delete-exercise-types` удаляет дублирующиеся упражнения `weighted-medium-pull-up` и `weighted-dip`; в актуальной БД 26 упражнений. Сиды идемпотентны (`ON CONFLICT DO NOTHING / DO UPDATE`).
+Миграция `delete-exercise-types` удаляет дублирующиеся упражнения `weighted-medium-pull-up` и `weighted-dip` из уже засеянных БД, в сиде `003` их нет; в актуальной БД 26 упражнений. Сиды идемпотентны (`ON CONFLICT DO NOTHING / DO UPDATE`).
 
 ### Скрипты
 
@@ -824,7 +828,7 @@ pnpm seed
 pnpm seed:prod
 ```
 
-Unit- и интеграционные тесты покрывают `get`, `getWithGroups`, `getInfo`, `existsBySlug`, список/карточку упражнений и обработку отсутствующего упражнения (`404`). Всего в exercise-library 12 unit-файлов и 34 теста; интеграционные — `exercises.integration.spec.ts` и `translations.integration.spec.ts`.
+Unit- и интеграционные тесты покрывают `get`, `getWithGroups`, `getInfo`, `existsBySlug`, список/карточку упражнений и обработку отсутствующего упражнения (`404`). Всего в exercise-library 12 unit-файлов и 34 теста; интеграционные — `exercises.integration.spec.ts` и `translations.integration.spec.ts` (название историческое: тесты обращаются к `GET /api/v1/exercises`).
 
 ## Mobile
 
