@@ -1,0 +1,307 @@
+.workout {
+  @include m.flex-column(flex-start, stretch, 22px);
+}
+
+.overview {
+  display: grid;
+  gap: 18px;
+
+  padding: 20px 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background:
+    radial-gradient(circle at 88% -10%, var(--color-accent-spotlight), transparent 46%),
+    var(--color-surface);
+
+  box-shadow: 0 24px 60px -48px var(--color-accent-glow);
+}
+
+.overviewMain {
+  @include m.flex-column(flex-start, flex-start, 6px);
+}
+
+.overviewLabel {
+  font-size: v.$font-size-sm;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: var(--color-text-muted);
+}
+
+.overviewDate {
+  font-size: m.rem(21);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+
+  margin: 0;
+}
+
+.metric {
+  @include m.flex-column(flex-start, stretch, 4px);
+
+  min-width: 0;
+  padding: 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+}
+
+.metricLabel {
+  overflow: hidden;
+
+  font-size: v.$font-size-sm;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--color-text-muted);
+}
+
+.metricValue {
+  margin: 0;
+
+  font-family: v.$font-mono;
+  font-size: m.rem(16);
+  font-weight: 500;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.layout {
+  display: grid;
+  gap: 22px;
+}
+
+.sectionHead {
+  @include m.flex-between(center, wrap, 8px);
+
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-size: v.$font-size-sm;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: var(--color-text-muted);
+}
+
+.exerciseList {
+  @include m.flex-column(flex-start, stretch, 12px);
+}
+
+.exerciseCard {
+  padding: 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background-color: var(--color-surface);
+}
+
+.exerciseHead {
+  @include m.flex-between(flex-start, wrap, 10px);
+
+  margin-bottom: 12px;
+}
+
+.exerciseTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+.exerciseIndex {
+  flex: none;
+
+  padding: 4px 7px;
+
+  border: 1px solid var(--color-accent-soft);
+  border-radius: v.$radius-sm;
+
+  background-color: var(--color-accent-soft);
+
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
+
+  color: var(--color-accent);
+}
+
+.exerciseName {
+  font-size: m.rem(16);
+  font-weight: 500;
+}
+
+.exerciseMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.metaPill {
+  padding: 5px 9px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-pill;
+
+  background-color: var(--color-background);
+
+  font-family: v.$font-mono;
+  font-size: v.$font-size-sm;
+
+  color: var(--color-text-muted);
+}
+
+.setList {
+  @include m.flex-column(flex-start, stretch, 0);
+}
+
+.setRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+
+  padding: 10px 0;
+
+  border-top: 1px dashed var(--color-border);
+
+  font-family: v.$font-mono;
+  font-size: v.$font-size-md;
+}
+
+.setRow:first-child {
+  padding-top: 4px;
+
+  border-top: none;
+}
+
+.setIndex {
+  min-width: 58px;
+
+  color: var(--color-text-muted);
+}
+
+.setValues {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+
+  min-width: 0;
+
+  color: var(--color-text-muted);
+
+  strong {
+    font-weight: 500;
+
+    color: var(--color-text);
+  }
+}
+
+.setRest {
+  margin-left: auto;
+
+  color: var(--color-text-muted);
+}
+
+.aside {
+  @include m.flex-column(flex-start, stretch, 12px);
+}
+
+.noteCard {
+  padding: 16px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background-color: var(--color-surface);
+}
+
+.notePlan {
+  border-left: 2px solid var(--color-accent);
+}
+
+.noteTitle {
+  margin-bottom: 8px;
+
+  font-size: v.$font-size-sm;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: var(--color-text-muted);
+}
+
+.noteText {
+  font-size: v.$font-size-base;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  width: 100%;
+  max-width: 260px;
+  padding-top: 2px;
+}
+
+@include bp.respond-to('sm') {
+  .overview {
+    padding: 22px 20px;
+  }
+
+  .exerciseCard,
+  .noteCard {
+    padding: 18px 20px;
+  }
+}
+
+@include bp.respond-to('md') {
+  .workout {
+    gap: 26px;
+  }
+
+  .overview {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px;
+
+    padding: 24px;
+  }
+
+  .overviewDate {
+    font-size: m.rem(24);
+  }
+
+  .metrics {
+    min-width: 320px;
+
+    gap: 10px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+    align-items: start;
+    gap: 18px;
+  }
+}
+
+@include bp.respond-to('lg') {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 22px;
+  }
+}

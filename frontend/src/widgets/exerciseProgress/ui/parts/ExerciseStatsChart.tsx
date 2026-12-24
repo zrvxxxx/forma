@@ -15,9 +15,14 @@ import {
 import { LoadingSpinner } from '@/shared/ui'
 
 import {
+  filterExerciseHistoryByWeekdays,
+  filterExerciseHistoryByWorkoutName,
   getExerciseChartData,
+  getExerciseHistoryWorkoutNames,
   normalizeExerciseHistorySessions,
+  WEEKDAYS,
 } from '../../model/exerciseChartData'
+import type { Weekday } from '../../model/exerciseChartData'
 import useMyExerciseHistoryQuery from '../../model/useMyExerciseHistoryQuery'
 import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
@@ -148,20 +153,37 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const { data: exercises, isPending: isExercisesPending } = useMyExercisesQuery()
   const { data: history, isPending } = useMyExerciseHistoryQuery(slug)
   const [selectedPeriod, setSelectedPeriod] = useState<StatsPeriod | null>(null)
+  const [selectedWorkoutName, setSelectedWorkoutName] = useState('')
+  const [selectedWeekdays, setSelectedWeekdays] = useState<Set<Weekday>>(() => new Set())
   const [hiddenSeries, setHiddenSeries] = useState<Set<SeriesKey>>(() => new Set())
   const [hoveredSeries, setHoveredSeries] = useState<SeriesKey | null>(null)
 
   const exercise = exercises?.find((option) => option.slug === slug)
+  const sessions = useMemo(() => history ?? [], [history])
+  const workoutNames = useMemo(() => getExerciseHistoryWorkoutNames(sessions), [sessions])
+  const activeWorkoutName = workoutNames.includes(selectedWorkoutName) ? selectedWorkoutName : ''
+  const nameFilteredSessions = useMemo(
+    () => filterExerciseHistoryByWorkoutName(sessions, activeWorkoutName),
+    [sessions, activeWorkoutName],
+  )
+  const filteredSessions = useMemo(
+    () => filterExerciseHistoryByWeekdays(nameFilteredSessions, selectedWeekdays),
+    [nameFilteredSessions, selectedWeekdays],
+  )
   const {
     points: data,
     hasWeight,
     hasRepetitions,
   } = useMemo(
-    () => getExerciseChartData(normalizeExerciseHistorySessions(history ?? [])),
-    [history],
+    () => getExerciseChartData(normalizeExerciseHistorySessions(filteredSessions)),
+    [filteredSessions],
   )
 
   const isHistoryPending = Boolean(slug) && isPending
+  const allSessionDays = useMemo(
+    () => new Set(sessions.map((session) => session.date)).size,
+    [sessions],
+  )
   const sessionDays = new Set(data.map((point) => point.date)).size
   const isEmpty = !slug
 
@@ -171,7 +193,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     )
   }
 
-  if (isEmpty || sessionDays < MIN_STATS_DAYS) {
+  if (isEmpty || allSessionDays < MIN_STATS_DAYS) {
     return (
       <ChartPlaceholder
         title={isEmpty ? t('chart.emptyTitle') : t('chart.notEnoughTitle')}
@@ -180,6 +202,7 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
     )
   }
 
+  const hasEnoughSessions = sessionDays >= MIN_STATS_DAYS
   const defaultPeriod: StatsPeriod =
     sessionDays >= PERIOD_MIN_DAYS.year
       ? 'year'
@@ -207,10 +230,11 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   })
 
   const sessionsCount = data.length
-  const bestWeight = Math.max(...data.map((point) => point.averageWeight))
-  const averageEfficiency = Math.round(
-    data.reduce((sum, point) => sum + point.efficiency, 0) / sessionsCount,
-  )
+  const bestWeight = sessionsCount > 0 ? Math.max(...data.map((point) => point.averageWeight)) : 0
+  const averageEfficiency =
+    sessionsCount > 0
+      ? Math.round(data.reduce((sum, point) => sum + point.efficiency, 0) / sessionsCount)
+      : 0
   const hoveredSeriesDefinition = SERIES.find((series) => series.key === hoveredSeries)
   const seriesDescription = hoveredSeriesDefinition
     ? t(hoveredSeriesDefinition.descriptionKey)
@@ -260,13 +284,79 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const periodRequirementKey =
     period === 'year' ? 'chart.periodRequirements.year' : 'chart.periodRequirements.halfYear'
 
-  return (
-    <section className={styles.card}>
-      <div className={styles.header}>
-        <div>
-          <h2 className={styles.title}>{exercise?.name ?? slug}</h2>
-          <p className={styles.caption}>{t('chart.caption', { count: sessionsCount })}</p>
-        </div>
+  const handleWorkoutNameChange = (name: string) => {
+    setSelectedWorkoutName(name)
+    setSelectedPeriod(null)
+  }
+
+  const toggleWeekday = (weekday: Weekday) => {
+    setSelectedWeekdays((current) => {
+      const next = new Set(current)
+
+      if (next.has(weekday)) {
+        next.delete(weekday)
+      } else {
+        next.add(weekday)
+      }
+
+      return next
+    })
+    setSelectedPeriod(null)
+  }
+
+  const clearWeekdays = () => {
+    if (selectedWeekdays.size === 0) {
+      return
+    }
+
+    setSelectedWeekdays(new Set())
+    setSelectedPeriod(null)
+  }
+
+  const header = (
+    <div className={styles.header}>
+      <div>
+        <h2 className={styles.title}>{exercise?.name ?? slug}</h2>
+        <p className={styles.caption}>{t('chart.caption', { count: sessionsCount })}</p>
+      </div>
+
+      <div className={styles.controls}>
+        {workoutNames.length > 0 ? (
+          <label className={styles.filter}>
+            <span className={styles.filterLabel}>{t('chart.filters.workoutNameLabel')}</span>
+
+            <span className={styles.selectWrapper}>
+              <select
+                className={styles.select}
+                value={activeWorkoutName}
+                aria-label={t('chart.filters.workoutNameLabel')}
+                onChange={(event) => handleWorkoutNameChange(event.target.value)}
+              >
+                <option value="">{t('chart.filters.allWorkoutNames')}</option>
+                {workoutNames.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+
+              <span className={styles.chevron} aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width={14}
+                  height={14}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </span>
+          </label>
+        ) : null}
 
         <div className={styles.periods} role="group" aria-label={t('chart.periodLabel')}>
           {PERIODS.map((value) => (
@@ -284,6 +374,62 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
           ))}
         </div>
       </div>
+    </div>
+  )
+
+  const weekdayFilter = (
+    <div className={styles.weekdayFilters}>
+      <span className={styles.filterLabel}>{t('chart.filters.weekdaysLabel')}</span>
+
+      <div className={styles.weekdays} role="group" aria-label={t('chart.filters.weekdaysLabel')}>
+        <button
+          type="button"
+          className={`${styles.periodButton} ${
+            selectedWeekdays.size === 0 ? styles.periodButtonActive : ''
+          }`}
+          aria-pressed={selectedWeekdays.size === 0}
+          onClick={clearWeekdays}
+        >
+          {t('chart.filters.allWeekdays')}
+        </button>
+
+        {WEEKDAYS.map((weekday) => {
+          const isSelected = selectedWeekdays.has(weekday)
+          const fullLabel = t(`chart.filters.weekdayFull.${weekday}`)
+
+          return (
+            <button
+              key={weekday}
+              type="button"
+              className={`${styles.periodButton} ${isSelected ? styles.periodButtonActive : ''}`}
+              aria-label={fullLabel}
+              aria-pressed={isSelected}
+              title={fullLabel}
+              onClick={() => toggleWeekday(weekday)}
+            >
+              {t(`chart.filters.weekdayShort.${weekday}`)}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+
+  if (!hasEnoughSessions) {
+    return (
+      <section className={styles.card}>
+        {header}
+        {weekdayFilter}
+
+        <p className={styles.filteredEmpty}>{t('chart.filters.notEnoughForFilters')}</p>
+      </section>
+    )
+  }
+
+  return (
+    <section className={styles.card}>
+      {header}
+      {weekdayFilter}
 
       <div className={styles.metrics}>
         <div className={styles.metric}>

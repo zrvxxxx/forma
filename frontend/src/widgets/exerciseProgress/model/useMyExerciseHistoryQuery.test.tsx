@@ -60,6 +60,19 @@ describe('useMyExerciseHistoryQuery', () => {
     expect(result.current.data).toEqual([])
   })
 
+  it('fails the query when the request is unsuccessful', async () => {
+    getHistoryMock.mockResolvedValue({ success: false } as never)
+
+    const { result } = renderHook(() => useMyExerciseHistoryQuery('squat'), {
+      wrapper: makeWrapper(),
+    })
+
+    await waitFor(() => expect(result.current.isError).toBe(true))
+
+    expect(result.current.data).toBeUndefined()
+    expect(result.current.error).toBeInstanceOf(Error)
+  })
+
   it('does not request history without a selected slug', async () => {
     const { result } = renderHook(() => useMyExerciseHistoryQuery(''), {
       wrapper: makeWrapper(),

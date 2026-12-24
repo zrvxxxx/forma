@@ -12,6 +12,9 @@ import { PasswordService } from './password.service.js'
 
 @Injectable()
 export class AuthService {
+  private readonly DUMMY_HASH =
+    '$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHRzb21lc2FsdA$RdescudvJCsgt3ub+b+dWRWJTmaaJObG'
+
   constructor(
     private readonly users: UsersService,
     private readonly password: PasswordService,
@@ -39,6 +42,7 @@ export class AuthService {
   async login({ login, password }: Login) {
     const user = await this.users.findByName(login)
     if (!user) {
+      await this.password.verify(this.DUMMY_HASH, password)
       this.logger.warn({ reason: 'user_not_found', login }, 'Login failed')
       throw new InvalidCredentialsError()
     }

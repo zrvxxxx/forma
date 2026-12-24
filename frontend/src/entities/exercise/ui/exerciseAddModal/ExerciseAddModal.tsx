@@ -53,11 +53,12 @@ const ExerciseAddModal = ({
     const isValid = await trigger('name')
 
     if (isValid) {
+      const slug = getValues().name
+      const exerciseName = data?.find((exercise) => exercise.slug === slug)?.name ?? slug
+
       setExercise({
-        slug: getValues().name,
-        name: data?.find(
-          (exercise: { slug: string; name: string }) => exercise.slug === getValues().name,
-        ).name,
+        slug,
+        name: exerciseName,
         timeMode: getValues().timeMode,
       })
       onClose?.()

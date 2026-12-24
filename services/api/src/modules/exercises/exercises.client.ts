@@ -23,14 +23,7 @@ export class ExercisesClient {
     private readonly logger: PinoLogger,
   ) {}
 
-  async get(lang: 'en' | 'ru') {
-    const cachedValue = this.cache.get(CacheKeys.translations(lang))
-    if (cachedValue) {
-      return cachedValue as (ExerciseType & { name: string })[]
-    }
-
-    const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/translations?lang=${lang}`
-
+  private async get(url: string, { lang }: { lang: 'en' | 'ru' }, key: string) {
     try {
       const res = await fetch(url, {
         headers: {
@@ -58,9 +51,9 @@ export class ExercisesClient {
 
       const { data } = await res.json()
 
-      this.cache.set(CacheKeys.translations(lang), data, 60_000_000)
+      this.cache.set(key, data, 60_000_000)
 
-      return data as (ExerciseType & { name: string })[]
+      return data as ExerciseType[]
     } catch (err) {
       if (err instanceof HttpException) {
         throw err
@@ -94,8 +87,37 @@ export class ExercisesClient {
     }
   }
 
+  async getExercises(lang: 'en' | 'ru', include?: string) {
+    const cachedValue = this.cache.get(CacheKeys.exercises(lang, include))
+    if (cachedValue) {
+      return cachedValue as ExerciseType[]
+    }
+
+    const params = new URLSearchParams({ lang })
+    if (include) {
+      params.set('include', include)
+    }
+
+    const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/exercises?${params.toString()}`
+
+    return await this.get(url, { lang }, CacheKeys.exercises(lang, include))
+  }
+
+  async getExercise(lang: 'en' | 'ru', slug: string) {
+    const cachedValue = this.cache.get(CacheKeys.exercise(lang, slug))
+    if (cachedValue) {
+      return cachedValue as ExerciseType[]
+    }
+
+    const params = new URLSearchParams({ lang })
+
+    const url = `${this.config.getOrThrow('EXERCISE_LIBRARY_URL')}/api/v1/exercises/${slug}?${params.toString()}`
+
+    return await this.get(url, { lang }, CacheKeys.exercise(lang, slug))
+  }
+
   async getSlugs(): Promise<Set<string>> {
-    const exercises = (await this.get('en')) as { name: string; slug: string }[]
+    const exercises = (await this.getExercises('en')) as { name: string; slug: string }[]
 
     return new Set(exercises.map((e) => e.slug))
   }

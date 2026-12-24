@@ -26,3 +26,47 @@ export interface ExerciseBlockProps {
   addSet: (exerciseIndex: number) => void
   deleteExercise: (exerciseIndex: number) => void
 }
+
+export const MUSCLE_GROUPS = ['chest', 'back', 'shoulders', 'arms', 'core', 'legs'] as const
+
+export type MuscleGroup = (typeof MUSCLE_GROUPS)[number]
+
+export const MUSCLE_ROLES = ['agonist', 'synergist', 'stabilizer', 'antagonist'] as const
+
+export type MuscleRole = (typeof MUSCLE_ROLES)[number]
+
+export interface ExerciseLibrary {
+  slug: string
+  name: string
+}
+
+export interface ExerciseCardProps {
+  exercise: ExerciseLibrary
+}
+
+export interface ExerciseLibraryItem {
+  slug: string
+  name: string
+  group: MuscleGroup
+  role: MuscleRole
+}
+
+export interface ExerciseInfoMuscle {
+  muscle: string
+  name: string
+  group: MuscleGroup
+  role: MuscleRole
+}
+
+export interface ExerciseMuscle {
+  slug: string
+  name: string
+  group: MuscleGroup
+  role: MuscleRole
+}
+
+export interface ExerciseInfo extends ExerciseLibrary {
+  media: string | null
+  videoUrl: string | null
+  muscles: ExerciseInfoMuscle[]
+}

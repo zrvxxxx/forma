@@ -28,6 +28,24 @@ const HomeNavigation = () => {
         <span className={styles.label}>{t('newWorkout')}</span>
       </Link>
 
+      <Link href="/exercises" type="button" className={`spotlight-card ${styles.item}`}>
+        <span className={styles.icon} aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width={18}
+            height={18}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M6.5 8v8M17.5 8v8M4 10v4M20 10v4M6.5 12h11" />
+          </svg>
+        </span>
+        <span className={styles.label}>{t('exercises')}</span>
+      </Link>
+
       <Link
         href={{
           pathname: user ? '/workouts' : '/sign-in',

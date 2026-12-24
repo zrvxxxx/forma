@@ -83,4 +83,21 @@ describe('useDeleteWorkout', () => {
     expect(push).not.toHaveBeenCalled()
     expect(invalidateSpy).not.toHaveBeenCalled()
   })
+
+  it.each([
+    ['unknown code', { success: false, message: 'Server error', code: 'UNKNOWN', status: 500 }],
+    ['missing code', { success: false, message: 'Server error', status: 500 }],
+  ])('returns a generic error for an unsuccessful deletion with %s', async (_, response) => {
+    deleteWorkoutApiMock.mockResolvedValue(response as never)
+    const { wrapper } = makeWrapper()
+
+    const { result } = renderHook(() => useDeleteWorkout('workout-1'), { wrapper })
+
+    await act(async () => {
+      await expect(result.current.onClick()).rejects.toThrow('Server error')
+    })
+
+    expect(t).toHaveBeenCalledWith('SERVER_ERROR')
+    expect(push).not.toHaveBeenCalled()
+  })
 })

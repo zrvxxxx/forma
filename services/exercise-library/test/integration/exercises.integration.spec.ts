@@ -55,4 +55,35 @@ describe('Exercises integration', () => {
     expect(slugs).toContain('wide-pull-up');
     expect(slugs).toContain('military-push-up');
   });
+
+  it('returns muscle groups only when include=groups is requested', async () => {
+    const defaultRes = await agent
+      .get('/api/v1/exercises?lang=en')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(200);
+
+    expect(defaultRes.body.data[0]).not.toHaveProperty('group');
+
+    const res = await agent
+      .get('/api/v1/exercises?lang=ru&include=groups')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(200);
+
+    const squat = res.body.data.find(
+      (e: { slug: string }) => e.slug === 'squat',
+    );
+    expect(squat).toMatchObject({
+      slug: 'squat',
+      name: 'Приседания',
+      group: expect.any(String),
+      role: expect.any(String),
+    });
+  });
+
+  it('rejects an unsupported include value', async () => {
+    await agent
+      .get('/api/v1/exercises?include=unknown')
+      .set('x-secret-key', SECRET_SERVICE_KEY)
+      .expect(400);
+  });
 });

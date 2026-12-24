@@ -7,7 +7,7 @@ import type { Locale } from '@/shared/config/i18n/config'
 const getMyExercises = async (lang: Locale) => {
   const { success, data } = await exerciseApi.getMy(lang)
   if (!success) {
-    return undefined
+    throw new Error()
   }
 
   return data as { slug: string; name: string }[]

@@ -5,7 +5,7 @@ import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 
 import { AppModule } from '../../src/app.module.js';
 
-describe('Translations integration', () => {
+describe('Exercises translations integration', () => {
   let app: INestApplication;
   let agent: ReturnType<typeof supertest.agent>;
 
@@ -27,9 +27,9 @@ describe('Translations integration', () => {
     await app.close();
   });
 
-  it('GET /translations?lang=en returns exercises with English names', async () => {
+  it('GET /exercises?lang=en returns exercises with English names', async () => {
     const res = await agent
-      .get('/api/v1/translations?lang=en')
+      .get('/api/v1/exercises?lang=en')
       .set('x-secret-key', SECRET_SERVICE_KEY)
       .expect(200);
 
@@ -44,9 +44,9 @@ describe('Translations integration', () => {
     expect(exercise.name).toBe('Squat');
   });
 
-  it('GET /translations?lang=ru returns exercises with Russian names', async () => {
+  it('GET /exercises?lang=ru returns exercises with Russian names', async () => {
     const res = await agent
-      .get('/api/v1/translations?lang=ru')
+      .get('/api/v1/exercises?lang=ru')
       .set('x-secret-key', SECRET_SERVICE_KEY)
       .expect(200);
 
@@ -63,11 +63,11 @@ describe('Translations integration', () => {
 
   it('defaults lang to en when not provided', async () => {
     const resEn = await agent
-      .get('/api/v1/translations')
+      .get('/api/v1/exercises')
       .set('x-secret-key', SECRET_SERVICE_KEY)
       .expect(200);
     const resExplicit = await agent
-      .get('/api/v1/translations?lang=en')
+      .get('/api/v1/exercises?lang=en')
       .set('x-secret-key', SECRET_SERVICE_KEY)
       .expect(200);
 
@@ -81,14 +81,14 @@ describe('Translations integration', () => {
 
   it('rejects invalid lang', async () => {
     await agent
-      .get('/api/v1/translations?lang=fr')
+      .get('/api/v1/exercises?lang=fr')
       .set('x-secret-key', SECRET_SERVICE_KEY)
       .expect(400);
   });
 
   it('returns all expected exercises in English', async () => {
     const res = await agent
-      .get('/api/v1/translations?lang=en')
+      .get('/api/v1/exercises?lang=en')
       .set('x-secret-key', SECRET_SERVICE_KEY)
       .expect(200);
 

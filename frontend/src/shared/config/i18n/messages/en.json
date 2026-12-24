@@ -135,7 +135,8 @@
     "signIn": "Sign in",
     "signUp": "Sign up",
     "newWorkout": "New Workout",
-    "history": "History"
+    "history": "History",
+    "workout": "Workout"
   },
   "statistics": {
     "title": "Statistics",
@@ -185,6 +186,31 @@
       "loadingTitle": "Loading statistics",
       "loadingText": "Please wait while the exercise history is loading.",
       "caption": "{count, plural, one {# workout in history} other {# workouts in history}} · repetitions, average weight, efficiency and time dynamics",
+      "filters": {
+        "workoutNameLabel": "Workout name",
+        "allWorkoutNames": "All workouts",
+        "weekdaysLabel": "Days of week",
+        "allWeekdays": "All days",
+        "weekdayShort": {
+          "monday": "Mon",
+          "tuesday": "Tue",
+          "wednesday": "Wed",
+          "thursday": "Thu",
+          "friday": "Fri",
+          "saturday": "Sat",
+          "sunday": "Sun"
+        },
+        "weekdayFull": {
+          "monday": "Monday",
+          "tuesday": "Tuesday",
+          "wednesday": "Wednesday",
+          "thursday": "Thursday",
+          "friday": "Friday",
+          "saturday": "Saturday",
+          "sunday": "Sunday"
+        },
+        "notEnoughForFilters": "Fewer than 5 workout days match the selected filters. Change the filters or show all workouts and days."
+      },
       "metrics": {
         "sessions": "workouts",
         "bestWeight": "best average",
@@ -292,6 +318,7 @@
     },
     "homeNavigation": {
       "newWorkout": "NEW WORKOUT",
+      "exercises": "EXERCISES",
       "history": "HISTORY",
       "statistics": "STATISTICS",
       "settings": "SETTINGS"
@@ -370,7 +397,21 @@
       "dateInFuture": "Date cannot be in the future",
       "restPerSet": "Rest per set",
       "custom": "Custom",
-      "workoutName": "Name"
+      "workoutName": "Name",
+      "date": "Date",
+      "totalTime": "Total time",
+      "muscleLoad": "Muscle load",
+      "muscleLoadCaption": "Distribution of load across muscle groups based on completed exercises and their sets.",
+      "muscleLoadEmpty": "No muscle group data for the completed exercises.",
+      "muscleLoadValue": "Load",
+      "muscleGroups": {
+        "chest": "Chest",
+        "back": "Back",
+        "shoulders": "Shoulders",
+        "arms": "Arms",
+        "core": "Core",
+        "legs": "Legs"
+      }
     }
   }
 }

@@ -23,7 +23,56 @@ export class WorkoutsService {
     private readonly logger: PinoLogger,
   ) {}
 
-  async get(userId: string, data: GetWorkouts) {
+  async get(userId: string, workoutId: string, lang: 'ru' | 'en') {
+    const workout = await this.repository.get(userId, workoutId)
+    if (!workout) {
+      throw new NotFoundException('Такая тренировка отсутствует')
+    }
+
+    const exercises = await this.exercises.getExercises(lang, 'groups')
+
+    const newWorkout = {
+      ...workout,
+      exercises: workout.exercises.map((exercise) => {
+        if (exercise.restType === 'base') {
+          return {
+            id: exercise.id,
+            name: (
+              exercises.find((translation) => translation.slug === exercise.slug) as {
+                slug: string
+                name: string
+              }
+            ).name,
+            restTime: exercise.restTime,
+            restType: exercise.restType,
+            sets: exercise.sets,
+            groups: exercises
+              .filter((e) => exercise.slug === e.slug)
+              .map((e) => ({ group: e.group, role: e.role })),
+          }
+        }
+
+        return {
+          id: exercise.id,
+          name: (
+            exercises.find((translation) => translation.slug === exercise.slug) as {
+              slug: string
+              name: string
+            }
+          ).name,
+          restType: exercise.restType,
+          sets: exercise.sets,
+          groups: exercises
+            .filter((e) => exercise.slug === e.slug)
+            .map((e) => ({ group: e.group, role: e.role })),
+        }
+      }),
+    }
+
+    return newWorkout
+  }
+
+  async getAll(userId: string, data: GetWorkouts) {
     let cursor: null | { date: string; createdAt: string; id: string } = null
 
     if (data.cursor) {
@@ -34,7 +83,7 @@ export class WorkoutsService {
       }
     }
 
-    const workouts = await this.repository.get(userId, {
+    const workouts = await this.repository.getAll(userId, {
       limit: data.limit,
       cursor: cursor as { date: string; createdAt: string; id: string },
     })
@@ -42,7 +91,7 @@ export class WorkoutsService {
       throw new InternalServerErrorException()
     }
 
-    const exerciseTranslations = (await this.exercises.get(data.lang)) as {
+    const exerciseTranslations = (await this.exercises.getExercises(data.lang)) as {
       slug: string
       name: string
     }[]
@@ -116,6 +165,8 @@ export class WorkoutsService {
       date: session.date,
       restType: session.restType,
       restTime: session.restTime,
+      slug: session.slug,
+      name: session.name,
       sets: session.sets.map((set) => ({
         weight: set.weight,
         repetitions: set.repetitions ?? 0,
@@ -125,7 +176,7 @@ export class WorkoutsService {
   }
 
   async getUserExercises(userId: string, lang: 'en' | 'ru') {
-    const exerciseTranslations = (await this.exercises.get(lang)) as {
+    const exerciseTranslations = (await this.exercises.getExercises(lang)) as {
       slug: string
       name: string
     }[]

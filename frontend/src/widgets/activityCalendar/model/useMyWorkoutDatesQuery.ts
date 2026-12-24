@@ -5,7 +5,7 @@ import workoutApi from '@/entities/workout/api/workoutApi'
 const getMyWorkoutDates = async () => {
   const { success, data } = await workoutApi.getMyDates()
   if (!success) {
-    return undefined
+    throw new Error()
   }
 
   return data as { date: string }[] | []

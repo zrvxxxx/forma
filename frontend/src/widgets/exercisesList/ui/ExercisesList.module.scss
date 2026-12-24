@@ -1,0 +1,9 @@
+.list {
+  @include m.flex-column(flex-start, stretch, 10px);
+}
+
+.loading {
+  @include m.flex-column(center, center, 16px);
+
+  min-height: 40vh;
+}

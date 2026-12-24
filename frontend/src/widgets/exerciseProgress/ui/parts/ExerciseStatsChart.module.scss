@@ -21,6 +21,103 @@
   @include m.flex-between(flex-start, wrap, 12px);
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filterLabel {
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  white-space: nowrap;
+}
+
+.selectWrapper {
+  position: relative;
+
+  display: inline-flex;
+}
+
+.select {
+  max-width: 180px;
+  padding: 8px 32px 8px 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-pill;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+
+  font-size: v.$font-size-sm;
+
+  appearance: none;
+  cursor: pointer;
+
+  @include m.transition(border-color, box-shadow, background-color);
+
+  option {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    border-color: var(--color-accent);
+
+    box-shadow: v.$focus-ring;
+  }
+
+  @include m.hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+
+  color: var(--color-text-muted);
+
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.weekdayFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 14px;
+}
+
+.weekdays {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+
+  padding: 3px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+}
+
 .periods {
   display: inline-flex;
   gap: 2px;
@@ -195,6 +292,17 @@
   color: var(--color-text-muted);
 
   font-size: v.$font-size-sm;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.filteredEmpty {
+  max-width: 440px;
+  margin: 48px auto 36px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-base;
   line-height: 1.5;
   text-align: center;
 }

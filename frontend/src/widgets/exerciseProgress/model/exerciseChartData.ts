@@ -10,6 +10,7 @@ export interface ExerciseHistorySession {
   date: string
   restType: RestType
   restTime: number | null
+  name: string | null
   sets: ExerciseHistorySet[]
 }
 
@@ -38,6 +39,69 @@ export interface ExerciseChartData {
   points: ExerciseChartPoint[]
   hasWeight: boolean
   hasRepetitions: boolean
+}
+
+export type Weekday =
+  'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
+
+export const WEEKDAYS: Weekday[] = [
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+  'sunday',
+]
+
+const WEEKDAY_BY_INDEX: Weekday[] = [
+  'sunday',
+  'monday',
+  'tuesday',
+  'wednesday',
+  'thursday',
+  'friday',
+  'saturday',
+]
+
+export const getWeekdayFromIsoDate = (isoDate: string): Weekday => {
+  const [year, month, day] = isoDate.split('-').map(Number)
+
+  return WEEKDAY_BY_INDEX[new Date(Date.UTC(year, month - 1, day)).getUTCDay()]
+}
+
+export const getExerciseHistoryWorkoutNames = (sessions: ExerciseHistorySession[]): string[] => {
+  const names = new Set<string>()
+
+  for (const session of sessions) {
+    if (session.name) {
+      names.add(session.name)
+    }
+  }
+
+  return [...names].sort((first, second) => first.localeCompare(second))
+}
+
+export const filterExerciseHistoryByWorkoutName = (
+  sessions: ExerciseHistorySession[],
+  name: string | null,
+): ExerciseHistorySession[] => {
+  if (!name) {
+    return sessions
+  }
+
+  return sessions.filter((session) => session.name === name)
+}
+
+export const filterExerciseHistoryByWeekdays = (
+  sessions: ExerciseHistorySession[],
+  weekdays: ReadonlySet<Weekday>,
+): ExerciseHistorySession[] => {
+  if (weekdays.size === 0) {
+    return sessions
+  }
+
+  return sessions.filter((session) => weekdays.has(getWeekdayFromIsoDate(session.date)))
 }
 
 export const normalizeExerciseHistorySessions = (

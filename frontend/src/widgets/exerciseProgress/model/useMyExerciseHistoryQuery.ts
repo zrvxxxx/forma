@@ -7,7 +7,7 @@ import type { ExerciseHistorySession } from './exerciseChartData'
 const getMyExerciseHistory = async (exerciseSlug: string) => {
   const { success, data } = await exerciseApi.getHistory(exerciseSlug)
   if (!success) {
-    return undefined
+    throw new Error()
   }
 
   return data as ExerciseHistorySession[]

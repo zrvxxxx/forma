@@ -5,22 +5,25 @@ import type { Locale } from '@/shared/config/i18n/config'
 
 import exerciseApi from '../api/exerciseApi'
 
+import type { ExerciseLibrary } from './types'
+
 const getExercises = async (locale: Locale) => {
   const { success, data } = await exerciseApi.get(locale)
   if (!success) {
-    return null
+    throw new Error()
   }
 
-  return data
+  return data as ExerciseLibrary[]
 }
 
 const useExercisesQuery = () => {
   const locale = useLocale() as Locale
 
   return useQuery({
-    queryKey: ['exercises'],
+    queryKey: ['exercises', locale],
     queryFn: () => getExercises(locale),
-    staleTime: 60 * 60 * 1000,
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 5,
   })
 }
 

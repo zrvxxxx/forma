@@ -24,6 +24,11 @@ async function bootstrap() {
   app.useLogger(app.get(Logger))
   app.setGlobalPrefix('api/v1')
 
+  app.use((_req: any, res: any, next: any) => {
+    res.setHeader('Cache-Control', 'no-store')
+    next()
+  })
+
   const config = app.get(ConfigService)
   const redisClient = app.get(REDIS_CLIENT)
 
@@ -50,7 +55,7 @@ async function bootstrap() {
         httpOnly: true,
         maxAge: 1000 * 60 * 60 * 24,
         secure: config.get('NODE_ENV') === 'production',
-        sameSite: 'none',
+        sameSite: config.get('NODE_ENV') === 'production' ? 'none' : 'lax',
       },
     }),
   )

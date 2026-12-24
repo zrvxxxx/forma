@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest'
 
-import type { ExerciseHistorySession, NormalizedExerciseHistorySession } from './exerciseChartData'
-import { getExerciseChartData, normalizeExerciseHistorySessions } from './exerciseChartData'
+import type {
+  ExerciseHistorySession,
+  NormalizedExerciseHistorySession,
+  Weekday,
+} from './exerciseChartData'
+import {
+  filterExerciseHistoryByWeekdays,
+  filterExerciseHistoryByWorkoutName,
+  getExerciseChartData,
+  getExerciseHistoryWorkoutNames,
+  getWeekdayFromIsoDate,
+  normalizeExerciseHistorySessions,
+} from './exerciseChartData'
 
 const makeSet = (weight: number | null, repetitions: number, restTime: number | null = 60) => ({
   weight,
@@ -19,6 +30,80 @@ const makeSession = (
   ...overrides,
 })
 
+const makeHistorySession = (
+  name: string | null,
+  overrides: Partial<ExerciseHistorySession> = {},
+): ExerciseHistorySession => ({
+  date: '2026-01-01',
+  restType: 'base',
+  restTime: 60,
+  name,
+  sets: [],
+  ...overrides,
+})
+
+describe('getExerciseHistoryWorkoutNames', () => {
+  it('returns unique workout names sorted alphabetically and excludes missing names', () => {
+    const sessions = [
+      makeHistorySession('Push day'),
+      makeHistorySession(null),
+      makeHistorySession('Leg day'),
+      makeHistorySession('Push day'),
+    ]
+
+    expect(getExerciseHistoryWorkoutNames(sessions)).toEqual(['Leg day', 'Push day'])
+  })
+})
+
+describe('filterExerciseHistoryByWorkoutName', () => {
+  const sessions = [
+    makeHistorySession('Push day', { date: '2026-01-02' }),
+    makeHistorySession(null, { date: '2026-01-03' }),
+    makeHistorySession('Leg day', { date: '2026-01-01' }),
+  ]
+
+  it('returns all sessions when no workout name is selected', () => {
+    expect(filterExerciseHistoryByWorkoutName(sessions, '')).toBe(sessions)
+  })
+
+  it('returns only sessions with the selected workout name', () => {
+    expect(filterExerciseHistoryByWorkoutName(sessions, 'Push day')).toEqual([sessions[0]])
+  })
+})
+
+describe('getWeekdayFromIsoDate', () => {
+  it('determines the weekday from a calendar date in UTC', () => {
+    expect(getWeekdayFromIsoDate('2026-01-05')).toBe('monday')
+    expect(getWeekdayFromIsoDate('2026-01-04')).toBe('sunday')
+  })
+})
+
+describe('filterExerciseHistoryByWeekdays', () => {
+  const sessions = [
+    makeHistorySession('Leg day', { date: '2026-01-05' }),
+    makeHistorySession('Push day', { date: '2026-01-06' }),
+    makeHistorySession('Leg day', { date: '2026-01-12' }),
+  ]
+
+  it('returns all sessions when no weekdays are selected', () => {
+    expect(filterExerciseHistoryByWeekdays(sessions, new Set())).toBe(sessions)
+  })
+
+  it('returns sessions that fall on any selected weekday', () => {
+    const weekdays = new Set<Weekday>(['monday', 'tuesday'])
+
+    expect(filterExerciseHistoryByWeekdays(sessions, weekdays)).toEqual([
+      sessions[0],
+      sessions[1],
+      sessions[2],
+    ])
+    expect(filterExerciseHistoryByWeekdays(sessions, new Set<Weekday>(['monday']))).toEqual([
+      sessions[0],
+      sessions[2],
+    ])
+  })
+})
+
 describe('normalizeExerciseHistorySessions', () => {
   it('converts missing repetitions to zero and preserves other fields', () => {
     const sessions: ExerciseHistorySession[] = [
@@ -26,6 +111,7 @@ describe('normalizeExerciseHistorySessions', () => {
         date: '2026-02-01',
         restType: 'custom',
         restTime: null,
+        name: null,
         sets: [{ weight: null, repetitions: null, restTime: 20 }],
       },
     ]

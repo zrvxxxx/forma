@@ -82,7 +82,7 @@
 ## Аутентификация и сессия
 
 - Используется серверная сессия в Redis, а не JWT. Cookie: `connect.sid`.
-- Cookie: `httpOnly`, срок жизни 1 день, `sameSite: none`, `secure: true` в production.
+- Cookie: `httpOnly`, срок жизни 1 день, `sameSite: none` и `secure: true` в production; в development `sameSite: lax` и `secure: false`.
 - Защищённые маршруты требуют активную сессию; иначе `401`.
 - CSRF-токен возвращается в `data.csrfToken` ответов `POST /auth/register`, `POST /auth/login`, `GET /auth/me`.
 - Для небезопасных запросов, кроме логина и регистрации, нужен заголовок `x-csrf-token`.
@@ -102,6 +102,7 @@
 ## Ограничения запросов
 
 - Глобальный rate limit: 100 запросов за 60 секунд.
+- Отдельные лимиты аутентификации: `POST /auth/register` — 5 запросов за час, `POST /auth/login` — 10 запросов за 60 секунд.
 - Тело и query проходят проверку на null-байты и глубину вложенности до 32 уровней.
 - `x-request-id` принимается снаружи, иначе генерируется UUID; значение возвращается в ответе и передаётся в exercise-library.
 - CORS разрешает только origin из `FRONTEND_URL`, с credentials и заголовками `Content-Type`, `x-csrf-token`, `idempotency-key`.
@@ -147,7 +148,7 @@
 - `password`: 8–128 символов.
 - `confirmPassword` должен совпадать с `password`.
 
-Ошибки: `400` (валидация или отсутствует ключ идемпотентности), `409 USER_ALREADY_EXISTS`.
+Ошибки: `400` (валидация или отсутствует ключ идемпотентности), `409 USER_ALREADY_EXISTS`, `429 TOO_MANY_REQUESTS` (5 запросов в час).
 
 ### `POST /auth/login`
 
@@ -166,7 +167,7 @@
 
 Ответ совпадает по структуре с регистрацией: `data.user` и `data.csrfToken`.
 
-Валидация: `login` 1–50, `password` 1–128. Ошибка: `401 INVALID_CREDENTIALS`.
+Валидация: `login` 1–50, `password` 1–128. Ошибки: `401 INVALID_CREDENTIALS`, `429 TOO_MANY_REQUESTS` (10 запросов в минуту).
 
 ### `GET /auth/me`
 
@@ -264,6 +265,54 @@ Query:
 - Невалидный или подделанный курсор: `400 BAD_REQUEST`.
 - Сортировка: `performed_on DESC, created_at DESC, id DESC`.
 
+### `GET /workouts/:id`
+
+Детальная информация о тренировке пользователя.
+
+- Сессия: обязательна.
+- `id`: UUID; некорректный UUID → `400`.
+- Query `lang`: `en` | `ru`, по умолчанию `en`.
+- Статус: `200`.
+- Чужая или несуществующая тренировка: `404 NOT_FOUND`.
+
+```json
+{
+  "success": true,
+  "data": {
+    "name": "Leg day",
+    "review": "Felt strong",
+    "nextNote": "Add weight",
+    "date": "2026-09-12",
+    "exercises": [
+      {
+        "id": "5a1c...",
+        "name": "Squat",
+        "restType": "base",
+        "restTime": 180,
+        "sets": [
+          {
+            "id": "41de...",
+            "weight": 60,
+            "repetitions": 10,
+            "restTime": null
+          }
+        ],
+        "groups": [
+          { "group": "legs", "role": "agonist" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Особенности:
+
+- `name`, `review` и `nextNote` могут быть `null`.
+- `exercises` и их `sets` отсортированы по `position`; для `restType: "base"` возвращается `restTime` упражнения, для `custom` — время отдыха в подходах.
+- `groups` содержит группы мышц упражнения с ролью. На одну группу приходится одна запись; если у упражнения в этой группе есть несколько ролей, выбирается старшая роль (`agonist` → `synergist` → `stabilizer` → `antagonist`).
+- В `data` нет `id` тренировки, `slug` упражнений и `next_cursor`.
+
 ### `GET /workouts/dates`
 
 Уникальные даты тренировок пользователя, по убыванию.
@@ -283,12 +332,12 @@ Query:
 
 Нет пагинации, фильтра по датам и названий упражнений.
 
-### `GET /workouts/exercises?slug=`
+### `GET /workouts/exercises/:slug`
 
 История одного упражнения за последний год.
 
 - Сессия: обязательна.
-- Query `slug`: обязателен.
+- Path-параметр `slug`: обязателен.
 - Статус: `200`.
 
 ```json
@@ -297,6 +346,8 @@ Query:
   "data": [
     {
       "date": "2026-09-12",
+      "slug": "squat",
+      "name": "Leg day",
       "restType": "base",
       "restTime": 180,
       "sets": [
@@ -313,11 +364,13 @@ Query:
 
 Особенности:
 
+- Маршрут с query-параметром `GET /workouts/exercises?slug=` удалён; используется только path-параметр.
 - `slug` проверяется по английскому справочнику exercise-library. Неизвестный slug: `400 BAD_REQUEST`.
+- `name` — название тренировки (может быть `null`), используется для фильтра по названию на странице статистики.
 - Учитываются тренировки с `performed_on` от текущей даты минус 1 год до текущей даты включительно.
 - Сортировка: дата по убыванию, затем позиция упражнения в тренировке.
 - `repetitions: null` в БД превращается в `0` в ответе.
-- Это отдельный от `GET /workouts` формат: без `id`, названия упражнения и `next_cursor`.
+- Это отдельный от `GET /workouts` формат: без `id`, названия упражнения (оно берётся из справочника) и `next_cursor`.
 
 ### `POST /workouts`
 
@@ -410,15 +463,18 @@ Query:
 - Если `slug` отсутствует в exercise-library, соответствующий элемент массива может быть `null`.
 - Это не список всех доступных упражнений; полный справочник — `GET /exercises`.
 
-### `GET /exercises?lang=`
+### `GET /exercises?lang=&include=groups`
 
 Публичный справочник упражнений из exercise-library.
 
 - Сессия: не требуется.
 - Query `lang`: обязателен, `en` или `ru`.
+- Query `include`: необязателен; единственное допустимое значение — `groups`.
 - Статус: `200`.
-- Ошибка: `400`, если `lang` не передан или не равен `en` / `ru`.
+- Ошибка: `400`, если `lang` не передан или не равен `en` / `ru`, либо `include` имеет недопустимое значение.
 - Заголовок ответа: `Cache-Control: public, max-age=3600`.
+
+Без `include`:
 
 ```json
 {
@@ -429,11 +485,62 @@ Query:
 }
 ```
 
+С `include=groups`:
+
+```json
+{
+  "success": true,
+  "data": [
+    { "slug": "squat", "name": "Squat", "group": "legs", "role": "agonist" }
+  ]
+}
+```
+
 Особенности:
 
 - В отличие от `/workouts` и `/users/me/exercises`, у `lang` нет значения по умолчанию: без параметра вернётся `400`.
-- Ответ кэшируется в памяти процесса на 60 000 000 мс (около 16,7 часов).
+- С `include=groups` возвращается по одной записи на каждую группу мышц упражнения; при нескольких ролях в одной группе выбирается старшая роль (`agonist` → `synergist` → `stabilizer` → `antagonist`).
+- Ответ кэшируется в памяти процесса на 60 000 000 мс (около 16,7 часов); ключ кэша учитывает `lang` и `include`.
 - Ошибки exercise-library: `401/403` от внешнего сервиса → `500 INTERNAL_SERVER_ERROR` (ошибка конфигурации), прочие не-2xx и сетевые ошибки → `502 BAD_GATEWAY`, таймаут 5 секунд → `504 GATEWAY_TIMEOUT`.
+
+### `GET /exercises/:slug?lang=`
+
+Детальная информация об упражнении из exercise-library.
+
+- Сессия: не требуется.
+- `slug`: slug упражнения в path.
+- Query `lang`: обязателен, `en` или `ru`.
+- Статус: `200`.
+- Заголовок ответа: `Cache-Control: public, max-age=3600`.
+- Ошибка: `400`, если `lang` не передан или не равен `en` / `ru`.
+
+```json
+{
+  "success": true,
+  "data": {
+    "slug": "wide-pull-up",
+    "name": "Подтягивания широким хватом",
+    "media": "exercises/wide-pull-up/video-v1.mp4",
+    "videoUrl": "<MEDIA_URL>/exercises/wide-pull-up/video-v1.mp4",
+    "muscles": [
+      {
+        "muscle": "latissimus-dorsi",
+        "name": "Широчайшая мышца спины",
+        "group": "back",
+        "role": "agonist"
+      }
+    ]
+  }
+}
+```
+
+Особенности:
+
+- `media` — ключ первого объекта из `exercise_media` в порядке `sort_order`; если видео нет, `media` и `videoUrl` равны `null`.
+- `videoUrl` формируется exercise-library как `<MEDIA_URL>/<media>`.
+- `muscles` содержит локализованные названия мышц, группу и роль (`agonist`, `synergist`, `stabilizer`, `antagonist`).
+- Ответ кэшируется в памяти процесса API на 60 000 000 мс (около 16,7 часов); ключ кэша учитывает `lang` и `slug`.
+- Неизвестный `slug` в exercise-library возвращает `404`; основной API из-за общей обработки не-2xx ответов внешнего сервиса преобразует его в `502 BAD_GATEWAY`. `401/403` от exercise-library → `500 INTERNAL_SERVER_ERROR`, таймаут 5 секунд → `504 GATEWAY_TIMEOUT`.
 
 ### `GET /health`
 
@@ -467,4 +574,5 @@ Query:
 - `EXERCISE_LIBRARY_URL` — базовый URL exercise-library без `/api/v1`;
 - `FRONTEND_URL` — единственный разрешённый CORS origin;
 - `POSTGRES_URL` — `postgres://` или `postgresql://`, `REDIS_URL` — `redis://` или `rediss://`;
-- `GLITCHTIP_DSN` и `APP_VERSION` необязательны, читаются Sentry напрямую и не входят в Zod-схему `validateEnv`.
+- `GLITCHTIP_DSN` и `APP_VERSION` необязательны, читаются Sentry напрямую и не входят в Zod-схему `validateEnv`;
+- exercise-library обязателен `MEDIA_URL` — базовый URL медиа без завершающего `/`, к которому добавляется ключ объекта видео.

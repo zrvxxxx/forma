@@ -135,7 +135,8 @@
     "signIn": "Вход",
     "signUp": "Регистрация",
     "newWorkout": "Новая тренировка",
-    "history": "История"
+    "history": "История",
+    "workout": "Тренировка"
   },
   "statistics": {
     "title": "Статистика",
@@ -185,6 +186,31 @@
       "loadingTitle": "Загрузка статистики",
       "loadingText": "Подождите, загружаем историю упражнения.",
       "caption": "{count, plural, one {# тренировка} few {# тренировки} many {# тренировок} other {# тренировок}} в истории · динамика повторений, среднего веса, КПД и времени",
+      "filters": {
+        "workoutNameLabel": "Название тренировки",
+        "allWorkoutNames": "Все тренировки",
+        "weekdaysLabel": "Дни недели",
+        "allWeekdays": "Все дни",
+        "weekdayShort": {
+          "monday": "Пн",
+          "tuesday": "Вт",
+          "wednesday": "Ср",
+          "thursday": "Чт",
+          "friday": "Пт",
+          "saturday": "Сб",
+          "sunday": "Вс"
+        },
+        "weekdayFull": {
+          "monday": "Понедельник",
+          "tuesday": "Вторник",
+          "wednesday": "Среда",
+          "thursday": "Четверг",
+          "friday": "Пятница",
+          "saturday": "Суббота",
+          "sunday": "Воскресенье"
+        },
+        "notEnoughForFilters": "Под выбранные фильтры попадает меньше 5 тренировочных дней. Измените фильтры или покажите все тренировки и дни."
+      },
       "metrics": {
         "sessions": "тренировок",
         "bestWeight": "лучший средний",
@@ -292,6 +318,7 @@
     },
     "homeNavigation": {
       "newWorkout": "НОВАЯ ТРЕНИРОВКА",
+      "exercises": "УПРАЖНЕНИЯ",
       "history": "ИСТОРИЯ",
       "statistics": "СТАТИСТИКА",
       "settings": "НАСТРОЙКИ"
@@ -370,7 +397,21 @@
       "dateInFuture": "Дата не может быть в будущем",
       "restPerSet": "Отдых на подход",
       "custom": "Пользовательский",
-      "workoutName": "Название"
+      "workoutName": "Название",
+      "date": "Дата",
+      "totalTime": "Затраченное время",
+      "muscleLoad": "Нагрузка на мышцы",
+      "muscleLoadCaption": "Распределение нагрузки по группам мышц с учётом выполненных упражнений и подходов.",
+      "muscleLoadEmpty": "Нет данных о группах мышц для выполненных упражнений.",
+      "muscleLoadValue": "Нагрузка",
+      "muscleGroups": {
+        "chest": "Грудь",
+        "back": "Спина",
+        "shoulders": "Плечи",
+        "arms": "Руки",
+        "core": "Кор",
+        "legs": "Ноги"
+      }
     }
   }
 }

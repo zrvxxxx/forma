@@ -265,6 +265,47 @@ describe('Workouts integration', () => {
     })
   })
 
+  it('gets a workout by id with translated exercises and groups', async () => {
+    await createWorkout(
+      workoutBody({ name: 'Leg day', review: 'Felt strong', nextNote: 'Add weight' }),
+    ).expect(201)
+
+    const list = await agent.get('/api/v1/workouts').expect(200)
+    const workoutId = list.body.data.workouts[0].id as string
+
+    const res = await agent.get(`/api/v1/workouts/${workoutId}?lang=en`).expect(200)
+
+    expect(res.body.success).toBe(true)
+    expect(res.body.data).toMatchObject({
+      name: 'Leg day',
+      review: 'Felt strong',
+      nextNote: 'Add weight',
+      date: '2026-09-12',
+    })
+
+    const exercise = res.body.data.exercises[0]
+    expect(exercise).toMatchObject({
+      id: expect.any(String),
+      name: 'Squat',
+      restType: 'base',
+      restTime: 180,
+      sets: [{ id: expect.any(String), weight: 60, repetitions: 10, restTime: null }],
+    })
+    expect(exercise.groups.length).toBeGreaterThan(0)
+    expect(exercise.groups).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          group: expect.any(String),
+          role: expect.any(String),
+        }),
+      ]),
+    )
+  })
+
+  it('returns 404 when the requested workout does not exist', async () => {
+    await agent.get('/api/v1/workouts/00000000-0000-4000-8000-000000000000').expect(404)
+  })
+
   it('returns the workout dates', async () => {
     await createWorkout(workoutBody()).expect(201)
 
@@ -275,14 +316,16 @@ describe('Workouts integration', () => {
   })
 
   it('returns the history of one exercise', async () => {
-    await createWorkout(workoutBody()).expect(201)
+    await createWorkout(workoutBody({ name: 'Leg day' })).expect(201)
 
-    const res = await agent.get('/api/v1/workouts/exercises?slug=squat').expect(200)
+    const res = await agent.get('/api/v1/workouts/exercises/squat').expect(200)
 
     expect(res.body.success).toBe(true)
     expect(res.body.data).toEqual([
       {
         date: '2026-09-12',
+        slug: 'squat',
+        name: 'Leg day',
         restType: 'base',
         restTime: 180,
         sets: [{ weight: 60, repetitions: 10, restTime: null }],
@@ -291,7 +334,7 @@ describe('Workouts integration', () => {
   })
 
   it('rejects a history request for an unknown exercise', async () => {
-    await agent.get('/api/v1/workouts/exercises?slug=unknown').expect(400)
+    await agent.get('/api/v1/workouts/exercises/unknown').expect(400)
   })
 
   it('returns exercises used by the user', async () => {

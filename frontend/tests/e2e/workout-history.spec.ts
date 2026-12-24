@@ -49,26 +49,61 @@ test('groups workouts by month and shows their names', async ({ page }) => {
   await expect(page.getByText('Pull day')).toBeVisible()
 })
 
-test('opens and closes the workout details modal', async ({ page }) => {
-  mockWorkoutPages(page, [{ workouts: [workout()] }])
+test('navigates to the workout details page from a card', async ({ page }) => {
+  const workoutId = '11111111-1111-4111-8111-111111111111'
+  mockWorkoutPages(page, [{ workouts: [workout({ id: workoutId })] }])
+
+  await page.route(new RegExp(`/api/v1/workouts/${workoutId}(?:\\?.*)?$`), (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        success: true,
+        data: {
+          name: 'Leg day',
+          date: '2026-09-12',
+          review: 'Felt strong',
+          nextNote: 'Add weight',
+          exercises: [
+            {
+              id: 'e-1',
+              name: 'Squat',
+              restType: 'base',
+              restTime: 180,
+              groups: [
+                { group: 'legs', role: 'agonist' },
+                { group: 'core', role: 'stabilizer' },
+              ],
+              sets: [{ id: 's-1', weight: 60, repetitions: 10, restTime: null }],
+            },
+            {
+              id: 'e-2',
+              name: 'Wide pull-up',
+              restType: 'custom',
+              groups: [
+                { group: 'back', role: 'agonist' },
+                { group: 'arms', role: 'synergist' },
+              ],
+              sets: [{ id: 's-2', weight: null, repetitions: 8, restTime: 120 }],
+            },
+          ],
+        },
+      }),
+    }),
+  )
 
   await page.goto('/workouts')
-  await page.getByRole('button', { name: /Leg day/ }).click()
+  await page.getByRole('link', { name: /Leg day/ }).click()
 
-  const dialog = page.getByRole('dialog')
-
-  await expect(dialog).toBeVisible()
-  await expect(dialog.getByText('Squat')).toBeVisible()
-  await expect(dialog.getByText('Set 1')).toBeVisible()
-  await expect(dialog.getByText('60 kg')).toBeVisible()
-  await expect(dialog.getByText('Next Session')).toBeVisible()
-  await expect(dialog.getByText('Add weight')).toBeVisible()
-  await expect(dialog.getByText('Review')).toBeVisible()
-  await expect(dialog.getByText('Felt strong')).toBeVisible()
-
-  await dialog.getByRole('button', { name: 'Close' }).click()
-
-  await expect(dialog).not.toBeVisible()
+  await expect(page).toHaveURL(`/workouts/${workoutId}`)
+  await expect(page.getByRole('heading', { level: 1, name: 'Leg day' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 3, name: 'Squat' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 3, name: 'Wide pull-up' })).toBeVisible()
+  await expect(page.getByText('05 min 00 sec')).toBeVisible()
+  await expect(page.getByText('Next Session')).toBeVisible()
+  await expect(page.getByText('Add weight')).toBeVisible()
+  await expect(page.getByText('Review')).toBeVisible()
+  await expect(page.getByText('Felt strong')).toBeVisible()
 })
 
 test('loads the next page when the cursor is present', async ({ page }) => {
