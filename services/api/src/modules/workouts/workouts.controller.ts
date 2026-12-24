@@ -71,8 +71,8 @@ export class WorkoutsController {
   @Get(':id')
   async get(
     @Param('id', ParseUUIDPipe) id: string,
-    @Query() query: GetWorkouts, 
-    @Session() session: Record<string, string>
+    @Query() query: GetWorkouts,
+    @Session() session: Record<string, string>,
   ) {
     const userId = session.userId
 

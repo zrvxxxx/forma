@@ -19,9 +19,9 @@ export class ExercisesService {
   }
 
   async getInfo(lang: 'ru' | 'en', slug: string) {
-    const isSlugExists = await this.repository.existsBySlug(slug)
+    const isSlugExists = await this.repository.existsBySlug(slug);
     if (!isSlugExists) {
-      throw new NotFoundException('такого упржанения несуществует')
+      throw new NotFoundException('такого упржанения несуществует');
     }
 
     const exercise = await this.repository.getInfo(lang, slug);

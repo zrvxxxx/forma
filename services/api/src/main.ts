@@ -50,7 +50,7 @@ async function bootstrap() {
         httpOnly: true,
         maxAge: 1000 * 60 * 60 * 24,
         secure: config.get('NODE_ENV') === 'production',
-        sameSite: (config.get('NODE_ENV') === 'production') ? 'none' : 'lax',
+        sameSite: config.get('NODE_ENV') === 'production' ? 'none' : 'lax',
       },
     }),
   )
