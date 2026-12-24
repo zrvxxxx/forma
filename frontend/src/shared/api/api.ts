@@ -22,6 +22,7 @@ const api = async (path: string, options?: RequestInit, timeout = 10000) => {
     headers,
     signal: AbortSignal.timeout(timeout),
     credentials: 'include',
+    cache: 'no-store'
   }
 
   if (isMutating) {

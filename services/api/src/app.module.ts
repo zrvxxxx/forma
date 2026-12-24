@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
-import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core'
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR, APP_PIPE } from '@nestjs/core'
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
 import { ClsModule } from 'nestjs-cls'
 import { LoggerModule } from 'nestjs-pino'
@@ -11,6 +11,7 @@ import { RejectNullBytesPipe } from '#pipes/reject-null-bytes.js'
 import { CommonModule } from './common/common.module.js'
 import { validateEnv } from './common/config/env.js'
 import { AllExceptionsFilter } from './common/filters/all-exceptions.js'
+import { HttpCacheInterceptor } from './common/interceptors/http-cache.js'
 import { resolveReqId } from './common/utils/request-id.js'
 import { CacheModule } from './core/cache/cache.module.js'
 import { CoreModule } from './core/core.module.js'
@@ -65,6 +66,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js'
     { provide: APP_PIPE, useClass: ZodValidationPipe },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_INTERCEPTOR, useClass: HttpCacheInterceptor },
   ],
 })
 export class AppModule {}

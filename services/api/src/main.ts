@@ -24,6 +24,11 @@ async function bootstrap() {
   app.useLogger(app.get(Logger))
   app.setGlobalPrefix('api/v1')
 
+  app.use((_req: any, res: any, next: any) => {
+    res.setHeader('Cache-Control', 'no-store')
+    next()
+  })
+
   const config = app.get(ConfigService)
   const redisClient = app.get(REDIS_CLIENT)
 
