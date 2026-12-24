@@ -10,7 +10,7 @@ import type { Locale } from '@/shared/config/i18n/config'
 const getWorkout = async (id: string, locale: Locale) => {
   const { success, data } = await workoutApi.get(id, locale)
   if (!success) {
-    return undefined
+    throw new Error()
   }
 
   return data as WorkoutDetails

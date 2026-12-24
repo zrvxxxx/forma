@@ -10,7 +10,7 @@ import type { ExerciseLibraryItem } from './types'
 const getExercisesWithGroups = async (locale: Locale) => {
   const { success, data } = await exerciseApi.get(locale, ['groups'])
   if (!success) {
-    return null
+    throw new Error()
   }
 
   return data as ExerciseLibraryItem[]

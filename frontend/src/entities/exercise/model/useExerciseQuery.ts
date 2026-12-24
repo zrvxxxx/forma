@@ -11,7 +11,7 @@ import type { ExerciseInfo } from './types'
 const getExercise = async (locale: Locale, slug: string) => {
   const { success, data } = await exerciseApi.getExercise(locale, slug)
   if (!success) {
-    return undefined
+    throw new Error()
   }
 
   return data as ExerciseInfo
@@ -27,6 +27,7 @@ const useExerciseQuery = () => {
     enabled: Boolean(slug),
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 5,
+    retry: 3,
   })
 }
 

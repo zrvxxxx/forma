@@ -10,7 +10,7 @@ import type { ExerciseLibrary } from './types'
 const getExercises = async (locale: Locale) => {
   const { success, data } = await exerciseApi.get(locale)
   if (!success) {
-    return null
+    throw new Error()
   }
 
   return data as ExerciseLibrary[]
