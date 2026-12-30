@@ -39,6 +39,7 @@ vi.mock('next-intl', () => ({
         searchExercises: 'Search exercises',
         clearSearch: 'Clear search',
         noSearchResults: 'Nothing found',
+        loading: 'Loading',
         newWorkout: 'NEW WORKOUT',
         history: 'HISTORY',
         settings: 'SETTINGS',

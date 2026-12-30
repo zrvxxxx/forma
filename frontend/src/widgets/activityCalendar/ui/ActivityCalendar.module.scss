@@ -175,29 +175,59 @@
   }
 }
 
-.loading {
-  @include m.flex-column(center, center, 12px);
-
-  min-height: 220px;
-  margin-top: 22px;
-  padding: 24px;
-
-  border-top: 1px solid var(--color-border);
-
-  text-align: center;
-}
-
-.loadingText {
-  max-width: 320px;
-
-  color: var(--color-text-muted);
-
-  font-size: v.$font-size-sm;
-  line-height: 1.6;
-}
-
 @include bp.respond-to('sm') {
   .metricValue {
     font-size: m.rem(24);
   }
+}
+
+.skeletonHeading {
+  @include m.flex-column(flex-start, stretch, 8px);
+
+  min-width: 0;
+}
+
+.skeletonTitle {
+  width: 160px;
+  height: 24px;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonCaption {
+  width: min(240px, 60vw);
+  height: 12px;
+}
+
+.skeletonStreak {
+  width: 118px;
+  height: 32px;
+
+  border-radius: v.$radius-pill;
+}
+
+.skeletonYears {
+  width: 140px;
+  height: 36px;
+  margin-top: 16px;
+
+  border-radius: v.$radius-pill;
+}
+
+.skeletonMetricValue {
+  width: 48px;
+  height: 24px;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonMetricLabel {
+  width: 80%;
+  height: 12px;
+}
+
+.skeletonCalendar {
+  width: 100%;
+  max-width: 720px;
+  height: 148px;
+
+  border-radius: v.$radius-lg;
 }

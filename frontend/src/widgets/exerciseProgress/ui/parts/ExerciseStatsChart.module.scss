@@ -367,3 +367,57 @@
     font-size: m.rem(16);
   }
 }
+
+.skeletonHeading {
+  @include m.flex-column(flex-start, stretch, 8px);
+
+  min-width: 0;
+}
+
+.skeletonTitle {
+  width: 180px;
+  height: 24px;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonCaption {
+  width: min(300px, 65vw);
+  height: 12px;
+}
+
+.skeletonMetricValue {
+  width: 64px;
+  height: 18px;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonMetricLabel {
+  width: 75%;
+  height: 12px;
+}
+
+.skeletonChart {
+  width: 100%;
+  height: 300px;
+  margin-top: 18px;
+
+  border-radius: v.$radius-lg;
+
+  @include bp.respond-to('md') {
+    height: 360px;
+  }
+}
+
+.skeletonLegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+
+  margin-top: 12px;
+}
+
+.skeletonLegendItem {
+  width: 72px;
+  height: 12px;
+}

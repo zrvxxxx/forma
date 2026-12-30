@@ -17,6 +17,9 @@
 
   --color-error: #ef4444;
   --color-success: #22c55e;
+
+  --color-skeleton: rgba(245, 245, 245, 0.08);
+  --color-skeleton-highlight: rgba(245, 245, 245, 0.18);
 }
 
 [data-theme='light'] {
@@ -38,4 +41,7 @@
 
   --color-error: #dc2626;
   --color-success: #16a34a;
+
+  --color-skeleton: rgba(17, 17, 17, 0.08);
+  --color-skeleton-highlight: rgba(17, 17, 17, 0.18);
 }

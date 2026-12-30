@@ -32,21 +32,26 @@ const mockQuery = (data: ExerciseLibrary[] | null | undefined, isPending = false
 }
 
 describe('ExercisesPage', () => {
-  it('renders the title and loading state while exercises are loading', () => {
+  it('renders the title and loading state while exercises are loading', async () => {
     mockQuery(undefined, true)
 
     render(<ExercisesPage />)
 
     expect(screen.getByRole('heading', { level: 1, name: 'Exercises' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/')
-    expect(screen.getByRole('status', { name: 'Exercises' })).toBeInTheDocument()
+
+    const status = await screen.findByRole('status', { name: 'Loading' })
+    expect(status).toBeInTheDocument()
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
     expect(screen.queryByRole('list')).not.toBeInTheDocument()
   })
 
-  it('renders all exercises as links to their individual pages', () => {
+  it('renders all exercises as links to their individual pages', async () => {
     mockQuery(exercises)
 
     render(<ExercisesPage />)
+
+    await screen.findByRole('link', { name: 'Приседания' })
 
     const items = screen.getAllByRole('listitem')
     expect(items.map((item) => item.textContent)).toEqual(['Приседания', 'Жим лёжа', 'Планка'])
@@ -61,12 +66,12 @@ describe('ExercisesPage', () => {
     expect(screen.getByRole('link', { name: 'Планка' })).toHaveAttribute('href', '/exercises/plank')
   })
 
-  it('filters exercises by name', () => {
+  it('filters exercises by name', async () => {
     mockQuery(exercises)
 
     render(<ExercisesPage />)
 
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Search exercises' }), {
       target: { value: 'план' },
     })
 
@@ -75,12 +80,12 @@ describe('ExercisesPage', () => {
     expect(screen.queryByRole('link', { name: 'Жим лёжа' })).not.toBeInTheDocument()
   })
 
-  it('matches exercises without requiring the letter yo', () => {
+  it('matches exercises without requiring the letter yo', async () => {
     mockQuery(exercises)
 
     render(<ExercisesPage />)
 
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Search exercises' }), {
       target: { value: 'жим лежа' },
     })
 
@@ -88,12 +93,12 @@ describe('ExercisesPage', () => {
     expect(screen.queryByRole('link', { name: 'Приседания' })).not.toBeInTheDocument()
   })
 
-  it('shows a no results state when nothing matches the search', () => {
+  it('shows a no results state when nothing matches the search', async () => {
     mockQuery(exercises)
 
     render(<ExercisesPage />)
 
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Search exercises' }), {
       target: { value: 'тяга' },
     })
 
@@ -101,12 +106,12 @@ describe('ExercisesPage', () => {
     expect(screen.queryByRole('list')).not.toBeInTheDocument()
   })
 
-  it('renders an empty state when there are no exercises', () => {
+  it('renders an empty state when there are no exercises', async () => {
     mockQuery(null)
 
     render(<ExercisesPage />)
 
-    expect(screen.getByText('Create your first exercise')).toBeInTheDocument()
+    expect(await screen.findByText('Create your first exercise')).toBeInTheDocument()
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
     expect(screen.queryByRole('list')).not.toBeInTheDocument()
   })

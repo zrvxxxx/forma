@@ -5,11 +5,10 @@ import { useTheme } from 'next-themes'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityCalendar as ActivityCalendarLib } from 'react-activity-calendar'
 
-import { LoadingSpinner } from '@/shared/ui'
-
 import useMyWorkoutDatesQuery from '../model/useMyWorkoutDatesQuery'
 
 import styles from './ActivityCalendar.module.scss'
+import ActivityCalendarSkeleton from './ActivityCalendar.skeleton'
 
 const DARK_THEME = ['#1b1b1b', '#8b5cf6']
 const LIGHT_THEME = ['#ebedf0', '#8b5cf6']
@@ -111,16 +110,7 @@ const ActivityCalendar = () => {
   )
 
   if (isPending) {
-    return (
-      <section className={styles.card}>
-        {header}
-
-        <div className={styles.loading} role="status" aria-live="polite">
-          <LoadingSpinner size={32} />
-          <p className={styles.loadingText}>{t('activity.loadingText')}</p>
-        </div>
-      </section>
-    )
+    return <ActivityCalendarSkeleton label={t('activity.loadingText')} />
   }
 
   if (!data) {

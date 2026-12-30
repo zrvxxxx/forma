@@ -10,6 +10,7 @@ import WorkoutInfoPage from './WorkoutInfoPage'
 const translations: Record<string, Record<string, string>> = {
   common: {
     back: 'Back',
+    loading: 'Loading',
   },
   pages: {
     workout: 'Workout',
@@ -90,15 +91,27 @@ const workout: WorkoutDetails = {
   ],
 }
 
-const mockQuery = (data: WorkoutDetails | undefined) => {
+const mockQuery = (data: WorkoutDetails | undefined, isPending = false) => {
   useWorkoutQueryMock.mockReturnValue({
     data,
+    isPending,
   } as unknown as ReturnType<typeof useWorkoutQuery>)
 }
 
 describe('WorkoutInfoPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  it('renders a skeleton while the workout is pending', () => {
+    mockQuery(undefined, true)
+
+    render(<WorkoutInfoPage id="workout-1" />)
+
+    const status = screen.getByRole('status', { name: 'Loading' })
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 1 })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Delete/ })).not.toBeInTheDocument()
   })
 
   it('renders nothing while the workout is unavailable', () => {
@@ -109,7 +122,7 @@ describe('WorkoutInfoPage', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('renders workout totals, exercises, sets, notes and delete action', () => {
+  it('renders workout totals, exercises, sets, notes and delete action', async () => {
     mockQuery(workout)
 
     render(<WorkoutInfoPage id="workout-1" />)
@@ -125,7 +138,7 @@ describe('WorkoutInfoPage', () => {
     expect(within(overview).getByText('Exercises').nextElementSibling).toHaveTextContent('2')
     expect(within(overview).getByText('Sets').nextElementSibling).toHaveTextContent('4')
 
-    expect(screen.getByTestId('muscle-chart')).toHaveTextContent('2')
+    expect(await screen.findByTestId('muscle-chart')).toHaveTextContent('2')
     expect(screen.getByRole('heading', { level: 3, name: 'Squat' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 3, name: 'Push-up' })).toBeInTheDocument()
     expect(screen.getByText('03 min 00 sec')).toBeInTheDocument()
@@ -144,7 +157,7 @@ describe('WorkoutInfoPage', () => {
     expect(screen.getByRole('button', { name: 'Delete workout-1' })).toBeInTheDocument()
   })
 
-  it('renders a fallback title and omits empty notes and optional details', () => {
+  it('renders a fallback title and omits empty notes and optional details', async () => {
     mockQuery({
       name: null,
       date: 'unknown-date',
@@ -162,6 +175,8 @@ describe('WorkoutInfoPage', () => {
     })
 
     render(<WorkoutInfoPage id="workout-2" />)
+
+    await screen.findByTestId('muscle-chart')
 
     expect(screen.getByRole('heading', { level: 1, name: 'Workout' })).toBeInTheDocument()
     expect(screen.getByText('unknown-date')).toBeInTheDocument()

@@ -9,6 +9,7 @@ import { Empty } from '@/shared/ui'
 import useWorkoutsQuery from '../model/useWorkoutsQuery'
 
 import styles from './WorkoutHistory.module.scss'
+import WorkoutHistorySkeleton from './WorkoutHistory.skeleton'
 
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 
@@ -30,10 +31,11 @@ const formatMonth = (monthKey: string, locale: string) => {
 
 const WorkoutHistory = () => {
   const t = useTranslations('widgets.workoutHistory')
+  const commonT = useTranslations('common')
   const locale = useLocale()
   const loaderRef = useRef(null)
 
-  const { data, fetchNextPage, hasNextPage } = useWorkoutsQuery()
+  const { data, fetchNextPage, hasNextPage, isPending, isFetchingNextPage } = useWorkoutsQuery()
 
   const renderWorkouts = () => {
     const workouts = data?.flat()
@@ -92,6 +94,10 @@ const WorkoutHistory = () => {
     return () => observer.disconnect()
   }, [fetchNextPage, hasNextPage])
 
+  if (isPending) {
+    return <WorkoutHistorySkeleton label={commonT('loading')} />
+  }
+
   return (
     <>
       {data?.flat().length === 0 ? (
@@ -101,6 +107,18 @@ const WorkoutHistory = () => {
       ) : null}
 
       {renderWorkouts()}
+
+      {isFetchingNextPage ? (
+        <div
+          className={styles.skeletonNextPage}
+          role="status"
+          aria-label={commonT('loading')}
+          aria-live="polite"
+        >
+          <span className={`skeleton ${styles.skeletonCard}`} />
+          <span className={`skeleton ${styles.skeletonCard}`} />
+        </div>
+      ) : null}
 
       <div ref={loaderRef} />
     </>

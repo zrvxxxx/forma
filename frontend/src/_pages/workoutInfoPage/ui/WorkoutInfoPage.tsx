@@ -1,6 +1,8 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useLocale, useTranslations } from 'next-intl'
+import { Suspense } from 'react'
 
 import type { WorkoutDetailsExercise } from '@/entities/workout/model/types'
 import DeleteWorkout from '@/features/deleteWorkout'
@@ -9,8 +11,11 @@ import { Container, Header } from '@/shared/ui'
 
 import useWorkoutQuery from '../model/useWorkoutQuery'
 
-import MuscleGroupChart from './parts/MuscleGroupChart'
+import MuscleGroupChartSkeleton from './parts/MuscleGroupChart.skeleton'
 import styles from './WorkoutInfoPage.module.scss'
+import WorkoutInfoPageSkeleton from './WorkoutInfoPage.skeleton'
+
+const MuscleGroupChart = dynamic(() => import('./parts/MuscleGroupChart'))
 
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 
@@ -42,9 +47,14 @@ const getExerciseRestSeconds = (exercise: WorkoutDetailsExercise) => {
 const WorkoutInfoPage = ({ id }: { id: string }) => {
   const t = useTranslations('entities.workout')
   const pageT = useTranslations('pages')
+  const commonT = useTranslations('common')
   const locale = useLocale()
 
-  const { data: workout } = useWorkoutQuery()
+  const { data: workout, isPending } = useWorkoutQuery()
+
+  if (isPending) {
+    return <WorkoutInfoPageSkeleton label={commonT('loading')} />
+  }
 
   if (!workout) {
     return null
@@ -104,7 +114,9 @@ const WorkoutInfoPage = ({ id }: { id: string }) => {
             </dl>
           </section>
 
-          <MuscleGroupChart exercises={workout.exercises} />
+          <Suspense fallback={<MuscleGroupChartSkeleton label={commonT('loading')} />}>
+            <MuscleGroupChart exercises={workout.exercises} />
+          </Suspense>
 
           <div className={styles.layout}>
             <section aria-labelledby="workout-exercises-title">

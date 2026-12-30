@@ -71,13 +71,14 @@ describe('ActivityCalendar', () => {
     useMyWorkoutDatesQueryMock.mockReturnValue({ data: dates, isPending: false } as never)
   })
 
-  it('shows a loading placeholder while activity is pending', () => {
+  it('shows a skeleton while activity is pending', () => {
     useMyWorkoutDatesQueryMock.mockReturnValue({ data: undefined, isPending: true } as never)
 
     render(<ActivityCalendar />)
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Activity' })).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('Loading activity')
+    const status = screen.getByRole('status', { name: 'Loading activity' })
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 2, name: 'Activity' })).not.toBeInTheDocument()
     expect(screen.queryByTestId('calendar')).not.toBeInTheDocument()
   })
 

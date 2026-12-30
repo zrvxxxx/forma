@@ -2,11 +2,12 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LoadingSpinner, SearchableSelect } from '@/shared/ui'
+import { SearchableSelect } from '@/shared/ui'
 
 import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
 import styles from './ExerciseSelect.module.scss'
+import ExerciseSelectSkeleton from './ExerciseSelect.skeleton'
 
 interface ExerciseSelectProps {
   value: string
@@ -33,16 +34,7 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
   )
 
   if (isPending) {
-    return (
-      <section className={styles.card}>
-        {header}
-
-        <div className={styles.loading} role="status" aria-live="polite">
-          <LoadingSpinner size={24} />
-          <p className={styles.loadingText}>{t('exercise.loadingText')}</p>
-        </div>
-      </section>
-    )
+    return <ExerciseSelectSkeleton label={t('exercise.loadingText')} />
   }
 
   if (!data) {

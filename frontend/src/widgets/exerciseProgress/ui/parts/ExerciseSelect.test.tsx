@@ -55,13 +55,14 @@ describe('ExerciseSelect', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('shows a loading placeholder while the exercise library is pending', () => {
+  it('shows a skeleton while the exercise library is pending', () => {
     useMyExercisesQueryMock.mockReturnValue({ data: undefined, isPending: true } as never)
 
     render(<ExerciseSelect value="" onChange={vi.fn()} />)
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Exercise' })).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('Loading exercises')
+    const status = screen.getByRole('status', { name: 'Loading exercises' })
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 2, name: 'Exercise' })).not.toBeInTheDocument()
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   })
 

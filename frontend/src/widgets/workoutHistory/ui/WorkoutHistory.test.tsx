@@ -52,6 +52,25 @@ describe('WorkoutHistory', () => {
     expect(screen.getAllByRole('link')).toHaveLength(5)
   })
 
+  it('shows a skeleton while workouts are pending', () => {
+    mockQuery({ data: undefined, isPending: true })
+
+    render(<WorkoutHistory />)
+
+    const status = screen.getByRole('status', { name: 'Loading' })
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument()
+  })
+
+  it('shows skeleton cards while the next page is loading', () => {
+    mockQuery({ isFetchingNextPage: true })
+
+    render(<WorkoutHistory />)
+
+    const status = screen.getByRole('status', { name: 'Loading' })
+    expect(status.querySelectorAll('.skeleton')).toHaveLength(2)
+  })
+
   it('renders the empty state when no workouts are loaded', () => {
     mockQuery({ data: [[]] })
 

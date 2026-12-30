@@ -48,3 +48,46 @@
   width: 100%;
   min-height: 70vh;
 }
+
+.skeletonMonthTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 12px;
+
+  &::after {
+    content: '';
+
+    flex: 1;
+    height: 1px;
+
+    background-color: var(--color-border);
+  }
+}
+
+.skeletonMonthName {
+  width: 132px;
+  height: 24px;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonMonthYear {
+  width: 42px;
+  height: 14px;
+}
+
+.skeletonList {
+  @include m.flex-column(flex-start, stretch, 10px);
+}
+
+.skeletonCard {
+  width: 100%;
+  height: 76px;
+
+  border-radius: v.$radius-xl;
+}
+
+.skeletonNextPage {
+  @include m.flex-column(flex-start, stretch, 10px);
+}
