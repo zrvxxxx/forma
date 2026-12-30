@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
 import {
@@ -11,10 +11,9 @@ import {
   SwitchButton,
   LinkButton,
   CrossIcon,
-  SearchInput,
+  SearchableSelect,
 } from '@/shared/ui'
 
-import { filterExercises } from '../../lib/filterExercises'
 import {
   createExerciseAddModalSchema,
   type ExerciseAddModal as ExerciseAddModalType,
@@ -34,17 +33,13 @@ const ExerciseAddModal = ({
   const commonT = useTranslations('common')
   const { data } = useExercisesQuery()
 
-  const [query, setQuery] = useState('')
-
   const overlayRef = useRef(null)
 
   const isSubmittedRef = useRef(false)
 
   const {
-    register,
     resetField,
     getValues,
-    watch,
     control,
     trigger,
     formState: { errors },
@@ -75,20 +70,15 @@ const ExerciseAddModal = ({
       })
       onClose?.()
       resetField('name')
-      setQuery('')
       isSubmittedRef.current = false
     }
   }
 
   const nameError = errors.name?.message
-  const filteredExercises = filterExercises(data ?? [], query)
-  const selectedSlug = watch('name')
-  const selectedExercise = data?.find((exercise) => exercise.slug === selectedSlug)
-  const visibleExercises =
-    selectedExercise && !filteredExercises.some((exercise) => exercise.slug === selectedSlug)
-      ? [selectedExercise, ...filteredExercises]
-      : filteredExercises
-  const isNothingFound = Boolean(query.trim()) && filteredExercises.length === 0
+  const options = (data ?? []).map((exercise) => ({
+    value: exercise.slug,
+    label: exercise.name,
+  }))
 
   return (
     <div
@@ -120,31 +110,22 @@ const ExerciseAddModal = ({
           <label className={styles.fieldLabel} htmlFor="exercise-name">
             {t('exerciseName')}
           </label>
-          <SearchInput
-            value={query}
-            onChange={setQuery}
-            placeholder={commonT('searchExercises')}
-            clearLabel={commonT('clearSearch')}
+          <Controller
+            name="name"
+            control={control}
+            render={({ field }) => (
+              <SearchableSelect
+                id="exercise-name"
+                options={options}
+                value={field.value}
+                onChange={field.onChange}
+                placeholder={t('selectExercise')}
+                searchPlaceholder={commonT('searchExercises')}
+                clearSearchLabel={commonT('clearSearch')}
+                emptyText={commonT('noSearchResults')}
+              />
+            )}
           />
-          <select
-            {...register('name', { onChange: () => setQuery('') })}
-            id="exercise-name"
-            className={styles.select}
-          >
-            <option value="" disabled>
-              {t('selectExercise')}
-            </option>
-            {visibleExercises.map((exercise: { slug: string; name: string }) => (
-              <option key={exercise.slug} value={exercise.slug}>
-                {exercise.name}
-              </option>
-            ))}
-          </select>
-          {isNothingFound ? (
-            <p className={styles.noResults} role="status">
-              {commonT('noSearchResults')}
-            </p>
-          ) : null}
           {nameError && isSubmittedRef.current ? (
             <ErrorMessage id="exercise-name-error" errorMessage={errors.name?.message} />
           ) : null}

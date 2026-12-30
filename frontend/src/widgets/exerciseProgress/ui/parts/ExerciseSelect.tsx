@@ -1,10 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
 
-import { filterExercises } from '@/entities/exercise/lib/filterExercises'
-import { LoadingSpinner, SearchInput } from '@/shared/ui'
+import { LoadingSpinner, SearchableSelect } from '@/shared/ui'
 
 import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
@@ -18,8 +16,6 @@ interface ExerciseSelectProps {
 const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
   const t = useTranslations('statistics')
   const commonT = useTranslations('common')
-
-  const [query, setQuery] = useState('')
 
   const { data, isPending } = useMyExercisesQuery()
 
@@ -53,66 +49,27 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
     return null
   }
 
-  const filteredExercises = filterExercises(data, query)
-  const selectedExercise = data.find((exercise) => exercise.slug === value)
-  const visibleExercises =
-    selectedExercise && !filteredExercises.some((exercise) => exercise.slug === value)
-      ? [selectedExercise, ...filteredExercises]
-      : filteredExercises
-  const isNothingFound = Boolean(query.trim()) && filteredExercises.length === 0
+  const options = [
+    { value: '', label: t('exercise.notSelected') },
+    ...data.map((exercise) => ({ value: exercise.slug, label: exercise.name })),
+  ]
 
   return (
     <section className={styles.card}>
       {header}
 
-      <div className={styles.search}>
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          placeholder={commonT('searchExercises')}
-          clearLabel={commonT('clearSearch')}
+      <div className={styles.selectWrapper}>
+        <SearchableSelect
+          options={options}
+          value={value}
+          onChange={onChange}
+          placeholder={t('exercise.notSelected')}
+          searchPlaceholder={commonT('searchExercises')}
+          clearSearchLabel={commonT('clearSearch')}
+          emptyText={commonT('noSearchResults')}
+          ariaLabel={t('exercise.ariaLabel')}
         />
       </div>
-
-      <div className={styles.selectWrapper}>
-        <select
-          className={styles.select}
-          value={value}
-          aria-label={t('exercise.ariaLabel')}
-          onChange={(event) => {
-            onChange(event.target.value)
-            setQuery('')
-          }}
-        >
-          <option value="">{t('exercise.notSelected')}</option>
-          {visibleExercises.map((exercise) => (
-            <option key={exercise.slug} value={exercise.slug}>
-              {exercise.name}
-            </option>
-          ))}
-        </select>
-
-        <span className={styles.chevron} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width={16}
-            height={16}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </span>
-      </div>
-
-      {isNothingFound ? (
-        <p className={styles.noResults} role="status">
-          {commonT('noSearchResults')}
-        </p>
-      ) : null}
     </section>
   )
 }

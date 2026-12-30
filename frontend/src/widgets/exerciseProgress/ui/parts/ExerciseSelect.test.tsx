@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import useMyExercisesQuery from '../../model/useMyExercisesQuery'
@@ -64,71 +65,91 @@ describe('ExerciseSelect', () => {
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
   })
 
-  it('renders the selected value, exercise count and options', () => {
+  it('renders the selected value, exercise count and options', async () => {
+    const user = userEvent.setup()
     render(<ExerciseSelect value="bench" onChange={vi.fn()} />)
 
+    const combobox = screen.getByRole('combobox', { name: 'Exercise selection' })
     expect(screen.getByRole('heading', { level: 2, name: 'Exercise' })).toBeInTheDocument()
     expect(screen.getByText('2 exercises')).toBeInTheDocument()
-    expect(screen.getByRole('combobox', { name: 'Exercise selection' })).toHaveValue('bench')
+    expect(combobox).toHaveValue('Bench press')
+
+    await user.click(combobox)
+
     expect(screen.getByRole('option', { name: 'Not selected' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'Squat' })).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'Bench press' })).toBeInTheDocument()
   })
 
-  it('reports the selected exercise slug', () => {
+  it('reports the selected exercise slug', async () => {
+    const user = userEvent.setup()
     const onChange = vi.fn()
     render(<ExerciseSelect value="" onChange={onChange} />)
 
-    fireEvent.change(screen.getByRole('combobox', { name: 'Exercise selection' }), {
-      target: { value: 'squat' },
-    })
+    await user.click(screen.getByRole('combobox', { name: 'Exercise selection' }))
+    await user.click(screen.getByRole('option', { name: 'Squat' }))
 
     expect(onChange).toHaveBeenCalledWith('squat')
   })
 
-  it('filters options by search query', () => {
+  it('reports an empty value when selection is cleared', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    render(<ExerciseSelect value="squat" onChange={onChange} />)
+
+    await user.click(screen.getByRole('combobox', { name: 'Exercise selection' }))
+    await user.click(screen.getByRole('option', { name: 'Not selected' }))
+
+    expect(onChange).toHaveBeenCalledWith('')
+  })
+
+  it('filters options by search query', async () => {
+    const user = userEvent.setup()
     render(<ExerciseSelect value="" onChange={vi.fn()} />)
 
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
-      target: { value: 'bench' },
-    })
+    const combobox = screen.getByRole('combobox', { name: 'Exercise selection' })
+    await user.click(combobox)
+    fireEvent.change(combobox, { target: { value: 'bench' } })
+
+    expect(screen.getByRole('option', { name: 'Bench press' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Squat' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Not selected' })).not.toBeInTheDocument()
+  })
+
+  it('filters out a selected exercise that does not match the query', async () => {
+    const user = userEvent.setup()
+    render(<ExerciseSelect value="squat" onChange={vi.fn()} />)
+
+    const combobox = screen.getByRole('combobox', { name: 'Exercise selection' })
+    await user.click(combobox)
+    fireEvent.change(combobox, { target: { value: 'bench' } })
 
     expect(screen.getByRole('option', { name: 'Bench press' })).toBeInTheDocument()
     expect(screen.queryByRole('option', { name: 'Squat' })).not.toBeInTheDocument()
   })
 
-  it('keeps the selected exercise available while another query is entered', () => {
-    render(<ExerciseSelect value="squat" onChange={vi.fn()} />)
-
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
-      target: { value: 'bench' },
-    })
-
-    expect(screen.getByRole('option', { name: 'Squat' })).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: 'Bench press' })).toBeInTheDocument()
-    expect(screen.getByRole('combobox', { name: 'Exercise selection' })).toHaveValue('squat')
-  })
-
-  it('clears the search after selecting an exercise', () => {
+  it('clears the search after selecting an exercise', async () => {
+    const user = userEvent.setup()
     const onChange = vi.fn()
     render(<ExerciseSelect value="" onChange={onChange} />)
 
-    const search = screen.getByRole('searchbox', { name: 'Search exercises' })
-    fireEvent.change(search, { target: { value: 'bench' } })
-    fireEvent.change(screen.getByRole('combobox', { name: 'Exercise selection' }), {
-      target: { value: 'bench' },
-    })
+    const combobox = screen.getByRole('combobox', { name: 'Exercise selection' })
+    await user.click(combobox)
+    await user.type(combobox, 'bench')
+    await user.click(screen.getByRole('option', { name: 'Bench press' }))
 
     expect(onChange).toHaveBeenCalledWith('bench')
-    expect(search).toHaveValue('')
+    expect(combobox).toHaveValue('Not selected')
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 
-  it('shows a message when no exercises match the search', () => {
+  it('shows a message when no exercises match the search', async () => {
+    const user = userEvent.setup()
     render(<ExerciseSelect value="" onChange={vi.fn()} />)
 
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
-      target: { value: 'deadlift' },
-    })
+    const combobox = screen.getByRole('combobox', { name: 'Exercise selection' })
+    await user.click(combobox)
+    await user.type(combobox, 'deadlift')
 
     expect(screen.getByText('Nothing found')).toBeInTheDocument()
   })

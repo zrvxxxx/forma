@@ -1,14 +1,4 @@
-const normalizeSearchValue = (value: string) =>
-  value.trim().toLocaleLowerCase().replaceAll('ё', 'е')
+import { filterBySearch } from '@/shared/lib/search'
 
-export const filterExercises = <T extends { name: string }>(exercises: T[], query: string): T[] => {
-  const normalizedQuery = normalizeSearchValue(query)
-
-  if (!normalizedQuery) {
-    return exercises
-  }
-
-  return exercises.filter((exercise) =>
-    normalizeSearchValue(exercise.name).includes(normalizedQuery),
-  )
-}
+export const filterExercises = <T extends { name: string }>(exercises: T[], query: string): T[] =>
+  filterBySearch(exercises, query, (exercise) => exercise.name)
