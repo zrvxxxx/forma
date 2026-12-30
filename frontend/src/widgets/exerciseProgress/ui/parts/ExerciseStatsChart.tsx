@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useMemo, useState } from 'react'
 import {
   CartesianGrid,
   Line,
@@ -11,6 +11,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+
+import { useMediaQuery } from '@/shared/lib/useMediaQuery'
 
 import {
   filterExerciseHistoryByWeekdays,
@@ -133,34 +135,9 @@ const ChartPlaceholder = ({ title, text }: { title: string; text: string }) => (
 
 const MOBILE_VIEWPORT_QUERY = '(max-width: 639px)'
 
-const subscribeToMobileViewport = (onStoreChange: () => void) => {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return () => {}
-  }
-
-  const mediaQuery = window.matchMedia(MOBILE_VIEWPORT_QUERY)
-  mediaQuery.addEventListener('change', onStoreChange)
-
-  return () => mediaQuery.removeEventListener('change', onStoreChange)
-}
-
-const getMobileViewportSnapshot = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia(MOBILE_VIEWPORT_QUERY).matches
-
-const getMobileViewportServerSnapshot = () => false
-
-const useIsMobileViewport = () =>
-  useSyncExternalStore(
-    subscribeToMobileViewport,
-    getMobileViewportSnapshot,
-    getMobileViewportServerSnapshot,
-  )
-
 const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const t = useTranslations('statistics')
-  const isMobileViewport = useIsMobileViewport()
+  const isMobileViewport = useMediaQuery(MOBILE_VIEWPORT_QUERY)
   const { data: exercises, isPending: isExercisesPending } = useMyExercisesQuery()
   const { data: history, isPending } = useMyExerciseHistoryQuery(slug)
   const [selectedPeriod, setSelectedPeriod] = useState<StatsPeriod | null>(null)

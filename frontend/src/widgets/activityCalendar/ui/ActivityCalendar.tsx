@@ -5,6 +5,8 @@ import { useTheme } from 'next-themes'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityCalendar as ActivityCalendarLib } from 'react-activity-calendar'
 
+import { useMediaQuery } from '@/shared/lib/useMediaQuery'
+
 import useMyWorkoutDatesQuery from '../model/useMyWorkoutDatesQuery'
 
 import styles from './ActivityCalendar.module.scss'
@@ -12,10 +14,25 @@ import ActivityCalendarSkeleton from './ActivityCalendar.skeleton'
 
 const DARK_THEME = ['#1b1b1b', '#8b5cf6']
 const LIGHT_THEME = ['#ebedf0', '#8b5cf6']
+const MOBILE_VIEWPORT_QUERY = '(max-width: 639px)'
+
+const getCalendarPeriodData = (data: { date: string }[], startDate: string, endDate: string) => {
+  const workouts = data
+    .filter(({ date }) => date >= startDate && date <= endDate)
+    .map(({ date }) => ({ date, count: 5, level: 1 }))
+  const dates = new Set(workouts.map(({ date }) => date))
+
+  return [
+    ...(dates.has(startDate) ? [] : [{ date: startDate, count: 0, level: 0 }]),
+    ...workouts,
+    ...(dates.has(endDate) ? [] : [{ date: endDate, count: 0, level: 0 }]),
+  ].sort((first, second) => first.date.localeCompare(second.date))
+}
 
 const ActivityCalendar = () => {
   const t = useTranslations('statistics')
   const { resolvedTheme } = useTheme()
+  const isMobileViewport = useMediaQuery(MOBILE_VIEWPORT_QUERY)
 
   const [selectedYear, setSelectedYear] = useState<string | null>(null)
   const [calendarScale, setCalendarScale] = useState({ blockSize: 11, blockMargin: 3 })
@@ -30,25 +47,41 @@ const ActivityCalendar = () => {
 
   const activeYear = selectedYear ?? years[years.length - 1]
 
-  const calendarData = useMemo(() => {
-    if (!data || !activeYear) {
+  const calendarPeriods = useMemo(() => {
+    if (!data) {
       return []
     }
 
-    const workouts = data
-      .filter(({ date }) => date.startsWith(activeYear))
-      .map(({ date }) => ({ date, count: 5, level: 1 }))
+    if (!activeYear) {
+      return [{ key: 'empty', data: [] }]
+    }
 
-    const firstDay = `${activeYear}-01-01`
-    const lastDay = `${activeYear}-12-31`
-    const dates = new Set(workouts.map((w) => w.date))
+    const periods = isMobileViewport
+      ? [
+          {
+            key: 'first-half',
+            startDate: `${activeYear}-01-01`,
+            endDate: `${activeYear}-06-30`,
+          },
+          {
+            key: 'second-half',
+            startDate: `${activeYear}-07-01`,
+            endDate: `${activeYear}-12-31`,
+          },
+        ]
+      : [
+          {
+            key: 'year',
+            startDate: `${activeYear}-01-01`,
+            endDate: `${activeYear}-12-31`,
+          },
+        ]
 
-    return [
-      ...(dates.has(firstDay) ? [] : [{ date: firstDay, count: 0, level: 0 }]),
-      ...workouts,
-      ...(dates.has(lastDay) ? [] : [{ date: lastDay, count: 0, level: 0 }]),
-    ].sort((a, b) => a.date.localeCompare(b.date))
-  }, [data, activeYear])
+    return periods.map((period) => ({
+      ...period,
+      data: getCalendarPeriodData(data, period.startDate, period.endDate),
+    }))
+  }, [data, activeYear, isMobileViewport])
 
   const months = t.raw('activity.months') as string[]
   const weekdays = t.raw('activity.weekdays') as string[]
@@ -71,11 +104,13 @@ const ActivityCalendar = () => {
 
     const updateScale = () => {
       const width = element.clientWidth
-      const blockMargin = width < 700 ? 2 : 3
-      const blockSize =
-        width < 640
-          ? 8
-          : Math.max(3, Math.min(11, Math.floor((width - 30) / 53) - blockMargin))
+      const blockMargin = width < 640 ? (width < 260 ? 1 : 2) : width < 700 ? 2 : 3
+      const weeks = width < 640 ? 27 : 53
+      const maxBlockSize = width < 640 ? 8 : 11
+      const blockSize = Math.max(
+        width < 640 ? 4 : 3,
+        Math.min(maxBlockSize, Math.floor((width - 30) / weeks) - blockMargin),
+      )
 
       setCalendarScale((current) =>
         current.blockSize === blockSize && current.blockMargin === blockMargin
@@ -94,32 +129,7 @@ const ActivityCalendar = () => {
     observer.observe(element)
 
     return () => observer.disconnect()
-  }, [activeYear, data])
-
-  useEffect(() => {
-    const scroller = calendarRef.current?.querySelector<HTMLElement>(
-      '.react-activity-calendar__scroll-container',
-    )
-
-    if (!scroller || scroller.scrollWidth <= scroller.clientWidth) {
-      return
-    }
-
-    const latestActivity = [...calendarData].reverse().find(({ level }) => level > 0)
-    const latestBlock = latestActivity
-      ? scroller.querySelector<SVGRectElement>(`rect[data-date="${latestActivity.date}"]`)
-      : null
-
-    if (latestBlock) {
-      const scrollerRect = scroller.getBoundingClientRect()
-      const blockRect = latestBlock.getBoundingClientRect()
-
-      scroller.scrollLeft += blockRect.right - scrollerRect.right + 16
-      return
-    }
-
-    scroller.scrollLeft = scroller.scrollWidth
-  }, [activeYear, calendarData, calendarScale])
+  }, [activeYear, data, isMobileViewport])
 
   const header = (
     <div className={styles.header}>
@@ -179,28 +189,33 @@ const ActivityCalendar = () => {
       </div>
 
       <div className={styles.calendar} ref={calendarRef}>
-        <ActivityCalendarLib
-          data={calendarData}
-          blockSize={calendarScale.blockSize}
-          blockMargin={calendarScale.blockMargin}
-          blockRadius={3}
-          fontSize={12}
-          colorScheme={resolvedTheme === 'light' ? 'light' : 'dark'}
-          minLevel={0}
-          maxLevel={1}
-          showTotalCount={false}
-          showWeekdayLabels={['mon', 'wed', 'fri']}
-          weekStart={1}
-          labels={{
-            months,
-            weekdays,
-            legend: {
-              less: t('activity.legend.less'),
-              more: t('activity.legend.more'),
-            },
-          }}
-          theme={{ light: LIGHT_THEME, dark: DARK_THEME }}
-        />
+        {calendarPeriods.map((period, index) => (
+          <div className={styles.calendarPeriod} key={period.key}>
+            <ActivityCalendarLib
+              data={period.data}
+              blockSize={calendarScale.blockSize}
+              blockMargin={calendarScale.blockMargin}
+              blockRadius={3}
+              fontSize={12}
+              colorScheme={resolvedTheme === 'light' ? 'light' : 'dark'}
+              minLevel={0}
+              maxLevel={1}
+              showTotalCount={false}
+              showColorLegend={!isMobileViewport || index === calendarPeriods.length - 1}
+              showWeekdayLabels={['mon', 'wed', 'fri']}
+              weekStart={1}
+              labels={{
+                months,
+                weekdays,
+                legend: {
+                  less: t('activity.legend.less'),
+                  more: t('activity.legend.more'),
+                },
+              }}
+              theme={{ light: LIGHT_THEME, dark: DARK_THEME }}
+            />
+          </div>
+        ))}
       </div>
     </section>
   )

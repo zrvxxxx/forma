@@ -34,6 +34,7 @@ const ActivityCalendarSkeleton = ({ label }: ActivityCalendarSkeletonProps) => (
 
     <div className={styles.calendar}>
       <span className={`skeleton ${styles.skeletonCalendar}`} />
+      <span className={`skeleton ${styles.skeletonCalendarMobile}`} />
     </div>
   </section>
 )
