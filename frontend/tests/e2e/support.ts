@@ -129,7 +129,8 @@ export const addExercise = async (page: Page, name: string): Promise<Locator> =>
   await page.getByRole('button', { name: 'Add exercise' }).click()
 
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('combobox').selectOption({ label: name })
+  await dialog.getByRole('combobox').click()
+  await dialog.getByRole('option', { name, exact: true }).click()
   await dialog.getByRole('button', { name: 'Add exercise' }).click()
 
   await expect(dialog).not.toBeVisible()
