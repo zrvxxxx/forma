@@ -71,8 +71,11 @@ const ActivityCalendar = () => {
 
     const updateScale = () => {
       const width = element.clientWidth
-      const blockMargin = width < 260 ? 0 : width < 400 ? 1 : width < 700 ? 2 : 3
-      const blockSize = Math.max(3, Math.min(11, Math.floor((width - 30) / 53) - blockMargin))
+      const blockMargin = width < 700 ? 2 : 3
+      const blockSize =
+        width < 640
+          ? 8
+          : Math.max(3, Math.min(11, Math.floor((width - 30) / 53) - blockMargin))
 
       setCalendarScale((current) =>
         current.blockSize === blockSize && current.blockMargin === blockMargin
@@ -92,6 +95,31 @@ const ActivityCalendar = () => {
 
     return () => observer.disconnect()
   }, [activeYear, data])
+
+  useEffect(() => {
+    const scroller = calendarRef.current?.querySelector<HTMLElement>(
+      '.react-activity-calendar__scroll-container',
+    )
+
+    if (!scroller || scroller.scrollWidth <= scroller.clientWidth) {
+      return
+    }
+
+    const latestActivity = [...calendarData].reverse().find(({ level }) => level > 0)
+    const latestBlock = latestActivity
+      ? scroller.querySelector<SVGRectElement>(`rect[data-date="${latestActivity.date}"]`)
+      : null
+
+    if (latestBlock) {
+      const scrollerRect = scroller.getBoundingClientRect()
+      const blockRect = latestBlock.getBoundingClientRect()
+
+      scroller.scrollLeft += blockRect.right - scrollerRect.right + 16
+      return
+    }
+
+    scroller.scrollLeft = scroller.scrollWidth
+  }, [activeYear, calendarData, calendarScale])
 
   const header = (
     <div className={styles.header}>

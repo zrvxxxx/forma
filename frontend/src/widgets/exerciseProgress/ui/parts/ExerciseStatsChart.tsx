@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import {
   CartesianGrid,
   Line,
@@ -131,8 +131,36 @@ const ChartPlaceholder = ({ title, text }: { title: string; text: string }) => (
   </section>
 )
 
+const MOBILE_VIEWPORT_QUERY = '(max-width: 639px)'
+
+const subscribeToMobileViewport = (onStoreChange: () => void) => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return () => {}
+  }
+
+  const mediaQuery = window.matchMedia(MOBILE_VIEWPORT_QUERY)
+  mediaQuery.addEventListener('change', onStoreChange)
+
+  return () => mediaQuery.removeEventListener('change', onStoreChange)
+}
+
+const getMobileViewportSnapshot = () =>
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia(MOBILE_VIEWPORT_QUERY).matches
+
+const getMobileViewportServerSnapshot = () => false
+
+const useIsMobileViewport = () =>
+  useSyncExternalStore(
+    subscribeToMobileViewport,
+    getMobileViewportSnapshot,
+    getMobileViewportServerSnapshot,
+  )
+
 const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const t = useTranslations('statistics')
+  const isMobileViewport = useIsMobileViewport()
   const { data: exercises, isPending: isExercisesPending } = useMyExercisesQuery()
   const { data: history, isPending } = useMyExerciseHistoryQuery(slug)
   const [selectedPeriod, setSelectedPeriod] = useState<StatsPeriod | null>(null)
@@ -223,6 +251,9 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
   const today = new Date().toISOString().slice(0, 10)
   const periodStart = shiftDate(today, -(PERIOD_DAYS[period] - 1))
   const visibleData = data.filter((point) => point.date >= periodStart && point.date <= today)
+  const showDots = !isMobileViewport || visibleData.length <= 12
+  const dotRadius = isMobileViewport ? 2.5 : 3
+  const activeDotRadius = isMobileViewport ? 4 : 5
 
   const repetitionsDomainMax = getPaddedMax(
     Math.max(...visibleData.map((point) => point.totalRepetitions)),
@@ -442,17 +473,25 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
           <p className={styles.noData}>{t('chart.noDataForPeriod')}</p>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={visibleData} margin={{ top: 16, right: 0, bottom: 0, left: 6 }}>
+            <LineChart
+              data={visibleData}
+              margin={{
+                top: isMobileViewport ? 12 : 16,
+                right: isMobileViewport ? 2 : 0,
+                bottom: 0,
+                left: isMobileViewport ? 0 : 6,
+              }}
+            >
               <CartesianGrid stroke="var(--color-grid)" vertical={false} />
               <XAxis
                 dataKey="date"
                 tickFormatter={(value) => formatShortDate(String(value))}
                 interval="preserveStartEnd"
-                minTickGap={16}
-                tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                minTickGap={isMobileViewport ? 20 : 16}
+                tick={{ fill: 'var(--color-text-muted)', fontSize: isMobileViewport ? 10 : 12 }}
                 tickLine={false}
                 axisLine={{ stroke: 'var(--color-border)' }}
-                dy={8}
+                dy={isMobileViewport ? 6 : 8}
               />
               {hasRepetitions ? (
                 <YAxis
@@ -460,10 +499,10 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                   domain={[0, repetitionsDomainMax]}
                   allowDecimals={false}
                   tickCount={4}
-                  width={44}
-                  tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                  width={isMobileViewport ? 34 : 44}
+                  tick={{ fill: 'var(--color-text-muted)', fontSize: isMobileViewport ? 10 : 12 }}
                   tickLine={false}
-                  tickMargin={6}
+                  tickMargin={isMobileViewport ? 4 : 6}
                   axisLine={false}
                 />
               ) : null}
@@ -472,9 +511,10 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                   yAxisId="weight"
                   orientation="right"
                   domain={[0, weightDomainMax]}
-                  width={52}
-                  tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+                  width={isMobileViewport ? 40 : 52}
+                  tick={{ fill: 'var(--color-text-muted)', fontSize: isMobileViewport ? 10 : 12 }}
                   tickLine={false}
+                  tickMargin={isMobileViewport ? 4 : 6}
                   axisLine={false}
                 />
               ) : null}
@@ -509,8 +549,10 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                   name={t('chart.series.repetitions')}
                   stroke="var(--color-accent)"
                   strokeWidth={2.5}
-                  dot={{ r: 3, fill: 'var(--color-accent)', strokeWidth: 0 }}
-                  activeDot={{ r: 5 }}
+                  dot={
+                    showDots ? { r: dotRadius, fill: 'var(--color-accent)', strokeWidth: 0 } : false
+                  }
+                  activeDot={{ r: activeDotRadius }}
                 />
               ) : null}
               {hasWeight ? (
@@ -522,8 +564,10 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                   name={t('chart.series.weight')}
                   stroke="var(--color-success)"
                   strokeWidth={2.5}
-                  dot={{ r: 3, fill: 'var(--color-success)', strokeWidth: 0 }}
-                  activeDot={{ r: 5 }}
+                  dot={
+                    showDots ? { r: dotRadius, fill: 'var(--color-success)', strokeWidth: 0 } : false
+                  }
+                  activeDot={{ r: activeDotRadius }}
                 />
               ) : null}
               {hasEfficiency ? (
@@ -535,8 +579,8 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                   name={t('chart.series.efficiency')}
                   stroke="#60a5fa"
                   strokeWidth={2.5}
-                  dot={{ r: 3, fill: '#60a5fa', strokeWidth: 0 }}
-                  activeDot={{ r: 5 }}
+                  dot={showDots ? { r: dotRadius, fill: '#60a5fa', strokeWidth: 0 } : false}
+                  activeDot={{ r: activeDotRadius }}
                 />
               ) : null}
               <Line
@@ -547,8 +591,8 @@ const ExerciseStatsChart = ({ slug }: ExerciseStatsChartProps) => {
                 name={t('chart.series.time')}
                 stroke="#f59e0b"
                 strokeWidth={2.5}
-                dot={{ r: 3, fill: '#f59e0b', strokeWidth: 0 }}
-                activeDot={{ r: 5 }}
+                dot={showDots ? { r: dotRadius, fill: '#f59e0b', strokeWidth: 0 } : false}
+                activeDot={{ r: activeDotRadius }}
               />
             </LineChart>
           </ResponsiveContainer>

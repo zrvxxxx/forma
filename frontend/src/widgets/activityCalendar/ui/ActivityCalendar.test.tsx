@@ -152,17 +152,22 @@ describe('ActivityCalendar', () => {
 
     const calendar = screen.getByTestId('calendar')
     expect(observe).toHaveBeenCalledTimes(1)
-    expect(calendar).toHaveAttribute('data-block-size', '3')
-    expect(calendar).toHaveAttribute('data-block-margin', '0')
+    expect(calendar).toHaveAttribute('data-block-size', '8')
+    expect(calendar).toHaveAttribute('data-block-margin', '2')
 
     width = 300
     act(() => callback?.([], {} as ResizeObserver))
-    expect(calendar).toHaveAttribute('data-block-size', '4')
-    expect(calendar).toHaveAttribute('data-block-margin', '1')
+    expect(calendar).toHaveAttribute('data-block-size', '8')
+    expect(calendar).toHaveAttribute('data-block-margin', '2')
 
     width = 500
     act(() => callback?.([], {} as ResizeObserver))
-    expect(calendar).toHaveAttribute('data-block-size', '6')
+    expect(calendar).toHaveAttribute('data-block-size', '8')
+    expect(calendar).toHaveAttribute('data-block-margin', '2')
+
+    width = 640
+    act(() => callback?.([], {} as ResizeObserver))
+    expect(calendar).toHaveAttribute('data-block-size', '9')
     expect(calendar).toHaveAttribute('data-block-margin', '2')
 
     width = 900
@@ -175,8 +180,8 @@ describe('ActivityCalendar', () => {
 
     width = 50
     act(() => callback?.([], {} as ResizeObserver))
-    expect(calendar).toHaveAttribute('data-block-size', '3')
-    expect(calendar).toHaveAttribute('data-block-margin', '0')
+    expect(calendar).toHaveAttribute('data-block-size', '8')
+    expect(calendar).toHaveAttribute('data-block-margin', '2')
 
     vi.stubGlobal('ResizeObserver', undefined)
   })
