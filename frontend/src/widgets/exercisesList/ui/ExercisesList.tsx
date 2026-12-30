@@ -1,15 +1,18 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 
 import { ExerciseCard } from '@/entities/exercise'
+import { filterExercises } from '@/entities/exercise/lib/filterExercises'
 import useExercisesQuery from '@/entities/exercise/model/useExercisesQuery'
-import { Empty, LoadingSpinner } from '@/shared/ui'
+import { Empty, LoadingSpinner, SearchInput } from '@/shared/ui'
 
 import styles from './ExercisesList.module.scss'
 
 const ExercisesList = () => {
   const t = useTranslations('common')
+  const [query, setQuery] = useState('')
   const { data, isPending } = useExercisesQuery()
 
   if (isPending) {
@@ -24,14 +27,32 @@ const ExercisesList = () => {
     return <Empty text={t('createYourFirstExercise')} />
   }
 
+  const filteredExercises = filterExercises(data, query)
+  const isNothingFound = Boolean(query.trim()) && filteredExercises.length === 0
+
   return (
-    <ul className={styles.list}>
-      {data.map((exercise) => (
-        <li key={exercise.slug}>
-          <ExerciseCard exercise={exercise} />
-        </li>
-      ))}
-    </ul>
+    <>
+      <div className={styles.search}>
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder={t('searchExercises')}
+          clearLabel={t('clearSearch')}
+        />
+      </div>
+
+      {isNothingFound ? (
+        <Empty text={t('noSearchResults')} />
+      ) : (
+        <ul className={styles.list}>
+          {filteredExercises.map((exercise) => (
+            <li key={exercise.slug}>
+              <ExerciseCard exercise={exercise} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   )
 }
 

@@ -1,8 +1,10 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 
-import { LoadingSpinner } from '@/shared/ui'
+import { filterExercises } from '@/entities/exercise/lib/filterExercises'
+import { LoadingSpinner, SearchInput } from '@/shared/ui'
 
 import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
@@ -15,6 +17,9 @@ interface ExerciseSelectProps {
 
 const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
   const t = useTranslations('statistics')
+  const commonT = useTranslations('common')
+
+  const [query, setQuery] = useState('')
 
   const { data, isPending } = useMyExercisesQuery()
 
@@ -48,19 +53,39 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
     return null
   }
 
+  const filteredExercises = filterExercises(data, query)
+  const selectedExercise = data.find((exercise) => exercise.slug === value)
+  const visibleExercises =
+    selectedExercise && !filteredExercises.some((exercise) => exercise.slug === value)
+      ? [selectedExercise, ...filteredExercises]
+      : filteredExercises
+  const isNothingFound = Boolean(query.trim()) && filteredExercises.length === 0
+
   return (
     <section className={styles.card}>
       {header}
+
+      <div className={styles.search}>
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder={commonT('searchExercises')}
+          clearLabel={commonT('clearSearch')}
+        />
+      </div>
 
       <div className={styles.selectWrapper}>
         <select
           className={styles.select}
           value={value}
           aria-label={t('exercise.ariaLabel')}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => {
+            onChange(event.target.value)
+            setQuery('')
+          }}
         >
           <option value="">{t('exercise.notSelected')}</option>
-          {data.map((exercise) => (
+          {visibleExercises.map((exercise) => (
             <option key={exercise.slug} value={exercise.slug}>
               {exercise.name}
             </option>
@@ -82,6 +107,12 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
           </svg>
         </span>
       </div>
+
+      {isNothingFound ? (
+        <p className={styles.noResults} role="status">
+          {commonT('noSearchResults')}
+        </p>
+      ) : null}
     </section>
   )
 }

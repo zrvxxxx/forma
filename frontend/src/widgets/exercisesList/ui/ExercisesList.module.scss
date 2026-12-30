@@ -1,3 +1,7 @@
+.search {
+  margin-bottom: 12px;
+}
+
 .list {
   @include m.flex-column(flex-start, stretch, 10px);
 }

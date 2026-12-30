@@ -43,10 +43,22 @@
   white-space: nowrap;
 }
 
+.search {
+  margin-top: 16px;
+}
+
 .selectWrapper {
   position: relative;
 
-  margin-top: 16px;
+  margin-top: 10px;
+}
+
+.noResults {
+  margin-top: 10px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
 }
 
 .loading {

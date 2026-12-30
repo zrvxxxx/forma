@@ -84,6 +84,47 @@ describe('ExerciseAddModal', () => {
     expect(onClose).not.toHaveBeenCalled()
   })
 
+  it('filters exercise options by search query', async () => {
+    const user = userEvent.setup()
+    setup()
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search exercises' }), 'pla')
+
+    expect(screen.getByRole('option', { name: 'Plank' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Squat' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Bench Press' })).not.toBeInTheDocument()
+  })
+
+  it('submits an exercise found through search and clears the search', async () => {
+    const user = userEvent.setup()
+    const { setExercise, onClose } = setup()
+    const search = screen.getByRole('searchbox', { name: 'Search exercises' })
+
+    await user.type(search, 'pla')
+    await user.selectOptions(getNameInput(), 'Plank')
+    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
+
+    await waitFor(() =>
+      expect(setExercise).toHaveBeenCalledWith({
+        name: 'Plank',
+        slug: 'Plank',
+        timeMode: 'base',
+      }),
+    )
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(search).toHaveValue('')
+  })
+
+  it('shows a message when no exercises match the search', async () => {
+    const user = userEvent.setup()
+    setup()
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search exercises' }), 'deadlift')
+
+    expect(screen.getByText('Nothing found')).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Squat' })).not.toBeInTheDocument()
+  })
+
   it('submits a base timeMode exercise, calls onClose and resets the name', async () => {
     const user = userEvent.setup()
     const { setExercise, onClose } = setup()

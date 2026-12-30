@@ -13,6 +13,9 @@ const translate = vi.hoisted(() => {
     'exercise.ariaLabel': 'Exercise selection',
     'exercise.notSelected': 'Not selected',
     'exercise.loadingText': 'Loading exercises',
+    searchExercises: 'Search exercises',
+    clearSearch: 'Clear search',
+    noSearchResults: 'Nothing found',
   }
 
   return (key: string, values?: Record<string, string | number>) => {
@@ -81,5 +84,52 @@ describe('ExerciseSelect', () => {
     })
 
     expect(onChange).toHaveBeenCalledWith('squat')
+  })
+
+  it('filters options by search query', () => {
+    render(<ExerciseSelect value="" onChange={vi.fn()} />)
+
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
+      target: { value: 'bench' },
+    })
+
+    expect(screen.getByRole('option', { name: 'Bench press' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Squat' })).not.toBeInTheDocument()
+  })
+
+  it('keeps the selected exercise available while another query is entered', () => {
+    render(<ExerciseSelect value="squat" onChange={vi.fn()} />)
+
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
+      target: { value: 'bench' },
+    })
+
+    expect(screen.getByRole('option', { name: 'Squat' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'Bench press' })).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Exercise selection' })).toHaveValue('squat')
+  })
+
+  it('clears the search after selecting an exercise', () => {
+    const onChange = vi.fn()
+    render(<ExerciseSelect value="" onChange={onChange} />)
+
+    const search = screen.getByRole('searchbox', { name: 'Search exercises' })
+    fireEvent.change(search, { target: { value: 'bench' } })
+    fireEvent.change(screen.getByRole('combobox', { name: 'Exercise selection' }), {
+      target: { value: 'bench' },
+    })
+
+    expect(onChange).toHaveBeenCalledWith('bench')
+    expect(search).toHaveValue('')
+  })
+
+  it('shows a message when no exercises match the search', () => {
+    render(<ExerciseSelect value="" onChange={vi.fn()} />)
+
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Search exercises' }), {
+      target: { value: 'deadlift' },
+    })
+
+    expect(screen.getByText('Nothing found')).toBeInTheDocument()
   })
 })
