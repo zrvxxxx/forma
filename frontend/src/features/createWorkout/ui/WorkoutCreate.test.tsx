@@ -37,7 +37,8 @@ const addExercise = async (user: User, name: string, options: { customRest?: boo
   await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
   const dialog = screen.getByRole('dialog')
-  await user.selectOptions(within(dialog).getByRole('combobox'), name)
+  await user.click(within(dialog).getByRole('combobox'))
+  await user.click(within(dialog).getByRole('option', { name }))
 
   if (options.customRest) {
     await user.click(within(dialog).getByRole('switch', { name: 'Custom rest after each set' }))

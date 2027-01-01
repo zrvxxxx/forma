@@ -66,14 +66,16 @@ describe('ExercisePage', () => {
     vi.clearAllMocks()
   })
 
-  it('renders the title and loading state while the exercise is loading', () => {
+  it('renders a skeleton while the exercise is loading', () => {
     mockQuery(undefined, true)
 
     render(<ExercisePage />)
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Exercise' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/exercises')
-    expect(screen.getByRole('status', { name: 'Loading exercise' })).toBeInTheDocument()
+    const status = screen.getByRole('status', { name: 'Loading exercise' })
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { level: 1, name: 'Exercise' }),
+    ).not.toBeInTheDocument()
     expect(screen.queryByRole('article')).not.toBeInTheDocument()
   })
 

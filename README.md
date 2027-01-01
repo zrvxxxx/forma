@@ -10,7 +10,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-8-DC382D?logo=redis&logoColor=white)
-![Expo](https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 
@@ -36,7 +35,6 @@
 | **Frontend** | Next.js 16 (App Router, React Compiler), React 19, TypeScript, SCSS Modules, TanStack Query, React Hook Form + Zod, next-intl, Feature-Sliced Design |
 | **API** | NestJS 12, TypeScript 6, PostgreSQL 16, Redis (сессии, идемпотентность), Zod, Argon2id, CSRF |
 | **exercise-library** | NestJS 12, TypeScript 6, отдельный PostgreSQL 16, доступ по `x-secret-key` |
-| **Mobile** | Expo 57, React Native 0.86 (стартовый шаблон; состояние — в `docs/architecture.md`, цели — в `mobile/AGENTS.md`) |
 | **Инфраструктура** | Docker Compose, GitHub Actions, Vercel, Render, Neon (PostgreSQL), Upstash (Redis) |
 | **Тесты** | Vitest, Testing Library, Supertest, Playwright |
 
@@ -51,7 +49,6 @@
 ```mermaid
 flowchart LR
   Web["frontend (Next.js)"] -->|"/api/v1/*"| API["API (NestJS)"]
-  Mob["mobile (Expo, заготовка)"] -.-> API
   API --> PG[("PostgreSQL")]
   API --> R[("Redis")]
   API -->|"HTTP + x-secret-key"| EL["exercise-library (NestJS)"]
@@ -73,7 +70,6 @@ flowchart LR
 ```text
 /
 ├── frontend/                 # Next.js веб-приложение
-├── mobile/                   # Expo / React Native (стартовый шаблон)
 ├── services/
 │   ├── api/                  # основной backend API (NestJS)
 │   └── exercise-library/     # справочник упражнений (NestJS, своя БД)

@@ -35,7 +35,11 @@ const setup = (overrides: Partial<Parameters<typeof ExerciseAddModal>[0]> = {}) 
 }
 
 const getNameError = () => document.getElementById('exercise-name-error')
-const getNameInput = () => screen.getByRole('combobox')
+const getNameInput = () => screen.getByRole('combobox', { name: 'Exercise name' })
+const selectExercise = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+  await user.click(getNameInput())
+  await user.click(screen.getByRole('option', { name }))
+}
 
 describe('ExerciseAddModal', () => {
   afterEach(() => {
@@ -84,11 +88,51 @@ describe('ExerciseAddModal', () => {
     expect(onClose).not.toHaveBeenCalled()
   })
 
+  it('filters exercise options by search query', async () => {
+    const user = userEvent.setup()
+    setup()
+
+    await user.type(getNameInput(), 'pla')
+
+    expect(screen.getByRole('option', { name: 'Plank' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Squat' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Bench Press' })).not.toBeInTheDocument()
+  })
+
+  it('submits an exercise found through search and clears the search', async () => {
+    const user = userEvent.setup()
+    const { setExercise, onClose } = setup()
+
+    await user.type(getNameInput(), 'pla')
+    await user.click(screen.getByRole('option', { name: 'Plank' }))
+    await user.click(screen.getByRole('button', { name: 'Add exercise' }))
+
+    await waitFor(() =>
+      expect(setExercise).toHaveBeenCalledWith({
+        name: 'Plank',
+        slug: 'Plank',
+        timeMode: 'base',
+      }),
+    )
+    expect(onClose).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(getNameInput()).toHaveValue(''))
+  })
+
+  it('shows a message when no exercises match the search', async () => {
+    const user = userEvent.setup()
+    setup()
+
+    await user.type(getNameInput(), 'deadlift')
+
+    expect(screen.getByText('Nothing found')).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Squat' })).not.toBeInTheDocument()
+  })
+
   it('submits a base timeMode exercise, calls onClose and resets the name', async () => {
     const user = userEvent.setup()
     const { setExercise, onClose } = setup()
 
-    await user.selectOptions(getNameInput(), 'Bench Press')
+    await selectExercise(user, 'Bench Press')
     await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
     await waitFor(() => expect(setExercise).toHaveBeenCalledTimes(1))
@@ -105,7 +149,7 @@ describe('ExerciseAddModal', () => {
     const user = userEvent.setup()
     const { setExercise } = setup()
 
-    await user.selectOptions(getNameInput(), 'Plank')
+    await selectExercise(user, 'Plank')
     await user.click(screen.getByRole('switch', { name: 'Custom rest after each set' }))
     await user.click(screen.getByRole('button', { name: 'Add exercise' }))
 
@@ -123,7 +167,7 @@ describe('ExerciseAddModal', () => {
     const { setExercise } = setup()
     const toggle = screen.getByRole('switch', { name: 'Custom rest after each set' })
 
-    await user.selectOptions(getNameInput(), 'Squat')
+    await selectExercise(user, 'Squat')
     await user.click(toggle)
     await user.click(toggle)
     await user.click(screen.getByRole('button', { name: 'Add exercise' }))

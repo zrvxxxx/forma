@@ -1,13 +1,19 @@
+import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
+import { Suspense } from 'react'
 
 import { Container, Header } from '@/shared/ui'
-import ActivityCalendar from '@/widgets/activityCalendar'
-import ExerciseProgress from '@/widgets/exerciseProgress'
+import { ActivityCalendarSkeleton } from '@/widgets/activityCalendar'
+import { ExerciseProgressSkeleton } from '@/widgets/exerciseProgress'
 
 import styles from './StatisticsPage.module.scss'
 
+const ActivityCalendar = dynamic(() => import('@/widgets/activityCalendar'))
+const ExerciseProgress = dynamic(() => import('@/widgets/exerciseProgress'))
+
 const StatisticsPage = () => {
   const t = useTranslations('statistics')
+  const commonT = useTranslations('common')
 
   return (
     <main className="app-viewport">
@@ -16,8 +22,12 @@ const StatisticsPage = () => {
         <Header title={t('title')} href="/" />
 
         <div className={styles.content}>
-          <ActivityCalendar />
-          <ExerciseProgress />
+          <Suspense fallback={<ActivityCalendarSkeleton label={commonT('loading')} />}>
+            <ActivityCalendar />
+          </Suspense>
+          <Suspense fallback={<ExerciseProgressSkeleton label={commonT('loading')} />}>
+            <ExerciseProgress />
+          </Suspense>
         </div>
       </Container>
     </main>

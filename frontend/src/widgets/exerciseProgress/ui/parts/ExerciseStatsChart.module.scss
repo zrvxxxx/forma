@@ -18,21 +18,44 @@
 }
 
 .header {
-  @include m.flex-between(flex-start, wrap, 12px);
+  @include m.flex-column(flex-start, stretch, 14px);
+
+  @include bp.respond-to('sm') {
+    @include m.flex-between(flex-start, wrap, 12px);
+  }
 }
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+
+  width: 100%;
+
+  @include bp.respond-to('sm') {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    width: auto;
+  }
 }
 
 .filter {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
+
+  width: 100%;
+
+  @include bp.respond-to('sm') {
+    display: inline-flex;
+
+    width: auto;
+  }
 }
 
 .filterLabel {
@@ -45,12 +68,21 @@
 .selectWrapper {
   position: relative;
 
-  display: inline-flex;
+  display: flex;
+  flex: 1;
+
+  min-width: 0;
+
+  @include bp.respond-to('sm') {
+    display: inline-flex;
+    flex: none;
+  }
 }
 
 .select {
-  max-width: 180px;
-  padding: 8px 32px 8px 12px;
+  width: 100%;
+  max-width: none;
+  padding: 9px 32px 9px 12px;
 
   border: 1px solid var(--color-border);
   border-radius: v.$radius-pill;
@@ -83,6 +115,12 @@
     border-color: var(--color-border-strong);
     background-color: var(--color-surface-hover);
   }
+
+  @include bp.respond-to('sm') {
+    width: auto;
+    max-width: 180px;
+    padding: 8px 32px 8px 12px;
+  }
 }
 
 .chevron {
@@ -98,42 +136,68 @@
 
 .weekdayFilters {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
 
   margin-top: 14px;
+
+  @include bp.respond-to('sm') {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
 }
 
 .weekdays {
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2px;
 
+  width: 100%;
   padding: 3px;
 
   border: 1px solid var(--color-border);
   border-radius: v.$radius-lg;
 
   background-color: var(--color-background);
+
+  @include bp.respond-to('sm') {
+    display: inline-flex;
+    flex-wrap: wrap;
+
+    width: auto;
+  }
 }
 
 .periods {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
 
+  width: 100%;
   padding: 3px;
 
   border: 1px solid var(--color-border);
   border-radius: v.$radius-pill;
 
   background-color: var(--color-background);
+
+  @include bp.respond-to('sm') {
+    display: inline-flex;
+
+    width: auto;
+  }
 }
 
 .periodButton {
-  padding: 7px 11px;
+  min-height: 34px;
+  padding: 8px 6px;
 
   border-radius: v.$radius-pill;
+
+  text-align: center;
 
   color: var(--color-text-muted);
 
@@ -152,6 +216,11 @@
     outline: none;
 
     box-shadow: v.$focus-ring;
+  }
+
+  @include bp.respond-to('sm') {
+    min-height: 0;
+    padding: 7px 11px;
   }
 }
 
@@ -178,21 +247,29 @@
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: 8px;
+  gap: 6px;
 
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .metric {
-  @include m.flex-column(flex-start, stretch, 3px);
+  @include m.flex-column(flex-start, stretch, 4px);
 
   min-width: 0;
-  padding: 10px 12px;
+  padding: 10px 8px;
 
   border: 1px solid var(--color-border);
   border-radius: v.$radius-lg;
 
   background-color: var(--color-background);
+
+  @include bp.respond-to('sm') {
+    gap: 8px;
+  }
+
+  @include bp.respond-to('md') {
+    padding: 10px 12px;
+  }
 }
 
 .metricValue {
@@ -203,26 +280,33 @@
 }
 
 .metricLabel {
-  overflow: hidden;
-
   color: var(--color-text-muted);
 
   font-size: v.$font-size-sm;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  white-space: normal;
+
+  @include bp.respond-to('sm') {
+    overflow-wrap: normal;
+  }
 }
 
 .chart {
   width: 100%;
   max-width: 100%;
-  height: 300px;
+  height: 260px;
 
   min-width: 0;
-  margin-top: 18px;
+  margin-top: 16px;
 
   overflow: hidden;
 
   scrollbar-width: none;
+
+  @include bp.respond-to('sm') {
+    height: 320px;
+  }
 
   @include bp.respond-to('md') {
     height: 360px;
@@ -234,12 +318,18 @@
 }
 
 .legend {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
   justify-content: center;
-  gap: 8px 18px;
+  gap: 10px 20px;
 
   margin-top: 12px;
+
+  @include bp.respond-to('sm') {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
 }
 
 .legendItem {
@@ -366,4 +456,62 @@
   .metricValue {
     font-size: m.rem(16);
   }
+}
+
+.skeletonHeading {
+  @include m.flex-column(flex-start, stretch, 8px);
+
+  min-width: 0;
+}
+
+.skeletonTitle {
+  width: 180px;
+  height: 24px;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonCaption {
+  width: min(300px, 65vw);
+  height: 12px;
+}
+
+.skeletonMetricValue {
+  width: 64px;
+  height: 18px;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonMetricLabel {
+  width: 75%;
+  height: 12px;
+}
+
+.skeletonChart {
+  width: 100%;
+  height: 260px;
+  margin-top: 16px;
+
+  border-radius: v.$radius-lg;
+
+  @include bp.respond-to('sm') {
+    height: 320px;
+  }
+
+  @include bp.respond-to('md') {
+    height: 360px;
+  }
+}
+
+.skeletonLegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+
+  margin-top: 12px;
+}
+
+.skeletonLegendItem {
+  width: 72px;
+  height: 12px;
 }

@@ -1,0 +1,7 @@
+.skeleton {
+  @include m.flex-column(flex-start, stretch, 18px);
+
+  @include bp.respond-to('md') {
+    gap: 22px;
+  }
+}

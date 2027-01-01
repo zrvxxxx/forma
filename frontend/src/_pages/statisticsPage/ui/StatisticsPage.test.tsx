@@ -9,20 +9,22 @@ vi.mock('next/link', () => ({
 
 vi.mock('@/widgets/activityCalendar', () => ({
   default: () => <div data-testid="activity-calendar" />,
+  ActivityCalendarSkeleton: () => <div data-testid="activity-calendar-skeleton" />,
 }))
 vi.mock('@/widgets/exerciseProgress', () => ({
   default: () => <div data-testid="exercise-progress" />,
+  ExerciseProgressSkeleton: () => <div data-testid="exercise-progress-skeleton" />,
 }))
 
 import StatisticsPage from './StatisticsPage'
 
 describe('StatisticsPage', () => {
-  it('renders the page header, activity calendar and exercise progress', () => {
+  it('renders the page header, activity calendar and exercise progress', async () => {
     render(<StatisticsPage />)
 
     expect(screen.getByRole('heading', { level: 1, name: 'Statistics' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/')
-    expect(screen.getByTestId('activity-calendar')).toBeInTheDocument()
-    expect(screen.getByTestId('exercise-progress')).toBeInTheDocument()
+    expect(await screen.findByTestId('activity-calendar')).toBeInTheDocument()
+    expect(await screen.findByTestId('exercise-progress')).toBeInTheDocument()
   })
 })

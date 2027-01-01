@@ -1,9 +1,26 @@
+.search {
+  margin-bottom: 12px;
+}
+
 .list {
   @include m.flex-column(flex-start, stretch, 10px);
 }
 
-.loading {
-  @include m.flex-column(center, center, 16px);
+.skeletonSearch {
+  width: 100%;
+  height: 44px;
+  margin-bottom: 12px;
 
-  min-height: 40vh;
+  border-radius: v.$radius-lg;
+}
+
+.skeletonList {
+  @include m.flex-column(flex-start, stretch, 10px);
+}
+
+.skeletonItem {
+  width: 100%;
+  height: 56px;
+
+  border-radius: v.$radius-xl;
 }

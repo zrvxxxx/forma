@@ -157,7 +157,8 @@ test('creates a custom-rest workout', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Add exercise' }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('combobox').selectOption({ label: 'Squat' })
+  await dialog.getByRole('combobox').click()
+  await dialog.getByRole('option', { name: 'Squat', exact: true }).click()
   await dialog.getByRole('switch', { name: 'Custom rest after each set' }).click()
   await dialog.getByRole('button', { name: 'Add exercise' }).click()
   await expect(dialog).not.toBeVisible()

@@ -16,10 +16,10 @@ vi.mock('./parts/ExerciseStatsChart', () => ({
 import ExerciseProgress from './ExerciseProgress'
 
 describe('ExerciseProgress', () => {
-  it('passes the selected exercise slug to the statistics chart', () => {
+  it('passes the selected exercise slug to the statistics chart', async () => {
     render(<ExerciseProgress />)
 
-    expect(screen.getByTestId('chart')).toHaveTextContent('no exercise')
+    expect(await screen.findByTestId('chart')).toHaveTextContent('no exercise')
 
     fireEvent.click(screen.getByRole('button', { name: 'no exercise' }))
 

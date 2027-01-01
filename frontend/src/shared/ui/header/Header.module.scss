@@ -10,3 +10,19 @@
   font-weight: 500;
   letter-spacing: 0.01em;
 }
+
+.skeletonBack {
+  flex: none;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: v.$radius-lg;
+}
+
+.skeletonTitle {
+  width: min(220px, 55vw);
+  height: 26px;
+
+  border-radius: v.$radius-sm;
+}

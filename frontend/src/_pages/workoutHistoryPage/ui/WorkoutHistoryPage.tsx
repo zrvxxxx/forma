@@ -1,10 +1,15 @@
+import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
+import { Suspense } from 'react'
 
 import { Container, Header } from '@/shared/ui'
-import WorkoutHistory from '@/widgets/workoutHistory'
+import { WorkoutHistorySkeleton } from '@/widgets/workoutHistory'
+
+const WorkoutHistory = dynamic(() => import('@/widgets/workoutHistory'))
 
 const WorkoutHistoryPage = () => {
   const t = useTranslations('pages')
+  const commonT = useTranslations('common')
 
   return (
     <main className="app-viewport">
@@ -12,7 +17,9 @@ const WorkoutHistoryPage = () => {
       <Container>
         <Header title={t('history')} href="/" />
 
-        <WorkoutHistory />
+        <Suspense fallback={<WorkoutHistorySkeleton label={commonT('loading')} />}>
+          <WorkoutHistory />
+        </Suspense>
       </Container>
     </main>
   )

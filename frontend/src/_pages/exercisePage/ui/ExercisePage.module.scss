@@ -4,16 +4,79 @@
   margin-top: 8px;
 }
 
-.state {
-  display: grid;
-  place-items: center;
-
-  min-height: 240px;
-}
-
 .insights {
   display: grid;
   gap: 12px;
+}
+
+.skeletonCard {
+  @include m.flex-column(flex-start, stretch, 14px);
+
+  padding: 20px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-2xl;
+
+  background-color: var(--color-surface);
+}
+
+.skeletonEyebrow {
+  width: 104px;
+  height: 12px;
+}
+
+.skeletonHeading {
+  width: min(280px, 70%);
+  height: 32px;
+
+  border-radius: v.$radius-sm;
+}
+
+.skeletonDescription {
+  width: min(520px, 100%);
+  height: 16px;
+}
+
+.skeletonPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 4px;
+}
+
+.skeletonPill {
+  width: 92px;
+  height: 30px;
+
+  border-radius: v.$radius-pill;
+}
+
+.skeletonCardTitle {
+  width: 140px;
+  height: 18px;
+  border-radius: v.$radius-sm;
+}
+
+.skeletonChart {
+  width: 100%;
+  height: 180px;
+
+  border-radius: v.$radius-xl;
+}
+
+.skeletonMuscles {
+  width: 100%;
+  height: 150px;
+
+  border-radius: v.$radius-xl;
+}
+
+.skeletonMedia {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  border-radius: v.$radius-2xl;
 }
 
 @include bp.respond-to('md') {

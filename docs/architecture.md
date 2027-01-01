@@ -8,10 +8,7 @@
 
 ```mermaid
 flowchart LR
-  subgraph Clients["Клиенты"]
-    Web["frontend (Next.js) :3000"]
-    Mob["mobile (Expo) — заготовка"]
-  end
+  Web["frontend (Next.js) :3000"]
 
   subgraph Backend["Backend-сервисы"]
     API["services/api (NestJS) :3001"]
@@ -26,7 +23,6 @@ flowchart LR
 
   Web -->|"браузер: /api/v1/* (rewrite)"| API
   Web -.->|"SSR: getMe напрямую в API_URL"| API
-  Mob -.->|"ещё не подключён"| API
   API -->|"pg Pool"| PG
   API -->|"сессии + идемпотентность"| R
   API -->|"HTTP + x-secret-key"| EL
@@ -830,10 +826,6 @@ pnpm seed:prod
 
 Unit- и интеграционные тесты покрывают `get`, `getWithGroups`, `getInfo`, `existsBySlug`, список/карточку упражнений и обработку отсутствующего упражнения (`404`). Всего в exercise-library 12 unit-файлов и 34 теста; интеграционные — `exercises.integration.spec.ts` и `translations.integration.spec.ts` (название историческое: тесты обращаются к `GET /api/v1/exercises`).
 
-## Mobile
-
-Мобильный клиент пока стартовый шаблон Expo Router: каталога `src/` и экранов нет. Установлены `react-hook-form`, `zod`, `@hookform/resolvers`, `vitest` и тестовые библиотеки для React Native. Не установлены TanStack Query и Zustand, скрипта `test` нет. Целевая архитектура описана в `mobile/AGENTS.md`.
-
 ## Пользовательские сценарии
 
 ```mermaid
@@ -913,7 +905,6 @@ flowchart TD
 
 ## Roadmap
 
-- **Mobile-клиент.** Сейчас это стартовый шаблон Expo (см. `mobile/AGENTS.md`). Мобильный клиент пойдёт напрямую в API, минуя Next.js rewrite, CORS уже допускает заголовки `x-csrf-token` и `idempotency-key`, но `origin` ограничен `FRONTEND_URL`. Остаётся продумать хранение cookie сессии и CSRF-токена в мобильном клиенте.
 - **Общий кэш справочника.** `CacheService` хранит список и карточки упражнений в памяти процесса; при нескольких инстансах API имеет смысл перенести кэш в Redis.
 
 Контракт API (запросы, ответы, ошибки) — в [api.md](api.md). Инфраструктура и CI/CD — в [ops.md](ops.md).

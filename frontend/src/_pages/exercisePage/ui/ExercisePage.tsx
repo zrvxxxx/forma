@@ -8,7 +8,7 @@ import {
 } from '@/entities/exercise/model/muscleDistribution'
 import useExerciseQuery from '@/entities/exercise/model/useExerciseQuery'
 import type { Locale } from '@/shared/config/i18n/config'
-import { Container, Empty, ExerciseMedia, Header, LoadingSpinner } from '@/shared/ui'
+import { Container, Empty, ExerciseMedia, Header } from '@/shared/ui'
 import ExerciseGroupDistribution from '@/widgets/exerciseGroupDistribution'
 import ExerciseMuscles from '@/widgets/exerciseMuscles'
 import ExerciseOverview from '@/widgets/exerciseOverview'
@@ -21,6 +21,7 @@ import {
 } from '../model/exercisePageData'
 
 import styles from './ExercisePage.module.scss'
+import ExercisePageSkeleton from './ExercisePage.skeleton'
 
 const ExercisePage = () => {
   const locale = useLocale() as Locale
@@ -28,20 +29,17 @@ const ExercisePage = () => {
   const { data, isPending } = useExerciseQuery()
   const exercise = data ? getExerciseDetails(data) : null
 
-  if (isPending || !exercise) {
+  if (isPending) {
+    return <ExercisePageSkeleton label={copy.loadingLabel} />
+  }
+
+  if (!exercise) {
     return (
       <main className="app-viewport">
         <div className="ambient-glow" aria-hidden="true" />
         <Container width="860px">
           <Header title={copy.pageTitle} href="/exercises" />
-
-          {isPending ? (
-            <div className={styles.state} role="status" aria-label={copy.loadingLabel}>
-              <LoadingSpinner />
-            </div>
-          ) : (
-            <Empty text={copy.notFound} />
-          )}
+          <Empty text={copy.notFound} />
         </Container>
       </main>
     )

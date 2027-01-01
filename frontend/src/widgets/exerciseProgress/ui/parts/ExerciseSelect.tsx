@@ -2,11 +2,12 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LoadingSpinner } from '@/shared/ui'
+import { SearchableSelect } from '@/shared/ui'
 
 import useMyExercisesQuery from '../../model/useMyExercisesQuery'
 
 import styles from './ExerciseSelect.module.scss'
+import ExerciseSelectSkeleton from './ExerciseSelect.skeleton'
 
 interface ExerciseSelectProps {
   value: string
@@ -15,6 +16,7 @@ interface ExerciseSelectProps {
 
 const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
   const t = useTranslations('statistics')
+  const commonT = useTranslations('common')
 
   const { data, isPending } = useMyExercisesQuery()
 
@@ -32,55 +34,33 @@ const ExerciseSelect = ({ value, onChange }: ExerciseSelectProps) => {
   )
 
   if (isPending) {
-    return (
-      <section className={styles.card}>
-        {header}
-
-        <div className={styles.loading} role="status" aria-live="polite">
-          <LoadingSpinner size={24} />
-          <p className={styles.loadingText}>{t('exercise.loadingText')}</p>
-        </div>
-      </section>
-    )
+    return <ExerciseSelectSkeleton label={t('exercise.loadingText')} />
   }
 
   if (!data) {
     return null
   }
 
+  const options = [
+    { value: '', label: t('exercise.notSelected') },
+    ...data.map((exercise) => ({ value: exercise.slug, label: exercise.name })),
+  ]
+
   return (
     <section className={styles.card}>
       {header}
 
       <div className={styles.selectWrapper}>
-        <select
-          className={styles.select}
+        <SearchableSelect
+          options={options}
           value={value}
-          aria-label={t('exercise.ariaLabel')}
-          onChange={(event) => onChange(event.target.value)}
-        >
-          <option value="">{t('exercise.notSelected')}</option>
-          {data.map((exercise) => (
-            <option key={exercise.slug} value={exercise.slug}>
-              {exercise.name}
-            </option>
-          ))}
-        </select>
-
-        <span className={styles.chevron} aria-hidden="true">
-          <svg
-            viewBox="0 0 24 24"
-            width={16}
-            height={16}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </span>
+          onChange={onChange}
+          placeholder={t('exercise.notSelected')}
+          searchPlaceholder={commonT('searchExercises')}
+          clearSearchLabel={commonT('clearSearch')}
+          emptyText={commonT('noSearchResults')}
+          ariaLabel={t('exercise.ariaLabel')}
+        />
       </div>
     </section>
   )

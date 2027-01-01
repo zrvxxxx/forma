@@ -1,7 +1,11 @@
+import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
+import { Suspense } from 'react'
 
 import { Container, Header } from '@/shared/ui'
-import ExercisesList from '@/widgets/exercisesList'
+import { ExercisesListSkeleton } from '@/widgets/exercisesList'
+
+const ExercisesList = dynamic(() => import('@/widgets/exercisesList'))
 
 const ExercisesPage = () => {
   const t = useTranslations('common')
@@ -12,7 +16,9 @@ const ExercisesPage = () => {
       <Container>
         <Header title={t('exercises')} href="/" />
 
-        <ExercisesList />
+        <Suspense fallback={<ExercisesListSkeleton label={t('loading')} />}>
+          <ExercisesList />
+        </Suspense>
       </Container>
     </main>
   )

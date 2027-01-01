@@ -1,0 +1,167 @@
+.root {
+  position: relative;
+}
+
+.control {
+  position: relative;
+}
+
+.select {
+  width: 100%;
+  padding: 12px 42px 12px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-lg;
+
+  background-color: var(--color-background);
+
+  color: var(--color-text);
+  font-size: v.$font-size-base;
+
+  cursor: pointer;
+
+  @include m.transition(border-color, box-shadow, background-color);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.75;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    border-color: var(--color-accent);
+    box-shadow: v.$focus-ring;
+  }
+
+  @include m.hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-hover);
+  }
+
+  &:focus {
+    cursor: text;
+  }
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+
+  color: var(--color-text-muted);
+
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  @include m.transition(transform);
+}
+
+.chevronOpen {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.clear {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  border: none;
+  border-radius: v.$radius-md;
+
+  background-color: transparent;
+
+  color: var(--color-text-muted);
+
+  transform: translateY(-50%);
+  cursor: pointer;
+
+  @include m.transition(color, background-color);
+
+  @include m.hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+  }
+}
+
+.dropdown {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+
+  max-height: 252px;
+  padding: 6px;
+
+  overflow-y: auto;
+
+  border: 1px solid var(--color-border);
+  border-radius: v.$radius-xl;
+
+  background-color: var(--color-surface);
+
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 10px 12px;
+
+  border-radius: v.$radius-md;
+
+  color: var(--color-text);
+
+  font-size: v.$font-size-base;
+  cursor: pointer;
+
+  @include m.transition(background-color, color);
+}
+
+.optionActive {
+  background-color: var(--color-surface-hover);
+}
+
+.optionSelected {
+  color: var(--color-accent);
+
+  svg {
+    flex: none;
+  }
+}
+
+.optionLabel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  padding: 12px;
+
+  color: var(--color-text-muted);
+
+  font-size: v.$font-size-sm;
+  text-align: center;
+}

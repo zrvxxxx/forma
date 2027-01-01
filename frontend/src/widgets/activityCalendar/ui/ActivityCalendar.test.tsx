@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import useMyWorkoutDatesQuery from '../model/useMyWorkoutDatesQuery'
 
@@ -71,13 +71,19 @@ describe('ActivityCalendar', () => {
     useMyWorkoutDatesQueryMock.mockReturnValue({ data: dates, isPending: false } as never)
   })
 
-  it('shows a loading placeholder while activity is pending', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  it('shows a skeleton while activity is pending', () => {
     useMyWorkoutDatesQueryMock.mockReturnValue({ data: undefined, isPending: true } as never)
 
     render(<ActivityCalendar />)
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Activity' })).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('Loading activity')
+    const status = screen.getByRole('status', { name: 'Loading activity' })
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 2, name: 'Activity' })).not.toBeInTheDocument()
     expect(screen.queryByTestId('calendar')).not.toBeInTheDocument()
   })
 
@@ -130,6 +136,32 @@ describe('ActivityCalendar', () => {
     expect(screen.getByTestId('calendar')).toHaveAttribute('data-dates', '2026-01-01,2026-12-31')
   })
 
+  it('splits the calendar into two half-year periods on mobile', () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn((query: string) => ({
+        matches: query === '(max-width: 639px)',
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    )
+
+    render(<ActivityCalendar />)
+
+    const calendars = screen.getAllByTestId('calendar')
+    expect(calendars).toHaveLength(2)
+    expect(calendars[0]).toHaveAttribute(
+      'data-dates',
+      '2026-01-01,2026-01-05,2026-02-07,2026-06-30',
+    )
+    expect(calendars[1]).toHaveAttribute('data-dates', '2026-07-01,2026-12-31')
+  })
+
   it('updates the calendar scale when its container is resized', () => {
     let width = 200
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width)
@@ -151,17 +183,22 @@ describe('ActivityCalendar', () => {
 
     const calendar = screen.getByTestId('calendar')
     expect(observe).toHaveBeenCalledTimes(1)
-    expect(calendar).toHaveAttribute('data-block-size', '3')
-    expect(calendar).toHaveAttribute('data-block-margin', '0')
+    expect(calendar).toHaveAttribute('data-block-size', '5')
+    expect(calendar).toHaveAttribute('data-block-margin', '1')
 
     width = 300
     act(() => callback?.([], {} as ResizeObserver))
-    expect(calendar).toHaveAttribute('data-block-size', '4')
-    expect(calendar).toHaveAttribute('data-block-margin', '1')
+    expect(calendar).toHaveAttribute('data-block-size', '8')
+    expect(calendar).toHaveAttribute('data-block-margin', '2')
 
     width = 500
     act(() => callback?.([], {} as ResizeObserver))
-    expect(calendar).toHaveAttribute('data-block-size', '6')
+    expect(calendar).toHaveAttribute('data-block-size', '8')
+    expect(calendar).toHaveAttribute('data-block-margin', '2')
+
+    width = 640
+    act(() => callback?.([], {} as ResizeObserver))
+    expect(calendar).toHaveAttribute('data-block-size', '9')
     expect(calendar).toHaveAttribute('data-block-margin', '2')
 
     width = 900
@@ -174,8 +211,8 @@ describe('ActivityCalendar', () => {
 
     width = 50
     act(() => callback?.([], {} as ResizeObserver))
-    expect(calendar).toHaveAttribute('data-block-size', '3')
-    expect(calendar).toHaveAttribute('data-block-margin', '0')
+    expect(calendar).toHaveAttribute('data-block-size', '4')
+    expect(calendar).toHaveAttribute('data-block-margin', '1')
 
     vi.stubGlobal('ResizeObserver', undefined)
   })

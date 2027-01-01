@@ -5,7 +5,14 @@ import { useTranslations } from 'next-intl'
 import { useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 
-import { ErrorMessage, PrimaryButton, SwitchButton, LinkButton, CrossIcon } from '@/shared/ui'
+import {
+  ErrorMessage,
+  PrimaryButton,
+  SwitchButton,
+  LinkButton,
+  CrossIcon,
+  SearchableSelect,
+} from '@/shared/ui'
 
 import {
   createExerciseAddModalSchema,
@@ -23,6 +30,7 @@ const ExerciseAddModal = ({
   onClose: () => void
 }) => {
   const t = useTranslations('entities.exercise')
+  const commonT = useTranslations('common')
   const { data } = useExercisesQuery()
 
   const overlayRef = useRef(null)
@@ -30,7 +38,6 @@ const ExerciseAddModal = ({
   const isSubmittedRef = useRef(false)
 
   const {
-    register,
     resetField,
     getValues,
     control,
@@ -68,6 +75,10 @@ const ExerciseAddModal = ({
   }
 
   const nameError = errors.name?.message
+  const options = (data ?? []).map((exercise) => ({
+    value: exercise.slug,
+    label: exercise.name,
+  }))
 
   return (
     <div
@@ -99,16 +110,22 @@ const ExerciseAddModal = ({
           <label className={styles.fieldLabel} htmlFor="exercise-name">
             {t('exerciseName')}
           </label>
-          <select {...register('name')} className={styles.select}>
-            <option value="" disabled>
-              {t('selectExercise')}
-            </option>
-            {data?.map((exercise: { slug: string; name: string }) => (
-              <option key={exercise.slug} value={exercise.slug}>
-                {exercise.name}
-              </option>
-            ))}
-          </select>
+          <Controller
+            name="name"
+            control={control}
+            render={({ field }) => (
+              <SearchableSelect
+                id="exercise-name"
+                options={options}
+                value={field.value}
+                onChange={field.onChange}
+                placeholder={t('selectExercise')}
+                searchPlaceholder={commonT('searchExercises')}
+                clearSearchLabel={commonT('clearSearch')}
+                emptyText={commonT('noSearchResults')}
+              />
+            )}
+          />
           {nameError && isSubmittedRef.current ? (
             <ErrorMessage id="exercise-name-error" errorMessage={errors.name?.message} />
           ) : null}

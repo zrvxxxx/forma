@@ -44,77 +44,36 @@
 }
 
 .selectWrapper {
-  position: relative;
-
   margin-top: 16px;
 }
 
-.loading {
-  @include m.flex-column(center, center, 10px);
+.skeletonHeading {
+  @include m.flex-column(flex-start, stretch, 7px);
 
-  min-height: 96px;
-  margin-top: 16px;
-  padding: 18px;
-
-  border: 1px solid var(--color-border);
-  border-radius: v.$radius-lg;
-
-  background-color: var(--color-background);
-
-  text-align: center;
+  min-width: 0;
 }
 
-.loadingText {
-  color: var(--color-text-muted);
-
-  font-size: v.$font-size-sm;
-  line-height: 1.5;
+.skeletonTitle {
+  width: 104px;
+  height: 18px;
+  border-radius: v.$radius-sm;
 }
 
-.select {
+.skeletonCaption {
+  width: min(240px, 65vw);
+  height: 12px;
+}
+
+.skeletonBadge {
+  width: 96px;
+  height: 28px;
+
+  border-radius: v.$radius-pill;
+}
+
+.skeletonSelect {
   width: 100%;
-  padding: 13px 44px 13px 14px;
+  height: 46px;
 
-  border: 1px solid var(--color-border);
   border-radius: v.$radius-lg;
-
-  background-color: var(--color-background);
-
-  color: var(--color-text);
-
-  font-size: v.$font-size-base;
-
-  appearance: none;
-  cursor: pointer;
-
-  @include m.transition(border-color, box-shadow, background-color);
-
-  option {
-    background-color: var(--color-surface);
-    color: var(--color-text);
-  }
-
-  &:focus-visible {
-    outline: none;
-
-    border-color: var(--color-accent);
-
-    box-shadow: v.$focus-ring;
-  }
-
-  @include m.hover {
-    border-color: var(--color-border-strong);
-    background-color: var(--color-surface-hover);
-  }
-}
-
-.chevron {
-  position: absolute;
-  top: 50%;
-  right: 14px;
-
-  color: var(--color-text-muted);
-
-  transform: translateY(-50%);
-  pointer-events: none;
 }

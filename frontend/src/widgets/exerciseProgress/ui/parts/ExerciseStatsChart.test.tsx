@@ -141,7 +141,7 @@ describe('ExerciseStatsChart', () => {
     } as never)
   })
 
-  it('shows a loading placeholder while history is pending', () => {
+  it('shows a skeleton while history is pending', () => {
     useMyExerciseHistoryQueryMock.mockReturnValue({
       data: undefined,
       isPending: true,
@@ -149,16 +149,15 @@ describe('ExerciseStatsChart', () => {
 
     renderChart()
 
+    const status = screen.getByRole('status', { name: 'Loading statistics' })
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Loading statistics' }),
-    ).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Please wait while the exercise history is loading.',
-    )
+      screen.queryByRole('heading', { level: 2, name: 'Loading statistics' }),
+    ).not.toBeInTheDocument()
     expect(screen.queryByTestId('line-chart')).not.toBeInTheDocument()
   })
 
-  it('shows a loading placeholder while the exercise library is pending', () => {
+  it('shows a skeleton while the exercise library is pending', () => {
     useMyExercisesQueryMock.mockReturnValue({
       data: undefined,
       isPending: true,
@@ -166,12 +165,11 @@ describe('ExerciseStatsChart', () => {
 
     renderChart('')
 
+    const status = screen.getByRole('status', { name: 'Loading statistics' })
+    expect(status.querySelector('.skeleton')).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Loading statistics' }),
-    ).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Please wait while the exercise history is loading.',
-    )
+      screen.queryByRole('heading', { level: 2, name: 'Loading statistics' }),
+    ).not.toBeInTheDocument()
   })
 
   it('shows the empty placeholder when no exercise is selected', () => {
